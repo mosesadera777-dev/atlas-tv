@@ -31,15 +31,23 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     void import("hls.js").then(({ default: Hls }) => {
       if (gone) return;
       if (Hls.isSupported()) {
-        // Some broadcasters send every request to another of their servers, so asking again often helps.
-        const hls = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 5, manifestLoadingRetryDelay: 400, manifestLoadingMaxRetryTimeout: 2000 });
-        undo = () => hls.destroy();
+        const hls = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
+        let again: ReturnType<typeof setTimeout> | undefined;
+        undo = () => {
+          clearTimeout(again);
+          hls.destroy();
+        };
+        let tries = 0;
         let repaired = false;
         hls.on(Hls.Events.ERROR, (_, data) => {
           if (!data.fatal) return;
           if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !repaired) {
             repaired = true;
             hls.recoverMediaError();
+          } else if (data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR && !data.response?.code && tries < 7) {
+            // No server at all. Some broadcasters send every request to another of their servers, so asking again helps.
+            tries++;
+            again = setTimeout(() => hls.loadSource(item.url), 500);
           } else fail();
         });
         hls.on(Hls.Events.MANIFEST_PARSED, () => void el.play().catch(() => {})); // a blocked start leaves the play button
