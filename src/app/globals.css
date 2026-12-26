@@ -1,0 +1,697 @@
+@import "tailwindcss";
+
+/* "dark:" styles apply whenever <html> has the class "dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Palette: the glass and steel of a television set, a sibling of Atlas Radio.
+ * The needle color is reserved for "you are here" (the tuned channel, the
+ * current page, the main action). The tune color only ever means "on air".
+ */
+:root {
+  --bg: #eef1f4;
+  --surface: #f7f9fb;
+  --raised: #ffffff;
+  --sunken: #dfe5eb;
+  --ink: #12171d;
+  --muted: #525d69;
+  --line: rgb(12 24 38 / 0.14);
+  --line-strong: rgb(12 24 38 / 0.32);
+  --needle: #1f66e5;
+  --needle-ink: #174fb5;
+  --on-needle: #ffffff;
+  --tune: #197a50;
+  --alert: #b3261e;
+  --key-light: rgb(255 255 255 / 0.9);
+  --key-shade: rgb(12 24 38 / 0.12);
+  --globe-land: #12171d;
+  --globe-sea: #12171d;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1014;
+  --surface: #14191f;
+  --raised: #1c232b;
+  --sunken: #07090c;
+  --ink: #eaf0f6;
+  --muted: #98a5b3;
+  --line: rgb(208 224 240 / 0.13);
+  --line-strong: rgb(208 224 240 / 0.3);
+  --needle: #4d8dff;
+  --needle-ink: #85b1ff;
+  --on-needle: #04101f;
+  --tune: #6fe0a4;
+  --alert: #ff8a80;
+  --key-light: rgb(230 242 255 / 0.08);
+  --key-shade: rgb(0 0 0 / 0.5);
+  --globe-land: #eaf0f6;
+  --globe-sea: #98a5b3;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-needle: var(--needle);
+  --color-needle-ink: var(--needle-ink);
+  --color-on-needle: var(--on-needle);
+  --color-tune: var(--tune);
+  --color-alert: var(--alert);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-azeret), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  --ease-dial: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100dvh;
+    /* clip, not hidden: hidden would turn <body> into a scroll container and
+       break the sticky header and iPhone scrolling */
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--needle);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--needle);
+    color: var(--on-needle);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Expanded cut for names and headings, like the badge on a receiver. */
+  .display {
+    font-stretch: 112%;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+  }
+  .wordmark {
+    font-stretch: 114%;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .readout {
+    font-family: var(--font-mono);
+    font-size: 0.94em; /* its figures are larger than Archivo's */
+    letter-spacing: -0.03em;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .well {
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 1px 3px var(--key-shade);
+  }
+
+  /* A physical key: lit top edge, shaded bottom edge, moves when pressed. */
+  .key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--raised);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 550;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow:
+      inset 0 1px 0 var(--key-light),
+      0 1px 0 var(--key-shade),
+      0 2px 4px -2px var(--key-shade);
+    transition:
+      transform 90ms var(--ease-dial),
+      box-shadow 90ms var(--ease-dial),
+      background-color 160ms,
+      border-color 160ms;
+  }
+  .key:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+  .key:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 3px var(--key-shade);
+  }
+  .key:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .key-square {
+    width: 2.5rem;
+    padding-inline: 0;
+  }
+  .key-main {
+    background: var(--needle);
+    border-color: transparent;
+    color: var(--on-needle);
+    font-weight: 650;
+  }
+  .key-main:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+  .key-on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  /* Flat controls that sit inside a panel. */
+  .key-flat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    color: var(--muted);
+    transition: color 160ms, background-color 160ms;
+  }
+  .key-flat:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--line);
+  }
+
+  .field {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--raised);
+    color: var(--ink);
+    padding-inline: 0.75rem;
+    font-size: 1rem; /* below 16px iPhones zoom in on focus */
+  }
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--needle);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    color: var(--needle-ink);
+  }
+
+  /* Printed scale: a minor tick every step, a major one every fifth. */
+  .scale {
+    --step: 0.75rem;
+    height: 0.75rem;
+    background:
+      repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px calc(var(--step) * 5)) 0 0 / 100% 100%,
+      repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px var(--step)) 0 0 / 100% 45% no-repeat;
+  }
+
+  /* Long-form editorial text. */
+  .prose-atlas {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .prose-atlas > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-atlas h2 {
+    margin-top: 2.2em;
+    font-size: 1.5rem;
+    font-weight: 620;
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .prose-atlas h3 {
+    margin-top: 1.8em;
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .prose-atlas > :first-child,
+  .prose-atlas > section:first-child > :first-child {
+    margin-top: 0;
+  }
+  .prose-atlas h2 + *,
+  .prose-atlas h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose-atlas ul,
+  .prose-atlas ol {
+    padding-left: 1.25rem;
+  }
+  .prose-atlas ul {
+    list-style: square;
+  }
+  .prose-atlas ol {
+    list-style: decimal;
+  }
+  .prose-atlas li + li {
+    margin-top: 0.4em;
+  }
+  .prose-atlas li::marker {
+    color: var(--needle);
+  }
+  .prose-atlas a {
+    text-decoration: underline;
+    text-decoration-color: var(--needle);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-atlas a:hover {
+    color: var(--needle-ink);
+  }
+
+  .range {
+    appearance: none;
+    height: 1.5rem;
+    background: transparent;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.5rem;
+    height: 1.25rem;
+    margin-top: calc((3px - 1.25rem) / 2);
+    border-radius: 2px;
+    background: var(--needle);
+  }
+  .range::-moz-range-thumb {
+    width: 0.5rem;
+    height: 1.25rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--needle);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  /* iPhones with a notch, and the installed app, which has no browser bars */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* On-air lamp */
+@keyframes lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.lamp {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.lamp-on {
+  background: var(--tune);
+  animation: lamp 2.4s ease-in-out infinite;
+}
+.lamp-busy {
+  background: var(--needle);
+  animation: lamp 0.8s ease-in-out infinite;
+}
+.lamp-error {
+  background: var(--alert);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 260ms var(--ease-dial) both;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-46vw);
+  }
+  to {
+    transform: translateX(46vw);
+  }
+}
+.sweep {
+  animation: sweep 1.1s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-on,
+  .lamp-busy,
+  .rise,
+  .sweep {
+    animation: none;
+  }
+  .receiver {
+    transition: none !important;
+  }
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}
+
+/*
+ * The receiver on the home page: one pane of dark glass in both themes, with
+ * the headline, the globe, a readout window and the dial. The needle stands
+ * still at --needle-x and is drawn once per pane, so the pieces line up.
+ */
+.receiver {
+  --player: 0rem;
+  --needle-x: 50%;
+  --r: min(42vw, 13rem);
+  --row: 1.5rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--sunken);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+.receiver-text {
+  padding: 2.25rem clamp(1rem, 4vw, 2rem) 0;
+}
+.receiver-sky {
+  position: relative;
+  height: calc(var(--r) * 1.42);
+  margin-top: 1rem;
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.receiver-globe {
+  position: absolute;
+  top: 1.25rem;
+  left: calc(var(--needle-x) - var(--r));
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+}
+/* The canvas is a little larger than the globe, see FILL in globe-scene.ts */
+.receiver-globe canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% / 0.94);
+  height: calc(100% / 0.94);
+  transform: translate(-50%, -50%);
+}
+.receiver-pin {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--needle);
+  border-radius: 999px;
+  background: var(--sunken);
+}
+.receiver-readout {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+.receiver-dial {
+  --light: 1;
+  position: relative;
+  display: block;
+  height: calc(var(--row) * 8 + 3.1rem);
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.receiver-sky:active,
+.receiver-dial:active {
+  cursor: grabbing;
+}
+.receiver-strip {
+  position: absolute;
+  inset: 0.5rem auto 0 var(--needle-x);
+  width: 0;
+  opacity: var(--light);
+  will-change: transform;
+}
+
+.dial-city {
+  position: absolute;
+  height: var(--row);
+  padding-left: 0.8125rem; /* 5 px to the middle of the dot, 8 px to the name: see dial-layout.ts */
+  margin-left: -5px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-stretch: 80%;
+  font-weight: 500;
+  line-height: var(--row);
+  white-space: nowrap;
+  -webkit-touch-callout: none;
+}
+.dial-city::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.dial-city[data-busy],
+.dial-city:hover {
+  color: var(--ink);
+}
+.dial-city[data-tuned] {
+  color: var(--needle-ink);
+}
+.dial-city[data-tuned]::before {
+  background: var(--needle);
+  box-shadow: 0 0 0 3px var(--sunken), 0 0 0 5px var(--needle);
+}
+.dial-city:focus-visible {
+  outline-offset: 0;
+}
+.dial-marks {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 0.75rem;
+  margin-top: 0.4rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--muted);
+}
+.dial-number {
+  position: absolute;
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.needle {
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  left: calc(var(--needle-x) - 1px);
+  width: 2px;
+  background: var(--needle);
+  pointer-events: none;
+}
+.receiver-pin,
+.receiver-readout > * {
+  z-index: 4;
+}
+/* The carriage that the needle hangs from */
+.needle-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 14px;
+  height: 9px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
+}
+
+@media (min-width: 40rem) {
+  .receiver {
+    --r: 17rem;
+  }
+}
+@media (min-width: 64rem) {
+  .receiver {
+    --needle-x: 68%;
+    --r: min(23vw, 21rem, 40svh);
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    height: clamp(43rem, calc(100svh - 4.1rem - var(--player)), 54rem);
+    transition: height 500ms var(--ease-dial);
+  }
+  .receiver-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+  }
+  .receiver-text {
+    position: relative;
+    z-index: 5;
+    width: 44%;
+    padding: 0 0 0 max(clamp(1rem, 4vw, 2rem), calc((100vw - 76rem) / 2 + 2rem));
+    pointer-events: none;
+  }
+  .receiver-text > * {
+    pointer-events: auto;
+  }
+  .receiver-sky {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+  .receiver-globe {
+    top: 2.25rem;
+  }
+  .receiver-readout {
+    grid-template-columns: calc(var(--needle-x) - 1.75rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+    padding: 0.9rem clamp(1rem, 4vw, 2rem) 0.9rem 0;
+  }
+  .receiver-readout > :first-child {
+    padding-left: max(clamp(1rem, 4vw, 2rem), calc((100vw - 76rem) / 2 + 2rem));
+  }
+}
+
+/*
+ * The set. One element in two sizes, so that the picture never reloads when
+ * it moves. YouTube asks for at least 200 x 200 pixels, also in the corner.
+ */
+.tv {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--sunken);
+  color: var(--ink);
+}
+.tv-dock {
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: min(25rem, calc(100vw - 2rem));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.45);
+}
+.tv-stage {
+  inset: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.tv-picture {
+  position: relative;
+  background: #000;
+}
+.tv-dock .tv-picture {
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+}
+.tv-stage .tv-picture {
+  flex: 1;
+  min-height: 0;
+}
+.tv-picture iframe,
+.tv-picture video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}

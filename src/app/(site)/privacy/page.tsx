@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import TextPage from "@/components/site/TextPage";
+import { CONTACT_EMAIL, PAGES_UPDATED } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy",
+  description: "What Atlas TV keeps in your browser, and which other services your browser contacts when you watch something.",
+  path: "/privacy",
+});
+
+export default function PrivacyPage() {
+  return (
+    <TextPage title="Privacy" path="/privacy" updated={PAGES_UPDATED} lead="There are no accounts here, no ads and no visitor statistics of our own.">
+      <h2>What stays in your browser</h2>
+      <p>Your favorite channels and your choice of light or dark. We cannot see them. Clearing the site’s data in your browser erases them.</p>
+      <h2>YouTube</h2>
+      <p>
+        The small pictures on football videos are loaded from YouTube, which therefore sees your IP address when you open a page that
+        shows them. When you press play, YouTube’s own player opens in its privacy-enhanced mode. By playing a video you use YouTube’s
+        services, under the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the{" "}
+        <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+      </p>
+      <h2>TV channels</h2>
+      <p>When you watch a channel, your browser connects straight to its broadcaster, which sees your IP address like any website does.</p>
+      <h2>Our own server</h2>
+      <p>
+        The site runs on Cloudflare, which handles technical details of every request, such as your IP address, to deliver the pages and
+        to prevent abuse. We use the country that Cloudflare derives from it to leave out videos that are blocked there, and do not store
+        it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.
+      </p>
+      <h2>Questions</h2>
+      <p>
+        Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </TextPage>
+  );
+}

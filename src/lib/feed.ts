@@ -1,0 +1,55 @@
+/**
+ * Reads the public feed that YouTube offers for every playlist. Shared by the
+ * site, the Worker and the sync script, so it uses nothing but strings.
+ */
+export interface Video {
+  id: string;
+  title: string;
+  /** When it was published, or when the broadcast began. ISO 8601, UTC. */
+  at: string;
+  league: string;
+  /** A whole match: a broadcast or a full replay, not highlights. */
+  match: boolean;
+  /** Only known when the Worker has a YouTube key. */
+  live?: boolean;
+}
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" };
+const decode = (s: string) => s.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, name: string) => ENTITIES[name]);
+const between = (s: string, tag: string) => new RegExp(`<${tag}>([^<]*)</${tag}>`).exec(s)?.[1] ?? "";
+
+/** Every channel "UC…" has lists of its own: "UULF…" is videos without Shorts, "UULV…" is live broadcasts. */
+export const feedUrl = (channelId: string, list: "videos" | "live") =>
+  `https://www.youtube.com/feeds/videos.xml?playlist_id=${list === "live" ? "UULV" : "UULF"}${channelId.slice(2)}`;
+
+const NOT_A_MATCH =
+  /(^|[^\p{L}])(highlights?|melhores momentos|res[uú]men|resumo|draw|draft|sorteo|sorteio|press|coletiva|confer[eê]ncia\w*|conference(?! league)|podcast|convoca\p{L}*|launch|preview|previa|ceremony|\w*awards?|watch ?along|reaction|best of|goals?|training|treino|entrenamiento|warm.?up|irl|show|nominees|relive|film|sav|part (one|two|\d))(?!\p{L})|ملخص|\?/iu;
+const TWO_TEAMS = /\S\s+(vs?\.?|x|-|–)\s+\S/i;
+
+/** Broadcasts are matches when their title names two teams. Other videos have to say so. */
+export function isMatch(title: string, list: "videos" | "live"): boolean {
+  if (/\bfull (match|replay)\b(?! highlights)|\bpartido completo\b|\bjogo completo\b/i.test(title)) return true;
+  return list === "live" && !NOT_A_MATCH.test(title) && title.split("|").some((part) => TWO_TEAMS.test(part));
+}
+
+export function parseFeed(xml: string, league: string, list: "videos" | "live", limit = 15): Video[] {
+  return xml
+    .split("<entry>", limit + 1)
+    .slice(1)
+    .flatMap((entry) => {
+      const id = between(entry, "yt:videoId");
+      const title = decode(between(entry, "title")).trim();
+      const at = between(entry, "published");
+      if (!/^[\w-]{11}$/.test(id) || !title || Number.isNaN(Date.parse(at)) || entry.includes("/shorts/")) return [];
+      return [{ id, title, at: new Date(at).toISOString(), league, match: isMatch(title, list) }];
+    });
+}
+
+/** Newest first, each video once. The broadcast list knows better whether something is a match, so it goes first. */
+export function merge(...lists: Video[][]): Video[] {
+  const seen = new Set<string>();
+  return lists
+    .flat()
+    .filter((v) => !seen.has(v.id) && seen.add(v.id))
+    .sort((a, b) => b.at.localeCompare(a.at));
+}

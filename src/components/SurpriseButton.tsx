@@ -1,0 +1,30 @@
+"use client";
+
+import { useState } from "react";
+import { Shuffle } from "lucide-react";
+import type { Channel } from "@/lib/channel-rules";
+import { playChannel, usePlayer } from "@/store/player";
+
+/** Tunes in to a channel somewhere else in the world. */
+export default function SurpriseButton() {
+  const [busy, setBusy] = useState(false);
+  async function go() {
+    setBusy(true);
+    try {
+      const all = Object.values((await (await fetch("/dial.json")).json()) as Record<string, Channel>);
+      const here = usePlayer.getState().current?.id;
+      const others = all.filter((c) => c.id !== here);
+      playChannel(others[Math.floor(Math.random() * others.length)]);
+    } catch {
+      /* offline: nothing to tune in to */
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <button type="button" className="key min-h-12 px-5 text-base" onClick={() => void go()} disabled={busy}>
+      <Shuffle className="size-5" aria-hidden="true" />
+      Surprise me
+    </button>
+  );
+}

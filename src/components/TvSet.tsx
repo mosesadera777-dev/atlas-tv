@@ -1,0 +1,166 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
+import { getLeague } from "@/content/leagues";
+import { getCountry } from "@/lib/countries";
+import { playChannel, setSize, stop, usePlayer, type Item } from "@/store/player";
+import type { Channel } from "@/lib/channel-rules";
+
+/** A broadcaster's own HLS stream, straight from its server. */
+function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    let gone = false;
+    let undo = () => {};
+    const fail = () => !gone && usePlayer.setState({ status: "error" });
+    const status = (next: "playing" | "paused" | "loading") => () => !gone && usePlayer.getState().status !== "error" && usePlayer.setState({ status: next });
+    const on: [string, () => void][] = [
+      ["playing", status("playing")],
+      ["pause", status("paused")],
+      ["waiting", status("loading")],
+    ];
+    on.forEach(([name, fn]) => el.addEventListener(name, fn));
+    // A stream that shows nothing for this long is not going to.
+    const patience = setTimeout(() => el.readyState < 2 && fail(), 25_000);
+
+    void import("hls.js").then(({ default: Hls }) => {
+      if (gone) return;
+      if (Hls.isSupported()) {
+        const hls = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
+        undo = () => hls.destroy();
+        let repaired = false;
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !repaired) {
+            repaired = true;
+            hls.recoverMediaError();
+          } else fail();
+        });
+        hls.on(Hls.Events.MANIFEST_PARSED, () => void el.play().catch(() => {})); // a blocked start leaves the play button
+        hls.loadSource(item.url);
+        hls.attachMedia(el);
+      } else if (el.canPlayType("application/vnd.apple.mpegurl")) {
+        el.addEventListener("error", fail);
+        el.src = item.url;
+        void el.play().catch(() => {});
+      } else fail();
+    }, fail);
+
+    return () => {
+      gone = true;
+      clearTimeout(patience);
+      on.forEach(([name, fn]) => el.removeEventListener(name, fn));
+      undo();
+      el.removeAttribute("src");
+      el.load();
+    };
+  }, [item.url]);
+
+  return <video ref={video} controls playsInline aria-label={item.name} />;
+}
+
+function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
+  return (
+    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-[#07090c] p-4 text-center text-[#eaf0f6]">
+      <p className="max-w-[40ch] text-sm sm:text-base">
+        <strong className="font-semibold">{item.name} isn’t showing here right now.</strong> It may be off the air, blocked in your
+        country, or only allowed on its own website.
+      </p>
+      <p className="dark flex flex-wrap justify-center gap-2">
+        <button type="button" className="key text-ink" onClick={() => playChannel(item as unknown as Channel, usePlayer.getState().size)}>
+          <RotateCcw className="size-4" aria-hidden="true" />
+          Try again
+        </button>
+        {/^https?:\/\//.test(item.site) && (
+          <a href={item.site} target="_blank" rel="noopener noreferrer" className="key text-ink">
+            Its website
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        )}
+      </p>
+    </div>
+  );
+}
+
+/** Lives in the layout, so the picture keeps going while people browse. */
+export default function TvSet() {
+  const { current, status, size, turn } = usePlayer();
+  const box = useRef<HTMLElement>(null);
+  const stage = size === "stage";
+  const open = current !== null;
+
+  useEffect(() => {
+    if (!open || !stage) return;
+    const before = document.activeElement as HTMLElement | null;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    box.current?.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true });
+    const key = (e: KeyboardEvent) => e.key === "Escape" && !document.fullscreenElement && setSize("dock");
+    document.addEventListener("keydown", key);
+    return () => {
+      root.style.overflow = "";
+      document.removeEventListener("keydown", key);
+      before?.focus?.({ preventScroll: true });
+    };
+  }, [open, stage]);
+
+  if (!current) return null;
+  const from = current.kind === "channel" ? getCountry(current.country)?.name : getLeague(current.league)?.name;
+
+  return (
+    <section ref={box} aria-label="Player" className={`tv ${stage ? "tv-stage dark" : "tv-dock"}`}>
+      <div className="flex items-center gap-1 py-1 pl-3.5 pr-1">
+        <div className="min-w-0 flex-1">
+          <p className={`truncate font-semibold leading-tight ${stage ? "" : "text-sm"}`}>{current.name}</p>
+          <p className="flex items-center gap-2 truncate text-xs text-muted">
+            {current.kind === "channel" && (
+              <span aria-hidden="true" className={`lamp ${status === "playing" ? "lamp-on" : status === "error" ? "lamp-error" : status === "loading" ? "lamp-busy" : ""}`} />
+            )}
+            {from}
+          </p>
+        </div>
+        {current.kind === "video" && (
+          <a
+            href={`https://www.youtube.com/watch?v=${current.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={stage ? "key" : "key-flat"}
+            aria-label="Open on YouTube"
+            title="Open on YouTube"
+          >
+            {stage && <span className="max-sm:hidden">Open on YouTube</span>}
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        )}
+        <button type="button" data-first className="key-flat" onClick={() => setSize(stage ? "dock" : "stage")} aria-label={stage ? "Make small and keep browsing" : "Make large"} title={stage ? "Make small and keep browsing" : "Make large"}>
+          {stage ? <Minimize2 className="size-5" aria-hidden="true" /> : <Maximize2 className="size-4" aria-hidden="true" />}
+        </button>
+        <button type="button" className="key-flat" onClick={stop} aria-label="Turn off" title="Turn off">
+          <X className="size-5" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="tv-picture">
+        {current.kind === "video" ? (
+          <iframe
+            key={turn}
+            title={current.name}
+            src={`https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&playsinline=1&rel=0`}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <>
+            <Stream key={turn} item={current} />
+            {status === "loading" && <Loader2 className="pointer-events-none absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />}
+            {status === "error" && <Trouble item={current} />}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

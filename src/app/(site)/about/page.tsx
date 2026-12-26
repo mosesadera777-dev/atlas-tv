@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import TextPage from "@/components/site/TextPage";
+import { CONTACT_EMAIL, PAGES_UPDATED } from "@/config/site";
+import { LEAGUES } from "@/content/leagues";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  description: "How Atlas TV finds free football and live television, what it leaves out, and who makes it.",
+  path: "/about",
+});
+
+export default function AboutPage() {
+  return (
+    <TextPage title="About Atlas TV" path="/about" updated={PAGES_UPDATED} lead="A guide to football and television that you are allowed to watch for free.">
+      <h2>Where the football comes from</h2>
+      <p>
+        Many leagues give a lot away. Some broadcast matches live on YouTube, some post whole matches afterwards, and nearly all publish
+        highlights. The trouble is finding them among thousands of copies and fakes. Atlas TV follows the official channels of{" "}
+        {LEAGUES.length} leagues and federations. We looked up each channel by hand, because some of the obvious names belong to
+        somebody else.
+      </p>
+      <h2>Where the television comes from</h2>
+      <p>
+        Channels come from a public directory that volunteers look after. We take a channel only if its stream is on the broadcaster’s own
+        web address, and leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
+      </p>
+      <h2>What you will not find</h2>
+      <p>
+        Matches that a broadcaster has paid for, shown without permission. If a league does not give a match away, its page here links to
+        its official site instead, where you can see who shows it in your country.
+      </p>
+      <h2>Who makes it</h2>
+      <p>
+        Atlas TV is built by Moses Adera, who also makes <a href="https://atlas-radio.com">Atlas Radio</a>. Questions and corrections are
+        welcome at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. To have a channel changed or removed, see{" "}
+        <Link href="/copyright">copyright and removal</Link>.
+      </p>
+    </TextPage>
+  );
+}

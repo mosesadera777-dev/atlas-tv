@@ -1,0 +1,30 @@
+# Response headers for static files on Cloudflare.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  Cache-Control: public, max-age=86400
+
+# Next.js writes the data for in-app navigation next to every page as .txt files.
+# They repeat the text of the page, so search engines should skip them.
+/:folder/*.txt
+  X-Robots-Tag: noindex
+/__next.*
+  X-Robots-Tag: noindex
+/index.txt
+  X-Robots-Tag: noindex
+/dial.json
+  X-Robots-Tag: noindex
