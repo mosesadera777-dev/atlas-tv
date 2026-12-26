@@ -3,14 +3,16 @@
  * Runs on GitHub in parts (workflow "Official"): node scripts/find-official.mts PART PARTS OUTPUT
  */
 import { readFile, writeFile } from "node:fs/promises";
-import { fromRow, isListable, isOwnStream, ownDomain } from "../src/lib/channel-rules.ts";
+import { fromRow, isFilm, isListable, isOwnStream, ownDomain } from "../src/lib/channel-rules.ts";
 import { closed, nextPages, plain, streamsOn, vouchesFor, youtubeOn } from "../src/lib/proof.ts";
 import { readDirectory } from "./directory.mts";
 
 const [part, parts, output] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
 const AT_ONCE = 30;
 const PATIENCE = 15_000;
-const { rows, blocked, known, entries } = await readDirectory();
+/** With FILMS=1 only the film channels, which are otherwise left out. */
+const films = process.env.FILMS === "1";
+const { rows, blocked, known, entries } = await readDirectory(films);
 
 interface Site {
   website: string;
@@ -20,7 +22,7 @@ interface Site {
 const sites = new Map<string, Site>();
 for (const row of rows.values()) {
   const c = fromRow(row);
-  if (!isListable(row, blocked) || !known.has(c.country) || !ownDomain(c.site)) continue;
+  if ((films ? !isFilm(row) || !isListable(row, blocked, true) : !isListable(row, blocked)) || !known.has(c.country) || !ownDomain(c.site)) continue;
   const key = c.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const site = sites.get(key) ?? { website: c.site, ids: [], streams: [] };
   site.ids.push(c.id);
@@ -30,7 +32,7 @@ for (const row of rows.values()) {
 /** Websites that said something the last time are asked again only with ALL=1. */
 const last = JSON.parse(await readFile(new URL("../data/official.json", import.meta.url), "utf8")) as Record<"proven" | "seen" | "youtube", Record<string, string[]>>;
 const spoke = new Set([...Object.keys(last.proven), ...Object.keys(last.seen), ...Object.keys(last.youtube).flatMap((k) => k.split(" "))]);
-const list = [...sites.values()].filter((s) => process.env.ALL === "1" || !s.ids.some((id) => spoke.has(id))).filter((_, i) => i % parts === part);
+const list = [...sites.values()].filter((s) => films || process.env.ALL === "1" || !s.ids.some((id) => spoke.has(id))).filter((_, i) => i % parts === part);
 const why: Record<string, number> = {};
 const note = (reason: string) => void (why[reason] = (why[reason] ?? 0) + 1);
 

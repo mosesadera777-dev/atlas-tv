@@ -26,7 +26,7 @@ async function download(): Promise<string> {
   return folder;
 }
 
-export async function readDirectory() {
+export async function readDirectory(films = false) {
   const folder = await download();
   const get = (path: string) => readFile(join(folder, path), "utf8").catch(() => null);
   const table = async (name: string) => {
@@ -45,7 +45,7 @@ export async function readDirectory() {
   const entries: Channel[] = [];
   for (const { code } of COUNTRIES) {
     const text = await get(`iptv-master/streams/${code === "GB" ? "uk" : code.toLowerCase()}.m3u`);
-    if (text) entries.push(...readEntries(text, rows, blocked).filter((e) => known.has(e.country)));
+    if (text) entries.push(...readEntries(text, rows, blocked, films).filter((e) => known.has(e.country)));
   }
   return { rows, blocked, languages, known, entries };
 }

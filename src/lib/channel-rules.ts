@@ -99,7 +99,7 @@ export function isOwnStream(url: string, website: string): boolean {
 const LEFT_OUT = new Set(["movies", "series", "shop", "xxx", "classic"]);
 
 /** Everything in one .m3u file of the directory that a browser could play, whoever it comes from. */
-export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<string>): Channel[] {
+export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<string>, films = false): Channel[] {
   const lines = text.split(/\r?\n/);
   const found: Channel[] = [];
   for (let i = 0; i < lines.length; i++) {
@@ -107,13 +107,15 @@ export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<s
     const url = (lines[i + 1] ?? "").trim(); // an option line here means that the stream wants a disguise
     if (!url.startsWith("https://") || !/\.m3u8(\?|$)/.test(url) || /user-agent|referrer/i.test(lines[i])) continue;
     const row = rows.get(/tvg-id="([^"@]+)/.exec(lines[i])?.[1] ?? "");
-    if (!row || !isListable(row, blocked) || /\bNBA\b|promo|demo/i.test(`${row.name} ${url}`)) continue;
+    if (!row || !isListable(row, blocked, films) || /\bNBA\b|promo|demo/i.test(`${row.name} ${url}`)) continue;
     found.push({ ...fromRow(row), url, ...(/\[Not 24\/7\]/i.test(lines[i]) && { part: true }), ...(/\[Geo-blocked\]/i.test(lines[i]) && { home: true }) });
   }
   return found;
 }
-export const isListable = (row: Row, blocked: Set<string>) =>
-  row.is_nsfw !== "TRUE" && !row.closed && !blocked.has(row.id) && !row.categories.split(";").some((c) => LEFT_OUT.has(c));
+/** Film channels need a closer look at who owns the films, so they only pass when asked for. */
+export const isFilm = (row: Row) => /movies|classic/.test(row.categories);
+export const isListable = (row: Row, blocked: Set<string>, films = false) =>
+  row.is_nsfw !== "TRUE" && !row.closed && !blocked.has(row.id) && !row.categories.split(";").some((c) => LEFT_OUT.has(c) && !(films && (c === "movies" || c === "classic" || c === "series")));
 export const fromRow = (row: Row): Omit<Channel, "url" | "home"> => ({
   id: row.id,
   name: row.name,
