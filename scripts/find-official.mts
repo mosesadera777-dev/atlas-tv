@@ -2,14 +2,14 @@
  * Asks the broadcasters' own websites which stream and which YouTube channel are theirs.
  * Runs on GitHub in parts (workflow "Official"): node scripts/find-official.mts PART PARTS OUTPUT
  */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { fromRow, isListable, isOwnStream, ownDomain } from "../src/lib/channel-rules.ts";
 import { closed, nextPages, plain, streamsOn, vouchesFor, youtubeOn } from "../src/lib/proof.ts";
 import { readDirectory } from "./directory.mts";
 
 const [part, parts, output] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
-const AT_ONCE = 60;
-const PATIENCE = 9_000;
+const AT_ONCE = 30;
+const PATIENCE = 15_000;
 const { rows, blocked, known, entries } = await readDirectory();
 
 interface Site {
@@ -27,13 +27,21 @@ for (const row of rows.values()) {
   for (const e of entries) if (e.id === c.id && !isOwnStream(e.url, e.site)) site.streams.push({ id: c.id, url: e.url });
   sites.set(key, site);
 }
-const list = [...sites.values()].filter((_, i) => i % parts === part);
+/** Websites that said something the last time are asked again only with ALL=1. */
+const last = JSON.parse(await readFile(new URL("../data/official.json", import.meta.url), "utf8")) as Record<"proven" | "seen" | "youtube", Record<string, string[]>>;
+const spoke = new Set([...Object.keys(last.proven), ...Object.keys(last.seen), ...Object.keys(last.youtube).flatMap((k) => k.split(" "))]);
+const list = [...sites.values()].filter((s) => process.env.ALL === "1" || !s.ids.some((id) => spoke.has(id))).filter((_, i) => i % parts === part);
+const why: Record<string, number> = {};
+const note = (reason: string) => void (why[reason] = (why[reason] ?? 0) + 1);
 
 const robots = new Map<string, Promise<string>>();
 async function text(url: string): Promise<string | null> {
   const ask = async (u: string) => {
     const res = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 (compatible; tv-stream-check/1.0)", Accept: "text/html,*/*" }, signal: AbortSignal.timeout(PATIENCE) });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      if (!u.endsWith("/robots.txt")) note(String(res.status));
+      return null;
+    }
     const type = res.headers.get("content-type") ?? "";
     if (!/text|html|xml|json/.test(type)) return null;
     return (await res.text()).slice(0, 1_000_000);
@@ -41,9 +49,10 @@ async function text(url: string): Promise<string | null> {
   try {
     const { origin, pathname } = new URL(url);
     if (!robots.has(origin)) robots.set(origin, ask(`${origin}/robots.txt`).then((r) => r ?? "", () => ""));
-    if (closed(await robots.get(origin)!, pathname)) return null;
+    if (closed(await robots.get(origin)!, pathname)) return (note("robots.txt"), null);
     return await ask(url);
-  } catch {
+  } catch (e) {
+    note((e as { cause?: { code?: string } }).cause?.code ?? (e as Error).name);
     return null;
   }
 }
@@ -83,9 +92,10 @@ process.on("uncaughtException", (e) => console.log("passed over:", e.message)); 
 let next = 0;
 await Promise.all(
   Array.from({ length: AT_ONCE }, async () => {
-    while (next < list.length) await Promise.race([visit(list[next++]).catch((e) => console.log(String(e))), new Promise((r) => setTimeout(r, 70_000))]);
+    while (next < list.length) await Promise.race([visit(list[next++]).catch((e) => console.log(String(e))), new Promise((r) => setTimeout(r, 90_000))]);
   })
 );
 await writeFile(output, JSON.stringify({ sites: list.length, answered, proven, seen, youtube }));
 console.log(`${answered} of ${list.length} sites answered. Streams proven: ${Object.keys(proven).length}, new: ${Object.keys(seen).length}, YouTube: ${Object.keys(youtube).length}`);
+console.log(why);
 process.exit(0);
