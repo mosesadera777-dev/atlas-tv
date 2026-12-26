@@ -109,6 +109,19 @@ function YouTubeVideo({ item }: { item: Extract<Item, { kind: "video" }> }) {
   );
 }
 
+/** Dailymotion's own player, for broadcasters that send their channel out there. */
+function Dailymotion({ item }: { item: Extract<Item, { kind: "dailymotion" }> }) {
+  return (
+    <iframe
+      title={item.name}
+      src={`https://geo.dailymotion.com/player.html?video=${item.video}`}
+      allow="autoplay; fullscreen; picture-in-picture; web-share"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  );
+}
+
 /** In place of YouTube's message, which sends people away. */
 function NotHere() {
   return (
@@ -148,7 +161,7 @@ export default function TvSet() {
   }, [open, stage]);
 
   if (!current) return null;
-  const from = current.kind === "channel" ? getCountry(current.country)?.name : getLeague(current.league)?.name;
+  const from = current.kind === "video" ? getLeague(current.league)?.name : getCountry(current.country)?.name;
 
   return (
     <section ref={box} aria-label="Player" className={`tv ${stage ? "tv-stage dark" : "tv-dock"}`}>
@@ -172,6 +185,8 @@ export default function TvSet() {
       <div className="tv-picture">
         {current.kind === "video" ? (
           status === "error" ? <NotHere /> : <YouTubeVideo key={turn} item={current} />
+        ) : current.kind === "dailymotion" ? (
+          <Dailymotion key={turn} item={current} />
         ) : (
           <>
             <Stream key={turn} item={current} />

@@ -31,6 +31,10 @@ export default function AboutPage() {
         Channels come from a public directory that volunteers look after. We take a channel only if its stream is on the broadcaster’s own
         web address, and leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
       </p>
+      <p>
+        The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server or from its verified
+        account on Dailymotion, and you see those that are on the air and open in your country.
+      </p>
       <h2>What you will not find</h2>
       <p>
         Matches that a broadcaster has paid for, shown without permission. If a league does not give a match away, its page here links to
