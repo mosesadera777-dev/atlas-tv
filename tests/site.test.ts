@@ -4,7 +4,8 @@ import { getCountry } from "@/lib/countries";
 import { printDial } from "@/lib/dial-layout";
 import { ROWS } from "@/lib/dial";
 import { parseFixtures, zonedToUtc } from "@/lib/fixtures";
-import { TV_COUNTRIES, allMatches } from "@/lib/tv";
+import silent from "@/data/silent.json";
+import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
 
 describe("leagues", () => {
   it("have one address and one channel each", () => {
@@ -38,4 +39,9 @@ describe("fixtures", () => {
     const [f] = parseFixtures({ matches: [{ date: "2026-09-01", team1: "A", team2: "B", score: { ft: [1, 0] } } as never] }, "Europe/London");
     expect(f).toEqual({ day: "2026-09-01", home: "A", away: "B" });
   });
+});
+
+it("channels that did not play in the last check are not on the site", () => {
+  const listed = new Set(CHANNELS.map((c) => c.id));
+  expect((silent as string[]).filter((id) => listed.has(id))).toEqual([]);
 });
