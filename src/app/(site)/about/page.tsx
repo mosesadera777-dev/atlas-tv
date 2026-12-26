@@ -32,8 +32,8 @@ export default function AboutPage() {
         web address, and leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
       </p>
       <p>
-        The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server or from its verified
-        account on Dailymotion, and you see those that are on the air and open in your country.
+        The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server, and
+        you see those that are open in your country.
       </p>
       <h2>What you will not find</h2>
       <p>

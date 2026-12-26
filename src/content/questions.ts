@@ -4,7 +4,7 @@ export const HOME_QUESTIONS: Question[] = [
   {
     question: "Is this legal?",
     answer:
-      "Every football video comes from the official YouTube channel of a league, a federation or a broadcaster, and plays in YouTube’s own player. TV channels are only listed when the stream comes from the broadcaster’s own web address or its verified account on Dailymotion. Nothing is copied or passed on by us.",
+      "Every football video comes from the official YouTube channel of a league, a federation or a broadcaster, and plays in YouTube’s own player. TV channels are only listed when the stream comes from the broadcaster’s own web address. Nothing is copied or passed on by us.",
   },
   {
     question: "Can I watch the Premier League or the Champions League live?",

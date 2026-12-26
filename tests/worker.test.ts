@@ -11,14 +11,12 @@ const WSL = "nQpt1UxLq00NFULxTDHMww";
 const calls: string[] = [];
 let api: unknown = null;
 let feedsWork = true;
-let dailymotion: unknown = null;
 let store: Map<string, Response>;
 
 beforeEach(() => {
   calls.length = 0;
   api = null;
   feedsWork = true;
-  dailymotion = null;
   store = new Map();
   vi.stubGlobal("caches", { default: { match: async (r: Request) => store.get(r.url)?.clone(), put: async (r: Request, res: Response) => void store.set(r.url, res) } });
   vi.stubGlobal("fetch", async (input: string | URL, init?: RequestInit) => {
@@ -38,7 +36,6 @@ beforeEach(() => {
         ? Response.json({ standings: [{ type: "TOTAL", table: [{ position: 1, team: { name: "Arsenal FC", shortName: "Arsenal" }, playedGames: 17, goalDifference: 20, points: 40 }] }] })
         : Response.json({ matches: [{ utcDate: "2026-12-20T15:00:00Z", status: "FINISHED", homeTeam: { name: "A" }, awayTeam: { name: "B" }, score: { fullTime: { home: 0, away: 2 } } }, { utcDate: "2026-12-27T15:00:00Z", status: "TIMED", homeTeam: { name: "C" }, awayTeam: { name: "D" }, score: { fullTime: { home: null, away: null } } }] });
     }
-    if (url.includes("api.dailymotion.com")) return dailymotion ? Response.json({ list: dailymotion }) : new Response("", { status: 500 });
     throw new Error(`unexpected ${url}`);
   });
 });
@@ -151,32 +148,23 @@ describe("the rest", () => {
 
 describe("stations", () => {
   const open = async (country: string) => ((await get("/api/stations", {}, country)).body as { open: string[] }).open;
-  const on = (id: string, more = {}) => ({ id, onair: true, allow_embed: true, geoblocking: ["allow"], ...more });
 
   it("lists a station only where its broadcaster sends the picture", async () => {
-    expect(await open("KE")).toEqual(["trt-1", "real-madrid-tv"]);
-    expect(await open("ES")).toEqual(["trt-1", "la-1", "teledeporte", "esport3", "real-madrid-tv"]);
+    expect(await open("KE")).toEqual(STATIONS.filter((s) => !s.only).map((s) => s.id));
+    expect(await open("ES")).toEqual(expect.arrayContaining(["trt-1", "la-1", "teledeporte", "esport3"]));
+    expect(await open("ES")).not.toContain("trt-spor");
     expect(await open("TR")).toContain("trt-spor");
   });
-  it("asks Dailymotion once what is on the air, open and allowed here", async () => {
-    dailymotion = [on("x9kctc2"), on("x9c10zs", { onair: false }), on("x9nzqpo", { geoblocking: ["deny", "ke"] }), on("x9ny70y", { geoblocking: ["allow", "bo"] }), on("xak2neu", { allow_embed: false })];
-    expect(await open("KE")).toEqual(["trt-1", "real-madrid-tv", "rts-senegal"]);
-    expect(await open("BO")).toEqual(["trt-1", "real-madrid-tv", "rts-senegal", "bolivia-tv", "bolivia-tv-2"]);
-    expect(calls).toHaveLength(1);
-  });
-  it("are complete, each with one source on https", () => {
+  it("are complete, each on https", () => {
     expect(new Set(STATIONS.map((s) => s.id)).size).toBe(STATIONS.length);
     for (const s of STATIONS) {
       expect(getCountry(s.country), s.id).toBeDefined();
-      expect(Boolean(s.url) !== Boolean(s.dailymotion), s.id).toBe(true);
-      expect(s.url ?? "https://", s.id).toMatch(/^https:\/\//);
+      expect(s.url, s.id).toMatch(/^https:\/\//);
     }
   });
-  it("open in the right player", () => {
-    playStation(STATIONS.find((s) => s.dailymotion)!);
-    expect(usePlayer.getState()).toMatchObject({ status: "playing", current: { kind: "dailymotion" } });
-    playStation(STATIONS.find((s) => s.url)!);
-    expect(usePlayer.getState()).toMatchObject({ status: "loading", current: { kind: "channel" } });
+  it("open in the player like any channel", () => {
+    playStation(STATIONS[0]);
+    expect(usePlayer.getState()).toMatchObject({ status: "loading", current: { kind: "channel", url: STATIONS[0].url } });
     stop();
   });
 });

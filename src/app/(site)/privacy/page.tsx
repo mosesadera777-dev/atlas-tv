@@ -24,11 +24,6 @@ export default function PrivacyPage() {
       </p>
       <h2>TV channels</h2>
       <p>When you watch a channel, your browser connects straight to its broadcaster, which sees your IP address like any website does.</p>
-      <p>
-        A few broadcasters send their channel out through Dailymotion. Its player opens when you press play on one of them and may set
-        cookies, under <a href="https://legal.dailymotion.com/en/privacy-policy/">Dailymotion’s privacy policy</a>. Nothing is loaded from
-        Dailymotion before that.
-      </p>
       <h2>Our own server</h2>
       <p>
         The site runs on Cloudflare, which handles technical details of every request, such as your IP address, to deliver the pages and

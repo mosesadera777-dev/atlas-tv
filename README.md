@@ -8,7 +8,7 @@ Free football from the official channels of 70 leagues and federations and 12 br
 - One player that keeps going while people browse.
 - No accounts, no ads, no tracking.
 
-No video passes through this site. Football plays in YouTube's own player, television comes straight from the broadcaster or, for a few channels, from its verified account on Dailymotion (`src/content/stations.ts`). That is why it costs nothing to run.
+No video passes through this site. Football plays in YouTube's own player, television comes straight from the broadcaster. That is why it costs nothing to run.
 
 ## Run it
 

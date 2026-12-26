@@ -4,7 +4,6 @@ import type { Channel } from "@/lib/channel-rules";
 
 export type Item =
   | { kind: "channel"; id: string; name: string; country: string; url: string; site: string }
-  | { kind: "dailymotion"; id: string; name: string; country: string; video: string }
   | { kind: "video"; id: string; name: string; league: string };
 
 export type PlayerStatus = "idle" | "loading" | "playing" | "paused" | "error";
@@ -29,8 +28,7 @@ export const play = (item: Item, size: "stage" | "dock" = "stage") =>
 export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
 export const playChannel = (c: Channel, size?: "stage" | "dock") =>
   play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site }, size);
-export const playStation = ({ id, name, country, site, url, dailymotion }: Station) =>
-  play(url ? { kind: "channel", id, name, country, url, site } : { kind: "dailymotion", id, name, country, video: dailymotion! });
+export const playStation = ({ id, name, country, site, url }: Station) => play({ kind: "channel", id, name, country, url, site });
 export const cannotPlay = (id: string) =>
   usePlayer.setState((s) => ({ refused: [...s.refused, id], ...(s.current?.kind === "video" && s.current.id === id && { status: "error" as const }) }));
 export const stop = () => usePlayer.setState({ current: null, status: "idle" });

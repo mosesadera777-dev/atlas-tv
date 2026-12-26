@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h2>Other people’s services</h2>
       <p>
         Football videos play in YouTube’s player, so the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> apply to
-        them. TV channels come from their broadcasters, some of them in Dailymotion’s player, under those services’ own rules.
+        them. TV channels come from their broadcasters, under the broadcasters’ own rules.
       </p>
       <h2>No promises</h2>
       <p>
