@@ -83,7 +83,9 @@ async function choose(id: string) {
   if (refused && about.country !== "US") chosen.set(id, { ...about, ...refused, home: true, languages: languages.get(id) ?? [] });
   else failed[id] = why || "403";
 }
-const all = [...options.keys()];
+// Those already on the site come first, so that a channel does not lose its stream to a second name for it.
+const listed = new Set(before.map((c) => c.id));
+const all = [...options.keys()].sort((a, b) => Number(listed.has(b)) - Number(listed.has(a)));
 console.log(`${all.length} channels have a stream of their own`);
 let next = 0;
 await Promise.all(
@@ -96,7 +98,7 @@ await Promise.all(
 );
 /** Some networks give one stream to several names. */
 const urls = new Set<string>();
-for (const [id, c] of chosen) if (urls.has(c.url) || !urls.add(c.url)) chosen.delete(id);
+for (const [id, c] of [...chosen].sort(([a], [b]) => Number(listed.has(b)) - Number(listed.has(a)))) if (urls.has(c.url) || !urls.add(c.url)) chosen.delete(id);
 const streams = chosen.size;
 
 // YouTube, for channels without a stream that plays
@@ -144,12 +146,13 @@ if (tokenUrl && tokenKey) {
       await new Promise((done) => setTimeout(done, 2_000));
       continue;
     }
-    for (const n of group) askedNow[n] = today;
+    const elsewhere = new Set<string>();
     for (const live of (await res.json()) as OnAir[]) {
       if (tubes.has(live.channel)) continue;
       const says = `${live.name}: ${live.title}`;
       const c = byName.get(live.asked)!.find((c) => !chosen.has(c.id) && (same.has(c.id) || sameChannel([c.name, ...(rows.get(c.id)?.alt_names ?? "").split(";")], says)));
       if (!c) {
+        elsewhere.add(live.asked);
         others[byName.get(live.asked)!.map((c) => c.id).join(" ")] = says;
         continue;
       }
@@ -159,6 +162,7 @@ if (tokenUrl && tokenKey) {
       const about = fromRow(rows.get(c.id)!);
       chosen.set(c.id, { ...about, url: "", video: live.video, tube: live.channel, says, ...(home && { home }), languages: languages.get(c.id) ?? [] });
     }
+    for (const n of group) if (!elsewhere.has(n)) askedNow[n] = today;
   }
   console.log(`YouTube: asked ${Object.keys(askedNow).length} of ${wanted.length}, ${tubes.size} are on the air around the clock, ${Object.keys(others).length} under another name`);
 }

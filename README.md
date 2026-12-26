@@ -41,6 +41,8 @@ Two workflows on GitHub make it, because they have to reach thousands of website
 git fetch origin checked && git show FETCH_HEAD:channels.json | npm run -s data:channels
 ```
 
+A channel that fails one check stays, and leaves after the second in a row. If a YouTube channel is the right one under another name (“OTHER NAME” in the output), add its ID to `src/content/same-channel.json`.
+
 That prints every new channel. Look through them by eye before they go on: an address of its own does not prove that somebody may show what they show.
 
 ## What may be listed
