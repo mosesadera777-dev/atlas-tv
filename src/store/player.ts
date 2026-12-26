@@ -14,14 +14,17 @@ interface PlayerState {
   size: "stage" | "dock";
   /** Goes up with every request to play, so that the same channel can be tried again. */
   turn: number;
-  /** Videos that YouTube refused to play here, left out of the lists until the page is loaded again. */
+  /** Videos that turned out to be gone, left out of the lists until the page is loaded again. */
   refused: string[];
+  /** YouTube will not play the current video, and only its own message says why. */
+  doubt: boolean;
 }
 
-export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [] }));
+export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], doubt: false }));
 
 export const play = (item: Item, size: "stage" | "dock" = "stage") =>
-  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "video" ? "playing" : "loading", turn: s.turn + 1 }));
+  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "video" ? "playing" : "loading", turn: s.turn + 1, doubt: false }));
+export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
 export const playChannel = (c: Channel, size?: "stage" | "dock") =>
   play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site }, size);
 export const cannotPlay = (id: string) =>

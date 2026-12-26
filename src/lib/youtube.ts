@@ -25,8 +25,13 @@ function youtube(): Promise<YouTube> {
   }));
 }
 
-/** Gone, private, or not allowed on other sites or in this country. The rest (2, 5, 153) says nothing about the video. */
-export const cannotPlayHere = (code: number) => code === 100 || code === 101 || code === 150;
+/** Deleted or private. */
+export const isGone = (code: number) => code === 100;
+/**
+ * Not allowed on other sites or in this country, but YouTube also says this when it wants the visitor to sign in
+ * to show that they are no bot. So its own message, with the button to do that, has to stay visible.
+ */
+export const isRefused = (code: number) => code === 101 || code === 150;
 
 export function watchForErrors(frame: HTMLIFrameElement, onError: (code: number) => void): () => void {
   let gone = false;

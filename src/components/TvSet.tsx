@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
-import { cannotPlay, playChannel, setSize, stop, usePlayer, type Item } from "@/store/player";
+import { cannotPlay, doubt, playChannel, setSize, stop, usePlayer, type Item } from "@/store/player";
 import type { Channel } from "@/lib/channel-rules";
-import { cannotPlayHere, embedUrl, watchForErrors } from "@/lib/youtube";
+import { embedUrl, isGone, isRefused, watchForErrors } from "@/lib/youtube";
 
 /** A broadcaster's own HLS stream, straight from its server. */
 function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
@@ -92,7 +92,10 @@ function YouTubeVideo({ item }: { item: Extract<Item, { kind: "video" }> }) {
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     if (!frame.current) return;
-    return watchForErrors(frame.current, (code) => cannotPlayHere(code) && cannotPlay(item.id));
+    return watchForErrors(frame.current, (code) => {
+      if (isGone(code)) cannotPlay(item.id);
+      else if (isRefused(code)) doubt(item.id);
+    });
   }, [item.id]);
   return (
     <iframe
@@ -111,8 +114,7 @@ function NotHere() {
   return (
     <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-[#07090c] p-4 text-center text-[#eaf0f6]">
       <p className="max-w-[40ch] text-sm sm:text-base">
-        <strong className="font-semibold">This video can’t be played on Atlas TV.</strong> Its owner does not allow it on other sites, or
-        not in your country. We took it off your list.
+        <strong className="font-semibold">This video is no longer there.</strong> Its owner removed it, so we took it off your list.
       </p>
       <p className="dark">
         <button type="button" className="key text-ink" onClick={stop}>
@@ -125,7 +127,7 @@ function NotHere() {
 
 /** Lives in the layout, so the picture keeps going while people browse. */
 export default function TvSet() {
-  const { current, status, size, turn } = usePlayer();
+  const { current, status, size, turn, doubt: refused } = usePlayer();
   const box = useRef<HTMLElement>(null);
   const stage = size === "stage";
   const open = current !== null;
@@ -178,6 +180,12 @@ export default function TvSet() {
           </>
         )}
       </div>
+      {refused && (
+        <p role="status" className="px-3.5 py-2.5 text-sm leading-snug">
+          Does YouTube ask you to sign in? Turn off your VPN and reload the page, or sign in once. Otherwise this video is closed to your
+          country, so choose another.
+        </p>
+      )}
     </section>
   );
 }
