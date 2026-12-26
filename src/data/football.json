@@ -2213,8 +2213,22 @@
   ],
   "wales": [
    {
+    "id": "-jGUnFT7rO0",
+    "title": "Uchafbwyntiau | Highlights: Treffynnon 0-2 Y Fflint | Cymru Premier Novira",
+    "at": "2026-12-26T17:39:00.000Z",
+    "league": "wales",
+    "match": false
+   },
+   {
+    "id": "g1hHxGU3_hY",
+    "title": "Uchafbwyntiau | Highlights: Hwlffordd 4-0 Rhydaman | Cymru Premier Novira",
+    "at": "2026-12-26T17:24:12.000Z",
+    "league": "wales",
+    "match": false
+   },
+   {
     "id": "bj1KSQRDlhM",
-    "title": "LIVE FOOTBALL: Trefelin v Briton Ferry Llansawel | Novira Cymru Premier | English Commentary",
+    "title": "FULL MATCH: Trefelin v Briton Ferry Llansawel | Novira Cymru Premier | English Commentary",
     "at": "2026-12-26T16:53:31.000Z",
     "league": "wales",
     "match": true
@@ -2270,7 +2284,7 @@
    },
    {
     "id": "vFLa5gXIuG8",
-    "title": "PÊL-DROED BYW: Trefelin v Llansawel | Cymru Premier Novira | Sylwebaeth Gymraeg",
+    "title": "Y GÊM LAWN: Trefelin v Llansawel | Cymru Premier Novira | Sylwebaeth Gymraeg",
     "at": "2026-12-21T15:57:28.000Z",
     "league": "wales",
     "match": true
@@ -2284,14 +2298,14 @@
    },
    {
     "id": "qjK61vx6hZU",
-    "title": "PÊL-DROED BYW: Cambrian v Hwlffordd | Sylwebaeth Cymraeg | Cymru Premier Novira",
+    "title": "Y GÊM LAWN: Cambrian v Hwlffordd | Sylwebaeth Cymraeg | Cymru Premier Novira",
     "at": "2026-12-20T02:47:26.000Z",
     "league": "wales",
     "match": true
    },
    {
     "id": "eSNc0x_uZMg",
-    "title": "LIVE FOOTBALL: Cambrian United v Haverfordwest County | English Commentary | Novira Cymru Premier",
+    "title": "FULL MATCH: Cambrian United v Haverfordwest County | English Commentary | Novira Cymru Premier",
     "at": "2026-12-19T17:27:00.000Z",
     "league": "wales",
     "match": true
@@ -2328,20 +2342,6 @@
     "id": "j-w8A6KxJjw",
     "title": "Uchafbwyntiau | Highlights: Pen-y-bont 3-2 Treffynnon | Cymru Premier Novira",
     "at": "2026-12-18T22:21:51.000Z",
-    "league": "wales",
-    "match": false
-   },
-   {
-    "id": "hswMIyDxAVg",
-    "title": "Uchafbwyntiau | Highlights: Bae Colwyn 0-4 Y Seintiau Newydd | Cymru Premier Novira",
-    "at": "2026-12-18T22:13:43.000Z",
-    "league": "wales",
-    "match": false
-   },
-   {
-    "id": "fUWT--KBZHo",
-    "title": "Uchafbwyntiau | Highlights: Llansawel 2-1 Caernarfon | Cymru Premier Novira",
-    "at": "2026-12-18T22:11:13.000Z",
     "league": "wales",
     "match": false
    },
@@ -8505,6 +8505,22 @@
   ],
   "sportytv": [
    {
+    "id": "ofoKTH3eVZ4",
+    "title": "Fulham 0-4 Brighton | 26/27 | Premier League - Game highlights | SportyTV",
+    "at": "2026-12-26T17:21:00.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sportytv"
+   },
+   {
+    "id": "Ou12-c-tFs8",
+    "title": "LIVE | Blackburn vs Birmingham | Championship | SportyTV",
+    "at": "2026-12-26T17:03:45.000Z",
+    "league": "efl",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
     "id": "NX7zIOTHVOE",
     "title": "LIVE | Sheffield Utd vs Middlesbrough | Championship | SportyTV",
     "at": "2026-12-26T15:01:59.000Z",
@@ -8609,14 +8625,6 @@
     "by": "sportytv"
    },
    {
-    "id": "Ou12-c-tFs8",
-    "title": "LIVE | Blackburn vs Birmingham | Championship | SportyTV",
-    "at": "2026-12-21T12:10:11.000Z",
-    "league": "efl",
-    "match": true,
-    "by": "sportytv"
-   },
-   {
     "id": "UTJi5tYvo3A",
     "title": "Bundesliga 26/27 | ALL GOALS GameWeek 14 | Full Highlights | SportyTV",
     "at": "2026-12-21T10:36:58.000Z",
@@ -8639,17 +8647,17 @@
     "league": "serie-a",
     "match": false,
     "by": "sportytv"
-   },
-   {
-    "id": "1v38VCD_1-o",
-    "title": "Getafe 1-0 Levante | 26/27 | LaLiga - Game highlights | SportyTV",
-    "at": "2026-12-20T21:16:09.000Z",
-    "league": "laliga",
-    "match": false,
-    "by": "sportytv"
    }
   ],
   "livemodetv": [
+   {
+    "id": "AyDpwKCynlw",
+    "title": "HIGHLIGHTS: Hull City 1 X 1 Liverpool | Premier League 2026/2027",
+    "at": "2026-12-26T19:32:57.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "livemodetv"
+   },
    {
     "id": "uTKGB9glSEU",
     "title": "NOTTINGHAM FOREST 2-1 EVERTON | VITÓRIA SOFRIDA! | JOGO COMPLETO | PREMIER LEAGUE 2026/27",
@@ -8668,7 +8676,7 @@
    },
    {
     "id": "ptbtuz1gIlE",
-    "title": "EM DIRETO 🔴 BOXING DAY HULL CITY X LIVERPOOL | PREMIER LEAGUE 2026/2027",
+    "title": "EM DIRETO 🔴 HULL CITY X LIVERPOOL | BOXING DAY | PREMIER LEAGUE 2026/2027",
     "at": "2026-12-19T11:22:09.000Z",
     "league": "premier-league",
     "match": true,
@@ -8707,14 +8715,6 @@
     "by": "livemodetv"
    },
    {
-    "id": "_YwRzI8HxN0",
-    "title": "HIGHLIGHTS: Betis 0 X 0 Como | Champions League 2026/2027",
-    "at": "2026-12-09T19:53:44.000Z",
-    "league": "uefa",
-    "match": false,
-    "by": "livemodetv"
-   },
-   {
     "id": "ksXhveYQDFQ",
     "title": "JOGO COMPLETO -  BRENTFORD x MAN CITY | ABELHAS EMPATAM MAN. CITY | PREMIER LEAGUE 2026/27",
     "at": "2026-12-05T23:58:23.000Z",
@@ -8741,43 +8741,11 @@
     "by": "dazn-football"
    },
    {
-    "id": "Mhhsk8MC0us",
-    "title": "RB Leipzig vs Borussia Dortmund | Matchday 14 | 2026-27 Bundesliga Highlights",
-    "at": "2026-12-20T02:21:36.000Z",
-    "league": "bundesliga",
-    "match": false,
-    "by": "dazn-football"
-   },
-   {
-    "id": "_HTTkpHtOrM",
-    "title": "AS Roma vs Juventus | Serie A Highlights | Matchday 16 | 2026-2027",
-    "at": "2026-12-20T02:19:34.000Z",
-    "league": "serie-a",
-    "match": false,
-    "by": "dazn-football"
-   },
-   {
-    "id": "pafOxOcNizU",
-    "title": "AC Milan vs Como | Serie A Highlights | Matchday 16 | 2026-2027",
-    "at": "2026-12-20T02:18:42.000Z",
-    "league": "serie-a",
-    "match": false,
-    "by": "dazn-football"
-   },
-   {
     "id": "TbpOEvxErCw",
     "title": "Lega Serie A | Roma vs Juventus - Full Match LIVE 🔴",
     "at": "2026-12-19T22:01:37.000Z",
     "league": "serie-a",
     "match": true,
-    "by": "dazn-football"
-   },
-   {
-    "id": "KSzwK9RY5fI",
-    "title": "Bayern München vs Werder Bremen | Matchday 14 | 2026-27 Bundesliga Highlights",
-    "at": "2026-12-19T00:27:54.000Z",
-    "league": "bundesliga",
-    "match": false,
     "by": "dazn-football"
    },
    {
@@ -9645,6 +9613,54 @@
   ],
   "dazn-portugal": [
    {
+    "id": "EzzEi6X1gbo",
+    "title": "Golo de Egan | Hull 1-1 Liverpool | Premier League 26/27",
+    "at": "2026-12-26T18:59:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "b8UD9VPyKSw",
+    "title": "Golo de Mac Allister | Hull 0-1 Liverpool | Premier League 26/27",
+    "at": "2026-12-26T18:23:39.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "pfqQsbYukZI",
+    "title": "Resumo | Tottenham 1-0 Bournemouth | Premier League 26/27",
+    "at": "2026-12-26T17:20:31.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "jl4FvgDcTv0",
+    "title": "Resumo | Ipswich 0-0 Brentford | Premier League 26/27",
+    "at": "2026-12-26T17:18:09.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "wOMOyJVdbOY",
+    "title": "Resumo | Everton 0-2 Sunderland | Premier League 26/27",
+    "at": "2026-12-26T17:16:48.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "3jbHaaelz6M",
+    "title": "Resumo | Fulham 0-4 Brighton | Premier League 26/27",
+    "at": "2026-12-26T17:06:12.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
     "id": "XD5lvB-4Ueg",
     "title": "Resumo | Aston Villa 2-0 Leeds | Premier League 26/27",
     "at": "2026-12-26T14:35:50.000Z",
@@ -9675,57 +9691,57 @@
     "league": "laliga",
     "match": false,
     "by": "dazn-portugal"
-   },
-   {
-    "id": "RVqrxwG_K7M",
-    "title": "Todos os Golos da Jornada 16 | Premier League 26/27",
-    "at": "2026-12-21T23:24:05.000Z",
-    "league": "premier-league",
-    "match": false,
-    "by": "dazn-portugal"
-   },
-   {
-    "id": "6XMKOY_clE0",
-    "title": "Resumo | Athletic Club 2-1 Real Betis | LALIGA 26/27",
-    "at": "2026-12-21T22:16:46.000Z",
-    "league": "laliga",
-    "match": false,
-    "by": "dazn-portugal"
-   },
-   {
-    "id": "q1lGRvsjwaU",
-    "title": "Resumo | Chelsea 0-2 Aston Villa | Premier League 26/27",
-    "at": "2026-12-21T22:13:33.000Z",
-    "league": "premier-league",
-    "match": false,
-    "by": "dazn-portugal"
-   },
-   {
-    "id": "wYZqSl4eQyA",
-    "title": "Golo de Alysson | Chelsea 0-2 Aston Villa | Premier League 26/27",
-    "at": "2026-12-21T21:39:55.000Z",
-    "league": "premier-league",
-    "match": false,
-    "by": "dazn-portugal"
-   },
-   {
-    "id": "BnpE6p-ygw0",
-    "title": "Golo de Alysson | Chelsea 0-1 Aston Villa | Premier League 26/27",
-    "at": "2026-12-21T20:33:35.000Z",
-    "league": "premier-league",
-    "match": false,
-    "by": "dazn-portugal"
-   },
-   {
-    "id": "pCzFhtBsSG8",
-    "title": "🎁 Boxing Week | 20 jogos da Premier League GRÁTIS na DAZN | 26 - 31 DEZ",
-    "at": "2026-12-21T13:08:36.000Z",
-    "league": "premier-league",
-    "match": false,
-    "by": "dazn-portugal"
    }
   ],
   "cbs-golazo": [
+   {
+    "id": "QfKPmOAhxiw",
+    "title": "Lincoln City vs. West Brom: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "at": "2026-12-26T19:11:16.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "cbs-golazo"
+   },
+   {
+    "id": "we7_-od-oXU",
+    "title": "Wrexham HEATING UP, Middlesbrough LOSE | EFL Championship Boxing Day RECAP",
+    "at": "2026-12-26T18:34:29.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "cbs-golazo"
+   },
+   {
+    "id": "IPO5HIIJwhI",
+    "title": "West Ham United vs. Norwich: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "at": "2026-12-26T18:11:03.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "cbs-golazo"
+   },
+   {
+    "id": "NFeh829GFOg",
+    "title": "Charlton Athletic vs. Southampton: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "at": "2026-12-26T17:32:42.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "cbs-golazo"
+   },
+   {
+    "id": "o1-eaIMVPjQ",
+    "title": "Wolves vs. Swansea City: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "at": "2026-12-26T17:23:12.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "cbs-golazo"
+   },
+   {
+    "id": "gxKUBSgYXkc",
+    "title": "Stoke City vs. Wrexham: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "at": "2026-12-26T17:21:24.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "cbs-golazo"
+   },
    {
     "id": "ksXCK8c--A0",
     "title": "Sheffield United vs. Middlesbrough: Extended Highlights | EFL Championship | CBS Sports Golazo",
@@ -9770,22 +9786,6 @@
     "id": "O8YE40m32zY",
     "title": "Inter vs. Lazio | Clash of GIANTS in Super Cup Final | Supercoppa Italiana",
     "at": "2026-12-22T23:15:32.000Z",
-    "league": "serie-a",
-    "match": false,
-    "by": "cbs-golazo"
-   },
-   {
-    "id": "CpM4h7PqmZI",
-    "title": "Inter vs. Lazio: Extended Highlights | Supercoppa Italiana | CBS Sports Golazo",
-    "at": "2026-12-22T22:34:57.000Z",
-    "league": "serie-a",
-    "match": false,
-    "by": "cbs-golazo"
-   },
-   {
-    "id": "rn_bKlnWToU",
-    "title": "EVERY GOAL from SERIE A: Matchweek 16 🇮🇹",
-    "at": "2026-12-21T19:57:36.000Z",
     "league": "serie-a",
     "match": false,
     "by": "cbs-golazo"
