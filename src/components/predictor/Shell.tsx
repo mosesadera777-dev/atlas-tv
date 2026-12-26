@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { PREDICTOR_LEAGUES, predictorPath } from "@/content/predictor";
 import { breadcrumbList } from "@/lib/jsonld";
+import TelegramLinks from "./TelegramLinks";
 
 const TABS = [
   ...PREDICTOR_LEAGUES.map((l) => ({ href: predictorPath(l.slug), label: l.name })),
@@ -24,6 +25,7 @@ export default function Shell({ path, title, lead, children }: { path: string; t
       <header className="mt-6 max-w-3xl">
         <h1 className="display text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
         <p className="mt-5 text-lg leading-relaxed">{lead}</p>
+        <TelegramLinks />
       </header>
       <nav aria-label="Predictor" className="mt-8">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">

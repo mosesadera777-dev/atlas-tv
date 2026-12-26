@@ -30,6 +30,11 @@ export default function PrivacyPage() {
         to prevent abuse. We use the country that Cloudflare derives from it to leave out videos that are blocked there, and do not store
         it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.
       </p>
+      <h2>Telegram</h2>
+      <p>
+        Our Telegram bot answers a command and forgets it. It stores neither your messages nor your name. What Telegram itself keeps is up
+        to its <a href="https://telegram.org/privacy">privacy policy</a>.
+      </p>
       <h2>Questions</h2>
       <p>
         Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.

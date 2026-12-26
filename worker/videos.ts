@@ -9,6 +9,10 @@ export interface Env {
   YOUTUBE_API_KEY?: string;
   /** Optional, free: football-data.org. Adds results and league tables. */
   FOOTBALL_DATA_KEY?: string;
+  /** Optional, free: the bot from @BotFather and the channel it posts to. */
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_CHAT_ID?: string;
+  TELEGRAM?: DurableObjectNamespace;
 }
 
 /** What the API knows about a video. Kept at the edge, never sent out as it is. */

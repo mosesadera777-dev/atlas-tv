@@ -2,7 +2,10 @@ import { matches, videos, type Env } from "./videos.ts";
 import { PARTS } from "../src/lib/live.ts";
 import { season } from "./season.ts";
 import { stations } from "./stations.ts";
+import { TelegramMemory, telegram } from "./telegram.ts";
 import { table } from "./table.ts";
+
+export { TelegramMemory };
 
 /*
  * The site itself is static and is served without running this code. Only
@@ -13,8 +16,9 @@ export default {
   async fetch(request, env, ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    if (request.method !== "GET") return Response.json({ error: "method_not_allowed" }, { status: 405 });
     const [, , name, slug = ""] = pathname.split("/");
+    if (name === "telegram") return telegram(slug, request, env);
+    if (request.method !== "GET") return Response.json({ error: "method_not_allowed" }, { status: 405 });
     const country = String((request.cf as { country?: string } | undefined)?.country ?? "");
     if (name === "matches") {
       const part = slug === "" ? 1 : Number(slug);

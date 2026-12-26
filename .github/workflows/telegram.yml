@@ -1,0 +1,27 @@
+name: Telegram
+
+# Slips, results and the weekly review for the Telegram channel. Does nothing until
+# TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set in Cloudflare. See README.
+on:
+  schedule:
+    - cron: "23 7 * * *" # the day's slip, and results of the night
+    - cron: "47 21 * * *" # results of the day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # proves to the Worker who is calling
+
+concurrency:
+  group: telegram
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/telegram.mts

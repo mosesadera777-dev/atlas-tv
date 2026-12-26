@@ -47,14 +47,22 @@ Results come from [openfootball](https://github.com/openfootball/football.json) 
 
 Change the model only if `npm run data:predictor` shows a lower `logLoss` afterwards.
 
-## Free keys, both optional
+## Free keys, all optional
 
-The Worker works without them. Never put them in a file; store them with `npx wrangler secret put NAME`.
+The Worker works without them. Never put them in a file; store them in the Cloudflare dashboard (Settings, Variables and Secrets, type Secret) or with `npx wrangler secret put NAME`.
 
 | Name | From | What it adds |
 | :-- | :-- | :-- |
 | `YOUTUBE_API_KEY` | Google Cloud, YouTube Data API v3 | Shows what is live right now and leaves out matches that are blocked in the visitor's country |
 | `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
+| `TELEGRAM_BOT_TOKEN` | @BotFather on Telegram | The bot. Make it an administrator of the channel |
+| `TELEGRAM_CHAT_ID` | Your channel, such as `@name` | Where slips and results are posted |
+
+## Telegram
+
+Twice a day `.github/workflows/telegram.yml` runs `scripts/telegram.mts`. It makes the daily slip and, once a week, the weekly slip, checks the results of earlier ones, and reviews the past week on Monday. The Worker posts them, each once, and answers `/today`, `/weekly`, `/next`, `/record` and `/help`. It keeps its memory in a Durable Object.
+
+GitHub proves who it is with a signed token, so there is no password to share. If the repository is renamed, change it in `worker/github.ts`. The job needs `FOOTBALL_DATA_KEY`: it posts nothing on old results. To run it at once, open Actions, Telegram, Run workflow.
 
 ## How it is built
 
