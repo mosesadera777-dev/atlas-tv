@@ -66,6 +66,10 @@ GitHub proves who it is with a signed token, so there is no password to share. I
 
 The predictor began as a separate project, PitchEdge. Its slips are in `src/data/pitchedge.json`. Until its end it had checked 50 forecasts from 20 to 26 December 2026: the favourite won 52%, with a log-loss of 0.969.
 
+## One domain with Atlas Radio
+
+`npm run move:radio` prepares the move to `atlas-radio.com/tv`. The steps are in [MERGING.md](MERGING.md).
+
 ## How it is built
 
 Next.js writes every page as a static file. Cloudflare serves those files, and a small Worker in `worker/` answers `/api/`. It keeps answers at the edge for a few minutes, so many visitors cause one request.

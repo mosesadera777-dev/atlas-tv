@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/config/site";
 import { useEffect, useState } from "react";
 import type { Channel } from "@/lib/channel-rules";
 import { useFavorites } from "@/store/favorites";
@@ -14,7 +15,7 @@ export default function YourChannels() {
   useEffect(() => {
     if (!wanted) return;
     let gone = false;
-    fetch("/channels.json")
+    fetch(withBase("/channels.json"))
       .then((r) => (r.ok ? r.json() : []))
       .then((list: Channel[]) => !gone && setChannels(list))
       .catch(() => {});

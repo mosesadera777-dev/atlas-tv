@@ -1,8 +1,9 @@
+import { withBase } from "../../config/site.ts";
 import { readLeague, update, type History, type League, type Season } from "./league.ts";
 
 async function get<T>(url: string): Promise<T | null> {
   try {
-    const res = await fetch(url);
+    const res = await fetch(withBase(url));
     return res.ok ? ((await res.json()) as T) : null;
   } catch {
     return null; // offline, or the page runs without the Worker

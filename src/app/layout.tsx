@@ -4,7 +4,7 @@ import "./globals.css";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import TvSet from "@/components/TvSet";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/config/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, withBase } from "@/config/site";
 import { displayScript } from "@/lib/display-script";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: free football and live TV on one dial`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   // Next.js adds favicon.ico, which ends at 48 pixels. Google recommends a larger icon for its results.
   icons: {
-    icon: [{ url: "/icons/v1-favicon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/icons/v1-apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: withBase("/icons/v1-favicon-192.png"), sizes: "192x192", type: "image/png" }],
+    apple: [{ url: withBase("/icons/v1-apple-touch-icon.png"), sizes: "180x180" }],
   },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },

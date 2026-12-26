@@ -1,3 +1,4 @@
+import { BASE_PATH, SITE_URL } from "../src/config/site.ts";
 import { matches, videos, type Env } from "./videos.ts";
 import { PARTS } from "../src/lib/live.ts";
 import { season } from "./season.ts";
@@ -14,7 +15,11 @@ export { TelegramMemory };
  */
 export default {
   async fetch(request, env, ctx): Promise<Response> {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const inside = url.pathname.startsWith(`${BASE_PATH}/`);
+    // After a move to atlas-radio.com/tv, links to the old address still arrive. Its /api/ keeps answering.
+    if (!inside && !url.pathname.startsWith("/api/") && url.hostname.endsWith(".workers.dev")) return Response.redirect(SITE_URL + url.pathname + url.search, 301);
+    const pathname = inside ? url.pathname.slice(BASE_PATH.length) : url.pathname;
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const [, , name, slug = ""] = pathname.split("/");
     if (name === "telegram") return telegram(slug, request, env);

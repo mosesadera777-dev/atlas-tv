@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/config/site";
 import { useState } from "react";
 import { Shuffle } from "lucide-react";
 import type { Channel } from "@/lib/channel-rules";
@@ -11,7 +12,7 @@ export default function SurpriseButton() {
   async function go() {
     setBusy(true);
     try {
-      const all = Object.values((await (await fetch("/dial.json")).json()) as Record<string, Channel>);
+      const all = Object.values((await (await fetch(withBase("/dial.json"))).json()) as Record<string, Channel>);
       const here = usePlayer.getState().current?.id;
       const others = all.filter((c) => c.id !== here);
       playChannel(others[Math.floor(Math.random() * others.length)]);

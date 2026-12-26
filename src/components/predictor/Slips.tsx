@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { shortName } from "@/lib/predictor/teams";
 import { findSlip, say, slipMessage, title, total, type Board } from "@/lib/telegram/messages";
 import { slipId, verdict, type Result, type Slip } from "@/lib/telegram/slips";
-import { SITE_URL } from "@/config/site";
+import { SITE_URL, withBase } from "@/config/site";
 import { MINUTE, useNow } from "@/lib/use-now";
 
 type Data = Pick<Board, "slips" | "weeks" | "waiting" | "since">;
@@ -69,7 +69,7 @@ export default function Slips() {
   const now = useNow(true, MINUTE);
   useEffect(() => {
     const control = new AbortController();
-    fetch("/api/telegram/slips", { signal: control.signal })
+    fetch(withBase("/api/telegram/slips"), { signal: control.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("no slips"))))
       .then(setData)
       .catch(() => control.signal.aborted || setData("failed"));

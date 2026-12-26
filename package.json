@@ -14,6 +14,8 @@
     "data:channels": "node scripts/sync-channels.mts",
     "data:check": "node scripts/check-channels.mts",
     "data:predictor": "node scripts/sync-predictor.mts",
+    "move:radio": "node scripts/move.mjs radio",
+    "move:own": "node scripts/move.mjs own",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {

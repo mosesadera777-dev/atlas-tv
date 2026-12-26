@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/config/site";
 import { useEffect, useState } from "react";
 import { Send } from "lucide-react";
 
@@ -8,7 +9,7 @@ export default function TelegramLinks() {
   const [about, setAbout] = useState<{ channel: string | null; bot: string | null } | null>(null);
   useEffect(() => {
     const control = new AbortController();
-    fetch("/api/telegram", { signal: control.signal })
+    fetch(withBase("/api/telegram"), { signal: control.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then(setAbout)
       .catch(() => {});

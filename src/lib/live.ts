@@ -1,3 +1,4 @@
+import { withBase } from "../config/site.ts";
 import { byInterest, type Video } from "./feed.ts";
 
 /** The Worker answers for a share of the channels at a time. See worker/videos.ts. */
@@ -15,7 +16,7 @@ export async function load(sources: string[], signal?: AbortSignal): Promise<Ans
   const parts = await Promise.all(
     sources.map(async (source): Promise<Answer | null> => {
       try {
-        const res = await fetch(source, { signal });
+        const res = await fetch(withBase(source), { signal });
         const data = res.ok ? ((await res.json()) as Answer) : null;
         return data && Array.isArray(data.videos) ? data : null;
       } catch {

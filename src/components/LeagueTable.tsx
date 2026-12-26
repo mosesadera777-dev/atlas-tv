@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/config/site";
 import { useEffect, useState } from "react";
 import type { TableData } from "@/lib/table-types";
 
@@ -8,7 +9,7 @@ export default function LeagueTable({ slug }: { slug: string }) {
   const [data, setData] = useState<TableData | null>(null);
   useEffect(() => {
     const control = new AbortController();
-    fetch(`/api/table/${slug}`, { signal: control.signal })
+    fetch(withBase(`/api/table/${slug}`), { signal: control.signal })
       .then((r) => (r.ok ? (r.json() as Promise<TableData>) : null))
       .then((d) => d && setData(d))
       .catch(() => {});

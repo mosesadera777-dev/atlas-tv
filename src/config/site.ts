@@ -1,5 +1,15 @@
-/** Change this when the site gets a domain of its own. */
-export const SITE_URL = "https://atlas-tv.mosesadera777.workers.dev";
+import { PLACE } from "./place.ts";
+
+const PLACES = {
+  own: { origin: "https://atlas-tv.mosesadera777.workers.dev", base: "" },
+  radio: { origin: "https://atlas-radio.com", base: "/tv" },
+};
+export const SITE_ORIGIN = PLACES[PLACE].origin;
+/** What comes before every path: nothing, or "/tv". Links and pages get it from Next.js. */
+export const BASE_PATH = PLACES[PLACE].base;
+export const SITE_URL = SITE_ORIGIN + BASE_PATH;
+/** For addresses that Next.js does not see, such as those of files and of /api. */
+export const withBase = (path: string) => BASE_PATH + path;
 export const SITE_NAME = "Atlas TV";
 export const CONTACT_EMAIL = "hello@atlas-radio.com";
 
@@ -7,7 +17,7 @@ export const SITE_DESCRIPTION =
   "Free football from the official channels of leagues around the world, and live TV from broadcasters in every corner of the map. No account needed.";
 
 /** Absolute URL for a path on the public site. */
-export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL + (BASE_PATH && "/") : `${SITE_URL}${path}`);
 
 /** The day the text of the policy pages was last revised. */
 export const PAGES_UPDATED = "2026-12-26";

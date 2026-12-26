@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/config/site";
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { getCountry } from "@/lib/countries";
@@ -24,7 +25,7 @@ type DialChannels = Record<string, Channel>;
 let loaded: DialChannels | null = null;
 let loading: Promise<DialChannels> | null = null;
 const loadChannels = () =>
-  (loading ??= fetch("/dial.json")
+  (loading ??= fetch(withBase("/dial.json"))
     .then(async (res) => {
       if (!res.ok) throw new Error(String(res.status));
       return (loaded = (await res.json()) as DialChannels);

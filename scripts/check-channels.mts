@@ -5,7 +5,7 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
-import { SITE_URL } from "../src/config/site.ts";
+import { SITE_ORIGIN } from "../src/config/site.ts";
 import type { Channel } from "../src/lib/channel-rules.ts";
 import { firstVariant } from "../src/lib/playlist.ts";
 
@@ -19,10 +19,10 @@ const only = process.env.CHANNELS ?? new URL("../src/data/channels.json", import
 const { channels } = JSON.parse(await readFile(only, "utf8")) as { channels: Channel[] };
 async function playlist(url: string): Promise<{ text: string; url: string } | string> {
   try {
-    const res = await fetch(url, { headers: { Origin: SITE_URL, Referer: `${SITE_URL}/` }, signal: AbortSignal.timeout(PATIENCE) });
+    const res = await fetch(url, { headers: { Origin: SITE_ORIGIN, Referer: `${SITE_ORIGIN}/` }, signal: AbortSignal.timeout(PATIENCE) });
     if (!res.ok) return `answers ${res.status}`;
     const allowed = res.headers.get("access-control-allow-origin");
-    if (allowed !== "*" && allowed !== SITE_URL) return "does not allow other sites";
+    if (allowed !== "*" && allowed !== SITE_ORIGIN) return "does not allow other sites";
     const text = await res.text();
     return text.trimStart().startsWith("#EXTM3U") ? { text, url: res.url } : "is not a playlist";
   } catch (error) {
