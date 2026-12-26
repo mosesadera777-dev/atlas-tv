@@ -31,7 +31,8 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     void import("hls.js").then(({ default: Hls }) => {
       if (gone) return;
       if (Hls.isSupported()) {
-        const hls = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
+        // Some broadcasters send every request to another of their servers, so asking again often helps.
+        const hls = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 5, manifestLoadingRetryDelay: 400, manifestLoadingMaxRetryTimeout: 2000 });
         undo = () => hls.destroy();
         let repaired = false;
         hls.on(Hls.Events.ERROR, (_, data) => {
