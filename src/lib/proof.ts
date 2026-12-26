@@ -24,7 +24,18 @@ export function vouchesFor(page: string, stream: string): boolean {
 }
 
 /** Streams that the page itself plays. */
-export const streamsOn = (page: string): string[] => [...new Set(page.match(/https:\/\/[\w.:-]+\/[^\s"'<>\\|)]*?\.m3u8(?:\?[^\s"'<>\\|)]*)?/g) ?? [])].filter((u) => u.length < 300);
+export const streamsOn = (page: string): string[] => {
+  const found = new Set<string>();
+  // From every ".m3u8" back to where its address begins, which stays quick on any page.
+  for (let at = page.indexOf(".m3u8"); at >= 0; at = page.indexOf(".m3u8", at + 5)) {
+    const before = page.slice(Math.max(0, at - 250), at);
+    const start = before.lastIndexOf("https://");
+    if (start < 0) continue;
+    const url = before.slice(start) + ".m3u8" + (/^\?[^\s"'<>\\|)]{0,200}/.exec(page.slice(at + 5, at + 206))?.[0] ?? "");
+    if (/^https:\/\/[\w.-]+(:\d+)?\/[^\s"'<>\\|)]*$/.test(url)) found.add(url);
+  }
+  return [...found];
+};
 
 /** YouTube channels that the page links to, the most frequent first. */
 export function youtubeOn(page: string): string[] {
