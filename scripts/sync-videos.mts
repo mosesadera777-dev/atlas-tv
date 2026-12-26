@@ -4,7 +4,7 @@
  */
 import { writeFile } from "node:fs/promises";
 import { LEAGUES } from "../src/content/leagues.ts";
-import { feedUrl, merge, parseFeed, type Video } from "../src/lib/feed.ts";
+import { feedUrl, fileUnder, merge, parseFeed, type Video } from "../src/lib/feed.ts";
 import { parseFixtures, type Fixture } from "../src/lib/fixtures.ts";
 
 const text = async (url: string) => {
@@ -27,7 +27,8 @@ await Promise.all(
       const { slug, channel } = league;
       // A channel that never went live has no list of broadcasts.
       const live = await text(feedUrl(channel, "live")).catch(() => "");
-      videos[slug] = merge(parseFeed(live, slug, "live"), parseFeed(await text(feedUrl(channel, "videos")), slug, "videos")).slice(0, 24);
+      videos[slug] = fileUnder(merge(parseFeed(live, slug, "live"), parseFeed(await text(feedUrl(channel, "videos")), slug, "videos")), league).slice(0, 24);
+      if (!league.quiet && !videos[slug].some((v) => v.match)) console.log(`No matches at the moment: ${league.name}`);
       if (!league.fixtures) continue;
       const json = await text(`https://raw.githubusercontent.com/openfootball/football.json/master/${season}-${String(season + 1).slice(2)}/${league.fixtures.file}.json`);
       fixtures[slug] = parseFixtures(JSON.parse(json), league.fixtures.timeZone).filter((f) => f.day >= today);

@@ -17,10 +17,18 @@ export function ago(at: string, now: number): string | null {
   return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
 }
 
+/** "20:45", or "Sun 20:45" on another day, in the visitor's own time. */
+export function startsAt(starts: string, now: number): string {
+  const at = new Date(starts);
+  const time = at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  return at.toDateString() === new Date(now).toDateString() ? time : `${at.toLocaleDateString("en-GB", { weekday: "short" })} ${time}`;
+}
+
 export default function VideoCard({ video, withLeague }: { video: Video; withLeague: boolean }) {
   const now = useNow(true, MINUTE);
   const active = usePlayer((s) => s.current?.id === video.id);
   const league = getLeague(video.league);
+  const by = video.by ? getLeague(video.by) : undefined;
   const recent = now ? ago(video.at, now) : null;
   return (
     <article className={`panel flex min-w-0 flex-col overflow-hidden ${active ? "border-needle" : "hover:border-line-strong"}`}>
@@ -40,6 +48,8 @@ export default function VideoCard({ video, withLeague }: { video: Video; withLea
             <span className="lamp lamp-on" aria-hidden="true" />
             Live
           </span>
+        ) : video.starts ? (
+          <span className="absolute right-2 top-2 rounded-sm bg-[#0d1014] px-2 py-1 text-xs font-semibold text-[#9cc2ff]">Starts {now ? startsAt(video.starts, now) : "soon"}</span>
         ) : video.match ? (
           <span className="absolute right-2 top-2 rounded-sm bg-[#0d1014] px-2 py-1 text-xs font-semibold text-white">Whole match</span>
         ) : null}
@@ -49,7 +59,7 @@ export default function VideoCard({ video, withLeague }: { video: Video; withLea
           {video.title}
         </h3>
         <p className="mt-auto text-sm text-muted">
-          {withLeague && league && (
+          {withLeague && league && league !== by && (
             <>
               <Link href={`/league/${league.slug}`} prefetch={false} className="hover:text-ink hover:underline">
                 {league.name}
@@ -57,7 +67,15 @@ export default function VideoCard({ video, withLeague }: { video: Video; withLea
               {", "}
             </>
           )}
-          <time dateTime={video.at}>{recent ?? formatDate(video.at.slice(0, 10))}</time>
+          {by && (
+            <>
+              <Link href={`/league/${by.slug}`} prefetch={false} className="hover:text-ink hover:underline">
+                {by.name}
+              </Link>
+              {", "}
+            </>
+          )}
+          <time dateTime={video.starts ?? video.at}>{video.starts ? "not started yet" : (recent ?? formatDate(video.at.slice(0, 10)))}</time>
         </p>
       </div>
     </article>

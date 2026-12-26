@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEAGUES } from "@/content/leagues";
+import { BROADCASTERS, LEAGUES, getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
 import { printDial } from "@/lib/dial-layout";
 import { ROWS } from "@/lib/dial";
@@ -16,10 +16,18 @@ describe("leagues", () => {
       if (l.country) expect(getCountry(l.country), l.slug).toBeDefined();
     }
   });
+  it("have broadcasters that cover competitions we know, and count as limited", () => {
+    expect(BROADCASTERS.length).toBeGreaterThan(5);
+    for (const b of BROADCASTERS) {
+      expect(b.limited, b.slug).toBe(true);
+      expect(b.covers?.length, b.slug).toBeGreaterThan(0);
+      for (const c of b.covers ?? []) expect(getLeague(c)?.covers === undefined && getLeague(c), `${b.slug}: ${c}`).toBeTruthy();
+    }
+  });
   it("that block nearly everybody stay off the front page", () => {
     const limited = LEAGUES.filter((l) => l.limited).map((l) => l.slug);
     expect(limited).toContain("bundesliga");
-    expect(allMatches().some((v) => limited.includes(v.league))).toBe(false);
+    expect(allMatches().some((v) => limited.includes(v.by ?? v.league))).toBe(false);
   });
 });
 

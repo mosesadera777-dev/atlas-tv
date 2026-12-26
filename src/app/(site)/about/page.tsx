@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextPage from "@/components/site/TextPage";
 import { CONTACT_EMAIL, PAGES_UPDATED } from "@/config/site";
-import { LEAGUES } from "@/content/leagues";
+import { COMPETITIONS } from "@/content/leagues";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,8 +18,13 @@ export default function AboutPage() {
       <p>
         Many leagues give a lot away. Some broadcast matches live on YouTube, some post whole matches afterwards, and nearly all publish
         highlights. The trouble is finding them among thousands of copies and fakes. Atlas TV follows the official channels of{" "}
-        {LEAGUES.length} leagues and federations. We looked up each channel by hand, because some of the obvious names belong to
+        {COMPETITIONS.length} leagues and federations. We looked up each channel by hand, because some of the obvious names belong to
         somebody else.
+      </p>
+      <p>
+        Some broadcasters also show matches that they bought the rights to on their own YouTube channels, usually only in the countries
+        they serve. Atlas TV asks YouTube where each video may be shown and lists it only there. That is why somebody in Portugal or Brazil
+        may see matches here that you do not.
       </p>
       <h2>Where the television comes from</h2>
       <p>

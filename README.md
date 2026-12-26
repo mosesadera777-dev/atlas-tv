@@ -1,6 +1,6 @@
 # Atlas TV
 
-Free football from the official channels of 32 leagues and federations, and live television from around the world, on the dial of [Atlas Radio](https://atlas-radio.com).
+Free football from the official channels of 51 leagues and federations and 12 broadcasters, and live television from around the world, on the dial of [Atlas Radio](https://atlas-radio.com).
 
 - Live broadcasts and whole matches, newest first, found automatically in each league's official YouTube feed.
 - A page for every league with its videos and planned fixtures.
@@ -31,7 +31,7 @@ npm run dev
 
 ## What may be listed
 
-- **Football:** only the official channel of the league or federation. Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
+- **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
 - **Television:** only streams on the broadcaster's own domain (`src/lib/channel-rules.ts`). To take a channel off, add its ID to `src/content/left-out.json` and run `npm run data:channels`.
 
 ## Free keys, both optional

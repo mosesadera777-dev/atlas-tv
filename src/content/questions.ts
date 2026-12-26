@@ -4,12 +4,12 @@ export const HOME_QUESTIONS: Question[] = [
   {
     question: "Is this legal?",
     answer:
-      "Every football video comes from the official YouTube channel of the league or federation, and plays in YouTube’s own player. TV channels are only listed when the stream comes from the broadcaster’s own web address. Nothing is copied or passed on by us.",
+      "Every football video comes from the official YouTube channel of a league, a federation or a broadcaster, and plays in YouTube’s own player. TV channels are only listed when the stream comes from the broadcaster’s own web address. Nothing is copied or passed on by us.",
   },
   {
     question: "Can I watch the Premier League or the Champions League live?",
     answer:
-      "Not here. Those matches are sold to broadcasters, and nobody is allowed to give them away. You will find goals, highlights and archive on their pages, with a link to the league’s site, where it names the broadcaster in your country.",
+      "In a few countries, sometimes. Broadcasters in Portugal, Brazil and elsewhere show some matches free on YouTube, and they appear here for people in those countries. Everywhere else those matches are on paid television, so you will find goals and highlights, and a link to the league’s site, where it names the broadcaster in your country.",
   },
   {
     question: "Why is a match blocked in my country?",

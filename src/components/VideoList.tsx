@@ -40,7 +40,12 @@ export default function VideoList({ initial, source, by }: { initial: Video[]; s
     };
   }, [source]);
 
-  const passes = (v: Video, f: Filter) => f === "all" || (f === "matches" ? v.match : getLeague(v.league)?.group === f);
+  // Our broadcasters that do not name a competition show European football.
+  const groupOf = (v: Video) => {
+    const group = getLeague(v.league)?.group;
+    return group === "Broadcasters" ? "Europe" : group;
+  };
+  const passes = (v: Video, f: Filter) => f === "all" || (f === "matches" ? v.match : groupOf(v) === f);
   const options: { value: Filter; label: string }[] =
     by === "kind"
       ? [{ value: "all", label: "Everything" }, { value: "matches", label: "Whole matches" }]

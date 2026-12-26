@@ -1,13 +1,14 @@
 /**
- * The competitions on Atlas TV. Each has the official YouTube channel of the
- * league or federation that owns the rights.
+ * The competitions on Atlas TV, each with the official YouTube channel of the
+ * league or federation that owns the rights, followed by broadcasters that
+ * bought rights and show matches free on YouTube in the countries they serve.
  *
  * Every channel ID was read from the channel's own page on 26 December 2026.
  * Never add one from memory or by its handle: @CAF_Online and @EFL, for
  * example, belong to people who have nothing to do with those bodies.
  */
-export type Group = "World" | "Europe" | "Africa" | "Americas" | "Asia and Oceania";
-export const GROUPS: Group[] = ["World", "Europe", "Africa", "Americas", "Asia and Oceania"];
+export type Group = "World" | "Europe" | "Africa" | "Americas" | "Asia and Oceania" | "Broadcasters";
+export const GROUPS: Group[] = ["World", "Europe", "Africa", "Americas", "Asia and Oceania", "Broadcasters"];
 
 export interface League {
   slug: string;
@@ -23,6 +24,14 @@ export interface League {
   fixtures?: { file: string; timeZone: string };
   /** Whole matches are blocked nearly everywhere. They stay off the front page unless we know the visitor may see them. */
   limited?: true;
+  /** Never or hardly ever broadcasts matches, so the Worker does not ask for them. It may only send 50 requests at a time. */
+  quiet?: true;
+  /** Broadcasters only: the competitions they show. Their videos also appear on those pages. */
+  covers?: string[];
+  /** Broadcasters only: shows nothing but football, so titles need not name a competition. */
+  footballOnly?: true;
+  /** Posts whole matches as ordinary videos instead of broadcasts. */
+  matchesAsVideos?: true;
   /** Competition code at football-data.org. */
   data?: string;
 }
@@ -32,19 +41,19 @@ export const LEAGUES: League[] = [
     about: "The World Cup’s own channel: goals, films and whole matches from the men’s, women’s and youth tournaments." },
   { slug: "uefa", name: "UEFA", group: "Europe", channel: "UCyGa1YEx9ST66rYrJTGIKOw", site: "https://www.uefa.com", data: "CL",
     about: "European football’s governing body: Champions League moments, national teams and youth competitions." },
-  { slug: "premier-league", name: "Premier League", group: "Europe", country: "GB", channel: "UCG5qGWdu8nIRZqJ_GgDwQ-w", site: "https://www.premierleague.com",
+  { slug: "premier-league", name: "Premier League", group: "Europe", country: "GB", channel: "UCG5qGWdu8nIRZqJ_GgDwQ-w", quiet: true, site: "https://www.premierleague.com",
     fixtures: { file: "en.1", timeZone: "Europe/London" }, data: "PL",
     about: "England’s top division. Live matches belong to paid broadcasters almost everywhere, so expect goals, archive and analysis here." },
   { slug: "womens-super-league", name: "Women’s Super League", group: "Europe", country: "GB", channel: "UCnQpt1UxLq00NFULxTDHMww", site: "https://www.wslfootball.com",
     about: "England’s top women’s division, and one of the most generous channels in football: it posts matches in full." },
   { slug: "fa-cup", name: "FA Cup", group: "Europe", country: "GB", channel: "UCChcWqwYXCEs657MQ00qVWA", site: "https://www.thefa.com",
     about: "The oldest cup competition in the world, from the first qualifying rounds in August to Wembley in May." },
-  { slug: "efl", name: "English Football League", group: "Europe", country: "GB", channel: "UCCmo_NIuQR5eU4AvBa6sEQQ", site: "https://www.efl.com",
+  { slug: "efl", name: "English Football League", group: "Europe", country: "GB", channel: "UCCmo_NIuQR5eU4AvBa6sEQQ", quiet: true, site: "https://www.efl.com",
     fixtures: { file: "en.2", timeZone: "Europe/London" }, data: "ELC",
     about: "The Championship, League One and League Two: the 72 clubs below the Premier League." },
-  { slug: "spfl", name: "Scottish Premiership", group: "Europe", country: "GB", channel: "UCakRszbIjjGYtFrDPeg5Ieg", site: "https://spfl.co.uk",
+  { slug: "spfl", name: "Scottish Premiership", group: "Europe", country: "GB", channel: "UCakRszbIjjGYtFrDPeg5Ieg", quiet: true, site: "https://spfl.co.uk",
     about: "Celtic, Rangers, Hearts, Aberdeen and the rest of the Scottish league, with highlights and a weekly round-up." },
-  { slug: "laliga", name: "LALIGA", group: "Europe", country: "ES", channel: "UCTv-XvfzLX3i4IGWAm4sbmA", site: "https://www.laliga.com",
+  { slug: "laliga", name: "LALIGA", group: "Europe", country: "ES", channel: "UCTv-XvfzLX3i4IGWAm4sbmA", quiet: true, site: "https://www.laliga.com",
     fixtures: { file: "es.1", timeZone: "Europe/Madrid" }, data: "PD",
     about: "Spain’s top division. The league’s channel is mostly in Spanish and strong on goals and long reviews." },
   { slug: "bundesliga", name: "Bundesliga", group: "Europe", country: "DE", channel: "UC6UL29enLNe4mqwTfAyeNuw", site: "https://www.bundesliga.com",
@@ -52,14 +61,52 @@ export const LEAGUES: League[] = [
     about: "Germany’s top division, in English. Full matches are posted, but the league opens them in very few countries." },
   { slug: "dfb", name: "German federation (DFB)", group: "Europe", country: "DE", channel: "UCfMo0xj-sbdzHuzxvKdu1hw", site: "https://www.dfb.de",
     about: "Germany’s national teams, the DFB-Pokal, and youth cup matches." },
-  { slug: "serie-a", name: "Serie A", group: "Europe", country: "IT", channel: "UCBJeMCIeLQos7wacox4hmLQ", site: "https://www.legaseriea.it",
+  { slug: "serie-a", name: "Serie A", group: "Europe", country: "IT", channel: "UCBJeMCIeLQos7wacox4hmLQ", quiet: true, site: "https://www.legaseriea.it",
     fixtures: { file: "it.1", timeZone: "Europe/Rome" }, data: "SA",
     about: "Italy’s top division. A busy channel: every goal of a player’s season, every touch of a performance." },
-  { slug: "ligue-1", name: "Ligue 1", group: "Europe", country: "FR", channel: "UCQsH5XtIc9hONE1BQjucM0g", site: "https://ligue1.com",
+  { slug: "ligue-1", name: "Ligue 1", group: "Europe", country: "FR", channel: "UCQsH5XtIc9hONE1BQjucM0g", quiet: true, site: "https://ligue1.com",
     fixtures: { file: "fr.1", timeZone: "Europe/Paris" }, data: "FL1",
     about: "France’s top division, with player portraits and stories from the clubs." },
-  { slug: "ekstraklasa", name: "Ekstraklasa", group: "Europe", country: "PL", channel: "UCdQmcmHM_sbhDvgKvzizOaQ", site: "https://ekstraklasa.org",
+  { slug: "ekstraklasa", name: "Ekstraklasa", group: "Europe", country: "PL", channel: "UCdQmcmHM_sbhDvgKvzizOaQ", quiet: true, site: "https://ekstraklasa.org",
     about: "Poland’s top division, in Polish. The league says it posts a cut of every match each week." },
+  { slug: "wales", name: "Cymru Premier", group: "Europe", country: "GB", channel: "UCi9fAWOeNd6fSA3jfsTXjNA", site: "https://sgorio.cymru",
+    about: "Wales’s top division on Sgorio, the football programme of the Welsh broadcaster S4C. Live matches every week, with Welsh or English commentary." },
+  { slug: "france-women", name: "Première Ligue (women)", group: "Europe", country: "FR", channel: "UCuxiacueNMDlnjIaqwzRh8A", site: "https://www.fff.fr",
+    about: "France’s top women’s division, with PSG and Paris FC. Whole matches are posted as replays after each round." },
+  { slug: "estonia", name: "Premium liiga", group: "Europe", country: "EE", channel: "UCHE5tCnFd9DTYA12YMUiO1A", site: "https://premiumliiga.ee",
+    about: "Estonia’s top division broadcasts matches live. The season runs from March to November." },
+  { slug: "lithuania", name: "TOPLYGA", group: "Europe", country: "LT", channel: "UCj7IRyLERIlYJINXjywbcXw", site: "https://toplyga.lt",
+    about: "Lithuania’s top division, with live matches from March to November." },
+  { slug: "azerbaijan", name: "Azerbaijan Premier League", group: "Europe", country: "AZ", channel: "UC3fevHX27306QOtD8FcLhYg", site: "https://pfl.az",
+    about: "Qarabağ, Sabah, Neftçi and the rest of the league, with broadcasts of every round." },
+  { slug: "georgia", name: "Erovnuli Liga", group: "Europe", country: "GE", channel: "UCgiYzhZ9cG24ODr3uHswxhw", site: "https://eliga.ge",
+    about: "Georgia’s top division, broadcast live from March to December. Titles are in Georgian." },
+  { slug: "armenia", name: "Armenian Premier League", group: "Europe", country: "AM", channel: "UChQOxD3_an012-oameGH8Iw", site: "https://www.ffa.am",
+    about: "Noah, Ararat-Armenia, Pyunik and their rivals, with live matches of every round." },
+  { slug: "kazakhstan", name: "Kazakhstan Premier League", group: "Europe", country: "KZ", channel: "UCrmOS0lofW29z3NprXXKmfQ", site: "https://kffleague.kz",
+    about: "Astana, Aqtöbe, Ordabasy and the rest, live from March to November, with the national cup." },
+  { slug: "belarus", name: "Belarusian football", group: "Europe", country: "BY", channel: "UCzZTOa7CVWGYjUh1G4if2AQ", site: "https://abff.by",
+    about: "The Belarusian federation’s channel, with live matches of the league, the cup and the women’s game." },
+  { slug: "serbia", name: "Serbian First League", group: "Europe", country: "RS", channel: "UCv9F1BP8qFQOHsB0C9axhsA", site: "https://prvaliga.rs",
+    about: "Serbia’s second division, with live matches and a report of every game." },
+  { slug: "turkey", name: "Turkish football (TFF)", group: "Europe", country: "TR", channel: "UCVoNfzLtczc_TV8-xKjcmKg", site: "https://www.tff.org",
+    about: "The Turkish federation broadcasts the women’s Süper Lig. Matches of the men’s league come from broadcasters." },
+  { slug: "hungary", name: "Hungarian football (MLSZ)", group: "Europe", country: "HU", channel: "UCwEejTLJklgxrlWce44tL9w", site: "https://www.mlsz.hu",
+    about: "Reports from Hungary’s top division, and live youth internationals." },
+  { slug: "laliga-2", name: "LALIGA HYPERMOTION", group: "Europe", country: "ES", channel: "UCs3Gqvp1tO-nK-XNzFlopsg", site: "https://www.laliga.com", quiet: true,
+    about: "Spain’s second division, with highlights of the matches and all the goals of each round." },
+  { slug: "ligue-2", name: "Ligue 2", group: "Europe", country: "FR", channel: "UCvahPKdJhfMHDN0PbJ3nSNg", site: "https://www.ligue2.fr", quiet: true,
+    about: "France’s second division, with all the goals of each round." },
+  { slug: "portugal", name: "Liga Portugal", group: "Europe", country: "PT", channel: "UCuIlu5oGIj1RzHOYmeSV5Eg", site: "https://www.ligaportugal.pt", quiet: true,
+    about: "Benfica, Porto, Sporting and the rest: goals and saves of every round, from the league’s video partner VSPORTS." },
+  { slug: "belgium", name: "Belgian Pro League", group: "Europe", country: "BE", channel: "UCZYeLruZnUvYvO6QRTiy88Q", site: "https://www.proleague.be", quiet: true,
+    about: "All the goals of each round of the men’s and women’s leagues." },
+  { slug: "czechia", name: "Chance Liga", group: "Europe", country: "CZ", channel: "UC88hh03v2urBaf6caOnh6Bw", site: "https://www.chanceliga.cz", quiet: true,
+    about: "Slavia, Sparta, Plzeň and the rest of the Czech top division, with highlights of every match." },
+  { slug: "austria", name: "Austrian Bundesliga", group: "Europe", country: "AT", channel: "UC87n-RtXJeQJUUZt2gH_qsw", site: "https://www.bundesliga.at", quiet: true,
+    about: "Salzburg, Sturm, Rapid and the others, with goals and highlights in German." },
+  { slug: "slovenia", name: "Slovenian PrvaLiga", group: "Europe", country: "SI", channel: "UC9BZ_ffTptv0bYEInDyYDwA", site: "https://www.prvaliga.si", quiet: true,
+    about: "Olimpija, Maribor, Celje and their rivals, with highlights of every match." },
   { slug: "caf", name: "African football (CAF)", group: "Africa", channel: "UCr5K057x3mHroPHsNk9OiwA", site: "https://www.cafonline.com",
     about: "The Confederation of African Football: club competition highlights, and broadcasts of beach, youth and school tournaments." },
   { slug: "kenya", name: "Kenyan football (FKF)", group: "Africa", country: "KE", channel: "UC1ftALcyqQ5zRLMqfOvM5Uw", site: "https://footballkenya.org",
@@ -70,19 +117,19 @@ export const LEAGUES: League[] = [
     about: "South American football’s confederation: national teams, youth tournaments and archive, in Spanish." },
   { slug: "libertadores", name: "Copa Libertadores", group: "Americas", channel: "UClgFf9mS1mZI2D_vo-ZTpmQ", site: "https://www.conmebol.com",
     about: "South America’s club championship, with films of past campaigns and beach football broadcasts." },
-  { slug: "brazil", name: "Brazilian football (CBF)", group: "Americas", country: "BR", channel: "UCdQuDaRww5NkKpQQ1BJBWww", site: "https://www.cbf.com.br", data: "BSA",
+  { slug: "brazil", name: "Brazilian football (CBF)", group: "Americas", country: "BR", channel: "UCdQuDaRww5NkKpQQ1BJBWww", quiet: true, site: "https://www.cbf.com.br", data: "BSA",
     about: "The Brazilian federation: the Seleção, live press conferences and the national competitions, in Portuguese." },
   { slug: "argentina", name: "Liga Profesional Argentina", group: "Americas", country: "AR", channel: "UCJmCVoUfCBQb9lcfXIS8nXQ", site: "https://www.ligaprofesional.ar",
     about: "Argentina’s top division, its reserve league and shows about both, in Spanish." },
   { slug: "liga-mx", name: "Liga MX", group: "Americas", country: "MX", channel: "UCq8BPLXtFeiSFOvmJrknWGg", site: "https://ligamx.net",
     about: "Mexico’s top division and the Expansión league, with films from inside the dressing rooms." },
-  { slug: "mls", name: "Major League Soccer", group: "Americas", country: "US", channel: "UCSZbXT5TLLW_i-5W8FZpFsg", site: "https://www.mlssoccer.com",
+  { slug: "mls", name: "Major League Soccer", group: "Americas", country: "US", channel: "UCSZbXT5TLLW_i-5W8FZpFsg", quiet: true, site: "https://www.mlssoccer.com",
     about: "The top division of the United States and Canada: highlights and documentaries from the clubs." },
   { slug: "nwsl", name: "NWSL", group: "Americas", country: "US", channel: "UCL4xu08EDu0ZFZsBJUB0chw", site: "https://www.nwslsoccer.com",
     about: "The top women’s league of the United States, with the best of every season." },
   { slug: "usl", name: "United Soccer League", group: "Americas", country: "US", channel: "UCBhFPYpX9WBxYRMGzqLjoMA", site: "https://www.uslsoccer.com",
     about: "The leagues below MLS, among them the USL Championship and League One." },
-  { slug: "canada", name: "Canadian Premier League", group: "Americas", country: "CA", channel: "UCySfe9Xs9ynPUHR2-bfT-gg", site: "https://canpl.ca",
+  { slug: "canada", name: "Canadian Premier League", group: "Americas", country: "CA", channel: "UCySfe9Xs9ynPUHR2-bfT-gg", quiet: true, site: "https://canpl.ca",
     about: "Canada’s own top division: match highlights, interviews and awards." },
   { slug: "j-league", name: "J.League", group: "Asia and Oceania", country: "JP", channel: "UCmQp6ZaAejJKKkXc_Y_lh1A", site: "https://www.jleague.co",
     about: "Japan’s professional league, on its channel for viewers abroad. It posts full matches with English titles." },
@@ -98,7 +145,48 @@ export const LEAGUES: League[] = [
     about: "The home of Asia’s club competitions, from the Champions League Elite down." },
   { slug: "afc-asian-cup", name: "AFC Asian Cup", group: "Asia and Oceania", channel: "UCXTRFt1vLvZpahQtiKJjLaQ", site: "https://www.the-afc.com",
     about: "Asia’s national teams at every level, including youth, women’s and beach tournaments, some with full matches." },
+  { slug: "sportytv", name: "SportyTV", group: "Broadcasters", channel: "UCwu87p766uwEyzG1p8dEMlg", site: "https://sporty.com", limited: true,
+    covers: ["efl", "serie-a", "laliga", "premier-league", "uefa", "saudi-pro-league"],
+    about: "A free sports broadcaster for Africa. It shows English Championship matches live, with Serie A and women’s Champions League programmes." },
+  { slug: "livemodetv", name: "LiveModeTV", group: "Broadcasters", country: "PT", channel: "UCrYhacSar0c5Oq_Qdl3SH-g", site: "https://www.youtube.com/@LiveModeTV_PT", limited: true,
+    covers: ["premier-league", "uefa", "portugal"],
+    about: "A Portuguese broadcaster that shows Premier League matches live and in full on YouTube." },
+  { slug: "dazn-football", name: "DAZN Football", group: "Broadcasters", channel: "UCSZ21xyG8w_33KriMM69IxQ", site: "https://www.dazn.com", limited: true, footballOnly: true,
+    covers: ["serie-a"],
+    about: "DAZN’s football channel. It has shown Serie A matches live and in full, and posts highlights of England’s National League." },
+  { slug: "setanta", name: "Setanta Sports Football", group: "Broadcasters", channel: "UCRoKzN3kelfU_hvfvT6XgNA", site: "https://setantasports.com", limited: true, footballOnly: true,
+    covers: ["premier-league", "laliga", "bundesliga", "serie-a", "ligue-1"],
+    about: "A broadcaster for Eastern Europe and Central Asia that shows some LALIGA and other matches live. Titles are mostly in Russian and Georgian." },
+  { slug: "cazetv", name: "CazéTV", group: "Broadcasters", country: "BR", channel: "UCZiYbVptd3PVPf4f6eR6UaQ", site: "https://www.youtube.com/@CazeTV", limited: true,
+    covers: ["laliga", "ligue-1", "premier-league", "bundesliga", "serie-a", "uefa", "brazil"],
+    about: "Brazil’s biggest free sports channel, with LALIGA, Ligue 1 and other European matches live in Portuguese." },
+  { slug: "canal-goat", name: "Canal GOAT", group: "Broadcasters", country: "BR", channel: "UC_oToDrJ6uca7d1dFVBmLtg", site: "https://canalgoat.com.br", limited: true,
+    covers: ["bundesliga", "saudi-pro-league", "brazil"],
+    about: "A Brazilian channel with the Bundesliga, the Saudi league and Brazilian football." },
+  { slug: "romariotv", name: "RomárioTV", group: "Broadcasters", country: "BR", channel: "UCDUmY6hhe6qOzf_syVE-8Gg", site: "https://www.youtube.com/@RomarioTVoficial", limited: true,
+    covers: ["bundesliga"],
+    about: "The channel of the World Cup winner Romário, with matches of the Bundesliga and its second division." },
+  { slug: "sky-sport-de", name: "Sky Sport Germany", group: "Broadcasters", country: "DE", channel: "UCuOwl-VgqBHOzR8hWnonBcA", site: "https://sport.sky.de", limited: true,
+    covers: ["premier-league", "bundesliga", "efl", "dfb"],
+    about: "Highlights in German, and now and then a whole match of the English Championship." },
+  { slug: "bein-usa", name: "beIN SPORTS USA", group: "Broadcasters", country: "US", channel: "UC0YatYmg5JRYzXJPxIdRd8g", site: "https://www.beinsports.com/us", limited: true, matchesAsVideos: true,
+    covers: ["turkey", "libertadores", "conmebol"],
+    about: "Whole matches of the Turkish Süper Lig, in English and Spanish, and goals from South America." },
+  { slug: "tnt-sports", name: "TNT Sports Football", group: "Broadcasters", country: "GB", channel: "UC4i_9WvfPRTuRWEaWyfKuFw", site: "https://www.tntsports.co.uk", limited: true, quiet: true,
+    covers: ["premier-league", "uefa", "fa-cup"],
+    about: "Premier League, Champions League and FA Cup highlights from the British broadcaster." },
+  { slug: "dazn-portugal", name: "DAZN Portugal", group: "Broadcasters", country: "PT", channel: "UC1pS02BkdhdCAlzKjcZTksQ", site: "https://www.dazn.com", limited: true, quiet: true,
+    covers: ["premier-league", "laliga", "bundesliga", "ligue-1"],
+    about: "Highlights of Premier League, LALIGA and Bundesliga matches, in Portuguese." },
+  { slug: "cbs-golazo", name: "CBS Sports Golazo", group: "Broadcasters", country: "US", channel: "UCET00YnetHT7tOpu12v8jxg", site: "https://www.cbssports.com/soccer", limited: true, quiet: true,
+    covers: ["uefa", "serie-a", "efl", "spfl"],
+    about: "Extended highlights from the Champions League, Serie A and the English Football League." },
 ];
 
 const bySlug = new Map(LEAGUES.map((l) => [l.slug, l]));
+/** Leagues and federations, without the broadcasters. */
+export const COMPETITIONS = LEAGUES.filter((l) => l.group !== "Broadcasters");
+export const BROADCASTERS = LEAGUES.filter((l) => l.group === "Broadcasters");
+export const broadcastersOf = (slug: string): League[] => BROADCASTERS.filter((b) => b.covers?.includes(slug));
+
 export const getLeague = (slug: string): League | undefined => bySlug.get(slug);

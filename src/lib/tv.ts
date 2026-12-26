@@ -20,4 +20,4 @@ export const TV_COUNTRIES: Country[] = COUNTRIES.filter((c) => byCountry.has(c.c
 const videos = football.videos as Record<string, Video[]>;
 export const videosOf = (slug: string): Video[] => videos[slug] ?? [];
 export const fixturesOf = (slug: string): Fixture[] => (football.fixtures as Record<string, Fixture[]>)[slug] ?? [];
-export const allMatches = (): Video[] => merge(...Object.values(videos)).filter((v) => v.match && !getLeague(v.league)?.limited);
+export const allMatches = (): Video[] => merge(...Object.values(videos)).filter((v) => v.match && !getLeague(v.by ?? v.league)?.limited);

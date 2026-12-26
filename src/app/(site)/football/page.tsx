@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
 import VideoList from "@/components/VideoList";
-import { LEAGUES } from "@/content/leagues";
+import { BROADCASTERS, COMPETITIONS } from "@/content/leagues";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 import { allMatches } from "@/lib/tv";
@@ -11,7 +11,7 @@ import { allMatches } from "@/lib/tv";
 const path = "/football";
 export const metadata: Metadata = pageMetadata({
   title: "Free football: official matches and highlights",
-  description: `Whole matches, live broadcasts and highlights from the official channels of ${LEAGUES.length} leagues and federations, free and without an account.`,
+  description: `Whole matches, live broadcasts and highlights from the official channels of ${COMPETITIONS.length} leagues and federations, free and without an account.`,
   path,
 });
 const crumbs = [
@@ -27,7 +27,8 @@ export default function FootballPage() {
       <header className="mb-10 mt-6 max-w-3xl">
         <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Free football</h1>
         <p className="mt-5 text-lg leading-relaxed">
-          {LEAGUES.length} leagues and federations run channels that anyone may watch. Pick one, or start with the newest matches below.
+          {COMPETITIONS.length} leagues and federations run channels that anyone may watch, and {BROADCASTERS.length} broadcasters show matches
+          free in the countries they serve. Pick one, or start with the newest matches below.
         </p>
       </header>
       <LeagueLinks headingLevel={2} />

@@ -36,7 +36,7 @@ export default function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="Leagues" className="sm:col-span-2 lg:col-span-1">
-          <h2 className={heading}>Leagues</h2>
+          <h2 className={heading}>Leagues and broadcasters</h2>
           <ul className={`${links} grid grid-cols-2 gap-x-6 space-y-0 sm:grid-cols-3 [&>li]:mb-2`}>
             {LEAGUES.map((l) => (
               <li key={l.slug}>

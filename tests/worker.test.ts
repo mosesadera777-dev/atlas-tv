@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker from "../worker/index";
 
 const entry = (id: string, title: string, at: string) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${at}</published></entry>`;
+const LIVEMODE = "rYhacSar0c5Oq_Qdl3SH-g";
 const WSL = "nQpt1UxLq00NFULxTDHMww";
 const calls: string[] = [];
 let api: unknown = null;
@@ -21,6 +22,7 @@ beforeEach(() => {
       if (!feedsWork) return new Response("", { status: 500 });
       if (url.includes(`UULV${WSL}`)) return new Response(`<feed>${entry("aaaaaaaaaaa", "Arsenal v Chelsea", "2026-12-20T12:00:00Z")}${entry("bbbbbbbbbbb", "Leeds v Everton", "2026-12-19T12:00:00Z")}${entry("ccccccccccc", "Live draw", "2026-12-21T12:00:00Z")}</feed>`);
       if (url.includes("UULV6UL29enLNe4mqwTfAyeNuw")) return new Response(`<feed>${entry("ddddddddddd", "Köln vs. Bremen", "2026-12-22T12:00:00Z")}</feed>`);
+      if (url.includes(`UULV${LIVEMODE}`)) return new Response(`<feed>${entry("eeeeeeeeeee", "HULL CITY X LIVERPOOL | PREMIER LEAGUE", "2026-12-19T12:00:00Z")}${entry("fffffffffff", "HULL CITY X LIVERPOOL | PREMIER LEAGUE", "2026-12-19T11:00:00Z")}${entry("ggggggggggg", "SKI X", "2026-12-23T12:00:00Z")}</feed>`);
       return new Response("<feed></feed>");
     }
     if (url.includes("googleapis.com")) return api ? Response.json(api) : new Response("", { status: 403 });
@@ -49,7 +51,7 @@ describe("matches", () => {
     const r = await get("/api/matches");
     expect(ids(r)).toEqual(["aaaaaaaaaaa", "bbbbbbbbbbb"]);
     expect(r.body).toMatchObject({ checked: false });
-    expect(calls.length).toBeLessThanOrEqual(50); // what a free Worker may call per request
+    expect(calls.length).toBeLessThanOrEqual(45); // a free Worker may send 50, and the API and the cache need a few
   });
   it("asks YouTube once for everybody", async () => {
     await get("/api/matches");
@@ -69,8 +71,24 @@ describe("matches", () => {
     expect(kenya.headers.get("cache-control")).toContain("private");
     expect(JSON.stringify(kenya.body)).not.toMatch(/secret-key|allowed|blocked/);
   });
+  it("shows a broadcaster's match only where it is open, once, and with its planned start", async () => {
+    const soon = new Date(Date.now() + 3600_000).toISOString();
+    const late = new Date(Date.now() + 90 * 3600_000).toISOString();
+    const pt = { regionRestriction: { allowed: ["PT"] } };
+    const up = (id: string, scheduledStartTime: string) => ({ id, snippet: { liveBroadcastContent: "upcoming" }, status: { embeddable: true }, contentDetails: pt, liveStreamingDetails: { scheduledStartTime } });
+    api = { items: [up("eeeeeeeeeee", soon), up("fffffffffff", soon), up("aaaaaaaaaaa", late)] };
+    const env = { YOUTUBE_API_KEY: "k" };
+    const pl = await get("/api/videos/premier-league", env, "PT");
+    expect(pl.body).toMatchObject({ checked: true, videos: [{ id: "eeeeeeeeeee", league: "premier-league", by: "livemodetv", starts: soon, live: false }] });
+    expect(ids(pl)).toHaveLength(1);
+    expect(calls.length).toBeLessThanOrEqual(45);
+    expect(ids(await get("/api/videos/premier-league", env, "KE"))).toEqual([]);
+    expect(ids(await get("/api/matches", env, "PT"))).toEqual(["eeeeeeeeeee"]);
+  });
   it("still answers when the key is refused, and says so when YouTube is down", async () => {
-    expect(ids(await get("/api/matches", { YOUTUBE_API_KEY: "wrong" }))).toContain("aaaaaaaaaaa");
+    const refused = await get("/api/matches", { YOUTUBE_API_KEY: "wrong" });
+    expect(ids(refused)).toEqual(["aaaaaaaaaaa", "bbbbbbbbbbb"]);
+    expect(refused.body).toMatchObject({ checked: false });
     store.clear();
     feedsWork = false;
     expect((await get("/api/matches")).status).toBe(503);

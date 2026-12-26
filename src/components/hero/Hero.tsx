@@ -1,5 +1,5 @@
 import SurpriseButton from "@/components/SurpriseButton";
-import { LEAGUES } from "@/content/leagues";
+import { BROADCASTERS, COMPETITIONS } from "@/content/leagues";
 import { printDial } from "@/lib/dial-layout";
 import { TV_COUNTRIES, channelsOf } from "@/lib/tv";
 import Receiver from "./Receiver";
@@ -15,7 +15,7 @@ export default function Hero() {
     <Receiver face={printDial()} channels={channels} busy={busy}>
       <h1 className="display text-[2.35rem] sm:text-5xl lg:text-[min(4.1vw,3.9rem)]">Free football and live TV, on one dial</h1>
       <p className="mt-4 max-w-[44ch] text-pretty leading-relaxed text-muted sm:text-lg">
-        Matches and highlights from {LEAGUES.length} official league channels, and live television from {TV_COUNTRIES.length} countries.
+        Matches and highlights from {COMPETITIONS.length} leagues and federations and {BROADCASTERS.length} broadcasters, and live television from {TV_COUNTRIES.length} countries.
         There is nothing to pay and nothing to sign up for.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
