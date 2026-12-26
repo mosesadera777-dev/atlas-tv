@@ -121,6 +121,9 @@ export function gradeSlip(slip: Slip, scoreOf: (leg: Leg) => [number, number] | 
   return { ...slip, legs, ...(legs.every((l) => l.result) ? { graded: new Date(now).toISOString() } : {}) };
 }
 
+/** Both PitchEdge and we made a slip for 26 December and for that week. */
+export const slipId = (s: Slip): string => `${s.kind}:${s.key}${s.announced ? ":pitchedge" : ""}`;
+
 /** One lost leg loses the slip. */
 export function verdict({ legs }: Slip): Result {
   return legs.some((l) => l.result === "LOST") ? "LOST" : legs.some((l) => l.result === "WON") ? "WON" : "VOID";

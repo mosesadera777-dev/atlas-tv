@@ -34,6 +34,12 @@ export const COMMANDS = [
   { command: "record", description: "How the forecasts have done" },
   { command: "help", description: "What this bot can do" },
 ];
+/** The slip of today or of this week. Ours before PitchEdge's. */
+export function findSlip(slips: Slip[], kind: Slip["kind"], now: number): Slip | undefined {
+  const key = kind === "daily" ? dayKey(now) : weekKey(now);
+  const fits = slips.filter((s) => s.kind === kind && s.key === key);
+  return fits.find((s) => !s.announced) ?? fits[0];
+}
 const SMALL_PRINT = "<i>Estimates from past scores, not betting advice. 18+.</i>";
 const SHOWN = 5;
 const HOUR = 3600_000;
@@ -95,16 +101,16 @@ export function reviewMessage(monday: number, { slips, weeks }: { slips: Slip[];
   const tally = weeks[key];
   const end = monday + 7 * 24 * HOUR;
   const daily = slips.filter((s) => s.kind === "daily" && s.graded && Date.parse(s.key) >= monday && Date.parse(s.key) < end);
-  const weekly = slips.find((s) => s.kind === "weekly" && s.key === key);
+  const weeklies = slips.filter((s) => s.kind === "weekly" && s.key === key);
   // PitchEdge had reviewed its own weeks.
-  if (!tally && [...daily, ...(weekly ? [weekly] : [])].every((x) => x.announced === "all")) return null;
+  if (!tally && [...daily, ...weeklies].every((x) => x.announced === "all")) return null;
   const legs = daily.flatMap((s) => s.legs).filter((l) => l.result !== "VOID");
   return [
     `<b>Week ${Number(key.slice(-2))} in review</b> (${day(monday)} to ${day(end - 1)})`,
     "",
     ...(tally ? [`<b>Forecasts:</b> ${tally.matches} matches, the favourite won ${pct(tally.right / tally.matches)}`, compare(tally)] : []),
     ...(daily.length > 0 ? [`<b>Daily slips:</b> ${daily.filter((s) => verdict(s) === "WON").length} of ${daily.length} won, ${legs.filter((l) => l.result === "WON").length} of ${legs.length} picks right`] : []),
-    ...(weekly ? [`<b>Weekly slip:</b> ${weekly.graded ? { WON: "won", LOST: "lost", VOID: "void" }[verdict(weekly)] : "still open"}`] : []),
+    ...weeklies.map((s) => `<b>Weekly slip${s.announced ? " (PitchEdge)" : ""}:</b> ${s.graded ? { WON: "won", LOST: "lost", VOID: "void" }[verdict(s)] : "still open"}`),
     "",
     `Every slip, won or lost: ${site}/predictor/slips`,
     SMALL_PRINT,
@@ -151,7 +157,7 @@ export function answer(text: string, isPrivate: boolean, bot: string | undefined
   if (command === "next") return next(board, now, site);
   if (command === "record") return record(board, site);
   const kind = command === "today" ? "daily" : "weekly";
-  const slip = board.slips.find((s) => s.kind === kind && s.key === (kind === "daily" ? dayKey(now) : weekKey(now)));
+  const slip = findSlip(board.slips, kind, now);
   if (slip) return slipMessage(slip, site);
   return kind === "daily"
     ? `No slip for today yet. It comes in the morning (about 7:30 UTC) when there are enough matches.\nAll matches: ${site}/predictor`

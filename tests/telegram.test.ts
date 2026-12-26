@@ -5,7 +5,7 @@ import { readLeague, type History } from "@/lib/predictor/league";
 import pitchedge from "@/data/pitchedge.json";
 import type { Forecast } from "@/lib/predictor/model";
 import { EMPTY, run, withSlips, type Source, type State } from "@/lib/telegram/job";
-import { answer } from "@/lib/telegram/messages";
+import { answer, findSlip } from "@/lib/telegram/messages";
 import { dailySlip, gradeLeg, gradeSlip, verdict, weekKey, weeklySlip, type Match, type Slip } from "@/lib/telegram/slips";
 import worker, { TelegramMemory } from "../worker/index";
 import { settings, webhookSecret } from "../worker/telegram";
@@ -82,8 +82,15 @@ describe("job", () => {
     const [palace, arsenal] = ["Crystal Palace FC", "Arsenal FC"].map((n) => teams.indexOf(n));
     const evening = SUNDAY + 15 * HOUR;
     const second = run(first.state, [source(evening, [["2026-12-27", palace, arsenal, 0, 2]])], evening, "https://s");
-    expect(second.posts.find((p) => p.key === "result:weekly:2026-W52")!.text).toContain("6 of 6 right");
+    expect(second.posts.find((p) => p.key === "result:weekly:2026-W52:pitchedge")!.text).toContain("6 of 6 right");
     expect(second.state.slips.filter((s) => s.kind === "weekly").map(verdict)).toEqual(["WON", "WON"]);
+  });
+  it("keeps our slip next to PitchEdge's of the same day", () => {
+    const old = (pitchedge as Slip[]).find((s) => s.key === "2026-12-26")!;
+    const ours: Slip = { ...old, announced: undefined, graded: undefined, legs: old.legs.map((l) => ({ ...l, result: undefined })) };
+    const both = withSlips({ ...EMPTY, slips: [ours] }, pitchedge as Slip[]);
+    expect(both.slips.filter((s) => s.key === "2026-12-26")).toHaveLength(2);
+    expect(findSlip(both.slips, "daily", Date.parse("2026-12-26T12:00:00Z"))).toBe(ours);
   });
   it("keeps forecasts of a league that did not load", () => {
     const { state } = run(EMPTY, [source(SUNDAY)], SUNDAY, "https://s");

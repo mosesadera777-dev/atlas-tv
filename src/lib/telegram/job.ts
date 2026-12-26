@@ -1,7 +1,7 @@
 import type { History, League } from "../predictor/league.ts";
 import { favourite, forecast, outcomeOf, type Chances } from "../predictor/model.ts";
 import { resultMessage, reviewMessage, slipMessage, type Board, type Pick } from "./messages.ts";
-import { dailySlip, dayKey, gradeSlip, mondayOf, weekKey, weeklySlip, type Match, type Slip } from "./slips.ts";
+import { dailySlip, dayKey, gradeSlip, mondayOf, slipId, weekKey, weeklySlip, type Match, type Slip } from "./slips.ts";
 
 /** What the job keeps between two runs. */
 export interface State extends Board {
@@ -35,8 +35,8 @@ const pair = (home: string, away: string) => `${home}|${away}`;
 
 /** Adds slips that the state does not have. */
 export function withSlips(state: State, more: Slip[]): State {
-  const known = new Set(state.slips.map((s) => s.kind + s.key));
-  return { ...state, slips: [...more.filter((s) => !known.has(s.kind + s.key)), ...state.slips] };
+  const known = new Set(state.slips.map(slipId));
+  return { ...state, slips: [...more.filter((s) => !known.has(slipId(s))), ...state.slips] };
 }
 
 /** One run: checks what was played, makes new slips and forecasts, and says what to post. */
@@ -84,7 +84,7 @@ export function run(old: State, sources: Source[], now: number, site: string): {
   });
   const state: State = { slips, picks, weeks, open, waiting: open.length, ...(since ? { since } : {}) };
 
-  const posts: Post[] = slips.filter((s) => s.graded && s.announced !== "all" && now - Date.parse(s.graded) < NEWS).map((s) => ({ key: `result:${s.kind}:${s.key}`, text: resultMessage(s) }));
+  const posts: Post[] = slips.filter((s) => s.graded && s.announced !== "all" && now - Date.parse(s.graded) < NEWS).map((s) => ({ key: `result:${slipId(s)}`, text: resultMessage(s) }));
   const last = mondayOf(now) - 7 * DAY;
   const review = reviewMessage(last, state, site);
   if (review) posts.push({ key: `review:${weekKey(last)}`, text: review });

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { shortName } from "@/lib/predictor/teams";
-import { say, slipMessage, title, total, type Board } from "@/lib/telegram/messages";
-import { dayKey, verdict, weekKey, type Result, type Slip } from "@/lib/telegram/slips";
+import { findSlip, say, slipMessage, title, total, type Board } from "@/lib/telegram/messages";
+import { slipId, verdict, type Result, type Slip } from "@/lib/telegram/slips";
 import { SITE_URL } from "@/config/site";
 import { MINUTE, useNow } from "@/lib/use-now";
 
@@ -14,7 +14,7 @@ const time = (at: string) => new Date(at).toLocaleString("en-GB", { weekday: "sh
 const MARK: Record<Result, string> = { WON: "✓ right", LOST: "✗ wrong", VOID: "void" };
 const OUTCOME: Record<Result, string> = { WON: "Won", LOST: "Lost", VOID: "Void" };
 const heading = "display text-2xl sm:text-3xl";
-const nameOf = (s: Slip) => `${title(s)}, ${s.kind === "daily" ? day(s.key) : `week ${Number(s.key.slice(-2))}`}`;
+const nameOf = (s: Slip) => `${title(s)}, ${s.kind === "daily" ? day(s.key) : `week ${Number(s.key.slice(-2))}`}${s.announced ? " (PitchEdge)" : ""}`;
 
 function Legs({ slip }: { slip: Slip }) {
   return (
@@ -77,7 +77,6 @@ export default function Slips() {
   }, []);
   if (!data || !now) return <p className="mt-10 min-h-96 text-muted">Loading the slips…</p>;
   if (data === "failed") return <p className="mt-10 min-h-96">The slips did not load. Check your connection and reload the page.</p>;
-  const current = (kind: Slip["kind"], key: string) => data.slips.find((s) => s.kind === kind && s.key === key);
   const past = data.slips.filter((s) => s.graded).sort((a, b) => b.graded!.localeCompare(a.graded!));
   const all = total(data.weeks);
   const facts = [
@@ -89,8 +88,8 @@ export default function Slips() {
   return (
     <div className="mt-10 space-y-14">
       <div className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
-        <Current slip={current("daily", dayKey(now))} name="Today" none="No slip for today. It comes at about 07:30 UTC on days with a suitable match." />
-        <Current slip={current("weekly", weekKey(now))} name="This week" none="No slip this week yet. It comes as soon as three matches are safe enough." />
+        <Current slip={findSlip(data.slips, "daily", now)} name="Today" none="No slip for today. It comes at about 07:30 UTC on days with a suitable match." />
+        <Current slip={findSlip(data.slips, "weekly", now)} name="This week" none="No slip this week yet. It comes as soon as three matches are safe enough." />
       </div>
       <section aria-labelledby="record">
         <h2 id="record" className={heading}>
@@ -116,10 +115,10 @@ export default function Slips() {
           </h2>
           <p className="mb-5 mt-2 text-muted">The last two months. One wrong pick loses the slip.
             {past.some((s) => s.announced) &&
-              " Those up to 26 December 2026 come from PitchEdge, where this predictor began. Its daily slips of 24, 25 and 26 December held the same five matches."}</p>
+              " Those marked PitchEdge come from the project where this predictor began. Its daily slips of 24, 25 and 26 December held the same five matches."}</p>
           <div className="border-t border-line-strong">
             {past.map((s) => (
-              <details key={s.kind + s.key} className="group border-b border-line">
+              <details key={slipId(s)} className="group border-b border-line">
                 <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 py-2">
                   <span className="font-semibold">{nameOf(s)}</span>
                   <span className={verdict(s) === "WON" ? "font-semibold" : "text-muted"}>
