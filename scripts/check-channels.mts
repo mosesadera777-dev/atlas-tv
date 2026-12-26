@@ -70,4 +70,5 @@ if (bad > channels.length * 0.85) {
   console.error("Nearly everything failed, which looks like a problem with this connection. Nothing was changed.");
   process.exit(1);
 }
+if (process.env.REPORT) await writeFile(process.env.REPORT, JSON.stringify(silent, null, 1) + "\n");
 if (!process.env.CHANNELS) await writeFile(new URL("../src/data/silent.json", import.meta.url), JSON.stringify(Object.keys(silent).sort(), null, 1) + "\n");

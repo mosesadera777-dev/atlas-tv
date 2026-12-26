@@ -9,10 +9,12 @@ const get = async (path: string) => {
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
   return res.text();
 };
-const [channels, blocklist] = await Promise.all([get("database/master/data/channels.csv"), get("database/master/data/blocklist.csv")]);
-if (!channels || !blocklist) throw new Error("The directory has moved");
+const [channels, blocklist, feeds] = await Promise.all([get("database/master/data/channels.csv"), get("database/master/data/blocklist.csv"), get("database/master/data/feeds.csv")]);
+if (!channels || !blocklist || !feeds) throw new Error("The directory has moved");
 const rows = new Map(parseCsv(channels).map((r) => [r.id, r as unknown as Row]));
 const blocked = new Set(parseCsv(blocklist).map((r) => r.channel));
+const spoken = new Map<string, string[]>();
+for (const f of parseCsv(feeds)) if (f.languages && (f.is_main === "TRUE" || !spoken.has(f.channel))) spoken.set(f.channel, f.languages.split(";").slice(0, 3));
 /** Our own exceptions: channels whose owners asked, or that turned out wrong. */
 const leftOut = new Set<string>(JSON.parse(await readFile(new URL("../src/content/left-out.json", import.meta.url), "utf8")));
 
@@ -23,7 +25,7 @@ await Promise.all(
   Array.from({ length: 8 }, async () => {
     for (let code = queue.shift(); code; code = queue.shift()) {
       const text = await get(`iptv/master/streams/${code}.m3u`);
-      for (const c of text ? readPlaylist(text, rows, blocked) : []) if (!found.has(c.id) && !leftOut.has(c.id) && known.has(c.country)) found.set(c.id, c);
+      for (const c of text ? readPlaylist(text, rows, blocked) : []) if (!found.has(c.id) && !leftOut.has(c.id) && known.has(c.country)) found.set(c.id, { ...c, languages: spoken.get(c.id) ?? [] });
     }
   })
 );

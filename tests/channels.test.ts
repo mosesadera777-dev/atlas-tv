@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ownDomain, parseCsv, readPlaylist, type Row } from "@/lib/channel-rules";
+import { isOwnStream, ownDomain, parseCsv, readPlaylist, type Row } from "@/lib/channel-rules";
 import { firstVariant } from "@/lib/playlist";
 import { CHANNELS } from "@/lib/tv";
 import blockedHere from "@/content/left-out.json";
@@ -32,12 +32,22 @@ describe("which channels may be listed", () => {
     expect(ownDomain("https://1.2.3.4/x")).toBeNull();
     expect(ownDomain("co.ke")).toBeNull();
   });
+  it.each([
+    ["https://zdf-hls-15.akamaized.net/a.m3u8", "https://www.zdf.de/", true],
+    ["https://cdn-euronews.akamaized.net/a.m3u8", "https://www.euronews.com/", true],
+    ["https://live-bigasia.cdnvideo.ru/a.m3u8", "https://bigasia.ru/", true],
+    ["https://yletvworld.akamaized.net/a.m3u8", "https://yle.fi/", true],
+    ["https://nbculocallive.akamaized.net/a.m3u8", "https://www.nbc.com/", false],
+    ["https://free-tv.akamaized.net/zdf/a.m3u8", "https://www.zdf.de/", false],
+    ["https://euronews.akamaized.net.example.com/a.m3u8", "https://www.euronews.com/", false],
+    ["https://trace-samsunguk.amagi.tv/a.m3u8", "https://trace.tv/", false],
+  ])("%s belongs to %s: %s", (url, site, own) => expect(isOwnStream(url, site)).toBe(own));
   it("holds for every channel on the site", () => {
     expect(CHANNELS.length).toBeGreaterThan(20);
     expect(new Set(CHANNELS.map((c) => c.id)).size).toBe(CHANNELS.length);
     for (const c of CHANNELS) {
       expect(c.url.startsWith("https://"), c.id).toBe(true);
-      expect(ownDomain(c.url), c.id).toBe(ownDomain(c.site));
+      expect(isOwnStream(c.url, c.site), c.id).toBe(true);
       expect(blockedHere as string[]).not.toContain(c.id);
     }
   });

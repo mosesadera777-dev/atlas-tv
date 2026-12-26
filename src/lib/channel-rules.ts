@@ -2,8 +2,9 @@
  * Decides which streams of the open iptv-org directory may be listed.
  *
  * The directory mixes broadcasters' own streams with copies that other people
- * put up. Only a stream that comes from the broadcaster's own domain is taken:
- * the address must belong to the same domain as the channel's website.
+ * put up. Only a stream that provably comes from the broadcaster is taken: its
+ * address is on the domain of the channel's website, on another domain of the
+ * same owner, or at a delivery company under the broadcaster's own name.
  */
 export interface Channel {
   id: string;
@@ -12,6 +13,10 @@ export interface Channel {
   categories: string[];
   url: string;
   site: string;
+  /** Three-letter codes (ISO 639-3). */
+  languages?: string[];
+  /** Not on the air around the clock. */
+  part?: true;
 }
 export interface Row {
   id: string;
@@ -38,6 +43,48 @@ export function ownDomain(url: string): string | null {
   return parts.length < (short ? 3 : 2) ? null : parts.slice(short ? -3 : -2).join(".");
 }
 
+/** Delivery companies that give each customer an address with the customer's own name in it. */
+const DELIVERY = /\.(akamaized\.net|cdnvideo\.ru|mncdn\.com|daioncdn\.net|ercdn\.net|b-cdn\.net|vedge\.infomaniak\.com)$/;
+/** Second domains of broadcasters, checked by hand: stream domain, then website. */
+const SAME_OWNER: Record<string, string> = {
+  "3catdirectes.cat": "3cat.cat",
+  "cbsnews.com": "pluto.tv", // both Paramount
+  "commavservices.eu": "europa.eu",
+  "ebc.com.br": "www.gov.br",
+  "etbon.eus": "eitb.eus",
+  "getaj.net": "aljazeera.net",
+  "nextradiotv.com": "bfmtv.com",
+  "nhkworld.jp": "nhk.or.jp",
+  "ors.at": "orf.at",
+  "pbskids.org": "pbs.org",
+  "redbull.com": "redbull.tv",
+};
+/** Customer names at delivery companies that say less than the whole name of the site. */
+const CONFIRMED: Record<string, string> = {
+  "yletvworld.akamaized.net": "yle.fi",
+  "rtsinfo-d.akamaized.net": "rts.ch",
+  "wdrlokalzeit.akamaized.net": "wdr.de",
+  "ndrint.akamaized.net": "ndr.de",
+  "mdrtvsnhls.akamaized.net": "mdr.de",
+};
+
+/** Whether a stream comes from the owner of a website. */
+export function isOwnStream(url: string, website: string): boolean {
+  const from = ownDomain(url);
+  const site = ownDomain(website);
+  if (!from || !site) return false;
+  if (from === site || SAME_OWNER[from] === site) return true;
+  const host = new URL(url).hostname.toLowerCase();
+  if (CONFIRMED[host] === site) return true;
+  if (!DELIVERY.test(host)) return false;
+  const name = site.split(".")[0].replaceAll("-", "");
+  const customer = host.split(".")[0];
+  const words = customer.split("-");
+  // Three letters are found by chance, so they have to stand alone.
+  if (name.length < 4) return name.length === 3 && words.some((w) => w.replace(/\d+$/, "") === name);
+  return customer.replaceAll("-", "").startsWith(name) || words.some((w) => w.startsWith(name));
+}
+
 /** Channels made of licensed films and series, or of nothing but selling. */
 const LEFT_OUT = new Set(["movies", "series", "shop", "xxx", "classic"]);
 
@@ -49,14 +96,14 @@ export function readPlaylist(text: string, rows: Map<string, Row>, blocked: Set<
     if (!lines[i].startsWith("#EXTINF")) continue;
     const url = (lines[i + 1] ?? "").trim(); // an option line here means that the stream wants a disguise
     if (!url.startsWith("https://") || !/\.m3u8(\?|$)/.test(url)) continue;
-    if (/\[(Geo-blocked|Not 24\/7)\]|user-agent|referrer/i.test(lines[i])) continue;
+    if (/\[Geo-blocked\]|user-agent|referrer/i.test(lines[i])) continue;
     const row = rows.get(/tvg-id="([^"@]+)/.exec(lines[i])?.[1] ?? "");
     if (!row || row.is_nsfw === "TRUE" || row.closed || blocked.has(row.id)) continue;
     const categories = row.categories ? row.categories.split(";") : [];
     if (categories.some((c) => LEFT_OUT.has(c)) || /\bNBA\b|promo|demo/i.test(`${row.name} ${url}`)) continue;
-    const domain = ownDomain(url);
-    if (!domain || domain !== ownDomain(row.website)) continue;
-    found.push({ id: row.id, name: row.name, country: row.country === "UK" ? "GB" : row.country, categories, url, site: row.website });
+    if (!isOwnStream(url, row.website)) continue;
+    const part = /\[Not 24\/7\]/i.test(lines[i]);
+    found.push({ id: row.id, name: row.name, country: row.country === "UK" ? "GB" : row.country, categories, url, site: row.website, ...(part && { part }) });
   }
   return found;
 }
