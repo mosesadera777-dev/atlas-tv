@@ -5,6 +5,7 @@ import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, Ro
 import { getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
 import { cannotPlay, doubt, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
+import CinemaRoom, { OnScreen } from "./CinemaRoom";
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
 import { STATIONS } from "@/content/stations";
@@ -103,7 +104,7 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
 }
 
 /** YouTube's own player, inside our page. Only opened after a click, so the page's address is known. */
-function YouTubeVideo({ item }: { item: Item }) {
+function YouTubeVideo({ item }: { item: Exclude<Item, { kind: "room" }> }) {
   const frame = useRef<HTMLIFrameElement>(null);
   // A broadcaster that starts its live stream anew gives it a new address. Then its channel is asked for what is on now.
   const [now, setNow] = useState(false);
@@ -178,7 +179,7 @@ export default function TvSet() {
 
   if (!current) return null;
   const isStation = STATIONS.some((s) => s.id === current.id); // not in the list of channels
-  const from = current.kind === "video" ? getLeague(current.league)?.name : getCountry(current.country)?.name;
+  const from = current.kind === "video" ? (current.from ?? getLeague(current.league)?.name) : current.kind === "channel" ? getCountry(current.country)?.name : null;
 
   return (
     <section ref={box} aria-label="Player" className={`tv ${stage ? "tv-stage dark" : "tv-dock"}`}>
@@ -189,7 +190,7 @@ export default function TvSet() {
             {current.kind === "channel" && (
               <span aria-hidden="true" className={`lamp ${status === "playing" ? "lamp-on" : status === "error" ? "lamp-error" : status === "loading" ? "lamp-busy" : ""}`} />
             )}
-            {from}
+            {current.kind === "room" ? <OnScreen room={current.id} /> : from}
           </p>
         </div>
         {current.kind === "channel" && (
@@ -216,7 +217,9 @@ export default function TvSet() {
         </button>
       </div>
       <div className="tv-picture">
-        {current.kind === "video" ? (
+        {current.kind === "room" ? (
+          <CinemaRoom key={`${current.id} ${turn}`} room={current.id} />
+        ) : current.kind === "video" ? (
           status === "error" ? <NotHere /> : <YouTubeVideo key={turn} item={current} />
         ) : current.video ? (
           status === "error" ? <Trouble item={current} /> : <YouTubeVideo key={turn} item={current} />

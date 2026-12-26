@@ -1,0 +1,64 @@
+/** A film or trailer that its owner put on YouTube. */
+export interface Film {
+  id: string;
+  title: string;
+  /** Slug in src/content/film-makers.ts */
+  by: string;
+  seconds: number;
+  /** When it was posted, YYYY-MM-DD. */
+  at: string;
+}
+export interface Showing {
+  film: Film;
+  /** Milliseconds since 1970. */
+  from: number;
+  to: number;
+}
+
+/** Between two films, so that a slow start does not cut the end. */
+export const PAUSE = 10;
+
+/**
+ * What a cinema room shows, from now on. The films run one after the other, for ever, and the clock alone says how far
+ * we are. So everybody who opens the room sees the same scene, without any server keeping count.
+ */
+export function programme(films: Film[], now: number, length = 6): Showing[] {
+  if (films.length === 0) return [];
+  const round = films.reduce((n, f) => n + f.seconds + PAUSE, 0) * 1000;
+  let from = Math.floor(now / round) * round;
+  let i = 0;
+  const last = (f: Film) => (f.seconds + PAUSE) * 1000;
+  while (from + last(films[i]) <= now) from += last(films[i++]);
+  const shown: Showing[] = [];
+  for (; shown.length < length; i = (i + 1) % films.length) {
+    shown.push({ film: films[i], from, to: from + last(films[i]) });
+    from += last(films[i]);
+  }
+  return shown;
+}
+
+/** Mixes the films, always in the same way, so that one owner's films do not all come in a row. */
+export function mixed(films: Film[]): Film[] {
+  const queues = [...Map.groupBy(films, (f) => f.by).values()].sort((a, b) => b.length - a.length);
+  return queues
+    .flatMap((q) => q.map((film, i) => ({ film, place: (i + 0.5) / q.length })))
+    .sort((a, b) => a.place - b.place || a.film.id.localeCompare(b.film.id))
+    .map((x) => x.film);
+}
+
+/** "1 h 42 min" */
+export function runs(seconds: number): string {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+}
+
+/** What people call a trailer, and not a reaction to one or a film's "making of". */
+export const isTrailer = (title: string) =>
+  /\b(trailer|teaser|tr[aá]iler|bande[- ]annonce|fragman)\b/i.test(title) && !/\b(reaction|review|breakdown|explained|shorts?|behind the scenes|game|gameplay|making of|launch event|press meet|song)\b/i.test(title);
+
+const NOT_A_FILM = /\b(trailers?|teasers?|jukebox|songs?|scenes?|compilation|episodes?|ep\.? ?\d+|s\d+ ?e\d+|season|serial|marathon|back to back|collection|podcast|interview|live ?stream|q&a|panel|lecture|making of|behind the scenes|best of|top \d+|recap|full series|web series|concert|soundtrack|double feature|movies? marathon|\d+ (full |hit )?movies|\d+ in 1)\b|\bpart[ -]?(\d|one|two|three)\b|🔴/i;
+/** One whole film: long enough, and not a series, a row of songs or several films in one. */
+export function isFilm(title: string, seconds: number, shows: "films" | "shorts"): boolean {
+  if (NOT_A_FILM.test(title)) return false;
+  return shows === "films" ? seconds >= 3600 && seconds <= 4 * 3600 : seconds >= 240 && seconds <= 3000;
+}

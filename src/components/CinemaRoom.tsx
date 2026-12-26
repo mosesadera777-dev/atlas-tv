@@ -1,0 +1,93 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { programme, type Film, type Showing } from "@/lib/cinema";
+import { roomFilms } from "@/lib/room-films";
+import { embedUrl, isGone, isRefused, watchForErrors } from "@/lib/youtube";
+import { usePlayer } from "@/store/player";
+
+const hour = (at: number) => new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
+/** The film that a room shows, changing by itself when the next one starts. */
+export function useShowing(room: string, length = 2): Showing[] {
+  const [films, setFilms] = useState<Film[]>([]);
+  const [list, setList] = useState<Showing[]>([]);
+  useEffect(() => {
+    let here = true;
+    roomFilms().then((f) => here && setFilms(f), () => {});
+    return () => {
+      here = false;
+    };
+  }, [room]);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const look = () => {
+      const now = programme(films, Date.now(), length);
+      setList(now);
+      if (now[0]) timer = setTimeout(look, now[0].to - Date.now() + 50);
+    };
+    look();
+    // A sleeping phone also stops the timer.
+    const wake = () => {
+      if (document.visibilityState !== "visible") return;
+      clearTimeout(timer);
+      look();
+    };
+    document.addEventListener("visibilitychange", wake);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", wake);
+    };
+  }, [films, length]);
+  return list;
+}
+
+export function OnScreen({ room }: { room: string }) {
+  const [now, next] = useShowing(room);
+  if (!now) return null;
+  return (
+    <span className="truncate">
+      <bdi>{now.film.title}</bdi>
+      {next && `, then at ${hour(next.from)}: ${next.film.title}`}
+    </span>
+  );
+}
+
+/** YouTube's own player, opened at the scene that the room has reached. */
+export default function CinemaRoom({ room }: { room: string }) {
+  const [now, next] = useShowing(room);
+  if (!now) return null;
+  return <Screen key={now.film.id + now.from} now={now} next={next} />;
+}
+
+function Screen({ now, next }: { now: Showing; next?: Showing }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  // Worked out once: a new address would start the film again.
+  const [src] = useState(() => embedUrl(now.film.id, window.location.origin, Math.min((Date.now() - now.from) / 1000, now.film.seconds - 1)));
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (!frame.current) return;
+    return watchForErrors(frame.current, (code) => {
+      if (isGone(code)) setGone(true);
+      else if (isRefused(code)) usePlayer.setState({ doubt: true });
+    });
+  }, []);
+  // The message about one film must not stay for the next.
+  useEffect(() => () => usePlayer.setState({ doubt: false }), []);
+  if (gone)
+    return (
+      <p role="alert" className="absolute inset-0 flex items-center justify-center bg-[#07090c] p-4 text-center text-[#eaf0f6]">
+        This film was taken down by its owner.{next && ` The next one starts at ${hour(next.from)}.`}
+      </p>
+    );
+  return (
+    <iframe
+      ref={frame}
+      title={now.film.title}
+      src={src}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  );
+}

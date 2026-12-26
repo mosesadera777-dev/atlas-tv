@@ -6,7 +6,10 @@ import { useLibrary } from "./library";
 
 export type Item =
   | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; video?: string; tube?: string }
-  | { kind: "video"; id: string; name: string; league: string };
+  /** `from` is who posted it, where that is no league of ours. */
+  | { kind: "video"; id: string; name: string; league: string; from?: string }
+  /** A cinema room, which shows what the clock says. */
+  | { kind: "room"; id: string; name: string };
 
 export type PlayerStatus = "idle" | "loading" | "playing" | "paused" | "error";
 
