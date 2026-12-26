@@ -37,6 +37,13 @@ export function youtubeOn(page: string): string[] {
 }
 
 const LIVE = /live|vivo|direct|diret|dirett|canl[iı]|watch|online|stream|izle|u[zž]ivo|[zž]iv[eě]|na-?[zż]ywo|zhivo|player|pr[ií]mo|sehen|kijk|регистр|эфир|ефір|прям|на-живо|بث|مباشر|直播|en-?vivo|señal|senal|ao-?vivo|tv\/?$/i;
+const readable = (href: string) => {
+  try {
+    return decodeURI(href);
+  } catch {
+    return href;
+  }
+};
 /** Pages of the same site where the live picture may be, and players inside the page. */
 export function nextPages(page: string, at: string): { links: string[]; frames: string[] } {
   const home = ownDomain(at);
@@ -49,11 +56,11 @@ export function nextPages(page: string, at: string): { links: string[]; frames: 
       return null;
     }
   };
-  const links = [...page.matchAll(/<a\b[^>]*?href=["']([^"']+)["'][^>]*>([\s\S]{0,200}?)<\/a>/gi)]
-    .map(([, href, text]) => ({ url: full(href), score: (LIVE.test(decodeURI(href.replace(/%(?![0-9a-f]{2})/gi, "")).slice(-60)) ? 1 : 0) + (LIVE.test(text.replace(/<[^>]+>/g, " ").slice(0, 60)) ? 1 : 0) }))
+  const links = [...page.matchAll(/<a\b[^<>]{0,300}?href=["']([^"'<>]{1,400})["'][^<>]{0,300}>([\s\S]{0,200}?)<\/a>/gi)]
+    .map(([, href, text]) => ({ url: full(href), score: (LIVE.test(readable(href).slice(-60)) ? 1 : 0) + (LIVE.test(text.replace(/<[^>]+>/g, " ").slice(0, 60)) ? 1 : 0) }))
     .filter((l): l is { url: string; score: number } => !!l.url && l.score > 0 && ownDomain(l.url) === home && l.url !== at && !/\.(pdf|jpe?g|png|mp[34]|apk)$/i.test(l.url))
     .sort((a, b) => b.score - a.score || a.url.length - b.url.length);
-  const frames = [...page.matchAll(/<iframe\b[^>]*?src=["']([^"']+)["']/gi)].flatMap(([, src]) => full(src) ?? []).filter((u) => !/youtube|facebook|google|twitter|instagram|doubleclick|recaptcha|spotify|maps/i.test(u));
+  const frames = [...page.matchAll(/<iframe\b[^<>]{0,500}?src=["']([^"'<>]{1,800})["']/gi)].flatMap(([, src]) => full(src) ?? []).filter((u) => !/youtube|facebook|google|twitter|instagram|doubleclick|recaptcha|spotify|maps/i.test(u));
   return { links: [...new Set(links.map((l) => l.url))], frames: [...new Set(frames)] };
 }
 

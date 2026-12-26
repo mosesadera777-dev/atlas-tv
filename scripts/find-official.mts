@@ -36,7 +36,7 @@ async function text(url: string): Promise<string | null> {
     if (!res.ok) return null;
     const type = res.headers.get("content-type") ?? "";
     if (!/text|html|xml|json/.test(type)) return null;
-    return (await res.text()).slice(0, 2_000_000);
+    return (await res.text()).slice(0, 1_000_000);
   };
   try {
     const { origin, pathname } = new URL(url);
@@ -79,10 +79,11 @@ async function visit(site: Site) {
   if (site.ids.length === 1 && own.size > 0 && own.size <= 4) seen[site.ids[0]] = [...own];
   if (tube.length > 0) youtube[site.ids.join(" ")] = tube.slice(0, 3);
 }
+process.on("uncaughtException", (e) => console.log("passed over:", e.message)); // one broken website must not end the run
 let next = 0;
 await Promise.all(
   Array.from({ length: AT_ONCE }, async () => {
-    while (next < list.length) await Promise.race([visit(list[next++]), new Promise((r) => setTimeout(r, 70_000))]);
+    while (next < list.length) await Promise.race([visit(list[next++]).catch((e) => console.log(String(e))), new Promise((r) => setTimeout(r, 70_000))]);
   })
 );
 await writeFile(output, JSON.stringify({ sites: list.length, answered, proven, seen, youtube }));

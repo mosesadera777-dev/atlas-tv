@@ -22,6 +22,7 @@ describe("a broadcaster's page as proof", () => {
     expect(links).toEqual(["https://canal.tv/en-vivo"]);
     expect(frames).toEqual(["https://player.host.tv/e/1"]);
   });
+  it("survives malformed links", () => expect(nextPages(`<a href="/%ff">live</a>`, "https://a.tv/").links).toEqual(["https://a.tv/%ff"]));
   it("respects robots.txt", () => {
     const robots = "User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /private\nAllow: /private/live\n";
     expect([closed(robots, "/"), closed(robots, "/private/a"), closed(robots, "/private/live")]).toEqual([false, true, false]);
