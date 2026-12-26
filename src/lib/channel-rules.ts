@@ -31,6 +31,7 @@ export interface Row {
   is_nsfw: string;
   closed: string;
   website: string;
+  alt_names?: string;
 }
 
 const SECOND_LEVEL = new Set(["ac", "co", "com", "edu", "gob", "gov", "go", "ne", "net", "or", "org", "tv"]);
@@ -64,6 +65,10 @@ const SAME_OWNER: Record<string, string> = {
   "pbskids.org": "pbs.org",
   "redbull.com": "redbull.tv",
 };
+/** Pages about other people's channels, which the directory gives as a website. What they play proves nothing. */
+const OTHERS = new Set(["lyngsat.com", "dominicanchannels.com", "canalesdominicanos.live", "gia.tv", "kenyalivetv.co.ke", "watchyour.tv", "giostreaming.app"]);
+export const isOthers = (website: string) => OTHERS.has(ownDomain(website) ?? "");
+
 /** Customer names at delivery companies that say less than the whole name of the site. */
 const CONFIRMED: Record<string, string> = {
   "yletvworld.akamaized.net": "yle.fi",

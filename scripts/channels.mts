@@ -7,8 +7,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { SITE_ORIGIN, SITE_URL } from "../src/config/site.ts";
-import { fromRow, isListable, isOwnStream, type Channel } from "../src/lib/channel-rules.ts";
+import { fromRow, isListable, isOthers, isOwnStream, type Channel } from "../src/lib/channel-rules.ts";
 import { firstVariant } from "../src/lib/playlist.ts";
+import { sameChannel } from "../src/lib/same-channel.ts";
 import { PER_CALL, type OnAir } from "../src/lib/on-air.ts";
 import { readDirectory } from "./directory.mts";
 
@@ -21,7 +22,7 @@ const ASK = Number(process.env.ASK ?? 700);
 
 const json = async <T,>(path: string) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8")) as T;
 /** What the broadcasters' websites said. See scripts/find-official.mts. */
-const official = await json<{ proven: Record<string, string[]>; seen: Record<string, string[]>; youtube: Record<string, string[]> }>("data/official.json");
+const official = await json<{ proven: Record<string, string[]>; seen: Record<string, string[]>; youtube: Record<string, string[]>; asked: Record<string, string> }>("data/official.json");
 const before = (await json<{ channels: Channel[] }>("src/data/channels.json")).channels;
 const { rows, blocked, languages, known, entries } = await readDirectory();
 
@@ -39,8 +40,8 @@ const listable = (id: string) => {
   return row && isListable(row, blocked) && known.has(fromRow(row).country) ? row : null;
 };
 for (const e of [...entries].sort((a, b) => Number(!!a.home) - Number(!!b.home))) if (isOwnStream(e.url, e.site)) add(e.id, e.url, e.part);
-for (const e of entries) if (official.proven[e.id]?.includes(e.url)) add(e.id, e.url, e.part);
-for (const [id, urls] of Object.entries(official.seen)) if (listable(id)) for (const url of urls) if (!SHORT_LIVED.test(url)) add(id, url);
+for (const e of entries) if (official.proven[e.id]?.includes(e.url) && !isOthers(e.site)) add(e.id, e.url, e.part);
+for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (!SHORT_LIVED.test(url)) add(id, url);
 
 async function playlist(url: string): Promise<{ text: string; url: string } | string> {
   try {
@@ -78,8 +79,9 @@ async function choose(id: string) {
     if (answer === "403" || answer === "451") refused ??= option;
     why ||= answer;
   }
-  if (refused) chosen.set(id, { ...about, ...refused, home: true, languages: languages.get(id) ?? [] });
-  else failed[id] = why;
+  // An American channel that refuses a computer in America does not do so because of the country.
+  if (refused && about.country !== "US") chosen.set(id, { ...about, ...refused, home: true, languages: languages.get(id) ?? [] });
+  else failed[id] = why || "403";
 }
 const all = [...options.keys()];
 console.log(`${all.length} channels have a stream of their own`);
@@ -99,26 +101,30 @@ const streams = chosen.size;
 
 // YouTube, for channels without a stream that plays
 const { ACTIONS_ID_TOKEN_REQUEST_URL: tokenUrl, ACTIONS_ID_TOKEN_REQUEST_TOKEN: tokenKey } = process.env;
-let asked = 0;
+const today = new Date().toISOString().slice(0, 10);
+const askedNow: Record<string, string> = {};
+/** On the air, but under a name that is not the channel's. For src/content/same-channel.json, if it is the same after all. */
+const others: Record<string, string> = {};
 if (tokenUrl && tokenKey) {
   const perCountry: Record<string, number> = {};
   for (const c of chosen.values()) perCountry[c.country] = (perCountry[c.country] ?? 0) + 1;
-  const wasLive = new Set(before.filter((c) => c.video).map((c) => c.id));
+  const tubeOf = new Map(before.filter((c) => c.tube).map((c) => [c.tube!, c]));
+  const same = new Set(await json<string[]>("src/content/same-channel.json"));
   const wanted = Object.entries(official.youtube)
     .flatMap(([ids, names]) => {
-      // A website shared by several channels links to the YouTube channel of the network, so its main channel gets it.
-      const free = ids.split(" ").filter((id) => listable(id) && !chosen.has(id)).map((id) => fromRow(rows.get(id)!));
-      if (free.length === 0 || (free.length < ids.split(" ").length && ids.includes(" "))) return [];
-      const c = free.sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length)[0];
-      return names.filter((n) => /^(UC[\w-]{22}|@[\w.%-]{3,60}|user\/[\w.%-]{2,60})$/.test(n)).slice(0, 1).map((name) => ({ c, name }));
+      const free = ids.split(" ").filter((id) => listable(id) && !chosen.has(id)).map((id) => fromRow(rows.get(id)!)).sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length);
+      return free.length === 0 ? [] : names.filter((n) => /^(UC[\w-]{22}|@[\w.%-]{3,60}|user\/[\w.%-]{2,60})$/.test(n)).slice(0, 1).map((name) => ({ list: free, c: free[0], name }));
     })
-    .sort((a, b) => Number(wasLive.has(b.c.id)) - Number(wasLive.has(a.c.id)) || weight(a.c) - weight(b.c));
+    // Never asked first, then those asked longest ago.
+    .sort((a, b) => (official.asked[a.name] ?? "").localeCompare(official.asked[b.name] ?? "") || weight(a.c) - weight(b.c));
   // One from each country in turn, those with the fewest channels first, so that small countries get their share.
   const queues = [...Map.groupBy(wanted, (w) => w.c.country)].sort(([a], [b]) => (perCountry[a] ?? 0) - (perCountry[b] ?? 0)).map(([, q]) => q);
   const order: typeof wanted = [];
   for (let i = 0; order.length < Math.min(ASK, wanted.length); i++) for (const q of queues) if (q[i] && order.length < ASK) order.push(q[i]);
-  const byName = new Map(order.map((w) => [w.name, w.c]));
-  const names = [...byName.keys()];
+  const byName = new Map(order.map((w) => [w.name, w.list]));
+  // Those already on the site are asked again every time.
+  for (const [tube, c] of tubeOf) if (listable(c.id) && !chosen.has(c.id)) byName.set(tube, [c]);
+  const names = [...byName.keys()].reverse();
   const tubes = new Set<string>();
   const pass = async () => {
     const res = await fetch(`${tokenUrl}&audience=${encodeURIComponent(SITE_URL)}`, { headers: { Authorization: `Bearer ${tokenKey}` } });
@@ -128,26 +134,37 @@ if (tokenUrl && tokenKey) {
   for (let i = 0; i < names.length; i += PER_CALL) {
     if (i % 300 === 0) token = await pass(); // it lasts five minutes
     const res = await fetch(`${SITE_URL}/api/on-air`, { method: "POST", headers: { Authorization: token, "Content-Type": "application/json" }, body: JSON.stringify(names.slice(i, i + PER_CALL)) }).catch(() => null);
+    const group = names.slice(i, i + PER_CALL);
     if (!res?.ok) {
-      console.log("YouTube:", res?.status, await res?.text().catch(() => ""));
-      if (res?.status === 403 || res?.status === 503) break;
+      const why = (await res?.text().catch(() => "")) ?? "";
+      console.log("YouTube:", res?.status, why.startsWith("{") ? why : "");
+      // No answer is no reason to take a channel off.
+      for (const n of group) if (tubeOf.has(n)) chosen.set(tubeOf.get(n)!.id, tubeOf.get(n)!);
+      if (res?.status === 403) token = await pass();
+      await new Promise((done) => setTimeout(done, 2_000));
       continue;
     }
-    asked += Math.min(PER_CALL, names.length - i);
+    for (const n of group) askedNow[n] = today;
     for (const live of (await res.json()) as OnAir[]) {
-      const c = byName.get(live.asked)!;
-      const open = (!live.allowed || live.allowed.includes(c.country)) && !live.blocked?.includes(c.country);
-      if (!open || tubes.has(live.channel)) continue;
+      if (tubes.has(live.channel)) continue;
+      const says = `${live.name}: ${live.title}`;
+      const c = byName.get(live.asked)!.find((c) => !chosen.has(c.id) && (same.has(c.id) || sameChannel([c.name, ...(rows.get(c.id)?.alt_names ?? "").split(";")], says)));
+      if (!c) {
+        others[byName.get(live.asked)!.map((c) => c.id).join(" ")] = says;
+        continue;
+      }
+      if ((live.allowed && !live.allowed.includes(c.country)) || live.blocked?.includes(c.country)) continue;
       tubes.add(live.channel);
       const home = !!live.allowed || (live.blocked?.length ?? 0) > 20;
-      chosen.set(c.id, { ...c, url: "", video: live.video, tube: live.channel, says: `${live.name}: ${live.title}`, ...(home && { home }), languages: languages.get(c.id) ?? [] });
+      const about = fromRow(rows.get(c.id)!);
+      chosen.set(c.id, { ...about, url: "", video: live.video, tube: live.channel, says, ...(home && { home }), languages: languages.get(c.id) ?? [] });
     }
   }
-  console.log(`YouTube: asked ${asked} of ${wanted.length}, ${tubes.size} are on the air around the clock`);
+  console.log(`YouTube: asked ${Object.keys(askedNow).length} of ${wanted.length}, ${tubes.size} are on the air around the clock, ${Object.keys(others).length} under another name`);
 }
 
 const channels = [...chosen.values()].sort((a, b) => a.country.localeCompare(b.country) || Number(!!a.home) - Number(!!b.home) || weight(a) - weight(b) || a.name.localeCompare(b.name));
 const reasons = Object.entries(Object.groupBy(Object.values(failed), (w) => w)).map(([w, l]) => `${w}: ${l!.length}`);
 console.log(`${channels.length} channels from ${new Set(channels.map((c) => c.country)).size} countries: ${streams} streams, ${channels.filter((c) => c.home).length} open at home only. Failed: ${reasons.join(", ")}`);
-await writeFile(process.argv[2], JSON.stringify({ syncedAt: new Date().toISOString().slice(0, 10), channels, failed }, null, 1) + "\n");
+await writeFile(process.argv[2], JSON.stringify({ syncedAt: today, channels, failed, asked: askedNow, others }, null, 1) + "\n");
 process.exit(0);

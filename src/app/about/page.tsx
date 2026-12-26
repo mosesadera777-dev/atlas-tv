@@ -32,6 +32,10 @@ export default function AboutPage() {
         broadcaster itself: from its own web address, from its account at a delivery company, or because its own website plays it. Broadcasters without such a stream are shown from their official YouTube channel, if they are on the air there day and night. We leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
       </p>
       <p>
+        Some broadcasters open their stream only in their own country. Those channels say “home country only”. We work that out from a
+        test in the United States, so now and then it is wrong. Many large channels are missing, because they are paid, or show nothing free online.
+      </p>
+      <p>
         The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server, and
         you see those that are open in your country.
       </p>

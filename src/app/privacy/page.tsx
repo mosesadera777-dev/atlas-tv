@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
       </p>
       <h2>TV channels</h2>
-      <p>When you watch a channel, your browser connects straight to its broadcaster, which sees your IP address like any website does.</p>
+      <p>When you watch a channel, your browser connects straight to its broadcaster, which sees your IP address like any website does. Channels marked “YouTube” open YouTube’s player, as described above.</p>
       <h2>Our own server</h2>
       <p>
         The site runs on Cloudflare, which handles technical details of every request, such as your IP address, to deliver the pages and
