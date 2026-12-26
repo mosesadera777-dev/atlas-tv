@@ -51,10 +51,6 @@ export default async function LeaguePage({ params }: Props) {
             Official site and broadcasters
             <ExternalLink className="size-4" aria-hidden="true" />
           </a>
-          <a href={`https://www.youtube.com/channel/${league.channel}`} target="_blank" rel="noopener" className="key">
-            Channel on YouTube
-            <ExternalLink className="size-4" aria-hidden="true" />
-          </a>
         </p>
       </header>
       <div className={`mt-12 grid gap-12 ${aside ? "lg:grid-cols-[minmax(0,1fr)_21rem]" : ""}`}>

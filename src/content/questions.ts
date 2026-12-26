@@ -14,7 +14,7 @@ export const HOME_QUESTIONS: Question[] = [
   {
     question: "Why is a match blocked in my country?",
     answer:
-      "The league has sold the rights there to somebody else. YouTube then shows a message instead of the match, and there is nothing we can do about it.",
+      "The league has sold the rights there to somebody else. The player then shows a message instead of the match, and there is nothing we can do about it.",
   },
   {
     question: "Why does a TV channel not start?",

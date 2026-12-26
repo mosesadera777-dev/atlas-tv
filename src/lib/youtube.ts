@@ -1,0 +1,43 @@
+/** The part of YouTube's player interface that we use. https://developers.google.com/youtube/iframe_api_reference */
+interface YouTube {
+  Player: new (frame: HTMLIFrameElement, options: { events: { onError: (event: { data: number }) => void } }) => unknown;
+}
+declare global {
+  interface Window {
+    YT?: Partial<YouTube>;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let loading: Promise<YouTube> | undefined;
+
+/** Loads YouTube's script when the first video is played, not before. The video also plays without it. */
+function youtube(): Promise<YouTube> {
+  return (loading ??= new Promise((resolve, reject) => {
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT as YouTube);
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.onerror = () => {
+      loading = undefined;
+      reject(new Error("YouTube's script did not load"));
+    };
+    document.head.append(script);
+  }));
+}
+
+/** Gone, private, or not allowed on other sites or in this country. The rest (2, 5, 153) says nothing about the video. */
+export const cannotPlayHere = (code: number) => code === 100 || code === 101 || code === 150;
+
+export function watchForErrors(frame: HTMLIFrameElement, onError: (code: number) => void): () => void {
+  let gone = false;
+  youtube().then(
+    (yt) => gone || new yt.Player(frame, { events: { onError: ({ data }) => !gone && onError(data) } }),
+    () => {}
+  );
+  return () => {
+    gone = true;
+  };
+}
+
+export const embedUrl = (id: string, origin: string) =>
+  `https://www.youtube-nocookie.com/embed/${id}?${new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin })}`;

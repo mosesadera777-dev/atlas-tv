@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import { ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
-import { playChannel, setSize, stop, usePlayer, type Item } from "@/store/player";
+import { cannotPlay, playChannel, setSize, stop, usePlayer, type Item } from "@/store/player";
 import type { Channel } from "@/lib/channel-rules";
+import { cannotPlayHere, embedUrl, watchForErrors } from "@/lib/youtube";
 
 /** A broadcaster's own HLS stream, straight from its server. */
 function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
@@ -86,6 +87,42 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
   );
 }
 
+/** YouTube's own player, inside our page. Only opened after a click, so the page's address is known. */
+function YouTubeVideo({ item }: { item: Extract<Item, { kind: "video" }> }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!frame.current) return;
+    return watchForErrors(frame.current, (code) => cannotPlayHere(code) && cannotPlay(item.id));
+  }, [item.id]);
+  return (
+    <iframe
+      ref={frame}
+      title={item.name}
+      src={embedUrl(item.id, window.location.origin)}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  );
+}
+
+/** In place of YouTube's message, which sends people away. */
+function NotHere() {
+  return (
+    <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-[#07090c] p-4 text-center text-[#eaf0f6]">
+      <p className="max-w-[40ch] text-sm sm:text-base">
+        <strong className="font-semibold">This video can’t be played on Atlas TV.</strong> Its owner does not allow it on other sites, or
+        not in your country. We took it off your list.
+      </p>
+      <p className="dark">
+        <button type="button" className="key text-ink" onClick={stop}>
+          Choose another video
+        </button>
+      </p>
+    </div>
+  );
+}
+
 /** Lives in the layout, so the picture keeps going while people browse. */
 export default function TvSet() {
   const { current, status, size, turn } = usePlayer();
@@ -123,19 +160,6 @@ export default function TvSet() {
             {from}
           </p>
         </div>
-        {current.kind === "video" && (
-          <a
-            href={`https://www.youtube.com/watch?v=${current.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={stage ? "key" : "key-flat"}
-            aria-label="Open on YouTube"
-            title="Open on YouTube"
-          >
-            {stage && <span className="max-sm:hidden">Open on YouTube</span>}
-            <ExternalLink className="size-4" aria-hidden="true" />
-          </a>
-        )}
         <button type="button" data-first className="key-flat" onClick={() => setSize(stage ? "dock" : "stage")} aria-label={stage ? "Make small and keep browsing" : "Make large"} title={stage ? "Make small and keep browsing" : "Make large"}>
           {stage ? <Minimize2 className="size-5" aria-hidden="true" /> : <Maximize2 className="size-4" aria-hidden="true" />}
         </button>
@@ -145,14 +169,7 @@ export default function TvSet() {
       </div>
       <div className="tv-picture">
         {current.kind === "video" ? (
-          <iframe
-            key={turn}
-            title={current.name}
-            src={`https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&playsinline=1&rel=0`}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
+          status === "error" ? <NotHere /> : <YouTubeVideo key={turn} item={current} />
         ) : (
           <>
             <Stream key={turn} item={current} />

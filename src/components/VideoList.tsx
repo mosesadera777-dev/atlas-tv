@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { GROUPS, getLeague, type Group } from "@/content/leagues";
 import type { Video } from "@/lib/feed";
+import { usePlayer } from "@/store/player";
 import VideoCard from "./VideoCard";
 
 type Filter = "all" | "matches" | Group;
@@ -13,7 +14,9 @@ const STEP = 12;
  * for what is new. If that fails, the snapshot simply stays.
  */
 export default function VideoList({ initial, source, by }: { initial: Video[]; source: string; by: "region" | "kind" }) {
-  const [videos, setVideos] = useState(initial);
+  const [found, setVideos] = useState(initial);
+  const refused = usePlayer((s) => s.refused);
+  const videos = found.filter((v) => !refused.includes(v.id));
   const [checked, setChecked] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(STEP);
@@ -90,7 +93,7 @@ export default function VideoList({ initial, source, by }: { initial: Video[]; s
       <p className="mt-4 text-sm text-muted">
         {checked
           ? "Only videos that YouTube shows in your country are listed."
-          : "Some matches are blocked in some countries, because the league has sold the rights there. YouTube tells you when that is the case."}
+          : "Some matches are blocked in some countries, because the league has sold the rights there. The player tells you when that is the case."}
       </p>
     </div>
   );
