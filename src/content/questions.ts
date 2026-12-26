@@ -21,4 +21,9 @@ export const HOME_QUESTIONS: Question[] = [
     answer:
       "It may be off the air, or its broadcaster only allows it on its own website or in its own country. The player offers a link to the channel’s website.",
   },
+  {
+    question: "YouTube asks me to sign in to confirm that I’m not a bot. Why?",
+    answer:
+      "YouTube shows this when it doubts a connection, most often one through a VPN that many people share. Turn the VPN off and reload the page, or sign in to YouTube in the same browser. Atlas TV never sees your account.",
+  },
 ];

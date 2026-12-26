@@ -39,5 +39,9 @@ export function watchForErrors(frame: HTMLIFrameElement, onError: (code: number)
   };
 }
 
+/**
+ * The standard player, not youtube-nocookie.com: that one cannot see that somebody is signed in to YouTube,
+ * so on connections that YouTube doubts it asks them to sign in again and again.
+ */
 export const embedUrl = (id: string, origin: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?${new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin })}`;
+  `https://www.youtube.com/embed/${id}?${new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin })}`;

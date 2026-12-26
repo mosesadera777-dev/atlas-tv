@@ -17,7 +17,8 @@ export default function PrivacyPage() {
       <h2>YouTube</h2>
       <p>
         The small pictures on football videos are loaded from YouTube, which therefore sees your IP address when you open a page that
-        shows them. When you press play, YouTube’s own player opens in its privacy-enhanced mode. By playing a video you use YouTube’s
+        shows them. Nothing else is loaded from YouTube until you press play. Then YouTube’s own player opens, which
+        may set cookies and, if you are signed in to YouTube, recognizes your account. By playing a video you use YouTube’s
         services, under the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the{" "}
         <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
       </p>

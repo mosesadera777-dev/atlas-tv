@@ -34,7 +34,7 @@ export const videoList = (videos: Video[]): JsonLdNode => ({
       description: v.title,
       uploadDate: v.at,
       thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+      embedUrl: `https://www.youtube.com/embed/${v.id}`,
       url: `https://www.youtube.com/watch?v=${v.id}`,
     },
   })),

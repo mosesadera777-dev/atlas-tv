@@ -6,7 +6,7 @@ import { cannotPlay, play, stop, usePlayer } from "@/store/player";
 describe("videos play on the site", () => {
   it("in YouTube's embedded player, told which site it is on", () => {
     const url = new URL(embedUrl("abcdefghijk", "https://atlas.example"));
-    expect(url.host + url.pathname).toBe("www.youtube-nocookie.com/embed/abcdefghijk");
+    expect(url.host + url.pathname).toBe("www.youtube.com/embed/abcdefghijk");
     expect(url.searchParams.get("origin")).toBe("https://atlas.example");
     expect(url.searchParams.get("enablejsapi")).toBe("1");
   });
