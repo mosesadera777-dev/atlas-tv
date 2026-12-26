@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const SECTIONS: Record<string, string> = {
   "/countries": "/country/",
   "/football": "/league/",
+  "/predictor": "/predictor/",
 };
 
 /** A header link that knows when its section is open. */

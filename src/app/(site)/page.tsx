@@ -9,6 +9,7 @@ import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
 import Stations from "@/components/Stations";
 import YourChannels from "@/components/YourChannels";
+import { PREDICTOR_LEAGUES } from "@/content/predictor";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/config/site";
 import { HOME_QUESTIONS } from "@/content/questions";
 import { formatNumber } from "@/lib/format";
@@ -36,6 +37,25 @@ export default function Home() {
         </section>
         <MatchGuide short />
         <Stations />
+        <section aria-labelledby="predictor" className="panel mt-16 flex flex-wrap items-center gap-x-10 gap-y-5 p-6 sm:p-8">
+          <div className="min-w-0 flex-1 basis-80">
+            <h2 id="predictor" className="display text-3xl sm:text-4xl">
+              Who will win?
+            </h2>
+            <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
+              The chance of a win, a draw and each score in {PREDICTOR_LEAGUES.length} leagues, worked out from three seasons of results. We
+              also show how often it is right.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/predictor" className="key key-main">
+              See the predictions
+            </Link>
+            <Link href="/predictor/jackpot" className="key">
+              Jackpot sheet
+            </Link>
+          </div>
+        </section>
         <section aria-labelledby="matches" className="mt-20 scroll-mt-24">
           <h2 id="matches" className="display scroll-mt-24 text-3xl sm:text-4xl">
             Matches to watch

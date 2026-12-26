@@ -13,6 +13,7 @@
     "data:videos": "node scripts/sync-videos.mts",
     "data:channels": "node scripts/sync-channels.mts",
     "data:check": "node scripts/check-channels.mts",
+    "data:predictor": "node scripts/sync-predictor.mts",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {

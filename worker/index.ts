@@ -1,5 +1,6 @@
 import { matches, videos, type Env } from "./videos.ts";
 import { PARTS } from "../src/lib/live.ts";
+import { season } from "./season.ts";
 import { stations } from "./stations.ts";
 import { table } from "./table.ts";
 
@@ -21,6 +22,7 @@ export default {
     }
     if (name === "videos") return videos(slug, env, ctx, country);
     if (name === "stations") return stations(country);
+    if (name === "season") return season(slug, env, ctx);
     if (name === "table") return table(slug, env, ctx);
     return Response.json({ error: "not_found" }, { status: 404 });
   },

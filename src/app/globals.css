@@ -22,6 +22,10 @@
   --on-needle: #ffffff;
   --tune: #197a50;
   --alert: #b3261e;
+  /* The three outcomes of a match in the predictor */
+  --home: #1f66e5;
+  --level: #8a96a3;
+  --away: #c2620a;
   --key-light: rgb(255 255 255 / 0.9);
   --key-shade: rgb(12 24 38 / 0.12);
   --globe-land: #12171d;
@@ -43,6 +47,9 @@
   --on-needle: #04101f;
   --tune: #6fe0a4;
   --alert: #ff8a80;
+  --home: #4d8dff;
+  --level: #66727f;
+  --away: #d9822b;
   --key-light: rgb(230 242 255 / 0.08);
   --key-shade: rgb(0 0 0 / 0.5);
   --globe-land: #eaf0f6;
@@ -64,6 +71,9 @@
   --color-on-needle: var(--on-needle);
   --color-tune: var(--tune);
   --color-alert: var(--alert);
+  --color-home: var(--home);
+  --color-level: var(--level);
+  --color-away: var(--away);
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-azeret), ui-monospace, "SFMono-Regular", Menlo, monospace;

@@ -35,6 +35,11 @@ export default function AboutPage() {
         The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server, and
         you see those that are open in your country.
       </p>
+      <h2>Where the predictions come from</h2>
+      <p>
+        From past scores and nothing else. The predictor works them out in your browser, and we{" "}
+        <Link href="/predictor/method">show how often it is right</Link>.
+      </p>
       <h2>What you will not find</h2>
       <p>
         Matches that a broadcaster has paid for, shown without permission. If a league does not give a match away, its page here links to

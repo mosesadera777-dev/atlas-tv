@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -8,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import LeagueTable from "@/components/LeagueTable";
 import VideoList from "@/components/VideoList";
 import { LEAGUES, getLeague } from "@/content/leagues";
+import { PREDICTOR_LEAGUES, predictorPath } from "@/content/predictor";
 import { breadcrumbList, videoList } from "@/lib/jsonld";
 import { clip, pageMetadata } from "@/lib/metadata";
 import { fixturesOf, videosOf } from "@/lib/tv";
@@ -32,6 +34,7 @@ export default async function LeaguePage({ params }: Props) {
   if (!league) notFound();
   const videos = videosOf(league.slug);
   const fixtures = fixturesOf(league.slug).slice(0, 60);
+  const forecasts = PREDICTOR_LEAGUES.find((l) => l.league === league.slug);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Football", path: "/football" },
@@ -51,6 +54,11 @@ export default async function LeaguePage({ params }: Props) {
             Official site and broadcasters
             <ExternalLink className="size-4" aria-hidden="true" />
           </a>
+          {forecasts && (
+            <Link href={predictorPath(forecasts.slug)} className="key">
+              Predictions
+            </Link>
+          )}
         </p>
       </header>
       <div className={`mt-12 grid gap-12 ${aside ? "lg:grid-cols-[minmax(0,1fr)_21rem]" : ""}`}>

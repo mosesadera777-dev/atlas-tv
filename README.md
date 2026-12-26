@@ -4,6 +4,8 @@ Free football from the official channels of 70 leagues and federations and 12 br
 
 - Live broadcasts and whole matches, newest first, found automatically in each league's official YouTube feed.
 - A page for every league with its videos and planned fixtures.
+- A guide to big matches that a broadcaster shows free, by country.
+- A predictor for eight leagues with its own track record, a jackpot sheet, and any two teams against each other.
 - A tuning dial and a globe with the capitals of every country that has a channel.
 - One player that keeps going while people browse.
 - No accounts, no ads, no tracking.
@@ -27,12 +29,23 @@ npm run dev
 | `npm run deploy` | Builds and publishes to Cloudflare |
 | `npm run data:videos` | New snapshot of videos and fixtures. The site also refreshes videos by itself |
 | `npm run data:channels` | New snapshot of the TV channels, about once a month |
+| `npm run data:predictor` | New snapshot of results for the predictor, and a replay of past seasons to see how good it is |
 | `npm run data:check` | Tries every TV channel and hides those that do not play |
 
 ## What may be listed
 
 - **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
 - **Television:** only streams on the broadcaster's own domain (`src/lib/channel-rules.ts`). To take a channel off, add its ID to `src/content/left-out.json` and run `npm run data:channels`.
+
+- **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
+
+## The predictor
+
+It started as PitchEdge, a separate app, and was rebuilt to run in the browser: no account, no database, no server time. `src/lib/predictor/model.ts` holds the model, `src/lib/predictor/teams.ts` the names of clubs.
+
+Results come from [openfootball](https://github.com/openfootball/football.json) (public domain), which runs some months behind. With `FOOTBALL_DATA_KEY` the Worker adds the current season. Do not use football-data.co.uk: its files are for private use only.
+
+Change the model only if `npm run data:predictor` shows a lower `logLoss` afterwards.
 
 ## Free keys, both optional
 
@@ -41,7 +54,7 @@ The Worker works without them. Never put them in a file; store them with `npx wr
 | Name | From | What it adds |
 | :-- | :-- | :-- |
 | `YOUTUBE_API_KEY` | Google Cloud, YouTube Data API v3 | Shows what is live right now and leaves out matches that are blocked in the visitor's country |
-| `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues |
+| `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
 
 ## How it is built
 

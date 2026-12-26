@@ -1,0 +1,100 @@
+{
+ "syncedAt": "2026-12-26",
+ "until": "2026-09-20",
+ "matches": 6460,
+ "right": 0.524,
+ "homeWins": 0.442,
+ "logLoss": 0.9863,
+ "late": {
+  "matches": 6020,
+  "right": 0.516,
+  "logLoss": 0.9939
+ },
+ "leagues": [
+  {
+   "slug": "premier-league",
+   "name": "Premier League",
+   "matches": 840,
+   "right": 0.521
+  },
+  {
+   "slug": "championship",
+   "name": "Championship",
+   "matches": 1389,
+   "right": 0.461
+  },
+  {
+   "slug": "laliga",
+   "name": "LALIGA",
+   "matches": 866,
+   "right": 0.538
+  },
+  {
+   "slug": "bundesliga",
+   "name": "Bundesliga",
+   "matches": 625,
+   "right": 0.534
+  },
+  {
+   "slug": "serie-a",
+   "name": "Serie A",
+   "matches": 829,
+   "right": 0.539
+  },
+  {
+   "slug": "ligue-1",
+   "name": "Ligue 1",
+   "matches": 619,
+   "right": 0.561
+  },
+  {
+   "slug": "eredivisie",
+   "name": "Eredivisie",
+   "matches": 653,
+   "right": 0.531
+  },
+  {
+   "slug": "liga-portugal",
+   "name": "Liga Portugal",
+   "matches": 639,
+   "right": 0.57
+  }
+ ],
+ "said": [
+  {
+   "from": 0,
+   "to": 0.4,
+   "matches": 926,
+   "said": 0.38108117712688017,
+   "right": 0.391
+  },
+  {
+   "from": 0.4,
+   "to": 0.5,
+   "matches": 2280,
+   "said": 0.4479242324982814,
+   "right": 0.449
+  },
+  {
+   "from": 0.5,
+   "to": 0.6,
+   "matches": 1591,
+   "said": 0.5462160895368134,
+   "right": 0.515
+  },
+  {
+   "from": 0.6,
+   "to": 0.7,
+   "matches": 952,
+   "said": 0.6451342895128018,
+   "right": 0.652
+  },
+  {
+   "from": 0.7,
+   "to": 1,
+   "matches": 711,
+   "said": 0.7771159839174019,
+   "right": 0.783
+  }
+ ]
+}

@@ -164,6 +164,21 @@ describe("free matches", () => {
   });
 });
 
+describe("season", () => {
+  it("sends results and planned matches, and only with a key", async () => {
+    expect((await get("/api/season/premier-league")).status).toBe(404);
+    expect((await get("/api/season/nonsense", { FOOTBALL_DATA_KEY: "fd" })).status).toBe(404);
+    const { status, body } = await get("/api/season/premier-league", { FOOTBALL_DATA_KEY: "fd" });
+    expect(status).toBe(200);
+    expect(body).toEqual({
+      matches: [
+        { at: "2026-12-20T15:00:00Z", timed: true, home: "A", away: "B", score: [0, 2] },
+        { at: "2026-12-27T15:00:00Z", timed: true, home: "C", away: "D" },
+      ],
+    });
+  });
+});
+
 describe("stations", () => {
   const open = async (country: string) => ((await get("/api/stations", {}, country)).body as { open: string[] }).open;
 
