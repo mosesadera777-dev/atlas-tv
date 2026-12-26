@@ -1,0 +1,78 @@
+/**
+ * Finds out from a broadcaster's own web page which stream is its own.
+ * A page that plays a stream, or links to a YouTube channel, vouches for it.
+ */
+import { ownDomain } from "./channel-rules.ts";
+
+/** Page source with the usual ways of hiding slashes undone. */
+export const plain = (html: string) =>
+  html.replace(/\\u002[fF]|\\\/|%2[fF]|&#x2[fF];|&#47;/g, "/").replace(/%3[aA]|\\u003[aA]/g, ":").replace(/&amp;|\\u0026|%26/g, "&").replace(/\\u003[dD]|%3[dD]/g, "=").replace(/%3[fF]/g, "?");
+
+/** Whether the page plays this stream: its address, or the ID of the stream next to the name of the same service. */
+export function vouchesFor(page: string, stream: string): boolean {
+  const url = new URL(stream);
+  const folder = url.pathname.replace(/[^/]*$/, "");
+  if (folder.length > 3 && page.includes(url.host + folder)) return true;
+  if (page.includes(url.host + url.pathname)) return true;
+  const service = ownDomain(stream);
+  if (!service || !page.includes(service)) return false;
+  // "live-stream-playlist/5f1b…​.m3u8" is played by "embed/5f1b…". Short or plain words prove nothing.
+  return url.pathname
+    .split(/[/.]/)
+    .concat(url.hostname.split(".")[0])
+    .some((part) => part.length >= 10 && /\d/.test(part) && !/^(playlist|chunklist|index)/i.test(part) && new RegExp(`(^|[^\\w-])${part.replace(/[^\w-]/g, "\\$&")}([^\\w-]|$)`).test(page));
+}
+
+/** Streams that the page itself plays. */
+export const streamsOn = (page: string): string[] => [...new Set(page.match(/https:\/\/[\w.:-]+\/[^\s"'<>\\|)]*?\.m3u8(?:\?[^\s"'<>\\|)]*)?/g) ?? [])].filter((u) => u.length < 300);
+
+/** YouTube channels that the page links to, the most frequent first. */
+export function youtubeOn(page: string): string[] {
+  const count = new Map<string, number>();
+  for (const [, id, handle, old] of page.matchAll(/youtube(?:-nocookie)?\.com\/(?:(?:channel\/|embed\/live_stream\/?\?(?:[^"'\s]*&)?channel=)(UC[\w-]{22})|(@[\w.%-]{3,60})|((?:c|user)\/[\w.%-]{2,60}))/g)) {
+    const key = id ?? handle ?? old;
+    count.set(key, (count.get(key) ?? 0) + (id ? 2 : 1));
+  }
+  return [...count].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+}
+
+const LIVE = /live|vivo|direct|diret|dirett|canl[iı]|watch|online|stream|izle|u[zž]ivo|[zž]iv[eě]|na-?[zż]ywo|zhivo|player|pr[ií]mo|sehen|kijk|регистр|эфир|ефір|прям|на-живо|بث|مباشر|直播|en-?vivo|señal|senal|ao-?vivo|tv\/?$/i;
+/** Pages of the same site where the live picture may be, and players inside the page. */
+export function nextPages(page: string, at: string): { links: string[]; frames: string[] } {
+  const home = ownDomain(at);
+  const full = (href: string) => {
+    try {
+      const u = new URL(href.replaceAll("&amp;", "&"), at);
+      u.hash = "";
+      return /^https?:$/.test(u.protocol) ? u.href : null;
+    } catch {
+      return null;
+    }
+  };
+  const links = [...page.matchAll(/<a\b[^>]*?href=["']([^"']+)["'][^>]*>([\s\S]{0,200}?)<\/a>/gi)]
+    .map(([, href, text]) => ({ url: full(href), score: (LIVE.test(decodeURI(href.replace(/%(?![0-9a-f]{2})/gi, "")).slice(-60)) ? 1 : 0) + (LIVE.test(text.replace(/<[^>]+>/g, " ").slice(0, 60)) ? 1 : 0) }))
+    .filter((l): l is { url: string; score: number } => !!l.url && l.score > 0 && ownDomain(l.url) === home && l.url !== at && !/\.(pdf|jpe?g|png|mp[34]|apk)$/i.test(l.url))
+    .sort((a, b) => b.score - a.score || a.url.length - b.url.length);
+  const frames = [...page.matchAll(/<iframe\b[^>]*?src=["']([^"']+)["']/gi)].flatMap(([, src]) => full(src) ?? []).filter((u) => !/youtube|facebook|google|twitter|instagram|doubleclick|recaptcha|spotify|maps/i.test(u));
+  return { links: [...new Set(links.map((l) => l.url))], frames: [...new Set(frames)] };
+}
+
+/** Whether robots.txt closes a path to everybody. */
+export function closed(robots: string, path: string): boolean {
+  let everybody = false;
+  let naming = false;
+  const rules: { allow: boolean; start: string }[] = [];
+  for (const line of robots.split(/\r?\n/)) {
+    const [, key, value] = /^\s*([\w-]+)\s*:\s*([^#]*)/.exec(line) ?? [];
+    if (!key) continue;
+    if (/^user-agent$/i.test(key)) {
+      everybody = naming ? everybody || value.trim() === "*" : value.trim() === "*";
+      naming = true;
+    } else {
+      naming = false;
+      if (everybody && /^(dis)?allow$/i.test(key) && value.trim()) rules.push({ allow: /^allow$/i.test(key), start: value.trim().split("*")[0] });
+    }
+  }
+  const hit = rules.filter((r) => path.startsWith(r.start)).sort((a, b) => b.start.length - a.start.length || Number(b.allow) - Number(a.allow))[0];
+  return !!hit && !hit.allow;
+}

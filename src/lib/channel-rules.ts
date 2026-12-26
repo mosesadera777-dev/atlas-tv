@@ -88,25 +88,36 @@ export function isOwnStream(url: string, website: string): boolean {
 /** Channels made of licensed films and series, or of nothing but selling. */
 const LEFT_OUT = new Set(["movies", "series", "shop", "xxx", "classic"]);
 
-/** Reads one .m3u file of the directory. */
-export function readPlaylist(text: string, rows: Map<string, Row>, blocked: Set<string>): Channel[] {
+export interface Entry extends Channel {
+  /** The directory says that the broadcaster closes it to other countries. */
+  home?: true;
+}
+/** Everything in one .m3u file of the directory that a browser could play, whoever it comes from. */
+export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<string>): Entry[] {
   const lines = text.split(/\r?\n/);
-  const found: Channel[] = [];
+  const found: Entry[] = [];
   for (let i = 0; i < lines.length; i++) {
     if (!lines[i].startsWith("#EXTINF")) continue;
     const url = (lines[i + 1] ?? "").trim(); // an option line here means that the stream wants a disguise
-    if (!url.startsWith("https://") || !/\.m3u8(\?|$)/.test(url)) continue;
-    if (/\[Geo-blocked\]|user-agent|referrer/i.test(lines[i])) continue;
+    if (!url.startsWith("https://") || !/\.m3u8(\?|$)/.test(url) || /user-agent|referrer/i.test(lines[i])) continue;
     const row = rows.get(/tvg-id="([^"@]+)/.exec(lines[i])?.[1] ?? "");
-    if (!row || row.is_nsfw === "TRUE" || row.closed || blocked.has(row.id)) continue;
-    const categories = row.categories ? row.categories.split(";") : [];
-    if (categories.some((c) => LEFT_OUT.has(c)) || /\bNBA\b|promo|demo/i.test(`${row.name} ${url}`)) continue;
-    if (!isOwnStream(url, row.website)) continue;
-    const part = /\[Not 24\/7\]/i.test(lines[i]);
-    found.push({ id: row.id, name: row.name, country: row.country === "UK" ? "GB" : row.country, categories, url, site: row.website, ...(part && { part }) });
+    if (!row || !isListable(row, blocked) || /\bNBA\b|promo|demo/i.test(`${row.name} ${url}`)) continue;
+    found.push({ ...fromRow(row), url, ...(/\[Not 24\/7\]/i.test(lines[i]) && { part: true }), ...(/\[Geo-blocked\]/i.test(lines[i]) && { home: true }) });
   }
   return found;
 }
+export const isListable = (row: Row, blocked: Set<string>) =>
+  row.is_nsfw !== "TRUE" && !row.closed && !blocked.has(row.id) && !row.categories.split(";").some((c) => LEFT_OUT.has(c));
+export const fromRow = (row: Row): Omit<Channel, "url"> => ({
+  id: row.id,
+  name: row.name,
+  country: row.country === "UK" ? "GB" : row.country,
+  categories: row.categories ? row.categories.split(";") : [],
+  site: row.website,
+});
+/** The entries that come from the broadcaster and are open abroad. */
+export const readPlaylist = (text: string, rows: Map<string, Row>, blocked: Set<string>): Channel[] =>
+  readEntries(text, rows, blocked).filter((e) => !e.home && isOwnStream(e.url, e.site));
 
 /** Quoted fields may hold commas, quotes and line breaks. */
 export function parseCsv(text: string): Record<string, string>[] {
