@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/live", FOOTBALL_AT),
     page("/football", FOOTBALL_AT),
     ...LEAGUES.map((l) => page(`/league/${l.slug}`, FOOTBALL_AT)),
-    ...[...PREDICTOR_LEAGUES.map((l) => predictorPath(l.slug)), "/predictor/jackpot", "/predictor/method"].map((p) => page(p, predictor.syncedAt)),
+    ...[...PREDICTOR_LEAGUES.map((l) => predictorPath(l.slug)), "/predictor/slips", "/predictor/jackpot", "/predictor/method"].map((p) => page(p, predictor.syncedAt)),
     page("/countries", CHANNELS_AT),
     ...TV_COUNTRIES.map((c) => page(`/country/${c.slug}`, CHANNELS_AT)),
     ...["/about", "/privacy", "/terms", "/copyright"].map((p) => page(p, PAGES_UPDATED)),

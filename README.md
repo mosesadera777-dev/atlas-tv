@@ -64,6 +64,8 @@ Twice a day `.github/workflows/telegram.yml` runs `scripts/telegram.mts`. It mak
 
 GitHub proves who it is with a signed token, so there is no password to share. If the repository is renamed, change it in `worker/github.ts`. The job needs `FOOTBALL_DATA_KEY`: it posts nothing on old results. To run it at once, open Actions, Telegram, Run workflow.
 
+The predictor began as a separate project, PitchEdge. Its slips are in `src/data/pitchedge.json`. Until its end it had checked 50 forecasts from 20 to 26 December 2026: the favourite won 52%, with a log-loss of 0.969.
+
 ## How it is built
 
 Next.js writes every page as a static file. Cloudflare serves those files, and a small Worker in `worker/` answers `/api/`. It keeps answers at the edge for a few minutes, so many visitors cause one request.

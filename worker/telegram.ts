@@ -64,6 +64,10 @@ export class TelegramMemory {
       const bot = await this.ctx.storage.get<string>("bot");
       return json({ channel: "chat" in set && set.chat.startsWith("@") && bot ? set.chat.slice(1) : null, bot: bot ?? null });
     }
+    if (pathname === "/slips") {
+      const { slips, weeks, waiting, since } = (await this.ctx.storage.get<State>("state")) ?? EMPTY;
+      return json({ slips, weeks, waiting, since });
+    }
     if ("problem" in set) return json({ error: set.problem }, 503);
     if (pathname === "/state") return json((await this.ctx.storage.get<State>("state")) ?? EMPTY);
     if (pathname === "/ask") return this.ask(await request.json());
@@ -115,15 +119,15 @@ interface Update {
   message?: { message_id: number; text?: string; chat?: { id: number; type: string } };
 }
 
-/** GET /api/telegram for the site, /webhook for Telegram, and /state and /run for the workflow. */
+/** GET /api/telegram and /slips for the site, /webhook for Telegram, and /state and /run for the workflow. */
 export async function telegram(path: string, request: Request, env: Env): Promise<Response> {
   if (!env.TELEGRAM) return json({ error: "not_available" }, 404);
   const memory = env.TELEGRAM.get(env.TELEGRAM.idFromName("main"));
   const ask = (to: string, body?: unknown) => memory.fetch(`https://memory${to}`, body === undefined ? {} : { method: "POST", body: JSON.stringify(body) }) as unknown as Promise<Response>;
   const { method } = request;
-  if (path === "" && method === "GET") {
-    const about = await ask("/about");
-    return new Response(about.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=900" } });
+  if ((path === "" || path === "slips") && method === "GET") {
+    const { body } = await ask(path === "" ? "/about" : "/slips");
+    return new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
   }
   if (path === "webhook" && method === "POST") {
     const set = settings(env);

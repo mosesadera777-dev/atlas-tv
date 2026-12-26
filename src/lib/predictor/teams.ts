@@ -23,8 +23,8 @@ const NAMES: Record<string, string> = {
   "Racing Club de Lens": "Lens|RC Lens", "Stade Brestois 29": "Brest", "Stade Rennais FC 1901": "Rennes", "Stade de Reims": "Reims", "Paris FC": "Paris FC",
   "ADO Den Haag": "Den Haag", "AFC Ajax": "Ajax", AZ: "AZ|AZ Alkmaar|Alkmaar", "Almere City FC": "Almere City", "FC Twente '65": "Twente", "Feyenoord Rotterdam": "Feyenoord", NEC: "NEC|NEC Nijmegen|Nijmegen",
   PSV: "PSV|PSV Eindhoven", "PEC Zwolle": "Zwolle", "SBV Excelsior": "Excelsior", "SC Cambuur-Leeuwarden": "Cambuur", "Telstar 1963": "Telstar", "Willem II Tilburg": "Willem II", "Heracles Almelo": "Heracles",
-  AVS: "AVS|AFS", "Académico de Viseu FC": "Académico Viseu|Academico Viseu", "CF Estrela da Amadora": "Estrela Amadora|Estrela", "CS Marítimo": "Marítimo", "CD Nacional": "Nacional",
-  "GD Estoril Praia": "Estoril", "Sport Lisboa e Benfica": "Benfica", "Sporting Clube de Braga": "Braga|Sporting Braga", "Sporting Clube de Portugal": "Sporting CP|Sporting|Sporting Lisbon", "Vitória Guimarães": "Vitória Guimarães|Guimaraes|Vitoria SC",
+  AVS: "AVS|AFS", "Académico de Viseu FC": "Académico Viseu|Academico Viseu|Acad. Viseu", "CF Estrela da Amadora": "Estrela Amadora|Estrela", "CS Marítimo": "Marítimo", "CD Nacional": "Nacional",
+  "GD Estoril Praia": "Estoril", "Sport Lisboa e Benfica": "Benfica|SL Benfica", "Sporting Clube de Braga": "Braga|Sporting Braga", "Sporting Clube de Portugal": "Sporting CP|Sporting|Sporting Lisbon", "Vitória Guimarães": "Vitória Guimarães|Guimaraes|Vitoria SC",
 };
 const AFFIXES = /^(?:AFC|FC|AC|ACF|AS|SS|SSC|US|CA|CD|RCD|SC|AJ|VfB|VfL|RKC|NAC)\s+|\s+(?:FC|AFC|CF|UD|AC|BC|CFC|Calcio)$/g;
 

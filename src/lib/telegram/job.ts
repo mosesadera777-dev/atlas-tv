@@ -33,6 +33,12 @@ const NEWS = 2 * DAY;
 const KEEP = 60 * DAY;
 const pair = (home: string, away: string) => `${home}|${away}`;
 
+/** Adds slips that the state does not have. */
+export function withSlips(state: State, more: Slip[]): State {
+  const known = new Set(state.slips.map((s) => s.kind + s.key));
+  return { ...state, slips: [...more.filter((s) => !known.has(s.kind + s.key)), ...state.slips] };
+}
+
 /** One run: checks what was played, makes new slips and forecasts, and says what to post. */
 export function run(old: State, sources: Source[], now: number, site: string): { state: State; posts: Post[] } {
   const scores = new Map<string, [number, number]>();
@@ -78,10 +84,10 @@ export function run(old: State, sources: Source[], now: number, site: string): {
   });
   const state: State = { slips, picks, weeks, open, waiting: open.length, ...(since ? { since } : {}) };
 
-  const posts: Post[] = slips.filter((s) => s.graded && now - Date.parse(s.graded) < NEWS).map((s) => ({ key: `result:${s.kind}:${s.key}`, text: resultMessage(s) }));
+  const posts: Post[] = slips.filter((s) => s.graded && s.announced !== "all" && now - Date.parse(s.graded) < NEWS).map((s) => ({ key: `result:${s.kind}:${s.key}`, text: resultMessage(s) }));
   const last = mondayOf(now) - 7 * DAY;
   const review = reviewMessage(last, state, site);
   if (review) posts.push({ key: `review:${weekKey(last)}`, text: review });
-  for (const s of slips) if (!s.graded && s.key === (s.kind === "daily" ? today : week)) posts.push({ key: `slip:${s.kind}:${s.key}`, text: slipMessage(s, site) });
+  for (const s of slips) if (!s.graded && !s.announced && s.key === (s.kind === "daily" ? today : week)) posts.push({ key: `slip:${s.kind}:${s.key}`, text: slipMessage(s, site) });
   return { state, posts };
 }

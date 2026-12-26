@@ -2,10 +2,12 @@
  * Works out what the Telegram channel gets, and hands it to the Worker, which keeps the bot's token and does the
  * posting. Runs in GitHub Actions (.github/workflows/telegram.yml), because it is too much work for a free Worker.
  */
+import { readFileSync } from "node:fs";
 import { SITE_URL } from "../src/config/site.ts";
 import { PREDICTOR_LEAGUES } from "../src/content/predictor.ts";
 import { readLeague, update, type History, type Season } from "../src/lib/predictor/league.ts";
-import { run, type Source, type State } from "../src/lib/telegram/job.ts";
+import { run, withSlips, type Source, type State } from "../src/lib/telegram/job.ts";
+import type { Slip } from "../src/lib/telegram/slips.ts";
 
 const { ACTIONS_ID_TOKEN_REQUEST_URL: tokenUrl, ACTIONS_ID_TOKEN_REQUEST_TOKEN: tokenKey } = process.env;
 if (!tokenUrl || !tokenKey) throw new Error("Only runs in GitHub Actions, with permission id-token: write.");
@@ -30,7 +32,9 @@ if (before.status === 503 || before.status === 404) {
   process.exit(0);
 }
 if (!before.ok) throw new Error(`State: ${before.status} ${await before.text()}`);
-const state = (await before.json()) as State;
+// The slips that PitchEdge made before it became part of this site. They leave after two months, like all others.
+const pitchedge = JSON.parse(readFileSync("src/data/pitchedge.json", "utf8")) as Slip[];
+const state = withSlips((await before.json()) as State, pitchedge);
 
 const now = Date.now();
 const today = new Date(now).toISOString().slice(0, 10);

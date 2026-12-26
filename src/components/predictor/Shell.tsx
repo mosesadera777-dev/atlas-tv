@@ -7,6 +7,7 @@ import TelegramLinks from "./TelegramLinks";
 
 const TABS = [
   ...PREDICTOR_LEAGUES.map((l) => ({ href: predictorPath(l.slug), label: l.name })),
+  { href: "/predictor/slips", label: "Slips and record" },
   { href: "/predictor/jackpot", label: "Jackpot sheet" },
   { href: "/predictor/method", label: "How good is it?" },
 ];

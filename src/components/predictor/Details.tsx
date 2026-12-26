@@ -1,3 +1,4 @@
+import Odds from "./Odds";
 import type { Forecast, TeamStrength } from "@/lib/predictor/model";
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -50,6 +51,7 @@ export default function Details({ forecast: f, home, away }: { forecast: Forecas
           </li>
         ))}
       </ul>
+      <Odds forecast={f} home={home.name} away={away.name} />
     </div>
   );
 }

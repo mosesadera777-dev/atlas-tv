@@ -44,15 +44,16 @@ const day = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numer
 const when = (at: string) => `${day(Date.parse(at))}, ${at.slice(11, 16)} UTC`;
 const versus = (m: { home: string; away: string }) => `${escapeHtml(shortName(m.home))} v ${escapeHtml(shortName(m.away))}`;
 
-function say(market: Market, leg: Leg): string {
+/** The pick in words. */
+export function say({ market, ...leg }: Leg): string {
   const [h, a] = [shortName(leg.home), shortName(leg.away)];
   const words: Record<Market, string> = {
     HOME: `${h} to win`, AWAY: `${a} to win`, DC_1X: `${h} or draw`, DC_X2: `${a} or draw`,
     DNB_HOME: `${h}, draw no bet`, DNB_AWAY: `${a}, draw no bet`, OVER_1_5: "Over 1.5 goals", UNDER_3_5: "Under 3.5 goals",
   };
-  return escapeHtml(words[market]);
+  return words[market];
 }
-const title = (s: Slip) => (s.kind === "daily" ? `Daily Top ${s.legs.length}` : "Weekly slip");
+export const title = (s: Slip) => (s.kind === "daily" ? `Daily Top ${s.legs.length}` : "Weekly slip");
 
 export function slipMessage(slip: Slip, site: string): string {
   const all = slip.legs.reduce((p, l) => p * l.chance, 1);
@@ -60,10 +61,10 @@ export function slipMessage(slip: Slip, site: string): string {
   return [
     `<b>${title(slip)}</b> · ${slip.kind === "daily" ? day(Date.parse(slip.key)) : `week ${Number(slip.key.slice(-2))}`}`,
     "",
-    ...slip.legs.flatMap((l, i) => [`${i + 1}. <b>${versus(l)}</b> (${escapeHtml(l.league)}, ${when(l.at)})`, `    ${say(l.market, l)} · ${pct(l.chance)} · fair odds ${l.odds.toFixed(2)}`]),
+    ...slip.legs.flatMap((l, i) => [`${i + 1}. <b>${versus(l)}</b> (${escapeHtml(l.league)}, ${when(l.at)})`, `    ${escapeHtml(say(l))} · ${pct(l.chance)} · fair odds ${l.odds.toFixed(2)}`]),
     "",
     `All of them together: ${pct(all)} · fair odds ${odds.toFixed(2)}`,
-    `More: ${site}/predictor`,
+    `More: ${site}/predictor/slips`,
     SMALL_PRINT,
   ].join("\n");
 }
@@ -77,12 +78,15 @@ export function resultMessage(slip: Slip): string {
     `<b>${ICON[v]} ${title(slip)} ${{ WON: "won", LOST: "lost", VOID: "void" }[v]}</b> (${slip.key})`,
     `${count("WON")} of ${slip.legs.length - none} right${none ? `, ${none} void` : ""}`,
     "",
-    ...slip.legs.map((l) => `${ICON[l.result!]} ${versus(l)}${l.score ? ` ${l.score.join(":")}` : ""} · ${say(l.market, l)}`),
+    ...slip.legs.map((l) => `${ICON[l.result!]} ${versus(l)}${l.score ? ` ${l.score.join(":")}` : ""} · ${escapeHtml(say(l))}`),
     "",
     SMALL_PRINT,
   ].join("\n");
 }
 
+/** All weeks together. */
+export const total = (weeks: Board["weeks"]): Tally =>
+  Object.values(weeks).reduce((s, t) => ({ matches: s.matches + t.matches, right: s.right + t.right, loss: s.loss + t.loss, naive: s.naive + t.naive }), { matches: 0, right: 0, loss: 0, naive: 0 });
 const compare = (t: Tally) => `Log-loss ${(t.loss / t.matches).toFixed(3)}, against ${(t.naive / t.matches).toFixed(3)} for a plain guess (lower is better)`;
 
 /** Null when the week had nothing to report. `monday` starts the week. */
@@ -92,7 +96,8 @@ export function reviewMessage(monday: number, { slips, weeks }: { slips: Slip[];
   const end = monday + 7 * 24 * HOUR;
   const daily = slips.filter((s) => s.kind === "daily" && s.graded && Date.parse(s.key) >= monday && Date.parse(s.key) < end);
   const weekly = slips.find((s) => s.kind === "weekly" && s.key === key);
-  if (!tally && daily.length === 0 && !weekly) return null;
+  // PitchEdge had reviewed its own weeks.
+  if (!tally && [...daily, ...(weekly ? [weekly] : [])].every((x) => x.announced === "all")) return null;
   const legs = daily.flatMap((s) => s.legs).filter((l) => l.result !== "VOID");
   return [
     `<b>Week ${Number(key.slice(-2))} in review</b> (${day(monday)} to ${day(end - 1)})`,
@@ -101,7 +106,7 @@ export function reviewMessage(monday: number, { slips, weeks }: { slips: Slip[];
     ...(daily.length > 0 ? [`<b>Daily slips:</b> ${daily.filter((s) => verdict(s) === "WON").length} of ${daily.length} won, ${legs.filter((l) => l.result === "WON").length} of ${legs.length} picks right`] : []),
     ...(weekly ? [`<b>Weekly slip:</b> ${weekly.graded ? { WON: "won", LOST: "lost", VOID: "void" }[verdict(weekly)] : "still open"}`] : []),
     "",
-    `How good is it? ${site}/predictor/method`,
+    `Every slip, won or lost: ${site}/predictor/slips`,
     SMALL_PRINT,
   ].join("\n");
 }
@@ -116,8 +121,8 @@ function next(board: Board, now: number, site: string): string {
 }
 
 function record(board: Board, site: string): string {
-  const all = Object.values(board.weeks).reduce((s, t) => ({ matches: s.matches + t.matches, right: s.right + t.right, loss: s.loss + t.loss, naive: s.naive + t.naive }), { matches: 0, right: 0, loss: 0, naive: 0 });
-  const more = `How it did on past seasons: ${site}/predictor/method`;
+  const all = total(board.weeks);
+  const more = `Every slip, won or lost: ${site}/predictor/slips`;
   if (all.matches === 0) return `No forecast has been checked yet. ${board.waiting} are waiting for their match to end.\n${more}`;
   const slips = board.slips.filter((s) => s.graded);
   return [

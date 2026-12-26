@@ -27,6 +27,8 @@ export interface Slip {
   legs: Leg[];
   /** When the last leg was graded. */
   graded?: string;
+  /** What PitchEdge, where the predictor comes from, had already posted of it. */
+  announced?: "slip" | "all";
 }
 
 const DAY = 864e5;

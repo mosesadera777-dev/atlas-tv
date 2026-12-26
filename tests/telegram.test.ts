@@ -2,10 +2,11 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SITE_URL } from "@/config/site";
 import { readLeague, type History } from "@/lib/predictor/league";
+import pitchedge from "@/data/pitchedge.json";
 import type { Forecast } from "@/lib/predictor/model";
-import { EMPTY, run, type Source, type State } from "@/lib/telegram/job";
+import { EMPTY, run, withSlips, type Source, type State } from "@/lib/telegram/job";
 import { answer } from "@/lib/telegram/messages";
-import { dailySlip, gradeLeg, gradeSlip, weekKey, weeklySlip, type Match } from "@/lib/telegram/slips";
+import { dailySlip, gradeLeg, gradeSlip, verdict, weekKey, weeklySlip, type Match, type Slip } from "@/lib/telegram/slips";
 import worker, { TelegramMemory } from "../worker/index";
 import { settings, webhookSecret } from "../worker/telegram";
 
@@ -69,6 +70,20 @@ describe("job", () => {
     const last = run(second.state, [source(monday, scores)], monday, "https://s");
     expect(last.posts.some((p) => p.key === "review:2026-W53")).toBe(true);
     expect(last.posts.some((p) => p.key === "result:daily:2026-12-27")).toBe(false); // old news
+  });
+  it("takes over PitchEdge's slips, and posts only the result that was still missing", () => {
+    const slips = pitchedge as Slip[];
+    for (const s of slips) for (const l of s.legs) if (l.result) expect(gradeLeg(l.market, l.score!)).toBe(l.result);
+    const taken = withSlips(EMPTY, slips);
+    expect(withSlips(taken, slips)).toEqual(taken);
+    const first = run(taken, [source(SUNDAY)], SUNDAY, "https://s");
+    expect(first.posts.map((p) => p.key)).toEqual(["slip:daily:2026-12-27"]);
+    const { teams } = file;
+    const [palace, arsenal] = ["Crystal Palace FC", "Arsenal FC"].map((n) => teams.indexOf(n));
+    const evening = SUNDAY + 15 * HOUR;
+    const second = run(first.state, [source(evening, [["2026-12-27", palace, arsenal, 0, 2]])], evening, "https://s");
+    expect(second.posts.find((p) => p.key === "result:weekly:2026-W52")!.text).toContain("6 of 6 right");
+    expect(second.state.slips.filter((s) => s.kind === "weekly").map(verdict)).toEqual(["WON", "WON"]);
   });
   it("keeps forecasts of a league that did not load", () => {
     const { state } = run(EMPTY, [source(SUNDAY)], SUNDAY, "https://s");
@@ -162,6 +177,14 @@ describe("telegram in the Worker", () => {
   it("reports a bot that may not post, before there is anything to post", async () => {
     mayPost = false;
     expect(await post({ state: EMPTY })).toMatchObject({ status: 502, body: { problems: ["channel: the bot is not an administrator who may post"] } });
+  });
+  it("shows slips and record on the site, but not what is still being worked on", async () => {
+    const { state } = run(EMPTY, [source(SUNDAY)], SUNDAY, "https://s");
+    expect((await send("/slips")).body).toEqual({ slips: [], weeks: {}, waiting: 0 });
+    await post({ state });
+    const { body } = await send("/slips");
+    expect(body.slips).toEqual(state.slips);
+    expect(Object.keys(body)).not.toContain("open");
   });
   it("answers Telegram and nobody else", async () => {
     const ask = async (text: string, secret: string, type = "private") =>
