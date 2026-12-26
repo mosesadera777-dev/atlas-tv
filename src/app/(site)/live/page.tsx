@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import LiveBoard from "@/components/LiveBoard";
+import MatchGuide from "@/components/MatchGuide";
 import Stations from "@/components/Stations";
 import VideoList from "@/components/VideoList";
 import { breadcrumbList } from "@/lib/jsonld";
@@ -32,6 +33,7 @@ export default function LivePage() {
         </p>
       </header>
       <LiveBoard />
+      <MatchGuide />
       <Stations />
       <h2 className="display mb-6 mt-16 text-3xl sm:text-4xl">Missed one? Watch it whole</h2>
       <VideoList initial={allMatches().slice(0, 48)} source={MATCHES} by="region" />

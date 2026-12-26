@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { FREE_MATCHES } from "@/content/free-matches";
 import { STATIONS } from "@/content/stations";
 import { getCountry } from "@/lib/countries";
 import { MATCHES } from "@/lib/live";
@@ -146,6 +147,23 @@ describe("the rest", () => {
   });
 });
 
+describe("free matches", () => {
+  it("are in order, each with a kick-off, a source and a known channel", () => {
+    expect(FREE_MATCHES.map((m) => m.at)).toEqual(FREE_MATCHES.map((m) => m.at).sort());
+    for (const m of FREE_MATCHES) {
+      const name = `${m.home} v ${m.away}`;
+      expect(new Date(m.at).toISOString(), name).toBe(m.at.replace("Z", ".000Z"));
+      expect(m.source, name).toMatch(/^https:\/\//);
+      expect(m.free.length, name).toBeGreaterThan(0);
+      for (const f of m.free) {
+        expect(getCountry(f.country), name).toBeDefined();
+        expect(f.link, name).toMatch(/^https:\/\//);
+        if (f.station) expect(STATIONS.map((s) => s.id), name).toContain(f.station);
+      }
+    }
+  });
+});
+
 describe("stations", () => {
   const open = async (country: string) => ((await get("/api/stations", {}, country)).body as { open: string[] }).open;
 
@@ -154,6 +172,9 @@ describe("stations", () => {
     expect(await open("ES")).toEqual(expect.arrayContaining(["trt-1", "la-1", "teledeporte", "esport3"]));
     expect(await open("ES")).not.toContain("trt-spor");
     expect(await open("TR")).toContain("trt-spor");
+  });
+  it("come with the country they are for", async () => {
+    expect((await get("/api/stations", {}, "KE")).body).toMatchObject({ country: "KE" });
   });
   it("are complete, each on https", () => {
     expect(new Set(STATIONS.map((s) => s.id)).size).toBe(STATIONS.length);

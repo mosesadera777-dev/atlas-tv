@@ -4,6 +4,7 @@ import Hero from "@/components/hero/Hero";
 import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
 import LiveBoard from "@/components/LiveBoard";
+import MatchGuide from "@/components/MatchGuide";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
 import Stations from "@/components/Stations";
@@ -33,6 +34,7 @@ export default function Home() {
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">Real matches on the air at this moment, free in your country.</p>
           <LiveBoard short />
         </section>
+        <MatchGuide short />
         <Stations />
         <section aria-labelledby="matches" className="mt-20 scroll-mt-24">
           <h2 id="matches" className="display scroll-mt-24 text-3xl sm:text-4xl">

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Play, Tv } from "lucide-react";
 import { STATIONS, type Station } from "@/content/stations";
 import { playStation, setSize, usePlayer } from "@/store/player";
+import { useStations } from "@/lib/use-stations";
 import CountryPlate from "./CountryPlate";
 
 function StationCard({ station }: { station: Station }) {
@@ -32,14 +32,7 @@ function StationCard({ station }: { station: Station }) {
 
 /** TV channels with football that are on the air and open in the visitor's country. The Worker decides which. */
 export default function Stations() {
-  const [open, setOpen] = useState<string[] | null>(null);
-  useEffect(() => {
-    const control = new AbortController();
-    fetch("/api/stations", { signal: control.signal })
-      .then(async (res) => res.ok && setOpen(((await res.json()) as { open: string[] }).open))
-      .catch(() => {}); // offline, or the page runs without the Worker
-    return () => control.abort();
-  }, []);
+  const open = useStations()?.open;
   const list = STATIONS.filter((s) => open?.includes(s.id));
   if (list.length === 0) return null;
   return (
