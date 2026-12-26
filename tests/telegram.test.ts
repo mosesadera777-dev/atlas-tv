@@ -32,9 +32,10 @@ describe("slips", () => {
     expect(slip.legs).toHaveLength(5);
     expect(slip.legs.filter((l) => /OVER|UNDER/.test(l.market)).length).toBeLessThanOrEqual(2);
     for (const l of slip.legs) expect(l.odds).toBeGreaterThanOrEqual(1.2);
+    expect(dailySlip(list.slice(3), SUNDAY)).toBeNull(); // a slip of a day has a match on that day
     expect(dailySlip([match("T", -1, f(0.6, 0.2))], SUNDAY)).toBeNull();
     expect(weeklySlip(list.slice(0, 2), SUNDAY)).toBeNull();
-    expect(weeklySlip(list, SUNDAY)!.legs.length).toBeGreaterThanOrEqual(3);
+    expect(weeklySlip(list, SUNDAY)!.legs.map((l) => l.home).sort()).toEqual(["T1", "T2", "T3"]); // the week ends on Sunday
   });
   it("are graded by the score, and a draw returns the stake", () => {
     expect([gradeLeg("HOME", [1, 1]), gradeLeg("DC_1X", [1, 1]), gradeLeg("DNB_HOME", [1, 1]), gradeLeg("DNB_AWAY", [2, 1]), gradeLeg("OVER_1_5", [1, 0]), gradeLeg("UNDER_3_5", [2, 1])]).toEqual(["LOST", "WON", "VOID", "LOST", "LOST", "WON"]);
@@ -98,12 +99,14 @@ const TOKEN = `123456789:${"a".repeat(35)}`;
 const ENV = { TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_CHAT_ID: "https://t.me/atlaspicks" };
 let sent: { method: string; body: Record<string, unknown> }[];
 let refuse = false;
+let mayPost = true;
 let keys: CryptoKeyPair;
 let env: Record<string, unknown>;
 
 beforeEach(async () => {
   sent = [];
   refuse = false;
+  mayPost = true;
   keys = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
   const jwk = await crypto.subtle.exportKey("jwk", keys.publicKey);
   vi.stubGlobal("fetch", async (input: string | URL, init?: RequestInit) => {
@@ -112,7 +115,8 @@ beforeEach(async () => {
     const method = url.split("/").at(-1)!;
     expect(url).toBe(`https://api.telegram.org/bot${TOKEN}/${method}`);
     sent.push({ method, body: JSON.parse(String(init?.body)) });
-    if (method === "getMe") return Response.json({ ok: true, result: { username: "atlas_bot" } });
+    if (method === "getMe") return Response.json({ ok: true, result: { id: 1, username: "atlas_bot" } });
+    if (method === "getChatMember") return Response.json({ ok: true, result: { status: "administrator", can_post_messages: mayPost } });
     return refuse && method === "sendMessage" ? Response.json({ ok: false, description: "Bad Request: chat not found" }) : Response.json({ ok: true, result: true });
   });
   const store = new Map<string, unknown>();
@@ -154,6 +158,10 @@ describe("telegram in the Worker", () => {
     expect((await post({ posts })).body.posted).toEqual([]);
     expect(sent.find((s) => s.method === "sendMessage")!.body.chat_id).toBe("@atlaspicks");
     expect((await send("")).body).toEqual({ channel: "atlaspicks", bot: "atlas_bot" });
+  });
+  it("reports a bot that may not post, before there is anything to post", async () => {
+    mayPost = false;
+    expect(await post({ state: EMPTY })).toMatchObject({ status: 502, body: { problems: ["channel: the bot is not an administrator who may post"] } });
   });
   it("answers Telegram and nobody else", async () => {
     const ask = async (text: string, secret: string, type = "private") =>

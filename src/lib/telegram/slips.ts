@@ -83,19 +83,20 @@ function choose(matches: Match[], most: number, rule: { odds: number; chance: nu
 }
 const inOrder = (legs: Leg[]) => legs.toSorted((a, b) => a.at.localeCompare(b.at) || a.home.localeCompare(b.home));
 
-/** The five safest legs of today. When today has too few, the next two days fill up. Null when nothing qualifies. */
+/** The five safest legs of today. When today has too few, the next two days fill up. Null when today has none. */
 export function dailySlip(matches: Match[], now: number): Slip | null {
   const key = dayKey(now);
   const rule = { odds: 1.2, chance: 0.55, steady: false };
   const soon = matches.filter((m) => Date.parse(m.at) > now && Date.parse(m.at) <= now + 2 * DAY);
   const first = choose(soon.filter((m) => m.at.startsWith(key)), DAILY_LEGS, rule);
+  if (first.length === 0) return null;
   const legs = choose(soon.filter((m) => !m.at.startsWith(key)), DAILY_LEGS, rule, first);
-  return legs.length > 0 ? { kind: "daily", key, legs: inOrder(legs) } : null;
+  return { kind: "daily", key, legs: inOrder(legs) };
 }
 
-/** Up to six steady legs from the next seven days. */
+/** Up to six steady legs from the rest of the week. */
 export function weeklySlip(matches: Match[], now: number): Slip | null {
-  const soon = matches.filter((m) => Date.parse(m.at) > now && Date.parse(m.at) <= now + 7 * DAY);
+  const soon = matches.filter((m) => Date.parse(m.at) > now && Date.parse(m.at) < mondayOf(now) + 7 * DAY);
   const legs = choose(soon, WEEKLY.most, { odds: 1.1, chance: 0.7, steady: true });
   return legs.length >= WEEKLY.least ? { kind: "weekly", key: weekKey(now), legs: inOrder(legs) } : null;
 }

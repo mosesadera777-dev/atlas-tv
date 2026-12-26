@@ -81,7 +81,7 @@ export class TelegramMemory {
   }
 
   private async run(token: string, chat: string, { state, posts }: { state?: State; posts?: Post[] }): Promise<Response> {
-    const me = await call<{ username: string }>(token, "getMe", {});
+    const me = await call<{ id: number; username: string }>(token, "getMe", {});
     if (!me.ok) return json({ error: `Telegram: ${me.description}` }, 502);
     await this.ctx.storage.put("bot", me.result!.username);
     const hook = await call(token, "setWebhook", { url: `${SITE_URL}/api/telegram/webhook`, secret_token: await webhookSecret(token), allowed_updates: ["message"], max_connections: 10 });
@@ -89,6 +89,9 @@ export class TelegramMemory {
     if (state) await this.ctx.storage.put("state", state);
     const done: string[] = [];
     const problems = hook.ok ? [] : [`setWebhook: ${hook.description}`];
+    const self = await call<{ status: string; can_post_messages?: boolean }>(token, "getChatMember", { chat_id: chat, user_id: me.result!.id });
+    if (!self.ok) problems.push(`channel: ${self.description}`);
+    else if (/left|kicked/.test(self.result!.status) || self.result!.can_post_messages === false) problems.push("channel: the bot is not an administrator who may post");
     for (const { key, text } of posts ?? []) {
       if (done.length === MOST) break;
       if (await this.ctx.storage.get(`posted:${key}`)) continue;

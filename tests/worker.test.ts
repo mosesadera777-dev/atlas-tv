@@ -12,12 +12,14 @@ const WSL = "nQpt1UxLq00NFULxTDHMww";
 const calls: string[] = [];
 let api: unknown = null;
 let feedsWork = true;
+let season: unknown = null;
 let store: Map<string, Response>;
 
 beforeEach(() => {
   calls.length = 0;
   api = null;
   feedsWork = true;
+  season = null;
   store = new Map();
   vi.stubGlobal("caches", { default: { match: async (r: Request) => store.get(r.url)?.clone(), put: async (r: Request, res: Response) => void store.set(r.url, res) } });
   vi.stubGlobal("fetch", async (input: string | URL, init?: RequestInit) => {
@@ -33,6 +35,7 @@ beforeEach(() => {
     if (url.includes("googleapis.com")) return api ? Response.json(api) : new Response("", { status: 403 });
     if (url.includes("football-data.org")) {
       expect(new Headers(init?.headers).get("X-Auth-Token")).toBe("fd");
+      if (season && url.endsWith("matches")) return season === "busy" ? new Response("", { status: 429 }) : Response.json(season);
       return url.endsWith("standings")
         ? Response.json({ standings: [{ type: "TOTAL", table: [{ position: 1, team: { name: "Arsenal FC", shortName: "Arsenal" }, playedGames: 17, goalDifference: 20, points: 40 }] }] })
         : Response.json({ matches: [{ utcDate: "2026-12-20T15:00:00Z", status: "FINISHED", homeTeam: { name: "A" }, awayTeam: { name: "B" }, score: { fullTime: { home: 0, away: 2 } } }, { utcDate: "2026-12-27T15:00:00Z", status: "TIMED", homeTeam: { name: "C" }, awayTeam: { name: "D" }, score: { fullTime: { home: null, away: null } } }] });
@@ -176,6 +179,21 @@ describe("season", () => {
         { at: "2026-12-27T15:00:00Z", timed: true, home: "C", away: "D" },
       ],
     });
+  });
+  it("believes the time of a near match, but not of a distant one or of midnight", async () => {
+    const at = (days: number, time: string) => `${new Date(Date.now() + days * 864e5).toISOString().slice(0, 10)}T${time}:00Z`;
+    const plan = [at(3, "19:45"), at(4, "00:00"), at(60, "15:00")].map((utcDate) => ({ utcDate, status: "SCHEDULED", homeTeam: { name: "A" }, awayTeam: { name: "B" }, score: { fullTime: { home: null, away: null } } }));
+    season = { matches: plan };
+    const { body } = await get("/api/season/championship", { FOOTBALL_DATA_KEY: "fd" });
+    expect((body as { matches: { timed: boolean }[] }).matches.map((m) => m.timed)).toEqual([true, false, false]);
+  });
+  it("gives the last answer when the calls of the minute are used up", async () => {
+    const env = { FOOTBALL_DATA_KEY: "fd" };
+    const { body } = await get("/api/season/laliga", env);
+    for (const k of store.keys()) if (k.endsWith("/season/laliga")) store.delete(k);
+    season = "busy";
+    expect(await get("/api/season/laliga", env)).toMatchObject({ status: 200, body });
+    expect((await get("/api/season/serie-a", env)).status).toBe(503);
   });
 });
 
