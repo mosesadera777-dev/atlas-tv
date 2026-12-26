@@ -1,6 +1,6 @@
 # Atlas TV
 
-Free football from the official channels of 51 leagues and federations and 12 broadcasters, and live television from around the world, on the dial of [Atlas Radio](https://atlas-radio.com).
+Free football from the official channels of 70 leagues and federations and 12 broadcasters, and live television from around the world, on the dial of [Atlas Radio](https://atlas-radio.com).
 
 - Live broadcasts and whole matches, newest first, found automatically in each league's official YouTube feed.
 - A page for every league with its videos and planned fixtures.

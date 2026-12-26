@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MATCHES } from "@/lib/live";
 import worker from "../worker/index";
 
 const entry = (id: string, title: string, at: string) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${at}</published></entry>`;
@@ -46,34 +47,48 @@ async function get(path: string, env: Record<string, string> = {}, country = "KE
 }
 const ids = (r: { body: unknown }) => (r.body as { videos: { id: string }[] }).videos.map((v) => v.id);
 
+/** Both parts, each on its own as in a browser, with the most requests that one of them needed. */
+async function getMatches(env: Record<string, string> = {}, country = "KE") {
+  const parts = [];
+  let most = 0;
+  for (const path of MATCHES) {
+    const before = calls.length;
+    parts.push(await get(path, env, country));
+    most = Math.max(most, calls.length - before);
+  }
+  const videos = parts.flatMap((p) => (p.body as { videos?: { id: string }[] }).videos ?? []);
+  return { ...parts[0], parts, most, body: { checked: parts.some((p) => (p.body as { checked: boolean }).checked), videos } };
+}
+
 describe("matches", () => {
   it("lists matches only, newest first, without a key and without limited leagues", async () => {
-    const r = await get("/api/matches");
+    const r = await getMatches();
     expect(ids(r)).toEqual(["aaaaaaaaaaa", "bbbbbbbbbbb"]);
     expect(r.body).toMatchObject({ checked: false });
-    expect(calls.length).toBeLessThanOrEqual(45); // a free Worker may send 50, and the API and the cache need a few
+    expect(r.most).toBeLessThanOrEqual(44); // a free Worker may send 50, and the API and the cache need a few
   });
   it("asks YouTube once for everybody", async () => {
-    await get("/api/matches");
+    const { parts } = await getMatches();
+    const path = MATCHES[parts.findIndex((p) => p.status === 200)];
     const before = calls.length;
-    await get("/api/matches", {}, "GB");
+    expect((await get(path, {}, "GB")).status).toBe(200);
     expect(calls.length).toBe(before);
   });
   it("with a key: live first, blocked and unembeddable videos out, per country", async () => {
     const item = (id: string, live: string, more = {}) => ({ id, snippet: { liveBroadcastContent: live }, status: { embeddable: true }, contentDetails: {}, ...more });
     api = { items: [item("aaaaaaaaaaa", "none"), item("bbbbbbbbbbb", "live", { contentDetails: { regionRestriction: { blocked: ["US"] } } }), item("ddddddddddd", "none", { contentDetails: { regionRestriction: { allowed: ["DE"] } } })] };
     const env = { YOUTUBE_API_KEY: "secret-key" };
-    const kenya = await get("/api/matches", env);
+    const kenya = await getMatches(env);
     expect(ids(kenya)).toEqual(["bbbbbbbbbbb", "aaaaaaaaaaa"]);
     expect(kenya.body).toMatchObject({ checked: true, videos: [{ live: true }, { live: false }] });
-    expect(ids(await get("/api/matches", env, "US"))).toEqual(["aaaaaaaaaaa"]);
-    expect(ids(await get("/api/matches", env, "DE"))).toContain("ddddddddddd");
+    expect(ids(await getMatches(env, "US"))).toEqual(["aaaaaaaaaaa"]);
+    expect(ids(await getMatches(env, "DE"))).toContain("ddddddddddd");
     expect(kenya.headers.get("cache-control")).toContain("private");
     expect(JSON.stringify(kenya.body)).not.toMatch(/secret-key|allowed|blocked/);
   });
   it("shows a broadcaster's match only where it is open, once, and with its planned start", async () => {
     const soon = new Date(Date.now() + 3600_000).toISOString();
-    const late = new Date(Date.now() + 90 * 3600_000).toISOString();
+    const late = new Date(Date.now() + 200 * 3600_000).toISOString();
     const pt = { regionRestriction: { allowed: ["PT"] } };
     const up = (id: string, scheduledStartTime: string) => ({ id, snippet: { liveBroadcastContent: "upcoming" }, status: { embeddable: true }, contentDetails: pt, liveStreamingDetails: { scheduledStartTime } });
     api = { items: [up("eeeeeeeeeee", soon), up("fffffffffff", soon), up("aaaaaaaaaaa", late)] };
@@ -83,15 +98,25 @@ describe("matches", () => {
     expect(ids(pl)).toHaveLength(1);
     expect(calls.length).toBeLessThanOrEqual(45);
     expect(ids(await get("/api/videos/premier-league", env, "KE"))).toEqual([]);
-    expect(ids(await get("/api/matches", env, "PT"))).toEqual(["eeeeeeeeeee"]);
+    expect(ids(await getMatches(env, "PT"))).toEqual(["eeeeeeeeeee"]);
+  });
+  it("asks YouTube for the whole schedule of a channel that plans many matches", async () => {
+    const starts = new Date(Date.now() + 5 * 24 * 3600_000).toISOString();
+    api = { items: [{ id: "hhhhhhhhhhh", snippet: { title: "SANTOS X BAHIA | COPINHA", publishedAt: "2026-12-23T10:00:00Z", resourceId: { videoId: "hhhhhhhhhhh" }, liveBroadcastContent: "upcoming" }, liveStreamingDetails: { scheduledStartTime: starts } }] };
+    expect((await get("/api/videos/paulistao", { YOUTUBE_API_KEY: "k" })).body).toMatchObject({ videos: [{ id: "hhhhhhhhhhh", starts, league: "paulistao" }] });
+    expect(calls.some((c) => c.includes("playlistItems") && c.includes("UULVaf4uhI8ItLyM_6kZ5I5Zdw"))).toBe(true);
+  });
+  it("has as many parts as browsers ask for", async () => {
+    expect((await get("/api/matches/0")).status).toBe(404);
+    expect((await get(`/api/matches/${MATCHES.length + 1}`)).status).toBe(404);
   });
   it("still answers when the key is refused, and says so when YouTube is down", async () => {
-    const refused = await get("/api/matches", { YOUTUBE_API_KEY: "wrong" });
+    const refused = await getMatches({ YOUTUBE_API_KEY: "wrong" });
     expect(ids(refused)).toEqual(["aaaaaaaaaaa", "bbbbbbbbbbb"]);
     expect(refused.body).toMatchObject({ checked: false });
     store.clear();
     feedsWork = false;
-    expect((await get("/api/matches")).status).toBe(503);
+    expect((await getMatches()).status).toBe(503);
     expect(store.size).toBe(0);
   });
 });

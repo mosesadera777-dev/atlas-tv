@@ -5,6 +5,7 @@ import LeagueLinks from "@/components/LeagueLinks";
 import VideoList from "@/components/VideoList";
 import { BROADCASTERS, COMPETITIONS } from "@/content/leagues";
 import { breadcrumbList } from "@/lib/jsonld";
+import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { allMatches } from "@/lib/tv";
 
@@ -33,7 +34,7 @@ export default function FootballPage() {
       </header>
       <LeagueLinks headingLevel={2} />
       <h2 className="display mb-6 mt-10 text-3xl sm:text-4xl">Newest matches</h2>
-      <VideoList initial={allMatches().slice(0, 48)} source="/api/matches" by="region" />
+      <VideoList initial={allMatches().slice(0, 48)} source={MATCHES} by="region" />
     </div>
   );
 }

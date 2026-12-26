@@ -56,7 +56,7 @@ export default function VideoCard({ video, withLeague }: { video: Video; withLea
       </button>
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         <h3 className="line-clamp-2 font-semibold leading-snug" title={video.title}>
-          {video.title}
+          <bdi>{video.title}</bdi>
         </h3>
         <p className="mt-auto text-sm text-muted">
           {withLeague && league && league !== by && (

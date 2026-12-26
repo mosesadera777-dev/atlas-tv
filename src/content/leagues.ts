@@ -30,6 +30,10 @@ export interface League {
   covers?: string[];
   /** Broadcasters only: shows nothing but football, so titles need not name a competition. */
   footballOnly?: true;
+  /** For channels that also show other things: only titles with this text count. */
+  only?: string;
+  /** Plans more broadcasts than the 15 that the feed shows, so the Worker asks YouTube's API for its list. */
+  busy?: true;
   /** Posts whole matches as ordinary videos instead of broadcasts. */
   matchesAsVideos?: true;
   /** Competition code at football-data.org. */
@@ -107,10 +111,24 @@ export const LEAGUES: League[] = [
     about: "Salzburg, Sturm, Rapid and the others, with goals and highlights in German." },
   { slug: "slovenia", name: "Slovenian PrvaLiga", group: "Europe", country: "SI", channel: "UC9BZ_ffTptv0bYEInDyYDwA", site: "https://www.prvaliga.si", quiet: true,
     about: "Olimpija, Maribor, Celje and their rivals, with highlights of every match." },
+  { slug: "wsl-2", name: "Women’s Super League 2", group: "Europe", country: "GB", channel: "UCFEXRjB0HzoScUjQEwTh8Ng", site: "https://www.wslfootball.com",
+    about: "England’s second women’s division broadcasts every round live and leaves the whole matches up." },
+  { slug: "national-league", name: "National League", group: "Europe", country: "GB", channel: "UC4_ld7XHGfCn4nle7-ctfTA", site: "https://www.thenationalleague.org.uk",
+    about: "England’s fifth tier. Its cup matches against Premier League under-21 teams are shown live in autumn." },
+  { slug: "spain", name: "Spanish football (RFEF)", group: "Europe", country: "ES", channel: "UCQBxzdEPXjy05MtpfbdtMxQ", site: "https://rfef.es",
+    about: "The Spanish federation: live matches of the women’s and youth cups, and the draws." },
+  { slug: "malta", name: "Maltese football", group: "Europe", country: "MT", channel: "UCkHTEcxO8F7NIvPWlx5XYQA", site: "https://www.mfa.com.mt",
+    about: "The Malta Football Association broadcasts the women’s league live." },
   { slug: "caf", name: "African football (CAF)", group: "Africa", channel: "UCr5K057x3mHroPHsNk9OiwA", site: "https://www.cafonline.com",
     about: "The Confederation of African Football: club competition highlights, and broadcasts of beach, youth and school tournaments." },
   { slug: "kenya", name: "Kenyan football (FKF)", group: "Africa", country: "KE", channel: "UC1ftALcyqQ5zRLMqfOvM5Uw", site: "https://footballkenya.org",
     about: "The Football Kenya Federation: the National Super League, the Women’s Premier League and the national teams." },
+  { slug: "morocco", name: "Botola Pro", group: "Africa", country: "MA", channel: "UCRN5ho3UGhUi7ZCBe2G2f2w", site: "https://frmf.ma", only: "البطولة الاحترافية",
+    about: "Morocco’s top division, live on the channel of the national sports broadcaster Arryadia. Commentary and titles are in Arabic." },
+  { slug: "ghana", name: "Ghana Premier League", group: "Africa", country: "GH", channel: "UCQjZJpb2SI9P-UZar_OJHDw", site: "https://www.ghanafa.org",
+    about: "Hearts of Oak, Asante Kotoko and their rivals, live on the league’s own channel." },
+  { slug: "cosafa", name: "COSAFA", group: "Africa", channel: "UC85JJ_OjrdXOSTEmZnr62Sw", site: "https://cosafa.com",
+    about: "Tournaments of the national teams of southern Africa, broadcast live." },
   { slug: "concacaf", name: "Concacaf", group: "Americas", channel: "UCqn7r-so0mBLaJTtTms9dAQ", site: "https://www.concacaf.com",
     about: "North and Central America and the Caribbean, with the Champions Cup and the national teams." },
   { slug: "conmebol", name: "CONMEBOL", group: "Americas", channel: "UCzU8-lZlRfkV3nj0RzAZdrQ", site: "https://www.conmebol.com",
@@ -131,6 +149,12 @@ export const LEAGUES: League[] = [
     about: "The leagues below MLS, among them the USL Championship and League One." },
   { slug: "canada", name: "Canadian Premier League", group: "Americas", country: "CA", channel: "UCySfe9Xs9ynPUHR2-bfT-gg", quiet: true, site: "https://canpl.ca",
     about: "Canada’s own top division: match highlights, interviews and awards." },
+  { slug: "costa-rica", name: "Primera División de Costa Rica", group: "Americas", country: "CR", channel: "UCAb1ZnVRP06U1iNEgN4POXw", site: "https://www.unafut.com",
+    about: "Saprissa, Alajuelense, Herediano and the rest, from the league’s broadcaster FUTV, in Spanish." },
+  { slug: "paulistao", name: "Paulistão and Copinha", group: "Americas", country: "BR", channel: "UCaf4uhI8ItLyM_6kZ5I5Zdw", site: "https://www.futebolpaulista.com.br", busy: true,
+    about: "Football from São Paulo. In January the channel shows the Copinha, Brazil’s biggest youth cup, with many live matches a day." },
+  { slug: "liga-mx-femenil", name: "Liga MX Femenil", group: "Americas", country: "MX", channel: "UCxRPBo4Gtdj_DNhR_BPrC3Q", site: "https://ligamx.net",
+    about: "Mexico’s top women’s division, with live matches in Spanish." },
   { slug: "j-league", name: "J.League", group: "Asia and Oceania", country: "JP", channel: "UCmQp6ZaAejJKKkXc_Y_lh1A", site: "https://www.jleague.co",
     about: "Japan’s professional league, on its channel for viewers abroad. It posts full matches with English titles." },
   { slug: "k-league", name: "K League", group: "Asia and Oceania", country: "KR", channel: "UCak5ZEX4BjijJcf7fdppuIQ", site: "https://www.kleague.com",
@@ -145,6 +169,24 @@ export const LEAGUES: League[] = [
     about: "The home of Asia’s club competitions, from the Champions League Elite down." },
   { slug: "afc-asian-cup", name: "AFC Asian Cup", group: "Asia and Oceania", channel: "UCXTRFt1vLvZpahQtiKJjLaQ", site: "https://www.the-afc.com",
     about: "Asia’s national teams at every level, including youth, women’s and beach tournaments, some with full matches." },
+  { slug: "jordan", name: "Jordanian Pro League", group: "Asia and Oceania", country: "JO", channel: "UCmXLDU8dDuHqZLRoIGVd6qg", site: "https://www.jfa.jo",
+    about: "The Jordan Football Association broadcasts the men’s and women’s leagues live, in Arabic." },
+  { slug: "bahrain", name: "Bahraini Premier League", group: "Asia and Oceania", country: "BH", channel: "UCIbxKjzS-oqE1NdPXAzN-Ew", site: "https://www.bfa.bh",
+    about: "Al-Muharraq, Al-Riffa, Al-Ahli and the rest, live from the Bahrain Football Association." },
+  { slug: "uzbekistan", name: "Uzbek football (PFL)", group: "Asia and Oceania", country: "UZ", channel: "UCX3bgh9TKwq6dv3vE5jYR3w", site: "https://pfl.uz",
+    about: "The Uzbek professional league, with live league and cup matches from March to December." },
+  { slug: "bangladesh", name: "Bangladesh Football League", group: "Asia and Oceania", country: "BD", channel: "UC1qkaS0OMSN7gb1RJLVL5Bg", site: "https://bff.com.bd",
+    about: "Bashundhara Kings, Abahani, Mohammedan and the others, live from the Bangladesh Football Federation." },
+  { slug: "india-national", name: "Indian football (AIFF)", group: "Asia and Oceania", country: "IN", channel: "UCjiPxzIyNtfQ2HZZ1eVjZlg", site: "https://www.the-aiff.com",
+    about: "The Indian federation broadcasts the Indian Women’s League and its other competitions live." },
+  { slug: "indonesia", name: "Indonesian football (I.League)", group: "Asia and Oceania", country: "ID", channel: "UCyJejTAHiCrIRqWmFrbgQfQ", site: "https://ileague.id",
+    about: "Live matches of the Liga Nusantara, and news of the Super League." },
+  { slug: "philippines", name: "Philippines Football League", group: "Asia and Oceania", country: "PH", channel: "UCewlC5rcsENhcjnrsfvIpaw", site: "https://pff.org.ph",
+    about: "The top division of the Philippines, with live matches of every round." },
+  { slug: "cambodia", name: "Cambodian Premier League", group: "Asia and Oceania", country: "KH", channel: "UCS0zvuP4Atcxu5CuvdVVI8g", site: "https://www.facebook.com/BTVSports", only: "FC",
+    about: "Phnom Penh Crown, Boeung Ket and the rest, live from the broadcaster Bayon TV." },
+  { slug: "myanmar", name: "Myanmar football (M.League)", group: "Asia and Oceania", country: "MM", channel: "UCNOhyjAyC0lCrwPy_BDk9xQ", site: "https://themnl.com",
+    about: "Live matches of Myanmar’s leagues, cups and women’s league." },
   { slug: "sportytv", name: "SportyTV", group: "Broadcasters", channel: "UCwu87p766uwEyzG1p8dEMlg", site: "https://sporty.com", limited: true,
     covers: ["efl", "serie-a", "laliga", "premier-league", "uefa", "saudi-pro-league"],
     about: "A free sports broadcaster for Africa. It shows English Championship matches live, with Serie A and women’s Champions League programmes." },

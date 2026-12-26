@@ -31,6 +31,13 @@ describe("telling matches from everything else (real titles)", () => {
     ["EM DIRETO 🔴 BOXING DAY HULL CITY X LIVERPOOL | PREMIER LEAGUE 2026/2027", "live"],
     ["Lega Serie A | Roma vs Juventus - Full Match LIVE 🔴", "live"],
     ["LIVE |Torpedo-BELAZ— Baranovichi | Торпедо-БЕЛАЗ — Барановичи", "live"],
+    ["بث مباشر | النادي المكناسي - المغرب الفاسي | البطولة الاحترافية «إنوي» | الجولة 12", "live"],
+    ["مباراة الفيصلي  و البقعة | الدوري الأردني للمحترفين - سي أف أي | 2026-2027 |", "live"],
+    ["مباراة المنامة و النجمة ضمن الجولة الحادية عشر لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧", "live"],
+    ["បឹងកេត 🆚 ឡាយអុិនឃីង Boeung Ket FC 🆚 Lion King FC", "live"],
+    ["LIVE || City Club vs Abahani Ltd. Dhaka || BFL 2026-27 || Round - 10", "live"],
+    ["Surxon — Olimpik Mobiuz. Pley-off", "live"],
+    ["AO VIVO E COM IMAGENS: VOCEM X VITÓRIA (BA) | RODADA 3 | COPINHA SIL 2027", "live"],
     ["Galatasaray vs Fenerbahçe | FULL MATCH IN 4K | Istanbul Derby | Süper Lig 2026/27", "videos"],
     ["FULL MATCH | Spain v Argentina | Final | FIFA World Cup 2026™", "videos"],
     ["Kawasaki Frontale v Kashiwa Reysol - Full Match | J.League", "videos"],
@@ -47,6 +54,9 @@ describe("telling matches from everything else (real titles)", () => {
     ["Pré-Jogo Real Madrid x Osasuna | João Nuno Gonçalo e Pedro Azevedo | EM DIRETO", "live"],
     ["WATCHPARTY: O DÉRBI LISBOETA | SLBENFICA X SPORTING CP | INIMIGOS DO FIM (SEM IMAGENS)", "live"],
     ["🔔 LIVE: USWNT DEFEAT MEXICO 3-1 in CONCACAF W Third Place Match! | Full Match Reaction", "live"],
+    ["LIVE: GPL Build-up Show || 23-12-2026", "live"],
+    ["O‘zbekiston kubogi. Navbahor jamoasi ishtirokidagi matbuot anjumani qayta  yuklavoman", "live"],
+    ["Sorteo Campeonato de España Copa del Rey juvenil | 1ª eliminatoria Temp 26/27 I 🔴RFEF", "live"],
     ["Vancouver Whitecaps vs. New England Revolution | Full Match Highlights", "videos"],
     ["Aberdeen 0-3 Celtic | HIGHLIGHTS | William Hill Premiership", "videos"],
   ] as const)("not %s", (title, list) => expect(isMatch(title, list)).toBe(false));
@@ -75,5 +85,6 @@ describe("which competition a broadcaster shows (real titles)", () => {
     expect(fileUnder([v("A X B | LALIGA"), v("Slalom X")], tv)).toEqual([{ ...v("A X B | LALIGA"), league: "laliga", by: "x" }]);
     expect(fileUnder([v("Барселона VS Реал"), v("Interview", false)], { ...tv, footballOnly: true })).toEqual([{ ...v("Барселона VS Реал"), by: "x" }]);
     expect(fileUnder([v("A - B")], { slug: "x" })).toEqual([v("A - B")]);
+    expect(fileUnder([v("A - B | Botola"), v("Basket A - B")], { slug: "x", only: "Botola" })).toEqual([v("A - B | Botola")]);
   });
 });

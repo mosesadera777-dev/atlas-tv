@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, lastModified: string) => ({ url: absoluteUrl(path), lastModified });
   return [
     page("/", FOOTBALL_AT),
+    page("/live", FOOTBALL_AT),
     page("/football", FOOTBALL_AT),
     ...LEAGUES.map((l) => page(`/league/${l.slug}`, FOOTBALL_AT)),
     page("/countries", CHANNELS_AT),

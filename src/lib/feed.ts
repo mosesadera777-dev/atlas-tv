@@ -29,13 +29,15 @@ export const feedUrl = (channelId: string, list: "videos" | "live") =>
   `https://www.youtube.com/feeds/videos.xml?playlist_id=${list === "live" ? "UULV" : "UULF"}${channelId.slice(2)}`;
 
 const NOT_A_MATCH =
-  /(^|[^\p{L}])(highlights?|melhores momentos|res[uú]men|resumo|draw|draft|sorteo|sorteio|press|coletiva|confer[eê]ncia\w*|conference(?! league)|podcast|convoca\p{L}*|launch|preview|previa|ceremony|\w*awards?|watch ?along|reaction|best of|goals?|training|treino|entrenamiento|warm.?up|irl|show|nominees|relive|film|sav|build.?up|watch ?party|sem imagens|no images|pr[eé].?jogo|pre-?match|pre.?show|post.?show|coletiva|debate|futsal|first \d+ minutes|part (one|two|\d))(?!\p{L})|ملخص|\?/iu;
-const TWO_TEAMS = /\S\s+(vs?\.?|x|-|–|—)\s+\S/i;
+  /(^|[^\p{L}])(highlights?|melhores momentos|res[uú]men|resumo|draw|draft|sorteo|sorteio|press|coletiva|confer[eê]ncia\w*|conference(?! league)|podcast|convoca\p{L}*|launch|preview|previa|ceremony|\w*awards?|watch ?along|reaction|best of|goals?|training|treino|entrenamiento|warm.?up|irl|show|nominees|relive|film|sav|build.?up|watch ?party|sem imagens|no images|pr[eé].?jogo|pre-?match|pre.?show|post.?show|coletiva|debate|futsal|first \d+ minutes|part (one|two|\d))(?!\p{L})|ملخص|مؤتمر|قرعة|matbuot|\be(cpl|football|sports)|\?/iu;
+const TWO_TEAMS = /\S\s+(vs?\.?|x|-|–|—|🆚)\s+\S/iu;
+/** "The match of A and B", as Arabic channels put it. */
+const ARABIC = /مباراة\s.*\S\s+(و|🆚|-)\s*\S/u;
 
 /** Broadcasts are matches when their title names two teams. Other videos have to say so. */
 export function isMatch(title: string, list: "videos" | "live"): boolean {
   if (/\bfull (match|replay)\b(?! (highlights|reaction))|\bpartido completo\b|\bjogo completo\b/i.test(title)) return true;
-  return list === "live" && !NOT_A_MATCH.test(title) && title.split("|").some((part) => TWO_TEAMS.test(part));
+  return list === "live" && !NOT_A_MATCH.test(title) && title.split("|").some((part) => TWO_TEAMS.test(part) || ARABIC.test(part));
 }
 
 export function parseFeed(xml: string, league: string, list: "videos" | "live", limit = 15): Video[] {
@@ -51,6 +53,12 @@ export function parseFeed(xml: string, league: string, list: "videos" | "live", 
     });
 }
 
+const rank = (v: Video) => (v.live ? 0 : v.starts ? 1 : 2);
+
+/** Live comes first, then what starts next, then the newest. */
+export const byInterest = (a: Video, b: Video): number =>
+  rank(a) - rank(b) || (a.starts && b.starts ? a.starts.localeCompare(b.starts) : b.at.localeCompare(a.at));
+
 /** Newest first, each video once. The broadcast list knows better whether something is a match, so it goes first. */
 export function merge(...lists: Video[][]): Video[] {
   const seen = new Set<string>();
@@ -64,7 +72,8 @@ export function merge(...lists: Video[][]): Video[] {
  * Files a broadcaster's videos under the competition they show. What belongs to none
  * of ours is left out, because most of these channels also show other sports.
  */
-export function fileUnder(videos: Video[], channel: { slug: string; covers?: string[]; footballOnly?: boolean }): Video[] {
+export function fileUnder(videos: Video[], channel: { slug: string; covers?: string[]; footballOnly?: boolean; only?: string }): Video[] {
+  if (channel.only) videos = videos.filter((v) => v.title.includes(channel.only!));
   if (!channel.covers) return videos;
   return videos.flatMap((v) => {
     const league = competitionOf(v.title) ?? (channel.footballOnly && v.match ? channel.slug : null);

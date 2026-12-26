@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { GROUPS, getLeague, type Group } from "@/content/leagues";
 import type { Video } from "@/lib/feed";
+import { keepLoading } from "@/lib/keep-loading";
 import { usePlayer } from "@/store/player";
 import VideoCard from "./VideoCard";
 
@@ -13,35 +14,25 @@ const STEP = 12;
  * Starts with the snapshot that the page was built with, then asks the Worker
  * for what is new. If that fails, the snapshot simply stays.
  */
-export default function VideoList({ initial, source, by }: { initial: Video[]; source: string; by: "region" | "kind" }) {
+export default function VideoList({ initial, source, by }: { initial: Video[]; source: string | string[]; by: "region" | "kind" }) {
   const [found, setVideos] = useState(initial);
   const refused = usePlayer((s) => s.refused);
-  const videos = found.filter((v) => !refused.includes(v.id));
+  // Live and planned matches of all leagues have a place of their own: LiveBoard.
+  const videos = found.filter((v) => !refused.includes(v.id) && (by === "kind" || (!v.live && !v.starts)));
   const [checked, setChecked] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(STEP);
 
-  useEffect(() => {
-    const control = new AbortController();
-    const load = async () => {
-      try {
-        const res = await fetch(source, { signal: control.signal });
-        if (!res.ok) return;
-        const data = (await res.json()) as { checked: boolean; videos: Video[] };
-        if (!Array.isArray(data.videos) || (data.videos.length === 0 && !data.checked)) return;
-        setVideos(data.videos);
-        setChecked(data.checked);
-      } catch {
-        /* offline, or the page runs without the Worker */
-      }
-    };
-    void load();
-    const timer = setInterval(() => document.visibilityState === "visible" && void load(), 180_000);
-    return () => {
-      control.abort();
-      clearInterval(timer);
-    };
-  }, [source]);
+  const sources = typeof source === "string" ? source : source.join(" ");
+  useEffect(
+    () =>
+      keepLoading(sources.split(" "), (answer) => {
+        if (!answer) return;
+        setVideos(answer.videos);
+        setChecked(answer.checked);
+      }),
+    [sources]
+  );
 
   // Our broadcasters that do not name a competition show European football.
   const groupOf = (v: Video) => {

@@ -19,7 +19,7 @@ export default function Hero() {
         There is nothing to pay and nothing to sign up for.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <a href="#matches" className="key key-main min-h-12 px-6 text-base">
+        <a href="#live" className="key key-main min-h-12 px-6 text-base">
           Watch football
         </a>
         <SurpriseButton />

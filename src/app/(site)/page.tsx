@@ -3,6 +3,7 @@ import Link from "next/link";
 import Hero from "@/components/hero/Hero";
 import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
+import LiveBoard from "@/components/LiveBoard";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
 import YourChannels from "@/components/YourChannels";
@@ -10,6 +11,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "@/config/site";
 import { HOME_QUESTIONS } from "@/content/questions";
 import { formatNumber } from "@/lib/format";
 import { website } from "@/lib/jsonld";
+import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
 
@@ -23,14 +25,21 @@ export default function Home() {
       <Hero />
       <div className="shell">
         <YourChannels />
+        <section aria-labelledby="live" className="mt-20">
+          <h2 id="live" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Live now
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">Real matches on the air at this moment, free in your country.</p>
+          <LiveBoard short />
+        </section>
         <section aria-labelledby="matches" className="mt-20 scroll-mt-24">
           <h2 id="matches" className="display scroll-mt-24 text-3xl sm:text-4xl">
             Matches to watch
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            Live broadcasts and whole matches, posted by the leagues themselves. The newest come first.
+            Whole matches, posted by the leagues themselves. The newest come first.
           </p>
-          <VideoList initial={allMatches().slice(0, 48)} source="/api/matches" by="region" />
+          <VideoList initial={allMatches().slice(0, 48)} source={MATCHES} by="region" />
         </section>
         <section aria-labelledby="leagues" className="mt-24">
           <h2 id="leagues" className="display mb-6 text-3xl sm:text-4xl">
