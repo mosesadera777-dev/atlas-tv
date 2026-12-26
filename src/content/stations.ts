@@ -21,5 +21,6 @@ export const STATIONS: Station[] = [
   { id: "la-1", name: "La 1", country: "ES", shows: "Big Copa del Rey matches", site: "https://www.rtve.es/play/", url: "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8", only: ["ES"] },
   { id: "teledeporte", name: "Teledeporte", country: "ES", shows: "Copa del Rey and other sport", site: "https://www.rtve.es/play/", url: "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8", only: ["ES"] },
   { id: "esport3", name: "Esport3", country: "ES", shows: "Women’s and Catalan football", site: "https://www.3cat.cat/esport3/", url: "https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8", only: ["ES"] },
+  { id: "sportitalia", name: "Sportitalia", country: "IT", shows: "Matches of Italy’s youth league", site: "https://sportitalialive.it/sihd/", url: "https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8" },
   { id: "real-madrid-tv", name: "Real Madrid TV", country: "ES", shows: "The club’s own channel, in English", site: "https://www.realmadrid.com/en-US/real-madrid-tv", url: "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8" },
 ];
