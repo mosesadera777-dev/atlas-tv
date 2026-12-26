@@ -106,6 +106,11 @@ describe("matches", () => {
     expect((await get("/api/videos/paulistao", { YOUTUBE_API_KEY: "k" })).body).toMatchObject({ videos: [{ id: "hhhhhhhhhhh", starts, league: "paulistao" }] });
     expect(calls.some((c) => c.includes("playlistItems") && c.includes("UULVaf4uhI8ItLyM_6kZ5I5Zdw"))).toBe(true);
   });
+  it("does not call a broadcast live that somebody forgot to end", async () => {
+    const on = (id: string, hours: number) => ({ id, snippet: { liveBroadcastContent: "live" }, liveStreamingDetails: { actualStartTime: new Date(Date.now() - hours * 3600_000).toISOString() } });
+    api = { items: [on("aaaaaaaaaaa", 9), on("bbbbbbbbbbb", 1)] };
+    expect((await getMatches({ YOUTUBE_API_KEY: "k" })).body.videos).toMatchObject([{ id: "bbbbbbbbbbb", live: true }, { id: "aaaaaaaaaaa", live: false }]);
+  });
   it("has as many parts as browsers ask for", async () => {
     expect((await get("/api/matches/0")).status).toBe(404);
     expect((await get(`/api/matches/${MATCHES.length + 1}`)).status).toBe(404);

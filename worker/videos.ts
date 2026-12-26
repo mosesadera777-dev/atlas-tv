@@ -24,6 +24,8 @@ const DAY = 24 * 3600_000;
 /** How far ahead planned matches are listed, and how long one may be late before we stop waiting. */
 const AHEAD = 7 * DAY;
 const LATE = 3 * 3600_000;
+/** No match lasts longer. Some leagues forget to end the broadcast, and YouTube then calls it live for hours. */
+const MATCH = 4 * 3600_000;
 
 /** What is kept at the edge. `checked` says whether YouTube told us what is live and what is blocked where. */
 interface Checked {
@@ -67,7 +69,7 @@ interface ApiVideo {
   id: string;
   snippet?: { liveBroadcastContent?: string };
   status?: { embeddable?: boolean };
-  liveStreamingDetails?: { scheduledStartTime?: string };
+  liveStreamingDetails?: { scheduledStartTime?: string; actualStartTime?: string };
   contentDetails?: { regionRestriction?: { allowed?: string[]; blocked?: string[] } };
 }
 
@@ -93,7 +95,9 @@ async function ask(list: Video[], key: string | undefined): Promise<Known[] | nu
       const starts = state === "upcoming" ? about.liveStreamingDetails?.scheduledStartTime : undefined;
       const wait = starts ? Date.parse(starts) - Date.now() : NaN;
       if (state === "upcoming" && !(v.match && wait > -LATE && wait < AHEAD)) return [];
-      return [{ ...v, live: state === "live", ...(starts && { starts }), ...about.contentDetails?.regionRestriction }];
+      const began = about.liveStreamingDetails?.actualStartTime;
+      const live = state === "live" && !(v.match && began && Date.now() - Date.parse(began) > MATCH);
+      return [{ ...v, live, ...(starts && { starts }), ...about.contentDetails?.regionRestriction }];
     });
   } catch (error) {
     console.warn(String(error));
@@ -134,7 +138,7 @@ const BROADCASTING = LEAGUES.filter((l) => !l.quiet);
 const RECENT = 21 * DAY;
 
 export async function matches(part: number, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
-  const list = await cached<Checked>(`matches-3/${part}`, seconds(env), ctx, async () => {
+  const list = await cached<Checked>(`matches-4/${part}`, seconds(env), ctx, async () => {
     const channels = BROADCASTING.filter((_, i) => i % PARTS === part - 1);
     const all = await Promise.all(channels.map((l) => (l.busy ? schedule(l, env.YOUTUBE_API_KEY) : feed(l, l.matchesAsVideos ? "videos" : "live", l.covers ? 15 : 8))));
     const found = merge(...all).filter((v) => v.match);
@@ -151,7 +155,7 @@ export async function matches(part: number, env: Env, ctx: ExecutionContext, cou
 export async function videos(slug: string, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
   const league = getLeague(slug);
   if (!league) return Response.json({ error: "not_found" }, { status: 404 });
-  const list = await cached<Checked>(`videos-3/${league.slug}`, seconds(env), ctx, async () => {
+  const list = await cached<Checked>(`videos-4/${league.slug}`, seconds(env), ctx, async () => {
     const both = (l: League) => [l.busy ? schedule(l, env.YOUTUBE_API_KEY) : feed(l, "live", 15), feed(l, "videos", 15)];
     const own = both(league);
     const others = broadcastersOf(league.slug).flatMap(both).map(async (part) => (await part).filter((v) => v.league === league.slug));
