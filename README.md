@@ -32,11 +32,19 @@ npm run dev
 | `npm run data:predictor` | New snapshot of results for the predictor, and a replay of past seasons to see how good it is |
 | `npm run data:check` | Tries every TV channel and hides those that do not play |
 
+The workflow "Channels" does both every Thursday on GitHub and keeps the result with the run. It does not publish it. To take the result over (`RUN` is the number of the run, the last argument lists the IDs of new channels):
+
+```bash
+npm run data:channels
+gh api repos/mosesadera777-dev/atlas-tv/check-runs/$(gh api repos/mosesadera777-dev/atlas-tv/actions/runs/RUN/jobs --jq '.jobs[0].id')/annotations | node scripts/use-check.mts
+```
+
+Look through new channels by eye before they go on: an address of its own does not prove that somebody may show what they show.
+
 ## What may be listed
 
 - **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
-- **Television:** only streams on the broadcaster's own domain (`src/lib/channel-rules.ts`). To take a channel off, add its ID to `src/content/left-out.json` and run `npm run data:channels`.
-
+- **Television:** only streams that provably come from the broadcaster: its own domain, a second domain of the same owner, or its named account at a delivery company (`src/lib/channel-rules.ts`). To take a channel off, add its ID to `src/content/left-out.json` and run `npm run data:channels`.
 - **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
 
 ## The predictor

@@ -8,7 +8,7 @@ import MatchGuide from "@/components/MatchGuide";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
 import Stations from "@/components/Stations";
-import YourChannels from "@/components/YourChannels";
+import ChannelBrowser from "@/components/ChannelBrowser";
 import { PREDICTOR_LEAGUES } from "@/content/predictor";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/config/site";
 import { HOME_QUESTIONS } from "@/content/questions";
@@ -17,6 +17,7 @@ import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
+import { CHOICES, FEATURED } from "@/lib/tv-choices";
 
 const title = `${SITE_NAME}: free football and live TV on one dial`;
 export const metadata: Metadata = { ...pageMetadata({ title, description: SITE_DESCRIPTION, path: "/" }), title: { absolute: title } };
@@ -27,10 +28,21 @@ export default function Home() {
       <JsonLd graph={[website()]} />
       <Hero />
       <div className="shell">
-        <YourChannels />
+        <section aria-labelledby="tv" className="mt-16">
+          <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Live TV
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each straight from its broadcaster.{" "}
+            <Link href="/channels" className="link">
+              See all channels
+            </Link>
+          </p>
+          <ChannelBrowser initial={FEATURED.slice(0, 9)} total={CHANNELS.length} choices={CHOICES} page={9} />
+        </section>
         <section aria-labelledby="live" className="mt-20">
           <h2 id="live" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Live now
+            Live matches
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">Real matches on the air at this moment, free in your country.</p>
           <LiveBoard short />
@@ -70,20 +82,6 @@ export default function Home() {
             Every league
           </h2>
           <LeagueLinks />
-        </section>
-        <section aria-labelledby="dial" className="mt-20 max-w-[68ch]">
-          <h2 id="dial" className="display text-3xl sm:text-4xl">
-            Television from everywhere
-          </h2>
-          <p className="mt-4 leading-relaxed">
-            Old receivers had the names of cities printed on the glass. On the dial above they carry pictures: turn the needle to a
-            capital and watch what is on there. There are {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each
-            coming straight from its broadcaster.{" "}
-            <Link href="/countries" className="link">
-              See them by country
-            </Link>
-            .
-          </p>
         </section>
         <QuestionList className="mt-24" title="Good to know" questions={HOME_QUESTIONS} />
       </div>

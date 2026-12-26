@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import type { Station } from "@/content/stations";
+import { allChannels } from "@/lib/all-channels";
 import type { Channel } from "@/lib/channel-rules";
+import { useLibrary } from "./library";
 
 export type Item =
   | { kind: "channel"; id: string; name: string; country: string; url: string; site: string }
@@ -17,18 +19,36 @@ interface PlayerState {
   turn: number;
   /** Videos that turned out to be gone, left out of the lists until the page is loaded again. */
   refused: string[];
+  /** The channels that the current one was chosen from. Without a list, all of them. */
+  list: Channel[] | null;
   /** YouTube will not play the current video, and only its own message says why. */
   doubt: boolean;
 }
 
-export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], doubt: false }));
+export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], list: null, doubt: false }));
 
 export const play = (item: Item, size: "stage" | "dock" = "stage") =>
   usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" ? "loading" : "playing", turn: s.turn + 1, doubt: false }));
 export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
-export const playChannel = (c: Channel, size?: "stage" | "dock") =>
+export function playChannel(c: Channel, size?: "stage" | "dock", list: Channel[] | null = null) {
   play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site }, size);
-export const playStation = ({ id, name, country, site, url }: Station) => play({ kind: "channel", id, name, country, url, site });
+  usePlayer.setState({ list });
+  useLibrary.getState().watched(c.id);
+}
+/** On to the next channel, like the buttons of a remote control. */
+export async function step(by: 1 | -1) {
+  const { current, size, list } = usePlayer.getState();
+  if (current?.kind !== "channel") return;
+  const from = list && list.length > 1 ? list : await allChannels().catch(() => []);
+  if (from.length === 0 || usePlayer.getState().current?.id !== current.id) return;
+  const at = from.findIndex((c) => c.id === current.id);
+  const next = from[at < 0 ? 0 : (at + by + from.length) % from.length];
+  if (next.id !== current.id) playChannel(next, size, list);
+}
+export const playStation = ({ id, name, country, site, url }: Station) => {
+  play({ kind: "channel", id, name, country, url, site });
+  usePlayer.setState({ list: null });
+};
 export const cannotPlay = (id: string) =>
   usePlayer.setState((s) => ({ refused: [...s.refused, id], ...(s.current?.kind === "video" && s.current.id === id && { status: "error" as const }) }));
 export const stop = () => usePlayer.setState({ current: null, status: "idle" });

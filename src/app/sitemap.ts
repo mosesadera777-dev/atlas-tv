@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PAGES_UPDATED, absoluteUrl } from "@/config/site";
 import { LEAGUES } from "@/content/leagues";
+import { KINDS } from "@/lib/kinds";
 import predictor from "@/data/predictor.json";
 import { PREDICTOR_LEAGUES, predictorPath } from "@/content/predictor";
 import { CHANNELS_AT, FOOTBALL_AT, TV_COUNTRIES } from "@/lib/tv";
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/football", FOOTBALL_AT),
     ...LEAGUES.map((l) => page(`/league/${l.slug}`, FOOTBALL_AT)),
     ...[...PREDICTOR_LEAGUES.map((l) => predictorPath(l.slug)), "/predictor/slips", "/predictor/jackpot", "/predictor/method"].map((p) => page(p, predictor.syncedAt)),
+    page("/channels", CHANNELS_AT),
+    ...KINDS.map((k) => page(`/kind/${k.slug}`, CHANNELS_AT)),
     page("/countries", CHANNELS_AT),
     ...TV_COUNTRIES.map((c) => page(`/country/${c.slug}`, CHANNELS_AT)),
     ...["/about", "/privacy", "/terms", "/copyright"].map((p) => page(p, PAGES_UPDATED)),

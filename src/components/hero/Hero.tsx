@@ -22,6 +22,9 @@ export default function Hero() {
         <a href="#live" className="key key-main min-h-12 px-6 text-base">
           Watch football
         </a>
+        <a href="#tv" className="key min-h-12 px-5 text-base">
+          Live TV
+        </a>
         <SurpriseButton />
       </div>
     </Receiver>

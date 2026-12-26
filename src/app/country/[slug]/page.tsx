@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ChannelCard from "@/components/ChannelCard";
+import ChannelGrid from "@/components/ChannelGrid";
 import CountryPlate from "@/components/CountryPlate";
 import JsonLd from "@/components/JsonLd";
 import LocalTime from "@/components/LocalTime";
@@ -54,10 +54,8 @@ export default async function CountryPage({ params }: Props) {
         <CountryPlate code={country.code} large />
       </header>
       <h2 className="sr-only">Channels</h2>
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {channels.map((c) => (
-          <ChannelCard key={c.id} channel={c} />
-        ))}
+      <div className="mt-10">
+        <ChannelGrid channels={channels} />
       </div>
       {leagues.length > 0 && (
         <section className="mt-14">

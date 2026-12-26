@@ -4,10 +4,11 @@ export interface NavItem {
 }
 
 export const BROWSE_NAV: NavItem[] = [
-  { href: "/live", label: "Live" },
+  { href: "/channels", label: "Live TV" },
+  { href: "/countries", label: "Countries" },
+  { href: "/live", label: "Live matches" },
   { href: "/football", label: "Football" },
   { href: "/predictor", label: "Predictor" },
-  { href: "/countries", label: "TV by country" },
 ];
 
 export const ABOUT_NAV: NavItem[] = [{ href: "/about", label: "About" }];

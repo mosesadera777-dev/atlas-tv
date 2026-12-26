@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <TextPage title="Privacy" path="/privacy" updated={PAGES_UPDATED} lead="There are no accounts here, no ads and no visitor statistics of our own.">
       <h2>What stays in your browser</h2>
-      <p>Your favorite channels and your choice of light or dark. We cannot see them. Clearing the site’s data in your browser erases them.</p>
+      <p>Your favorite channels, the last 24 you watched and your choice of light or dark. We cannot see them. Clearing the site’s data in your browser erases them.</p>
       <h2>YouTube</h2>
       <p>
         The small pictures on football videos are loaded from YouTube, which therefore sees your IP address when you open a page that

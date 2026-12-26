@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
-import { cannotPlay, doubt, playChannel, setSize, stop, usePlayer, type Item } from "@/store/player";
-import type { Channel } from "@/lib/channel-rules";
+import { cannotPlay, doubt, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
+import FavoriteButton from "./FavoriteButton";
+import ShareButton from "./ShareButton";
+import { STATIONS } from "@/content/stations";
 import { embedUrl, isGone, isRefused, watchForErrors } from "@/lib/youtube";
 
 /** A broadcaster's own HLS stream, straight from its server. */
@@ -81,7 +83,11 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
         country, or only allowed on its own website.
       </p>
       <p className="dark flex flex-wrap justify-center gap-2">
-        <button type="button" className="key text-ink" onClick={() => playChannel(item as unknown as Channel, usePlayer.getState().size)}>
+        <button type="button" className="key text-ink" onClick={() => void step(1)}>
+          <ChevronDown className="size-4" aria-hidden="true" />
+          Next channel
+        </button>
+        <button type="button" className="key text-ink" onClick={() => play(item, usePlayer.getState().size)}>
           <RotateCcw className="size-4" aria-hidden="true" />
           Try again
         </button>
@@ -147,7 +153,13 @@ export default function TvSet() {
     const root = document.documentElement;
     root.style.overflow = "hidden";
     box.current?.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true });
-    const key = (e: KeyboardEvent) => e.key === "Escape" && !document.fullscreenElement && setSize("dock");
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.fullscreenElement) setSize("dock");
+      else if (e.key === "PageDown" || e.key === "PageUp") {
+        e.preventDefault();
+        void step(e.key === "PageDown" ? 1 : -1);
+      }
+    };
     document.addEventListener("keydown", key);
     return () => {
       root.style.overflow = "";
@@ -157,6 +169,7 @@ export default function TvSet() {
   }, [open, stage]);
 
   if (!current) return null;
+  const isStation = STATIONS.some((s) => s.id === current.id); // not in the list of channels
   const from = current.kind === "video" ? getLeague(current.league)?.name : getCountry(current.country)?.name;
 
   return (
@@ -171,6 +184,22 @@ export default function TvSet() {
             {from}
           </p>
         </div>
+        {current.kind === "channel" && (
+          <>
+            {stage && !isStation && (
+              <>
+                <ShareButton id={current.id} name={current.name} />
+                <FavoriteButton id={current.id} name={current.name} />
+              </>
+            )}
+            <button type="button" className="key-flat max-sm:hidden" onClick={() => void step(-1)} aria-label="Previous channel" title="Previous channel">
+              <ChevronUp className="size-5" aria-hidden="true" />
+            </button>
+            <button type="button" className="key-flat" onClick={() => void step(1)} aria-label="Next channel" title="Next channel">
+              <ChevronDown className="size-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
         <button type="button" data-first className="key-flat" onClick={() => setSize(stage ? "dock" : "stage")} aria-label={stage ? "Make small and keep browsing" : "Make large"} title={stage ? "Make small and keep browsing" : "Make large"}>
           {stage ? <Minimize2 className="size-5" aria-hidden="true" /> : <Maximize2 className="size-4" aria-hidden="true" />}
         </button>
