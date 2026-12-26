@@ -71,4 +71,12 @@ if (bad > channels.length * 0.85) {
   process.exit(1);
 }
 if (process.env.REPORT) await writeFile(process.env.REPORT, JSON.stringify(silent, null, 1) + "\n");
+if (process.env.GITHUB_ACTIONS) {
+  // Notes on the run, which anybody can read through GitHub's API. GitHub keeps ten of them and cuts long ones.
+  const lines = Object.entries(silent).map(([id, why]) => `${id}=${/^answers (\d+)/.exec(why)?.[1] ?? why.replace(/[^a-z]/gi, "").slice(0, 12)}`);
+  for (let part = 1, note = ""; lines.length > 0 || note; part++, note = "") {
+    while (lines.length > 0 && note.length + lines[0].length < 3000) note += `${lines.shift()} `;
+    console.log(`::notice title=silent ${part}::${note.trim()}`);
+  }
+}
 if (!process.env.CHANNELS) await writeFile(new URL("../src/data/silent.json", import.meta.url), JSON.stringify(Object.keys(silent).sort(), null, 1) + "\n");
