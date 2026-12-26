@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Azeret_Mono } from "next/font/google";
 import "./globals.css";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/SiteHeader";
+import TvSet from "@/components/TvSet";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/config/site";
 import { displayScript } from "@/lib/display-script";
 
@@ -36,13 +39,25 @@ export const viewport: Viewport = {
   viewportFit: "cover", // use the whole screen on phones with a notch
 };
 
+/**
+ * The player lives in this layout, so the picture keeps going while people browse. Do not move pages into a route
+ * group such as (site): Next.js puts a "!" in its file names, and Cloudflare answers those with endless redirects.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${archivo.variable} ${azeret.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: displayScript }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <a href="#main" className="key key-main fixed left-3 top-3 z-[70] -translate-y-20 focus-visible:translate-y-0">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <TvSet />
+      </body>
     </html>
   );
 }
