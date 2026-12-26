@@ -2,6 +2,7 @@ import { BASE_PATH, SITE_URL } from "../src/config/site.ts";
 import { matches, videos, type Env } from "./videos.ts";
 import { PARTS } from "../src/lib/live.ts";
 import { season } from "./season.ts";
+import { onAir } from "./on-air.ts";
 import { stations } from "./stations.ts";
 import { TelegramMemory, telegram } from "./telegram.ts";
 import { table } from "./table.ts";
@@ -23,6 +24,7 @@ export default {
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const [, , name, slug = ""] = pathname.split("/");
     if (name === "telegram") return telegram(slug, request, env);
+    if (name === "on-air") return onAir(request, env);
     if (request.method !== "GET") return Response.json({ error: "method_not_allowed" }, { status: 405 });
     const country = String((request.cf as { country?: string } | undefined)?.country ?? "");
     if (name === "matches") {
