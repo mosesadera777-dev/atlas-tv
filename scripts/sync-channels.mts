@@ -3,11 +3,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import { COUNTRIES } from "../src/data/countries.ts";
 import { parseCsv, readPlaylist, type Channel, type Row } from "../src/lib/channel-rules.ts";
 
-const get = async (path: string) => {
-  const res = await fetch(`https://raw.githubusercontent.com/iptv-org/${path}`, { signal: AbortSignal.timeout(60_000) });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`${path}: ${res.status}`);
-  return res.text();
+/** Null when there is no such file. The server turns some requests away when many come at once, so it is asked again. */
+const get = async (path: string): Promise<string | null> => {
+  for (let wait = 2_000; ; wait *= 2) {
+    const res = await fetch(`https://raw.githubusercontent.com/iptv-org/${path}`, { signal: AbortSignal.timeout(60_000) }).catch(() => null);
+    if (res?.ok) return res.text();
+    if (res?.status === 404) return null;
+    if (wait > 20_000) throw new Error(`${path}: ${res?.status ?? "no answer"}`);
+    await new Promise((done) => setTimeout(done, wait));
+  }
 };
 const [channels, blocklist, feeds] = await Promise.all([get("database/master/data/channels.csv"), get("database/master/data/blocklist.csv"), get("database/master/data/feeds.csv")]);
 if (!channels || !blocklist || !feeds) throw new Error("The directory has moved");
