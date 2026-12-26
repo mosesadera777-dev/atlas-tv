@@ -1,23 +1,12 @@
 import { SITE_URL } from "../src/config/site.ts";
+import { PER_CALL, type OnAir } from "../src/lib/on-air.ts";
 import { fromOurWorkflow } from "./github.ts";
 import type { Env } from "./videos.ts";
 
-/** As many as the 50 requests of a free Worker allow: up to three for each. */
-export const PER_CALL = 15;
 const HOURS = 3600_000;
 /** On the air for longer than this, it is a television channel and not a program. */
 const AROUND_THE_CLOCK = 10 * HOURS;
 
-export interface OnAir {
-  /** What was asked for: "UC…", "@handle" or "user/name". */
-  asked: string;
-  channel: string;
-  title: string;
-  video: string;
-  name: string;
-  allowed?: string[];
-  blocked?: string[];
-}
 interface Item {
   id: string;
   snippet: { title: string; channelTitle: string; liveBroadcastContent?: string };
@@ -28,7 +17,7 @@ interface Item {
 
 /**
  * Which YouTube channels are on the air around the clock. Costs about 3 of 10,000 free units a day for each channel,
- * so only our own workflow may ask (scripts/find-live.mts).
+ * so only our own workflow may ask (scripts/channels.mts).
  */
 export async function onAir(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST" || !(await fromOurWorkflow(request, SITE_URL))) return Response.json({ error: "forbidden" }, { status: 403 });

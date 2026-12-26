@@ -17,6 +17,11 @@ export interface Channel {
   languages?: string[];
   /** Not on the air around the clock. */
   part?: true;
+  /** The broadcaster closes it to other countries. */
+  home?: true;
+  /** On YouTube: the broadcast, and the channel it belongs to. `url` is empty then. */
+  video?: string;
+  tube?: string;
 }
 export interface Row {
   id: string;
@@ -88,14 +93,10 @@ export function isOwnStream(url: string, website: string): boolean {
 /** Channels made of licensed films and series, or of nothing but selling. */
 const LEFT_OUT = new Set(["movies", "series", "shop", "xxx", "classic"]);
 
-export interface Entry extends Channel {
-  /** The directory says that the broadcaster closes it to other countries. */
-  home?: true;
-}
 /** Everything in one .m3u file of the directory that a browser could play, whoever it comes from. */
-export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<string>): Entry[] {
+export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<string>): Channel[] {
   const lines = text.split(/\r?\n/);
-  const found: Entry[] = [];
+  const found: Channel[] = [];
   for (let i = 0; i < lines.length; i++) {
     if (!lines[i].startsWith("#EXTINF")) continue;
     const url = (lines[i + 1] ?? "").trim(); // an option line here means that the stream wants a disguise
@@ -108,17 +109,13 @@ export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<s
 }
 export const isListable = (row: Row, blocked: Set<string>) =>
   row.is_nsfw !== "TRUE" && !row.closed && !blocked.has(row.id) && !row.categories.split(";").some((c) => LEFT_OUT.has(c));
-export const fromRow = (row: Row): Omit<Channel, "url"> => ({
+export const fromRow = (row: Row): Omit<Channel, "url" | "home"> => ({
   id: row.id,
   name: row.name,
   country: row.country === "UK" ? "GB" : row.country,
   categories: row.categories ? row.categories.split(";") : [],
   site: row.website,
 });
-/** The entries that come from the broadcaster and are open abroad. */
-export const readPlaylist = (text: string, rows: Map<string, Row>, blocked: Set<string>): Channel[] =>
-  readEntries(text, rows, blocked).filter((e) => !e.home && isOwnStream(e.url, e.site));
-
 /** Quoted fields may hold commas, quotes and line breaks. */
 export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [[]];

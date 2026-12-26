@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
@@ -8,7 +8,7 @@ import { cannotPlay, doubt, play, setSize, step, stop, usePlayer, type Item } fr
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
 import { STATIONS } from "@/content/stations";
-import { embedUrl, isGone, isRefused, watchForErrors } from "@/lib/youtube";
+import { embedUrl, isGone, isRefused, liveUrl, watchForErrors } from "@/lib/youtube";
 
 /** A broadcaster's own HLS stream, straight from its server. */
 function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
@@ -103,20 +103,28 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
 }
 
 /** YouTube's own player, inside our page. Only opened after a click, so the page's address is known. */
-function YouTubeVideo({ item }: { item: Extract<Item, { kind: "video" }> }) {
+function YouTubeVideo({ item }: { item: Item }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  // A broadcaster that starts its live stream anew gives it a new address. Then its channel is asked for what is on now.
+  const [now, setNow] = useState(false);
+  const channel = item.kind === "channel";
+  const src = channel ? (now ? liveUrl(item.tube!, window.location.origin) : embedUrl(item.video!, window.location.origin)) : embedUrl(item.id, window.location.origin);
   useEffect(() => {
     if (!frame.current) return;
     return watchForErrors(frame.current, (code) => {
-      if (isGone(code)) cannotPlay(item.id);
+      if (channel && isGone(code)) {
+        if (now) usePlayer.setState({ status: "error" });
+        else setNow(true);
+      } else if (isGone(code)) cannotPlay(item.id);
       else if (isRefused(code)) doubt(item.id);
     });
-  }, [item.id]);
+  }, [item.id, channel, now]);
   return (
     <iframe
+      key={src}
       ref={frame}
       title={item.name}
-      src={embedUrl(item.id, window.location.origin)}
+      src={src}
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowFullScreen
       referrerPolicy="strict-origin-when-cross-origin"
@@ -210,6 +218,8 @@ export default function TvSet() {
       <div className="tv-picture">
         {current.kind === "video" ? (
           status === "error" ? <NotHere /> : <YouTubeVideo key={turn} item={current} />
+        ) : current.video ? (
+          status === "error" ? <Trouble item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : (
           <>
             <Stream key={turn} item={current} />

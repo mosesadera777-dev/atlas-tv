@@ -5,7 +5,7 @@ import type { Channel } from "@/lib/channel-rules";
 import { useLibrary } from "./library";
 
 export type Item =
-  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string }
+  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; video?: string; tube?: string }
   | { kind: "video"; id: string; name: string; league: string };
 
 export type PlayerStatus = "idle" | "loading" | "playing" | "paused" | "error";
@@ -28,10 +28,10 @@ interface PlayerState {
 export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], list: null, doubt: false }));
 
 export const play = (item: Item, size: "stage" | "dock" = "stage") =>
-  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" ? "loading" : "playing", turn: s.turn + 1, doubt: false }));
+  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" && !item.video ? "loading" : "playing", turn: s.turn + 1, doubt: false }));
 export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
 export function playChannel(c: Channel, size?: "stage" | "dock", list: Channel[] | null = null) {
-  play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site }, size);
+  play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site, video: c.video, tube: c.tube }, size);
   usePlayer.setState({ list });
   useLibrary.getState().watched(c.id);
 }

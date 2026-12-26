@@ -1,22 +1,36 @@
 /** Reads the open iptv-org directory. */
-import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { COUNTRIES } from "../src/data/countries.ts";
-import { parseCsv, readEntries, type Entry, type Row } from "../src/lib/channel-rules.ts";
+import { parseCsv, readEntries, type Channel, type Row } from "../src/lib/channel-rules.ts";
 
-/** Null when there is no such file. The server turns some requests away when many come at once, so it is asked again. */
-const get = async (path: string): Promise<string | null> => {
-  for (let wait = 2_000; ; wait *= 2) {
-    const res = await fetch(`https://raw.githubusercontent.com/iptv-org/${path}`, { signal: AbortSignal.timeout(60_000) }).catch(() => null);
-    if (res?.ok) return res.text();
-    if (res?.status === 404) return null;
-    if (wait > 20_000) throw new Error(`${path}: ${res?.status ?? "no answer"}`);
-    await new Promise((done) => setTimeout(done, wait));
-  }
-};
+/** Both halves of the directory as archives, two requests instead of 250. */
+async function download(): Promise<string> {
+  const folder = await mkdtemp(join(tmpdir(), "directory-"));
+  await Promise.all(
+    ["database", "iptv"].map(async (name) => {
+      for (let wait = 2_000; ; wait *= 2) {
+        const res = await fetch(`https://codeload.github.com/iptv-org/${name}/tar.gz/refs/heads/master`, { signal: AbortSignal.timeout(90_000) }).catch(() => null);
+        if (res?.ok) {
+          await writeFile(join(folder, `${name}.tgz`), Buffer.from(await res.arrayBuffer()));
+          execFileSync("tar", ["-xzf", `${name}.tgz`], { cwd: folder });
+          return;
+        }
+        if (wait > 40_000) throw new Error(`${name}: ${res?.status ?? "no answer"}`);
+        await new Promise((done) => setTimeout(done, wait));
+      }
+    })
+  );
+  return folder;
+}
 
 export async function readDirectory() {
+  const folder = await download();
+  const get = (path: string) => readFile(join(folder, path), "utf8").catch(() => null);
   const table = async (name: string) => {
-    const text = await get(`database/master/data/${name}.csv`);
+    const text = await get(`database-master/data/${name}.csv`);
     if (!text) throw new Error("The directory has moved");
     return parseCsv(text);
   };
@@ -28,17 +42,10 @@ export async function readDirectory() {
   for (const f of feeds) if (f.languages && (f.is_main === "TRUE" || !languages.has(f.channel))) languages.set(f.channel, f.languages.split(";").slice(0, 3));
 
   const known = new Set(COUNTRIES.map((c) => c.code));
-  const files = COUNTRIES.map((c) => (c.code === "GB" ? "uk" : c.code.toLowerCase()));
-  const read: Entry[][] = [];
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: 8 }, async () => {
-      while (next < files.length) {
-        const at = next++;
-        const text = await get(`iptv/master/streams/${files[at]}.m3u`);
-        read[at] = text ? readEntries(text, rows, blocked).filter((e) => known.has(e.country)) : [];
-      }
-    })
-  );
-  return { rows, blocked, languages, known, entries: read.flat() };
+  const entries: Channel[] = [];
+  for (const { code } of COUNTRIES) {
+    const text = await get(`iptv-master/streams/${code === "GB" ? "uk" : code.toLowerCase()}.m3u`);
+    if (text) entries.push(...readEntries(text, rows, blocked).filter((e) => known.has(e.country)));
+  }
+  return { rows, blocked, languages, known, entries };
 }

@@ -28,23 +28,25 @@ npm run dev
 | `npm run preview` | The site with its Worker, after `npm run build` |
 | `npm run deploy` | Builds and publishes to Cloudflare |
 | `npm run data:videos` | New snapshot of videos and fixtures. The site also refreshes videos by itself |
-| `npm run data:channels` | New snapshot of the TV channels, about once a month |
 | `npm run data:predictor` | New snapshot of results for the predictor, and a replay of past seasons to see how good it is |
-| `npm run data:check` | Tries every TV channel and hides those that do not play |
 
-The workflow "Channels" does both every Thursday on GitHub and keeps the result with the run. It does not publish it. To take the result over (`RUN` is the number of the run, the last argument lists the IDs of new channels):
+## The list of TV channels
+
+Two workflows on GitHub make it, because they have to reach thousands of websites and broadcasters. Neither changes the site.
+
+- **Official** (by hand, about once a month) reads the broadcasters' own websites and notes which streams they play and which YouTube channel they link to. Take it over with `git fetch origin official`, then `node scripts/take-official.mts`.
+- **Channels** (every Thursday) tries every stream that is proven to come from its broadcaster. Channels without one are looked up on YouTube, and listed when their own channel has been on the air for ten hours or more. Take it over with:
 
 ```bash
-npm run data:channels
-gh api repos/mosesadera777-dev/atlas-tv/check-runs/$(gh api repos/mosesadera777-dev/atlas-tv/actions/runs/RUN/jobs --jq '.jobs[0].id')/annotations | node scripts/use-check.mts
+git fetch origin checked && git show FETCH_HEAD:channels.json | npm run -s data:channels
 ```
 
-Look through new channels by eye before they go on: an address of its own does not prove that somebody may show what they show.
+That prints every new channel. Look through them by eye before they go on: an address of its own does not prove that somebody may show what they show.
 
 ## What may be listed
 
 - **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
-- **Television:** only streams that provably come from the broadcaster: its own domain, a second domain of the same owner, or its named account at a delivery company (`src/lib/channel-rules.ts`). To take a channel off, add its ID to `src/content/left-out.json` and run `npm run data:channels`.
+- **Television:** only streams that provably come from the broadcaster: on its own domain, on a second domain of the same owner, in its named account at a delivery company (`src/lib/channel-rules.ts`), or played by its own website (`src/lib/proof.ts`). To take a channel off, add its ID to `src/content/left-out.json` and take the list over again.
 - **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
 
 ## The predictor

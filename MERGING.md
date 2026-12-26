@@ -38,7 +38,7 @@ Atlas Radio and Atlas TV can share one domain: radio at `atlas-radio.com`, telev
 3. Commit and push. Cloudflare publishes the site under `/tv`. The route `atlas-radio.com/tv*` goes before Atlas Radio, which needs no change to keep working. If the build is refused, its API token lacks the permission to edit Workers routes.
 4. Open `https://atlas-radio.com/tv`, play a video and a channel, and open the predictor.
 5. In GitHub, run the Telegram workflow once. It gives Telegram the new address of the bot.
-6. On your own computer: `npm run data:check`. Some broadcasters allow only certain sites, so a few channels may differ on the new address.
+6. Run the workflow "Channels" and take its result over (README.md). Some broadcasters allow only certain sites, so a few channels may differ on the new address.
 
 ## In Atlas Radio
 

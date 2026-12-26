@@ -4,8 +4,7 @@ import { getCountry } from "@/lib/countries";
 import { printDial } from "@/lib/dial-layout";
 import { ROWS } from "@/lib/dial";
 import { parseFixtures, zonedToUtc } from "@/lib/fixtures";
-import silent from "@/data/silent.json";
-import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
+import { TV_COUNTRIES, allMatches } from "@/lib/tv";
 
 describe("leagues", () => {
   it("have one address and one channel each", () => {
@@ -49,7 +48,3 @@ describe("fixtures", () => {
   });
 });
 
-it("channels that did not play in the last check are not on the site", () => {
-  const listed = new Set(CHANNELS.map((c) => c.id));
-  expect((silent as string[]).filter((id) => listed.has(id))).toEqual([]);
-});

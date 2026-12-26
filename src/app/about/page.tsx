@@ -29,7 +29,7 @@ export default function AboutPage() {
       <h2>Where the television comes from</h2>
       <p>
         Channels come from a public directory that volunteers look after. We take a channel only if its stream comes from the
-        broadcaster itself: from its own web address, or from its account at a delivery company. We leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
+        broadcaster itself: from its own web address, from its account at a delivery company, or because its own website plays it. Broadcasters without such a stream are shown from their official YouTube channel, if they are on the air there day and night. We leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
       </p>
       <p>
         The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server, and
