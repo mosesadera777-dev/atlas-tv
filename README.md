@@ -68,7 +68,7 @@ The predictor began as a separate project, PitchEdge. Its slips are in `src/data
 
 ## One domain with Atlas Radio
 
-`npm run move:radio` prepares the move to `atlas-radio.com/tv`. The steps are in [MERGING.md](MERGING.md).
+In January 2027 both become one app, each with its own colors. The plan is in [MERGING.md](MERGING.md). `npm run move:radio` prepares the fallback: two sites on one domain.
 
 ## How it is built
 
