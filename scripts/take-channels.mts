@@ -40,9 +40,9 @@ const old = ((await read("data/channels.json")) as { channels: Channel[] }).chan
 const featured = (await read("content/featured.json")) as string[];
 const official = new URL("../data/official.json", import.meta.url);
 const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<string, string>; missed?: Record<string, string> };
-/** One bad day at a server is no reason to go. A channel that does not play in two checks in a row leaves. */
+/** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play in two checks in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
-const again = old.filter((c) => !answered.has(c.id) && !known.missed?.[c.id] && /^(does not answer|is not a playlist|404|5\d\d)$/.test(failed[c.id] ?? ""));
+const again = old.filter((c) => !answered.has(c.id) && !known.missed?.[c.id] && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
 const onSite = new Set(old.map((c) => c.id));
 const doubted = new Set(old.filter((c) => c.doubt).map((c) => c.id));
 const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map((c) => (doubted.has(c.id) ? { ...c, doubt: true as const } : c)), (c) => !onSite.has(c.id));
