@@ -21,6 +21,17 @@ describe("what is in demand", () => {
     expect(newEpisode("Kızılcık Şerbeti 152. Bölüm", 8000)).toEqual({ show: "Kızılcık Şerbeti", n: 152 });
     for (const t of ["Kızılcık Şerbeti 153. Bölüm 1. Fragmanı", "NATT BI - Saison 1 - Episode 10 : Bande Annonce", "Taarak Mehta | Ep 4905 | Coming Up Next"]) expect(newEpisode(t, 2000), t).toBeNull();
     expect(newEpisode("Aangan Episode 12", 60)).toBeNull();
+    const headlines: [string, string, string][] = [
+      ["zee-tv", "दो Signatures का सच! - Tumm Se Tumm Tak - Full Episode 531 @zeetv", "Tumm Se Tumm Tak"],
+      ["sony-sab", "Episode: 152 | Karna's Final Goodbye | Hastinapur Ke Veer | Full Episode | 25 Nov 2026", "Hastinapur Ke Veer"],
+      ["sony-sab", "Pushpa Faces Varun's Anger | Pushpa Impossible | Ep 1399 | Full Episode | 25 Nov 2026", "Pushpa Impossible"],
+      ["shemaroo-tv", "Karan Ne Mangi Maafi | Ekk Nayi Pehchaan | Full Episode 25 | Hindi TV Show", "Ekk Nayi Pehchaan"],
+      ["rcn", "Antonio visita el palacio | Capítulo 40 | Doña Bella", "Doña Bella"],
+      ["kanal-7", "Aşkın Büyüsü 🤍 | Bilmezler Ki Kalbimdesin 149. Bölüm", "Bilmezler Ki Kalbimdesin"],
+      ["gma", "Dear Uge: Beki Boyfie (Full Episode 130)", "Dear Uge"],
+      ["gma", "Hindi Ka Na Mag-iisa: Full Episode 44 (Stream Together)", "Hindi Ka Na Mag-iisa"],
+    ];
+    for (const [by, title, name] of headlines) expect(newEpisode(title, 2000, by)?.show, title).toBe(name);
   });
   it("puts first what is watched most each day, without one owner filling the list", () => {
     expect(heat(1000, "2026-12-26T00:00:00Z", now)).toBe(500);

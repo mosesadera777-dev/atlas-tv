@@ -2,6 +2,7 @@
 
 import { Play } from "lucide-react";
 import { getMaker } from "@/content/film-makers";
+import { ownerName } from "@/content/owners";
 import { runs, shortTitle, type Film } from "@/lib/cinema";
 import { formatDate } from "@/lib/format";
 import { play, usePlayer } from "@/store/player";
@@ -9,13 +10,14 @@ import { play, usePlayer } from "@/store/player";
 export default function FilmCard({ film }: { film: Film }) {
   const active = usePlayer((s) => s.current?.id === film.id);
   const maker = getMaker(film.by);
+  const from = ownerName(film.by);
   const name = shortTitle(film.title);
   const trailer = maker?.shows === "trailers";
   return (
     <article className={`panel flex min-w-0 flex-col overflow-hidden ${active ? "border-needle" : "hover:border-line-strong"}`}>
       <button
         type="button"
-        onClick={() => play({ kind: "video", id: film.id, name, league: "", from: maker?.name })}
+        onClick={() => play({ kind: "video", id: film.id, name, league: "", from })}
         className="group relative block aspect-video w-full overflow-hidden bg-sunken text-left"
         aria-label={`Play: ${name}`}
       >
@@ -31,7 +33,7 @@ export default function FilmCard({ film }: { film: Film }) {
           <bdi>{name}</bdi>
         </h3>
         <p className="mt-auto text-sm text-muted">
-          {maker?.name}, <time dateTime={film.at}>{formatDate(film.at)}</time>
+          {from}, <time dateTime={film.at}>{formatDate(film.at)}</time>
         </p>
       </div>
     </article>

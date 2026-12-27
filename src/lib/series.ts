@@ -21,7 +21,7 @@ export interface Series {
 }
 
 /** Trailers, clips and talk around a series, in the languages of its owners. */
-const AROUND_TOO = /fragman|bande[- ]annonce|선공개|예고|하이라이트|برومو|إعلان|coming up next|starting on|tomorrow/i;
+const AROUND_TOO = /fragman|bande[- ]annonce|선공개|예고|하이라이트|برومو|إعلان|coming up next|starting on|tomorrow|抢先看|\bpart \d/i;
 export const isAround = (title: string) => AROUND.test(title) || AROUND_TOO.test(title);
 const AROUND = /\b(promo|teaser|trailer|ost|song|clip|scenes?|highlights?|recap|best of|moments?|behind the scenes|bts|interview|reaction|shorts?|fragman|avance|resumen|making of|preview|sneak peek|compilation|marathon|mashup|review|live ?stream|last episode discussion)\b|تیزر|ٹیزر/i;
 const NUMBER = /(?:\b(?:episode|episodio|épisode|ep|epi|eps|e|cap[ií]tulo|cap|bölüm)|الحلقة|第|серия|#)\s*[.:#-]?\s*(\d{1,4})\b|\b(\d{1,4})\s*\.?\s*(?:bölüm|серия|화|集|회)/iu;

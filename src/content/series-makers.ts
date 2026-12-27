@@ -75,7 +75,26 @@ export const SERIES_MAKERS: SeriesMaker[] = [
   m("kids", "gundam", "Gundam", "UCejtUitnpnf8Be-v5NuDSLw"),
   m("kids", "soyuzmultfilm", "Soyuzmultfilm", "UCHS2LM1n3f5cyL-ebgkqyLw", true),
 ];
-const bySlug = new Map(SERIES_MAKERS.map((x) => [x.slug, x]));
+/**
+ * Owners with whole series on Dailymotion as well: accounts that Dailymotion itself has checked. Its player may be used
+ * for nothing on a site that earns nothing. Before there are ads next to it, Dailymotion has to agree in writing.
+ */
+export const ON_DAILYMOTION: { slug: string; user: string; name?: string; from?: string }[] = [
+  { slug: "ary-digital", user: "arydigitalofficial" },
+  { slug: "har-pal-geo", user: "GeoTV" },
+  { slug: "express", user: "expressentertainment", name: "Express Entertainment", from: "pakistan" },
+  { slug: "gma", user: "gmanetwork" },
+  { slug: "gma-public-affairs", user: "gmapublicaffairs" },
+  { slug: "trt-1", user: "trt1" },
+  { slug: "show-tv", user: "showtv" },
+  { slug: "kanal-7", user: "kanal7" },
+  { slug: "canal-13", user: "El13cl", name: "Canal 13", from: "latin" },
+  { slug: "caracol", user: "caracoltv" },
+];
+const bySlug = new Map<string, Pick<SeriesMaker, "slug" | "name" | "from">>([
+  ...ON_DAILYMOTION.flatMap((o) => (o.name && o.from ? [[o.slug, { slug: o.slug, name: o.name, from: o.from }] as const] : [])),
+  ...SERIES_MAKERS.map((x) => [x.slug, x] as const),
+]);
 export const getSeriesMaker = (slug: string) => bySlug.get(slug);
 
 export const SERIES_FROM: { slug: string; name: string }[] = [

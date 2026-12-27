@@ -69,6 +69,10 @@ A cinema room needs no server: the clock alone says which film runs and how far 
 git fetch origin series && git show FETCH_HEAD:series.json > src/data/series.json
 ```
 
+Some of these owners also have whole series on Dailymotion, which has an open API without a key. The workflow **Dailymotion** (Wednesdays, branch `dailymotion`) collects them; `node scripts/dailymotion.mts src/data/dailymotion.json` does the same. The owners are in `ON_DAILYMOTION`. **Dailymotion asks for written approval before its player is used commercially, so there must be no ads next to it without that.** Emptying `src/data/dailymotion.json` to `{"syncedAt":"","series":[]}` takes it off.
+
+The workflow **In demand** (twice a day, branch `demand`) finds the newest films, episodes and trailers that many people watch, for the page `/new` and its rooms. Rules: `src/lib/demand.ts`.
+
 To take a series off, add its slug to `src/content/left-out-series.json`. The workflow **New episodes** asks [TVmaze](https://www.tvmaze.com/api) every day what is new (CC BY-SA: the credit on the page has to stay), and the Worker shows the result from the branch `guide`.
 
 ## What may be listed

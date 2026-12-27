@@ -50,7 +50,7 @@ export default function AboutPage() {
       </p>
       <h2>Where the series come from</h2>
       <p>
-        From playlists that broadcasters and producers keep on their own YouTube channels. We list those with whole episodes. Some owners
+        From playlists that broadcasters and producers keep on their own YouTube channels, and from the accounts of broadcasters that Dailymotion has checked. We list those with whole episodes. Some owners
         close a series in a few countries, and then it is not listed there. The guide to new episodes uses{" "}
         <a href="https://www.tvmaze.com">TVmaze</a>, whose data anyone may use under the CC BY-SA licence. Those episodes play on the channel
         or service named, not here.

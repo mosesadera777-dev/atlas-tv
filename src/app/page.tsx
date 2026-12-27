@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import InDemand from "@/components/InDemand";
 import Hero from "@/components/hero/Hero";
 import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
@@ -20,7 +21,7 @@ import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
-import { CARDS } from "@/lib/shows";
+import { CARDS, DEMAND } from "@/lib/shows";
 import { OPEN_ROOMS, TRAILERS } from "@/lib/movies";
 import { CHOICES, FEATURED } from "@/lib/tv-choices";
 
@@ -33,7 +34,19 @@ export default function Home() {
       <JsonLd graph={[website()]} />
       <Hero />
       <div className="shell">
-        <section aria-labelledby="tv" className="mt-16">
+        <section aria-labelledby="demand" className="mt-16">
+          <h2 id="demand" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            In demand now
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            New episodes and movies that many people are watching, whole and free.{" "}
+            <Link href="/new" className="link">
+              See everything new
+            </Link>
+          </p>
+          <InDemand initial={DEMAND} short />
+        </section>
+        <section aria-labelledby="tv" className="mt-20">
           <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">
             Live TV
           </h2>

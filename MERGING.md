@@ -61,3 +61,7 @@ In Atlas TV, "Atlas Radio" in the footer can then become a link in the menu too.
 ## Back again
 
 `npm run move:own`, test, commit and push. Then run the Telegram workflow once. If the route is still listed in Cloudflare under atlas-tv, Settings, Domains & Routes, delete it there.
+
+## Before there are ads next to Atlas TV
+
+Dailymotion's terms of use want its written approval before its player is used commercially. Ask for it before the TV pages carry ads, or take the series from Dailymotion off (README, "Series").

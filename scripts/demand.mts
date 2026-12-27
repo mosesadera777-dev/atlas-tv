@@ -20,8 +20,10 @@ const now = Date.now();
 const DAY = 86_400_000;
 const PAGES = quick ? 0 : 3;
 
+/** Their long videos of the week are cuttings, talk and music, not series. */
+const CLIPS = ["kbs-classic", "kbs-world", "mango-tv", "nosey", "star-tv", "porta-dos-fundos"];
 interface Owner { slug: string; channel: string; shows: "trailers" | "films" | "shorts" | "series"; loose?: true }
-const owners: Owner[] = [...MAKERS.filter((m) => m.shows !== "shorts"), ...SERIES_MAKERS.filter((m) => !m.loose).map((m) => ({ slug: m.slug, channel: m.channel, shows: "series" as const }))];
+const owners: Owner[] = [...MAKERS.filter((m) => m.shows !== "shorts"), ...SERIES_MAKERS.filter((m) => !m.loose && !CLIPS.includes(m.slug)).map((m) => ({ slug: m.slug, channel: m.channel, shows: "series" as const }))];
 const oldest = { trailers: 30, films: 75, shorts: 0, series: 8 };
 
 const wanted = new Map<string, Owner>();
@@ -62,7 +64,7 @@ for (const v of videos) {
   } else if (o.shows === "films") {
     if (isFilm(v.title, v.seconds, "films") && !(leftOut as string[]).includes(v.id)) films.push(hot);
   } else {
-    const e = newEpisode(v.title, v.seconds);
+    const e = newEpisode(v.title, v.seconds, o.slug);
     if (!e) continue;
     const key = `${o.slug} ${e.show.toLowerCase()}`;
     const old = shows.get(key);

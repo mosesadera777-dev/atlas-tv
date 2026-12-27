@@ -24,19 +24,35 @@ const DAY = 86_400_000;
 export const heat = (views: number, at: string, now: number) => views / (Math.max(0, now - Date.parse(at)) / DAY + 1);
 
 const EPISODE = /[\s,|(–-]*\b(?:full |new |last |mega )*(?:episode|episodio|épisode|ep|epi|e|cap[ií]tulo|bölüm)\s*[.:#-]?\s*\d+.*$|[\s,|(–-]*\d+\s*\.?\s*(?:bölüm|серия|회).*$|\s*(?:الحلقة|第)\s*\d+.*$/iu;
+/** "Dear Uge: Beki Boyfie (Full Episode 130)" */
+const IN_BRACKETS = /^([^:|]+):[^|]*\(Full Episode/i;
 /** "NEW! Mann Sundar | 26 Dec 2026 | Full Episode 1830 | Full HD" becomes "Mann Sundar" */
 export function showName(title: string): string {
+  const before = IN_BRACKETS.exec(title);
+  if (before) return before[1].trim();
   const clean = title.replace(/^\s*(new|latest|full episode)\s*[!:|]+\s*/i, "").replace(/[[【][^\]】]*[\]】]|\*\*[^*]*\*\*/g, " ");
   for (const part of clean.split(/\s*[|｜]\s*/)) {
-    const name = part.replace(EPISODE, "").replace(/\s+/g, " ").replace(/^[\s\-–—:,.#]+|[\s\-–—:,.]+$/g, "");
+    const name = part.replace(EPISODE, "").replace(/\s+/g, " ").replace(/^[\s/\-–—:,.#]+|[\s/\-–—:,.]+$/g, "");
     if (name.replace(/[^\p{L}]/gu, "").length > 1 && !/^(full|watch|official|\d+ \w+ \d{4})/i.test(name)) return name;
   }
   return "";
 }
+/** Owners that begin a title with what happens in the episode, and where they put the name of the show. */
+const NAME_IN: Record<string, RegExp> = {
+  "zee-tv": /-\s*([^-|]+?)\s*-\s*Full Episode/i,
+  "sony-sab": /\|\s*([^|]+?)\s*(?:\|\s*Ep\s*\d+\s*)?\|\s*Full Episode/i,
+  "shemaroo-tv": /\|\s*([^|]+?)\s*\|?\s*Full Episode/i,
+  "kanal-7": /\|\s*([^|]+?)\s+\d+\.\s*Bölüm/i,
+  "star-tv": /\|\s*([^|]+?)\s+\d+\.\s*Bölüm/i,
+  rcn: /\|\s*([^|]+?)\s*$/,
+  "porta-dos-fundos": /\|\s*([^|#]+?)\s*#\d/,
+  nosey: /\|\s*([^|]+?)\s*(?:S\d+|-)/i,
+  youku: /【([^】]+)】/,
+};
 /** A whole, numbered episode: what to call it, or nothing. */
-export function newEpisode(title: string, seconds: number): { show: string; n: number } | null {
+export function newEpisode(title: string, seconds: number, by = ""): { show: string; n: number } | null {
   const n = episodeNumber(title);
-  const show = showName(title);
+  const show = NAME_IN[by]?.exec(title)?.[1] ?? showName(title);
   return n && show && seconds >= 900 && seconds <= 3 * 3600 && !isAround(title) ? { show, n } : null;
 }
 
@@ -64,5 +80,10 @@ export function hotRoom(demand: Demand, room: string): Hot[] {
   const list = what === "series" ? demand.episodes.filter((e) => getSeriesMaker(e.by)?.from === place) : demand.films.filter((f) => getMaker(f.by)?.room === place);
   return list.filter((v) => !v.not && !v.only);
 }
-/** Fewer than three would come round again too soon. */
-export const openHotRooms = (demand: Demand) => HOT_ROOMS.filter((r) => hotRoom(demand, r.slug).length >= 3);
+/** The room with the most wanted first. Fewer than three would come round again too soon. */
+export const openHotRooms = (demand: Demand): Room[] =>
+  HOT_ROOMS.map((room) => ({ room, list: hotRoom(demand, room.slug) }))
+    .filter((r) => r.list.length >= 3)
+    .map(({ room, list }) => ({ room, heat: heat(list[0].views, list[0].at, Date.parse(demand.syncedAt)) }))
+    .sort((a, b) => b.heat - a.heat)
+    .map((r) => r.room);

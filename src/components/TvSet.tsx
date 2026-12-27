@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, SkipBack, SkipForward, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
+import { onDailymotion, playerUrl } from "@/lib/dailymotion";
 import { getCountry } from "@/lib/countries";
 import { cannotPlay, doubt, ended, placeOf, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
 import CinemaRoom, { OnScreen } from "./CinemaRoom";
@@ -133,6 +134,11 @@ function YouTubeVideo({ item }: { item: Exclude<Item, { kind: "room" }> }) {
   );
 }
 
+/** Dailymotion's own player, inside our page. */
+function DailymotionVideo({ item }: { item: Extract<Item, { kind: "video" }> }) {
+  return <iframe title={item.name} src={playerUrl(item.id)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />;
+}
+
 /** In place of YouTube's message, which sends people away. */
 function NotHere() {
   return (
@@ -231,7 +237,7 @@ export default function TvSet() {
         {current.kind === "room" ? (
           <CinemaRoom key={`${current.id} ${turn}`} room={current.id} />
         ) : current.kind === "video" ? (
-          status === "error" ? <NotHere /> : <YouTubeVideo key={turn} item={current} />
+          status === "error" ? <NotHere /> : onDailymotion(current.id) ? <DailymotionVideo key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : current.video ? (
           status === "error" ? <Trouble item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : (
