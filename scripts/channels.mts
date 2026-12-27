@@ -139,9 +139,11 @@ if (tokenUrl && tokenKey) {
   const same = new Set(await json<string[]>("src/content/same-channel.json"));
   /** The channel of a parent company or a platform, which many websites link to, is never that of one of them. */
   const linked = new Map<string, number>();
+  /** Stations whose live stream at YouTube is for paying members. Their own website may still show it to everybody. */
+  const membersOnly = new Set(await json<string[]>("src/content/members-only.json"));
   for (const [name] of Object.values(official.youtube)) linked.set(name, (linked.get(name) ?? 0) + 1);
   const wanted = Object.entries(official.youtube)
-    .filter(([, [name]]) => linked.get(name)! <= 4)
+    .filter(([, [name]]) => linked.get(name)! <= 4 && !membersOnly.has(name))
     .flatMap(([ids, names]) => {
       const free = ids.split(" ").filter((id) => listable(id) && !plays(id)).map((id) => fromRow(rows.get(id)!)).sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length);
       return free.length === 0 ? [] : names.filter((n) => /^(UC[\w-]{22}|@[\w.%-]{3,60}|user\/[\w.%-]{2,60})$/.test(n)).slice(0, 1).map((name) => ({ list: free, c: free[0], name }));
