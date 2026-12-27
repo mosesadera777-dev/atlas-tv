@@ -1,0 +1,119 @@
+[
+ {
+  "name": "talkSPORT",
+  "url": "https://radio.talksport.com/stream",
+  "status": 200,
+  "kind": "audio/aac",
+  "calls": "talkSPORT Global",
+  "at": "talksport.live.stream.broadcasting.news",
+  "bytes": 40960
+ },
+ {
+  "name": "Radio Maisha",
+  "url": "https://radiomaisha-atunwadigital.streamguys1.com/radiomaisha",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "radiomaisha",
+  "at": "radiomaisha-atunwadigital.streamguys1.com",
+  "bytes": 49152
+ },
+ {
+  "name": "Spice FM",
+  "url": "https://spicefm-atunwadigital.streamguys1.com/spicefm",
+  "status": 200,
+  "kind": "audio/aac",
+  "calls": "spicefm",
+  "at": "spicefm-atunwadigital.streamguys1.com",
+  "bytes": 49152
+ },
+ {
+  "name": "Berur FM",
+  "url": "https://berurfm-atunwadigital.streamguys1.com/berurfm",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "no name",
+  "at": "berurfm-atunwadigital.streamguys1.com",
+  "bytes": 49152
+ },
+ {
+  "name": "Cadena SER",
+  "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "CADENASER",
+  "at": "27953.live.streamtheworld.com",
+  "bytes": 41817
+ },
+ {
+  "name": "COPE",
+  "url": "https://net1-cope-rrcast.flumotion.com/cope/net1-low.mp3",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "",
+  "at": "net1-cope-rrcast.flumotion.com",
+  "bytes": 40616
+ },
+ {
+  "name": "Onda Cero",
+  "url": "https://atres-live.ondacero.es/live/ondacero/bitrate_1.m3u8",
+  "status": 200,
+  "kind": "application/vnd.apple.mpegurl",
+  "calls": "",
+  "at": "29338.live.streamtheworld.com",
+  "bytes": 48960
+ },
+ {
+  "name": "Radio Marca",
+  "url": "https://www.marca.com/radio/geoblock/getSrcApp.php?dial=Nacional&dist=radiomarcaweb",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "RADIOMARCA_NACIONAL",
+  "at": "25503.live.streamtheworld.com",
+  "bytes": 41817
+ },
+ {
+  "name": "Rai Radio 1",
+  "url": "https://icecdn-19d24861e90342cc8decb03c24c8a419.msvdn.net/icecastRelay/S16355530/Q4zh3NTu28Rx/icecast",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "Radio1 Estero",
+  "at": "icecdn-19d24861e90342cc8decb03c24c8a419.msvdn.net",
+  "bytes": 40593
+ },
+ {
+  "name": "Bayern 1",
+  "url": "https://dispatcher.rndfnk.com/br/br1/obb/mp3/mid",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "BAYERN 1 Oberbayern",
+  "at": "f111.rndfnk.com",
+  "bytes": 49218
+ },
+ {
+  "name": "WDR 2",
+  "url": "https://wdr-wdr2-rheinland.icecastssl.wdr.de/wdr/wdr2/rheinland/mp3/128/stream.mp3",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "WDR 2 Rheinland aktuell, Westdeutscher Rundfunk Koeln",
+  "at": "f141.rndfnk.com",
+  "bytes": 49218
+ },
+ {
+  "name": "NDR 2",
+  "url": "https://icecast.ndr.de/ndr/ndr2/niedersachsen/mp3/128/stream.mp3",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "NDR 2 NDS",
+  "at": "d121.rndfnk.com",
+  "bytes": 49218
+ },
+ {
+  "name": "RMC",
+  "url": "https://audio.bfmtv.com/rmcradio_128.mp3",
+  "status": 200,
+  "kind": "audio/mpeg",
+  "calls": "",
+  "at": "audio.bfmtv.com",
+  "bytes": 41412
+ }
+]
