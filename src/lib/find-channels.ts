@@ -1,8 +1,11 @@
 import type { Channel } from "./channel-rules.ts";
+import { continentOf } from "./countries";
 import { getKind, isKind } from "./kinds.ts";
 
 export interface Filters {
   query: string;
+  /** Such as "Africa". Empty for the whole world. */
+  continent?: string;
   country: string;
   kind: string;
   language: string;
@@ -10,10 +13,10 @@ export interface Filters {
 export const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /** Names that begin with what was typed come first, then names with a word that does, then the rest. */
-export function findChannels(all: Channel[], { query, country, kind, language }: Filters): Channel[] {
+export function findChannels(all: Channel[], { query, continent, country, kind, language }: Filters): Channel[] {
   const wanted = getKind(kind);
   const list = all.filter(
-    (c) => (!country || c.country === country) && (!wanted || isKind(c, wanted)) && (!language || c.languages?.includes(language))
+    (c) => (!continent || continentOf(c.country) === continent) && (!country || c.country === country) && (!wanted || isKind(c, wanted)) && (!language || c.languages?.includes(language))
   );
   const q = fold(query.trim());
   if (!q) return list;

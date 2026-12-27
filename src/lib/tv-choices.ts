@@ -19,10 +19,9 @@ export const CHOICES = {
   kinds: LIVE_KINDS.map(({ slug, name }) => ({ slug, name })),
   languages: LANGUAGES,
 };
-/** The countries with the most channels that anybody can watch, for the row above the list. */
+/** Countries by how many channels anybody can watch, for the row above the list. */
 export const TOP_COUNTRIES = TV_COUNTRIES.map(({ code }) => ({ code, open: channelsOf(code).filter((c) => !c.home && !c.doubt).length }))
   .sort((a, b) => b.open - a.open)
-  .slice(0, 24)
   .map((c) => c.code);
 /** What people see first: channels known across borders, picked by hand, then one from each country. */
 export const FEATURED: Channel[] = (() => {

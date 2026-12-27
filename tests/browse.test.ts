@@ -9,7 +9,7 @@ import { playChannel, step, usePlayer } from "@/store/player";
 
 const make = (id: string, name: string, country = "FR", categories = ["news"], languages = ["fra"]): Channel => ({ id, name, country, categories, languages, url: `https://a.tv/${id}.m3u8`, site: "https://a.tv" });
 const all = [make("a", "Télé Nord"), make("b", "France Info"), make("c", "Ma Télé", "BE", ["music"], ["fra", "nld"]), make("d", "Hôtel", "BE", [])];
-const none = { query: "", country: "", kind: "", language: "" };
+const none = { query: "", continent: "", country: "", kind: "", language: "" };
 const ids = (f: Partial<typeof none>) => findChannels(all, { ...none, ...f }).map((c) => c.id).join("");
 
 describe("finding channels", () => {
@@ -17,6 +17,11 @@ describe("finding channels", () => {
     expect(ids({ query: "tele" })).toBe("ac");
     expect(ids({ query: " INFO " })).toBe("b");
     expect(ids({ query: "zzz" })).toBe("");
+  });
+  it("knows the channels of a continent", () => {
+    expect(ids({ continent: "Europe" })).toBe("abcd");
+    expect(ids({ continent: "Africa" })).toBe("");
+    expect(findChannels(CHANNELS, { ...none, continent: "Africa" }).some((c) => c.country === "KE")).toBe(true);
   });
   it("combines country, kind and language", () => {
     expect(ids({})).toBe("abcd");

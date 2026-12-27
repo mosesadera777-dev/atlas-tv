@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Clock, Heart, RefreshCw, Search, Tv, X, type LucideIcon } from "lucide-react";
 import { allChannels } from "@/lib/all-channels";
 import type { Channel } from "@/lib/channel-rules";
-import { getCountry } from "@/lib/countries";
+import { CONTINENTS, continentOf, getCountry } from "@/lib/countries";
 import { findChannels, type Filters } from "@/lib/find-channels";
 import { count } from "@/lib/format";
 import { useStations } from "@/lib/use-stations";
@@ -49,7 +49,7 @@ export interface Choices {
 
 /** Search and filters over every channel. `top` are countries for a row of their own, after the visitor's. `initial` is rendered on the server, so something is there before any script runs. */
 export default function ChannelBrowser({ initial, total, choices, top, kind = "", page = 24 }: { initial: Channel[]; total: number; choices: Choices; top?: string[]; kind?: string; page?: number }) {
-  const start: Filters = { query: "", country: "", kind, language: "" };
+  const start: Filters = { query: "", continent: "", country: "", kind, language: "" };
   const [filters, setFilters] = useState(start);
   const [all, setAll] = useState<Channel[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -58,7 +58,12 @@ export default function ChannelBrowser({ initial, total, choices, top, kind = ""
   const { favorites, recent, load, clearRecent } = useLibrary();
   useEffect(() => load(), [load]);
   const own = useStations()?.country ?? "";
-  const row = top && [...(choices.countries.includes(own) ? [own] : []), ...top.filter((c) => c !== own)];
+  const { continent } = filters;
+  const row =
+    top &&
+    (continent
+      ? top.filter((c) => continentOf(c) === continent).sort((a, b) => Number(b === own) - Number(a === own))
+      : [...(choices.countries.includes(own) ? [own] : []), ...top.slice(0, 24).filter((c) => c !== own)]);
 
   const changed = (Object.keys(start) as (keyof Filters)[]).some((k) => filters[k] !== start[k]);
   const needsAll = changed || shown > initial.length || view !== "channels";
@@ -103,12 +108,21 @@ export default function ChannelBrowser({ initial, total, choices, top, kind = ""
 
       {view === "channels" && (
         <>
+          {top && (
+            <div role="group" aria-label="Continent" className="-mx-1 mb-1 flex gap-2 overflow-x-auto px-1 pb-2">
+              {["", ...CONTINENTS].map((name) => (
+                <button key={name} type="button" aria-pressed={continent === name} onClick={() => update({ continent: name, country: "" })} className={`key min-h-11 shrink-0 ${continent === name ? "key-on" : ""}`}>
+                  {name || "World"}
+                </button>
+              ))}
+            </div>
+          )}
           {row && (
-            <div role="group" aria-label="Country" className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-2">
+            <div key={continent} role="group" aria-label="Country" className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-2">
               {["", ...row].map((code) => (
                 <button key={code} type="button" aria-pressed={filters.country === code} onClick={() => update({ country: code })} className={`key min-h-11 shrink-0 ${filters.country === code ? "key-on [&>span]:border-current [&>span]:text-inherit" : ""}`}>
                   {code && <CountryPlate code={code} />}
-                  {code ? getCountry(code)?.name : "All countries"}
+                  {code ? getCountry(code)?.name : continent ? `All of ${continent}` : "All countries"}
                 </button>
               ))}
               <Link href="/countries" className="key min-h-11 shrink-0">
@@ -123,7 +137,7 @@ export default function ChannelBrowser({ initial, total, choices, top, kind = ""
               <input type="search" value={filters.query} onChange={(e) => update({ query: e.target.value })} placeholder="Channel name" className="field pl-9" />
             </label>
             <div className="max-sm:col-span-2">
-              <CountryPicker countries={countries} selected={filters.country} onSelect={(country) => update({ country })} />
+              <CountryPicker countries={countries} selected={filters.country} onSelect={(country) => update({ country, continent: "" })} />
             </div>
             <select value={filters.kind} onChange={(e) => update({ kind: e.target.value })} aria-label="Kind" className="field">
               <option value="">Any kind</option>

@@ -22,6 +22,11 @@ export const inSentence = (country: Country): string =>
 export const nearbyCountries = (country: Country): Country[] =>
   country.near.map((code) => byCode.get(code)).filter((c): c is Country => c !== undefined);
 
+export const continentOf = (code: string): Continent | undefined => {
+  const country = byCode.get(code);
+  return country && REGIONS[country.region];
+};
+
 /** Every region of a continent with its countries, in the order of the data file. */
 export function regionsOf(continent: Continent): { region: Region; countries: Country[] }[] {
   return (Object.keys(REGIONS) as Region[])

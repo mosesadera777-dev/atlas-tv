@@ -35,7 +35,7 @@ npm run dev
 Two workflows on GitHub make it and a third watches it, because they have to reach thousands of websites and broadcasters. Neither changes the site.
 
 - **Official** (by hand, about once a month) reads the broadcasters' own websites and notes which streams they play and which YouTube channel they link to. Take it over with `git fetch origin official`, then `node scripts/take-official.mts`.
-- **Channels** (every Thursday) tries every stream that is proven to come from its broadcaster. Channels without one are looked up on YouTube, and listed when their own channel has been on the air for ten hours or more. Take it over with:
+- **Channels** (every Thursday) tries every stream that is proven to come from its broadcaster. Channels without one are looked up on YouTube, and listed when their own channel is on the air around the clock. In countries with fewer than 40 channels, those that are on for some hours on most days are listed too (“some hours”): `/api/live-now` finds out what they have on when somebody opens them, or gives their newest broadcast, which the player calls a recording. Started by hand, `first` names a continent to ask about first. Take it over with:
 
 ```bash
 git fetch origin checked && git show FETCH_HEAD:channels.json | npm run -s data:channels
@@ -44,6 +44,15 @@ git fetch origin checked && git show FETCH_HEAD:channels.json | npm run -s data:
 A channel that fails one check stays, and leaves after the second in a row. If a YouTube channel is the right one under another name (“OTHER NAME” in the output), add its ID to `src/content/same-channel.json`.
 
 That prints every new channel. Look through them by eye before they go on: an address of its own does not prove that somebody may show what they show.
+
+More ways to find channels, each about once a month:
+
+- **Official in a browser** opens the broadcasters' websites in a real Chrome and notes which stream their player asks for, also from Twitch. Take it over with `git fetch origin playing`, then `node scripts/take-official.mts playing`.
+- `scripts/more-lists.mts` reads five open lists besides iptv-org (their licences are named there). Their streams count only if the address belongs to the broadcaster. The workflow Channels uses it by itself.
+- `node scripts/find-youtube.mts` adds the YouTube channels that Wikidata (CC0) names.
+- **YouTube names** looks up the likely names in `data/youtube-guesses.json`. Take it over with `git fetch origin names`, then `git show FETCH_HEAD:names.json | node scripts/take-youtube.mts`, and read through what it prints. A name alone proves nothing: put strangers on `src/content/not-theirs.json`.
+
+A website that plays another channel or a sample goes on `src/content/wrong-streams.json`: a part of the address, or the ID of the channel. **Watch channels** also keeps a small picture of every new channel (`frames.json` on the branch `watched`), to see by eye that the right one plays.
 
 A third workflow, **Watch channels** (every Wednesday, or by hand) opens every stream in a real Chrome with the player of the site, and waits until the picture moves. The command above adds the newest result by itself; `node scripts/take-channels.mts --watched` adds only that. Channels with a picture come first in their country. One without is marked “often off the air” the first time and leaves the second. The test runs in the United States, so what is closed there counts as open at home only.
 
