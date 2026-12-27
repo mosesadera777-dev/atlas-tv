@@ -29,8 +29,9 @@ const FEW = 40;
 
 const json = async <T,>(path: string) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8")) as T;
 /** What the broadcasters' websites said. See scripts/find-official.mts. */
-const official = await json<{ proven: Record<string, string[]>; seen: Record<string, string[]>; youtube: Record<string, string[]>; twitch?: Record<string, string>; asked: Record<string, string> }>("data/official.json");
+const official = await json<{ proven: Record<string, string[]>; seen: Record<string, string[]>; youtube: Record<string, string[]>; twitch?: Record<string, string>; asked: Record<string, string>; silent?: Record<string, string> }>("data/official.json");
 const before = (await json<{ channels: Channel[] }>("src/data/channels.json")).channels;
+const listed = new Set(before.map((c) => c.id));
 const { rows, blocked, languages, known, entries } = await readDirectory();
 
 const options = new Map<string, { url: string; part?: true }[]>();
@@ -54,7 +55,8 @@ const listable = (id: string) => {
 };
 for (const e of [...entries].sort((a, b) => Number(!!a.home) - Number(!!b.home))) if (isOwnStream(e.url, e.site)) add(e.id, e.url, e.part);
 for (const e of entries) if (official.proven[e.id]?.includes(e.url) && !isOthers(e.site)) add(e.id, e.url, e.part);
-for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !wrong.includes(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url) && shared.get(url)! <= 2 && !wrong.some((w) => url.includes(w))) add(id, url);
+// The second address of a player, "chunklist_w123", belongs to one visit at most servers.
+for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !wrong.includes(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url) && (listed.has(id) || !/chunklist_w\d/.test(url)) && shared.get(url)! <= 2 && !wrong.some((w) => url.includes(w))) add(id, url);
 
 async function playlist(url: string): Promise<{ text: string; url: string; native?: true } | string> {
   try {
@@ -104,7 +106,6 @@ async function choose(id: string) {
   else failed[id] = why || "403";
 }
 // Those already on the site come first, so that a channel does not lose its stream to a second name for it.
-const listed = new Set(before.map((c) => c.id));
 const all = [...options.keys()].sort((a, b) => Number(listed.has(b)) - Number(listed.has(a)));
 console.log(`${all.length} channels have a stream of their own`);
 let next = 0;
@@ -132,7 +133,9 @@ const others: Record<string, string> = {};
 if (tokenUrl && tokenKey) {
   /** What plays in its own country only is better seen at YouTube, which plays everywhere, if the station is there around the clock. */
   const homeOnly = new Set(before.filter((c) => c.home && !c.video).map((c) => c.id));
-  const plays = (id: string) => chosen.has(id) && !chosen.get(id)!.home && !homeOnly.has(id);
+  /** Their stream answers, but the player of the site shows no picture. */
+  const silent = new Set(Object.keys(official.silent ?? {}));
+  const plays = (id: string) => chosen.has(id) && !chosen.get(id)!.home && !homeOnly.has(id) && !silent.has(id);
   const perCountry: Record<string, number> = {};
   for (const c of chosen.values()) perCountry[c.country] = (perCountry[c.country] ?? 0) + 1;
   const tubeOf = new Map(before.filter((c) => c.tube).map((c) => [c.tube!, c]));
@@ -197,7 +200,7 @@ if (tokenUrl && tokenKey) {
       }
       if ((live.allowed && !live.allowed.includes(c.country)) || live.blocked?.includes(c.country)) continue;
       const home = !!live.allowed || (live.blocked?.length ?? 0) > 20;
-      if (chosen.has(c.id) && (!around || home)) continue;
+      if (chosen.has(c.id) && !silent.has(c.id) && (!around || home)) continue;
       tubes.add(live.channel);
       const about = fromRow(rows.get(c.id)!);
       chosen.set(c.id, { ...about, url: "", video: live.video, tube: live.channel, says, ...(!around && { part: true as const }), ...(home && { home }), languages: languages.get(c.id) ?? [] });

@@ -41,7 +41,7 @@ const leftOut = new Set((await read("content/left-out.json")) as string[]);
 const old = ((await read("data/channels.json")) as { channels: Channel[] }).channels;
 const featured = (await read("content/featured.json")) as string[];
 const official = new URL("../data/official.json", import.meta.url);
-const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<string, string>; missed?: Record<string, string> };
+const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<string, string>; missed?: Record<string, string>; silent?: Record<string, string> };
 /** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play on two days in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
 const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
@@ -68,5 +68,11 @@ if (next.length < old.length * 0.8 && !process.argv.includes("--anyway")) throw 
 await writeFile(file, JSON.stringify({ syncedAt, watchedAt: test.syncedAt, channels: next.map((c) => ({ ...c, says: undefined })) }, null, 1) + "\n");
 // The Worker looks up what these have on at the moment, and nothing else.
 await writeFile(new URL("../src/data/some-hours.json", import.meta.url), JSON.stringify(next.filter((c) => c.tube && c.part).map((c) => c.tube)) + "\n");
+// New ones whose own stream shows no picture are looked up at YouTube the next time.
+const silent = { ...known.silent };
+for (const c of checked) if (c.url && test.channels[c.id]) {
+  if (ids.has(c.id)) delete silent[c.id];
+  else silent[c.id] = syncedAt;
+}
 const missed = Object.fromEntries(again.map((c) => [c.id, syncedAt]));
-await writeFile(official, JSON.stringify({ ...known, asked: { ...known.asked, ...asked }, missed }, null, 1) + "\n");
+await writeFile(official, JSON.stringify({ ...known, asked: { ...known.asked, ...asked }, missed, silent }, null, 1) + "\n");
