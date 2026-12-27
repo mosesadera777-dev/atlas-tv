@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-26",
+ "syncedAt": "2026-12-27",
  "channels": [
   {
    "id": "AlShallalTV.ae",
@@ -4474,6 +4474,32 @@
    "site": "https://nativatv.cl/",
    "url": "https://origin-us.streaminghd.cl/nativatv/nativatv/playlist.m3u8",
    "home": true,
+   "languages": [
+    "spa"
+   ]
+  },
+  {
+   "id": "ElCentroTV.cl",
+   "name": "El Centro TV",
+   "country": "CL",
+   "categories": [
+    "news"
+   ],
+   "site": "https://www.diarioelcentro.cl/centro-tv/",
+   "url": "https://v1.tustreaming.cl/diarioelcentrotv/index.m3u8",
+   "languages": [
+    "spa"
+   ]
+  },
+  {
+   "id": "TVN3.cl",
+   "name": "TVN3",
+   "country": "CL",
+   "categories": [
+    "classic"
+   ],
+   "site": "https://www.tvn.cl/tvn3",
+   "url": "https://mdstrm.com/live-stream-playlist/5653641561b4eba30a7e4929.m3u8",
    "languages": [
     "spa"
    ]
@@ -9107,6 +9133,22 @@
    ]
   },
   {
+   "id": "3CatPlatsbruts.es",
+   "name": "3Cat Plats bruts",
+   "country": "ES",
+   "categories": [
+    "classic",
+    "comedy",
+    "public",
+    "series"
+   ],
+   "site": "https://www.3cat.cat/3cat/directes/fc1/",
+   "url": "https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8",
+   "languages": [
+    "cat"
+   ]
+  },
+  {
    "id": "AfricaTV1.et",
    "name": "Africa TV1",
    "country": "ET",
@@ -12288,6 +12330,30 @@
    ]
   },
   {
+   "id": "RadarLampungTV.id",
+   "name": "Radar Lampung TV",
+   "country": "ID",
+   "categories": [],
+   "site": "https://radartv.co.id/",
+   "url": "https://www.streaming.radartv.co.id/hls/test.m3u8",
+   "languages": [
+    "ind"
+   ]
+  },
+  {
+   "id": "MadaniTV.id",
+   "name": "Madani TV",
+   "country": "ID",
+   "categories": [
+    "religious"
+   ],
+   "site": "https://madani.tv/",
+   "url": "https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8",
+   "languages": [
+    "ind"
+   ]
+  },
+  {
    "id": "DublinCommunityTelevision.ie",
    "name": "Dublin Community Television",
    "country": "IE",
@@ -13828,6 +13894,19 @@
    "home": true,
    "languages": [
     "tam"
+   ]
+  },
+  {
+   "id": "AlankarTV.in",
+   "name": "Alankar TV",
+   "country": "IN",
+   "categories": [
+    "movies"
+   ],
+   "site": "https://www.tarangplus.in/all-channels/alankar",
+   "url": "https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8",
+   "languages": [
+    "ori"
    ]
   },
   {
@@ -15595,6 +15674,19 @@
    "site": "https://www.babayaga.fun/",
    "url": "https://stream1.xdevel.com/video0s975770-326/stream/playlist.m3u8",
    "home": true,
+   "languages": [
+    "ita"
+   ]
+  },
+  {
+   "id": "T9.it",
+   "name": "T9",
+   "country": "IT",
+   "categories": [
+    "general"
+   ],
+   "site": "https://www.grupposciscione.it/t9-2/",
+   "url": "https://5f11919dca3bd.streamlock.net/tnove/_definst_/tnove/playlist.m3u8",
    "languages": [
     "ita"
    ]
@@ -17968,6 +18060,19 @@
    ]
   },
   {
+   "id": "RadioVozCristiana1041FM.ni",
+   "name": "Radio Voz Cristiana 104.1 FM",
+   "country": "NI",
+   "categories": [
+    "religious"
+   ],
+   "site": "https://radiovozcristiana104.com/",
+   "url": "https://183.giatvcdn.com/giatv/giatv-VozCristiana104/VozCristiana104/playlist.m3u8",
+   "languages": [
+    "spa"
+   ]
+  },
+  {
    "id": "1TwenteTV.nl",
    "name": "1Twente TV",
    "country": "NL",
@@ -19866,6 +19971,22 @@
    ]
   },
   {
+   "id": "CLTV36.ph",
+   "name": "CLTV 36",
+   "country": "PH",
+   "categories": [
+    "general"
+   ],
+   "site": "http://cltv36.tv/",
+   "url": "https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8",
+   "part": true,
+   "languages": [
+    "tgl",
+    "eng",
+    "pam"
+   ]
+  },
+  {
    "id": "PMITV.pk",
    "name": "PMI TV",
    "country": "PK",
@@ -21680,6 +21801,20 @@
    "home": true,
    "languages": [
     "ron"
+   ]
+  },
+  {
+   "id": "SmartRadio.ro",
+   "name": "Smart Radio",
+   "country": "RO",
+   "categories": [
+    "music"
+   ],
+   "site": "https://www.smartradio.ro/",
+   "url": "https://streamw.m.ro/Regie/radio.stream/chunklist.m3u8",
+   "languages": [
+    "ron",
+    "eng"
    ]
   },
   {
@@ -27591,6 +27726,45 @@
    ]
   },
   {
+   "id": "Newsmax2.us",
+   "name": "Newsmax 2",
+   "country": "US",
+   "categories": [
+    "news"
+   ],
+   "site": "https://www.newsmaxtv.com/n2",
+   "url": "https://n1ctsota.akamaized.net/hls/live/2113880/Live_1/index.m3u8",
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "Buzzr.us",
+   "name": "Buzzr",
+   "country": "US",
+   "categories": [
+    "entertainment"
+   ],
+   "site": "https://buzzrtv.com/",
+   "url": "https://buzzrota-ono.amagi.tv/playlist720p.m3u8",
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "Charge.us",
+   "name": "Charge!",
+   "country": "US",
+   "categories": [
+    "movies"
+   ],
+   "site": "https://watchcharge.com/",
+   "url": "https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8",
+   "languages": [
+    "eng"
+   ]
+  },
+  {
    "id": "CanalALMA.uy",
    "name": "Canal ALMA",
    "country": "UY",
@@ -28019,6 +28193,45 @@
    ],
    "site": "https://latinamedios.com/en-vivo-tv/",
    "url": "https://streamtv.latinamedios.com:3413/live/latinatvlive.m3u8",
+   "languages": [
+    "spa"
+   ]
+  },
+  {
+   "id": "GrandeTV.ve",
+   "name": "Grande TV",
+   "country": "VE",
+   "categories": [
+    "general"
+   ],
+   "site": "https://www.grandefmtv.com.ve/television",
+   "url": "https://vs20.live.opencaster.com/grande41_0b593479/index.m3u8",
+   "languages": [
+    "spa"
+   ]
+  },
+  {
+   "id": "CanalDiplomatico.ve",
+   "name": "Canal Diplomatico",
+   "country": "VE",
+   "categories": [
+    "culture"
+   ],
+   "site": "http://canaldiplomatico.com/",
+   "url": "https://master.myplaytv.com:2020/hls/canaldiplomatico/canaldiplomatico.m3u8",
+   "languages": [
+    "spa"
+   ]
+  },
+  {
+   "id": "NortenaTv.ve",
+   "name": "Nortena Tv",
+   "country": "VE",
+   "categories": [
+    "entertainment"
+   ],
+   "site": "http://www.xn--nortearadio-5db.com/",
+   "url": "https://vs20.live.opencaster.com/nortena933fm_00010364/index.m3u8",
    "languages": [
     "spa"
    ]
