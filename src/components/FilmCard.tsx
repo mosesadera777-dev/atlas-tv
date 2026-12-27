@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Play } from "lucide-react";
 import { getMaker } from "@/content/film-makers";
 import { ownerName } from "@/content/owners";
@@ -8,6 +9,7 @@ import { pictureOf } from "@/lib/dailymotion";
 import { filmYear } from "@/lib/film-year";
 import { runs, shortTitle, type Film } from "@/lib/cinema";
 import { formatDate } from "@/lib/format";
+import { useHere } from "@/lib/use-here";
 import { play, usePlayer } from "@/store/player";
 
 export default function FilmCard({ film }: { film: Film }) {
@@ -16,6 +18,7 @@ export default function FilmCard({ film }: { film: Film }) {
   const from = ownerName(film.by);
   const name = shortTitle(film.title);
   const trailer = maker?.shows === "trailers";
+  const page = useHere()?.films.find((f) => f.video === film.id)?.id;
   const made = maker && !trailer ? filmYear(film) : undefined;
   const year = made && !name.includes(String(made)) && !film.at.startsWith(String(made)) ? made : undefined;
   return (
@@ -43,6 +46,14 @@ export default function FilmCard({ film }: { film: Film }) {
           {!onArchive(film.id) && (
             <>
               , <time dateTime={film.at}>{formatDate(film.at)}</time>
+            </>
+          )}
+          {page && (
+            <>
+              ,{" "}
+              <Link href={`/title?movie=${page}`} prefetch={false} className="link whitespace-nowrap" aria-label={`Story and cast of ${name}`}>
+                story and cast
+              </Link>
             </>
           )}
         </p>

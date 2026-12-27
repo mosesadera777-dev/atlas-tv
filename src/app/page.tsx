@@ -8,7 +8,7 @@ import LiveBoard from "@/components/LiveBoard";
 import MatchGuide from "@/components/MatchGuide";
 import NewTrailers from "@/components/NewTrailers";
 import SeriesList from "@/components/SeriesList";
-import FilmCard from "@/components/FilmCard";
+import Poster, { POSTER_STRIP } from "@/components/titles/Poster";
 import TopMovies from "@/components/titles/TopMovies";
 import TopSeries from "@/components/titles/TopSeries";
 import RoomCard from "@/components/RoomCard";
@@ -19,15 +19,17 @@ import ChannelBrowser from "@/components/ChannelBrowser";
 import { PREDICTOR_LEAGUES } from "@/content/predictor";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/config/site";
 import { HOME_QUESTIONS } from "@/content/questions";
-import { formatNumber } from "@/lib/format";
+import { count, formatNumber } from "@/lib/format";
 import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
 import { CARDS, BOX_OFFICE, DEMAND } from "@/lib/shows";
-import { mostWatched } from "@/lib/cinema";
+import { runs } from "@/lib/cinema";
 import { ALL_FILMS, OPEN_ROOMS, TRAILERS } from "@/lib/movies";
 import { CHOICES, FEATURED } from "@/lib/tv-choices";
+import { filmCard, seriesCards } from "@/lib/watch";
+import { HERE } from "@/lib/watch-list";
 
 const title = `${SITE_NAME}: live TV, free movies and football on one dial`;
 export const metadata: Metadata = { ...pageMetadata({ title, description: SITE_DESCRIPTION, path: "/" }), title: { absolute: title } };
@@ -80,25 +82,26 @@ export default function Home() {
         </section>
         <section aria-labelledby="free" className="mt-20">
           <h2 id="free" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Top free movies
+            Whole movies, free
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            Whole films to watch right here, the most watched first.{" "}
+            Watch them right here from beginning to end, the most watched first.{" "}
             <Link href="/movies" className="link">
               See all {formatNumber(ALL_FILMS.length)}
             </Link>
           </p>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 min-[30rem]:grid-cols-2 lg:grid-cols-3">
-            {mostWatched(ALL_FILMS)
-              .slice(0, 6)
+          <div className={POSTER_STRIP} tabIndex={0} role="group" aria-label="Whole movies, free">
+            {HERE.films
+              .filter((f) => f.room !== "shorts")
+              .slice(0, 18)
               .map((f) => (
-                <FilmCard key={f.id} film={f} />
+                <Poster key={f.id} title={filmCard(f)} note={runs(f.seconds)} />
               ))}
           </div>
         </section>
         <section aria-labelledby="free-series" className="mt-20">
           <h2 id="free-series" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Free series
+            Whole series and shows, free
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
             Whole episodes from the channels that made them.{" "}
@@ -110,6 +113,11 @@ export default function Home() {
               what is new this week
             </Link>
           </p>
+          <div className={`${POSTER_STRIP} mb-6`} tabIndex={0} role="group" aria-label="Whole series and shows, free">
+            {seriesCards(HERE.series).map(({ card, episodes }) => (
+              <Poster key={card.id} title={card} note={`${count(episodes, "episode")} here`} />
+            ))}
+          </div>
           <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
         </section>
         <section aria-labelledby="movies" className="mt-20">

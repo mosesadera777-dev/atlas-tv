@@ -4,11 +4,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import NewEpisodes from "@/components/NewEpisodes";
 import SeriesList from "@/components/SeriesList";
+import Poster, { POSTER_STRIP } from "@/components/titles/Poster";
 import TopSeries from "@/components/titles/TopSeries";
-import { formatNumber } from "@/lib/format";
+import { count, formatNumber } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 import { CARDS, EPISODES, GUIDE } from "@/lib/shows";
+import { seriesCards } from "@/lib/watch";
+import { HERE } from "@/lib/watch-list";
 
 const path = "/series";
 export const metadata: Metadata = pageMetadata({
@@ -33,6 +36,17 @@ export default function SeriesPage() {
           ends, the next one starts.
         </p>
       </header>
+      <section aria-labelledby="whole" className="mb-16">
+        <h2 id="whole" className="display text-3xl sm:text-4xl">
+          Series and shows to watch here
+        </h2>
+        <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">Whole episodes, free, with the story, cast and rating of each series.</p>
+        <div className={POSTER_STRIP} tabIndex={0} role="group" aria-label="Series and shows to watch here">
+          {seriesCards(HERE.series).map(({ card, episodes }) => (
+            <Poster key={card.id} title={card} note={`${count(episodes, "episode")} here`} />
+          ))}
+        </div>
+      </section>
       <section aria-labelledby="now" className="mb-16">
         <h2 id="now" className="display text-3xl sm:text-4xl">
           Showing now

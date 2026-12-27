@@ -8,9 +8,9 @@ export const count = (n: number, one: string, many = `${one}s`): string => `${fo
 
 export const inWords = (items: string[]): string => list.format(items);
 
-/** "2026-12-24" as "24 December 2026" */
+/** "2026-12-24", with or without a time behind it, as "24 December 2026" */
 export const formatDate = (day: string): string =>
-  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  new Date(`${day.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** "1.3° S, 36.8° E" */
 export const formatPosition = (lat: number, lon: number): string =>

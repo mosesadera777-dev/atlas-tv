@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import EpisodeList from "@/components/EpisodeList";
 import JsonLd from "@/components/JsonLd";
 import SeriesCard from "@/components/SeriesCard";
+import Picture from "@/components/titles/Picture";
 import { getSeriesMaker } from "@/content/series-makers";
 import { count, formatDate } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { clip, pageMetadata } from "@/lib/metadata";
 import { CARDS, SERIES } from "@/lib/shows";
+import { seriesCards } from "@/lib/watch";
+import { HERE } from "@/lib/watch-list";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -34,6 +38,8 @@ export default async function OneSeriesPage(props: Props) {
   if (!series) notFound();
   const maker = getSeriesMaker(series.by)!;
   const more = CARDS.filter((c) => c.by === series.by && c.slug !== series.slug).slice(0, 6);
+  const page = HERE.series.find((s) => s.slug === series.slug);
+  const card = page && seriesCards([page])[0].card;
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Series", path: "/series" },
@@ -43,13 +49,23 @@ export default async function OneSeriesPage(props: Props) {
     <div className="shell pt-8 sm:pt-12">
       <JsonLd graph={[breadcrumbList(crumbs)]} />
       <Breadcrumbs crumbs={crumbs} />
-      <header className="mb-8 mt-6 max-w-3xl">
-        <h1 className="display break-words text-4xl sm:text-5xl">
-          <bdi>{series.name}</bdi>
-        </h1>
-        <p className="mt-4 text-lg text-muted">
-          {count(series.episodes.length, "episode")} from {maker.name}, the newest of {formatDate(series.at)}
-        </p>
+      <header className="mb-8 mt-6 flex max-w-3xl items-start gap-5">
+        {card && <Picture name={card.poster} size="poster" eager className="aspect-[2/3] w-28 shrink-0 rounded-lg border border-line sm:w-36" />}
+        <div className="min-w-0">
+          <h1 className="display break-words text-4xl sm:text-5xl">
+            <bdi>{series.name}</bdi>
+          </h1>
+          <p className="mt-4 text-lg text-muted">
+            {count(series.episodes.length, "episode")} from {maker.name}, the newest of {formatDate(series.at)}
+          </p>
+          {page && (
+            <p className="mt-3">
+              <Link href={`/title?tv=${page.id}`} prefetch={false} className="link">
+                Story, cast and rating
+              </Link>
+            </p>
+          )}
+        </div>
       </header>
       <EpisodeList series={series} maker={maker.name} />
       {more.length > 0 && (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { isShow, titleHref, yearOf, type TitleCard } from "@/lib/titles";
+import FreeMark from "./FreeMark";
 import Picture from "./Picture";
 
 export function Rating({ value }: { value?: number }) {
@@ -20,6 +21,7 @@ export default function Poster({ title, rank, note }: { title: TitleCard; rank?:
     <Link href={titleHref(title)} prefetch={false} className="group flex min-w-0 flex-col gap-2 rounded-lg">
       <span className="relative block">
         <Picture name={title.poster} size="poster" className="aspect-[2/3] w-full rounded-lg border border-line transition-[border-color] group-hover:border-line-strong" />
+        <FreeMark title={title} />
         {rank && (
           <span className="display absolute bottom-2 left-2 flex min-w-9 items-center justify-center rounded-md bg-[#0d1014] px-2 py-1.5 text-xl text-white">
             <span className="sr-only">Number </span>

@@ -59,6 +59,14 @@ git fetch origin trailers && git show FETCH_HEAD:trailers.json > src/data/traile
 
 To take a film off, add its ID to `src/content/left-out-films.json`.
 
+**After taking over new films or series**, find out which title in the big film lists each of them is. That gives them a poster, a page with story and cast, and the button “Watch the whole film”:
+
+```bash
+node scripts/match-titles.mts
+```
+
+It asks our own live server, so no key is needed, and writes `src/data/watch.json`. The name has to be the same, and besides it an actor, the year or the length. Read through what it prints: series with a `?`, and films with `0 actors`. Put corrections into `src/content/title-matches.json` (video ID or series slug, with the right number or `null`). Films without a match, which are most from Nollywood, keep the picture of their video.
+
 A cinema room needs no server: the clock alone says which film runs and how far it is (`programme` in `src/lib/cinema.ts`).
 
 ### Discover: details of films and series
@@ -115,7 +123,7 @@ The countries are in `src/content/streaming.ts`. Visitors from elsewhere get the
 git fetch origin series && git show FETCH_HEAD:series.json > src/data/series.json
 ```
 
-**Switched off since 27 December 2026.** Some of these owners also have whole series on Dailymotion, which has an open API without a key, but its player refuses every site without a Player ID ("Forbidden"). With an ID in `src/lib/dailymotion.ts` they come back. The workflow **Dailymotion** (started by hand, branch `dailymotion`) collects them; `node scripts/dailymotion.mts src/data/dailymotion.json` does the same. The owners are in `ON_DAILYMOTION`. **Dailymotion asks for written approval before its player is used commercially, so there must be no ads next to it without that.** While it is off, the weekly refresh leaves it alone. Take over the list with (`git fetch origin dailymotion && git show FETCH_HEAD:dailymotion.json > src/data/dailymotion.json`), after a look at the new names: cookery, quiz and talk shows go on `src/content/left-out-series.json`. Emptying `src/data/dailymotion.json` to `{"syncedAt":"","series":[]}` takes it off.
+**Switched off since 27 December 2026.** Some of these owners also have whole series on Dailymotion, which has an open API without a key, but its player refuses every site without a Player ID ("Forbidden"). With an ID in `src/lib/dailymotion.ts` they come back. Its [help page](https://faq.dailymotion.com/hc/en-us/articles/115008959787-Embed-your-content) says that players and embedding belong to its paid Edge plan. The workflow **Dailymotion** (started by hand, branch `dailymotion`) collects them; `node scripts/dailymotion.mts src/data/dailymotion.json` does the same. The owners are in `ON_DAILYMOTION`. **Dailymotion asks for written approval before its player is used commercially, so there must be no ads next to it without that.** While it is off, the weekly refresh leaves it alone. Take over the list with (`git fetch origin dailymotion && git show FETCH_HEAD:dailymotion.json > src/data/dailymotion.json`), after a look at the new names: cookery, quiz and talk shows go on `src/content/left-out-series.json`. Emptying `src/data/dailymotion.json` to `{"syncedAt":"","series":[]}` takes it off.
 
 The workflow **In demand** (twice a day, branch `demand`) finds the newest films, episodes and trailers that many people watch, for the page `/new` and its rooms. Rules: `src/lib/demand.ts`.
 

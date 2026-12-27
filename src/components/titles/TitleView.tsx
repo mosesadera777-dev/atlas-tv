@@ -17,6 +17,7 @@ import Picture from "./Picture";
 import Poster, { POSTER_STRIP, Rating } from "./Poster";
 import TrailerDialog from "./TrailerDialog";
 import Trouble from "./Trouble";
+import WatchHere from "./WatchHere";
 
 const length = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`);
 
@@ -122,8 +123,9 @@ function View({ t, stream }: { t: TitleDetail; stream?: TitleDetail }) {
             </ul>
           )}
           <p className="mt-5 max-w-[68ch] leading-relaxed">{t.about ?? "Nobody has written what it is about yet."}</p>
+          <WatchHere kind={t.kind} id={t.id} />
           {t.trailers.length > 0 && (
-            <button type="button" onClick={() => setTrailer(true)} className="key key-main mt-6 min-h-11 px-5">
+            <button type="button" onClick={() => setTrailer(true)} className="key mt-6 min-h-11 px-5">
               <Play className="size-4" fill="currentColor" aria-hidden="true" /> Watch the trailer
             </button>
           )}
@@ -188,6 +190,7 @@ export default function TitleView() {
       <div className="shell pt-8 sm:pt-12">
         <h1 className="display mb-6 text-4xl">Movies and TV shows</h1>
         <Trouble kind={trouble ?? "not_found"} again={again} />
+        {kind && <WatchHere kind={kind} id={Number(params.get(kind))} />}
         <p className="mt-6">
           <Link href="/discover" className="link">
             Go to the search
