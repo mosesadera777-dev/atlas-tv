@@ -118,7 +118,7 @@ describe("the lists of Trakt", () => {
     status = { "shows/trending": 429 };
     await warm();
     // The box office is there already.
-    expect(await get("source")).toEqual({ source: "tvmaze", trakt: "refused with 429, try again in 184 s", lists: 1 });
+    expect(await get("source")).toMatchObject({ source: "tvmaze", trakt: "refused with 429, try again in 184 s", lists: 1 });
     expect((await get<Rows>("rows")).rows.map((r) => r.id)).toEqual(["boxoffice", "trending", "today"]);
     const wait = (alarm! - Date.now()) / 1000;
     expect(wait).toBeGreaterThan(184);
@@ -128,8 +128,9 @@ describe("the lists of Trakt", () => {
     expect(alarm).toBe(due);
     status = {};
     await ring();
-    expect(await get("source")).toEqual({ source: "trakt", trakt: "works", lists: 4 });
+    expect(await get("source")).toMatchObject({ source: "trakt", trakt: "works", lists: 4 });
     expect(calls.filter((c) => c.pathname === "/movies/boxoffice")).toHaveLength(1);
+    expect(await get("source")).toMatchObject({ posters: "4 of 4", poster: "/api/titles/picture/walter-r2/movies/000/012/601/posters/thumb/e0d9.jpg.webp" });
   });
   it("wait longer every time, and give up until the next visitor", async () => {
     status = { all: 429 };
@@ -174,11 +175,11 @@ describe("films and series from Trakt", () => {
     expect((await get<Found>("search?q=film", { TMDB_API_KEY: "x" })).source).toBe("trakt");
   });
   it("lets the next source answer when Trakt refuses in between, and leaves Trakt alone for a while", async () => {
-    expect(await get("source")).toEqual({ source: "trakt", trakt: "works", lists: 4 });
+    expect(await get("source")).toMatchObject({ source: "trakt", trakt: "works", lists: 4 });
     status = { "search/movie,show": 429 };
     expect((await get<Found>("search?q=film")).source).toBe("tvmaze");
     const before = calls.filter((c) => c.hostname === "api.trakt.tv").length;
-    expect(await get("source")).toEqual({ source: "tvmaze", trakt: "refused with 429, try again in 184 s", lists: 4 });
+    expect(await get("source")).toMatchObject({ source: "tvmaze", trakt: "refused with 429, try again in 184 s", lists: 4 });
     // Its lists are kept, so they stay.
     expect((await get<Rows>("rows")).source).toBe("trakt");
     expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toHaveLength(before);

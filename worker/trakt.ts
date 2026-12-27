@@ -93,7 +93,9 @@ const LISTS = {
   upcoming: async (key: string) => cards(await list(key, "movies/anticipated", 40)).filter((t) => !t.date || t.date > today()).slice(0, 20),
 } satisfies Partial<Record<Row["id"], (key: string) => Promise<TitleCard[]>>>;
 type ListId = keyof typeof LISTS;
-type Lists = Partial<Record<ListId, { at: number; list: TitleCard[] }>>;
+type Lists = Partial<Record<ListId, { at: number; form?: number; list: TitleCard[] }>>;
+/** One more whenever a list is read in another way, so that the old ones are fetched again. */
+const FORM = 2;
 /** The box office changes once a week, the others by the hour. */
 const FRESH_FOR = 6 * 3600_000;
 const TOO_OLD = 7 * 86_400_000;
@@ -120,7 +122,7 @@ export class TraktMemory {
   }
   private async old(): Promise<ListId[]> {
     const lists = (await this.ctx.storage.get<Lists>("lists")) ?? {};
-    return (Object.keys(LISTS) as ListId[]).filter((id) => Date.now() - (lists[id]?.at ?? 0) > FRESH_FOR);
+    return (Object.keys(LISTS) as ListId[]).filter((id) => lists[id]?.form !== FORM || Date.now() - lists[id].at > FRESH_FOR);
   }
   async fetch(): Promise<Response> {
     const key = this.env.TRAKT_CLIENT_ID?.trim();
@@ -140,7 +142,7 @@ export class TraktMemory {
       try {
         const found = await LISTS[id](key);
         const lists = (await storage.get<Lists>("lists")) ?? {};
-        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), list: found } }, state: "works", tries: 0 });
+        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), form: FORM, list: found } }, state: "works", tries: 0 });
       } catch (e) {
         const tries = ((await storage.get<number>("tries")) ?? 0) + 1;
         await storage.put({ state: trouble(e), tries: tries < MOST_TRIES ? tries : 0 });
@@ -263,13 +265,16 @@ export async function traktPerson(key: string, id: number): Promise<Found> {
 /** Only a hash of the key is part of the name, so that a new key does not inherit the trouble of the old one. */
 const stateName = async (key: string) => {
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
-  return `trakt-state-2/${[...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  return `trakt-state-3/${[...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
 };
 export interface TraktState {
   state: string;
   /** How many lists there are, and a number that changes with them. */
   lists: number;
   stamp: number;
+  /** How many of its titles have a poster, and one of them. */
+  posters: string;
+  poster?: string;
 }
 /** Asks Trakt for no details for five minutes, after it refused some. Its lists are still shown. */
 export async function pauseTrakt(key: string, now: TraktState, e: unknown): Promise<void> {
@@ -278,10 +283,12 @@ export async function pauseTrakt(key: string, now: TraktState, e: unknown): Prom
 /** The key, if there is one and it worked last time, and how it stands. */
 export async function traktKey(env: Env, ctx: ExecutionContext): Promise<{ key?: string; now: TraktState }> {
   const key = env.TRAKT_CLIENT_ID?.trim();
-  if (!key) return { now: { state: "no key", lists: 0, stamp: 0 } };
+  if (!key) return { now: { state: "no key", lists: 0, stamp: 0, posters: "0 of 0" } };
   const now = (await cached(await stateName(key), 30, ctx, async (): Promise<TraktState> => {
     const { state, lists } = await standing(env);
-    return { state, lists: Object.keys(lists).length, stamp: Object.values(lists).reduce((sum, l) => sum + l.at, 0) };
+    const all = Object.values(lists).flatMap((l) => l.list);
+    const posters = all.flatMap((t) => t.poster ?? []);
+    return { state, lists: Object.keys(lists).length, posters: `${posters.length} of ${all.length}`, poster: posters[0], stamp: Object.values(lists).reduce((sum, l) => sum + l.at, 0) };
   }))!;
   return { now, ...(now.state === "works" && { key }) };
 }

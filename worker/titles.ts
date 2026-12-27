@@ -365,7 +365,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   // Kept for every visitor, so the source is asked once.
   const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-4/${source}/${name}`, seconds, ctx, make);
   try {
-    if (what === "source") return send({ source, trakt: now.state, lists: now.lists }, 60);
+    if (what === "source") return send({ source, trakt: now.state, lists: now.lists, posters: now.posters, poster: now.poster }, 60);
     if (what === "rows") return send(await cached(`titles-4/rows/${key ? "tmdb" : ""}/${now.stamp}`, HOUR, ctx, () => rowsOf(key, env, ctx)), 900);
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
