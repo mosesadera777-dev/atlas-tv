@@ -1,0 +1,45 @@
+# Watches every TV channel in a real browser and notes which ones show a moving picture. Changes nothing on the site:
+# the result goes to the branch "watched".
+name: Watch channels
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "12 9 * * 3"
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node scripts/watch-channels.mts ${{ matrix.part }} 6 part-${{ matrix.part }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: part-${{ matrix.part }}.json
+  together:
+    needs: watch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir result && jq -s '{syncedAt: (now | todate), channels: add}' parts/*.json > result/watched.json
+          cd result && git init -q -b watched
+          git config user.name mosesadera777-dev
+          git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
+          git add . && git commit -qm "Channels that show a picture [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" watched
