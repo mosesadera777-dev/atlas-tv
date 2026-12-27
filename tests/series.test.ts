@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SERIES_FROM, SERIES_MAKERS } from "@/content/series-makers";
-import { episodeNumber, seriesName, slugOf, toEpisodes } from "@/lib/series";
+import { closedIn, episodeNumber, isClosed, seriesName, slugOf, toEpisodes } from "@/lib/series";
 import type { Listed } from "@/lib/library-types";
 
 const video = (id: string, title: string, seconds = 2400, more: Partial<Listed> = {}): Listed => ({ id, title, at: "2026-12-01T00:00:00Z", channel: "c", seconds, ...more });
@@ -17,12 +17,19 @@ describe("a series", () => {
     // two of the same number are fewer than a fifth here
     expect(toEpisodes(list, false)?.map((e) => e.id)).toEqual(["a", "b", "c", "d"]);
   });
-  it("leaves out what is closed somewhere, and lists that are no series", () => {
+  it("leaves out what hardly anybody may see, and lists that are no series", () => {
     const list = [1, 2, 3, 4].map((n) => video(`e${n}`, `Show Episode ${n}`));
-    expect(toEpisodes([...list, video("x", "Show Episode 5", 2400, { blocked: ["DE"] })], false)).toHaveLength(4);
+    expect(toEpisodes([...list, video("x", "Show Episode 5", 2400, { allowed: ["DE"] })], false)).toHaveLength(4);
+    expect(toEpisodes([...list, video("y", "Show Episode 6"), ...Array.from({ length: 12 }, (_, i) => video(`p${i}`, "Show Promo", 30))], false)).toHaveLength(5);
     expect(toEpisodes(list.map((v) => ({ ...v, seconds: 200 })), false)).toBeNull();
     expect(toEpisodes(["Big day", "The cat", "At sea"].map((t) => video(t, t)), false)).toBeNull();
     expect(toEpisodes(["Big day", "The cat", "At sea"].map((t) => video(t, t, 420)), true)).toHaveLength(3);
+  });
+  it("says where it is closed", () => {
+    const list = [1, 2, 3].map((n) => video(`e${n}`, `Show Episode ${n}`, 2400, n < 3 ? { blocked: ["GB", "IE"] } : {}));
+    const closed = closedIn(list, toEpisodes(list, false)!);
+    expect(closed).toEqual({ not: ["GB", "IE"] });
+    expect([isClosed(closed, "GB"), isClosed(closed, "KE"), isClosed(closed, ""), isClosed({ only: ["US"] }, "KE"), isClosed({}, "KE")]).toEqual([true, false, false, true, false]);
   });
   it("has a clean name and address", () => {
     expect(seriesName("Kabli Pulao [Eng Sub] - All Episodes | HD")).toBe("Kabli Pulao");

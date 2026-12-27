@@ -6,7 +6,7 @@
 import { writeFile } from "node:fs/promises";
 import { SERIES_MAKERS } from "../src/content/series-makers.ts";
 import type { Listed } from "../src/lib/library-types.ts";
-import { NO_SERIES, seriesName, slugOf, toEpisodes, type Series } from "../src/lib/series.ts";
+import { NO_SERIES, closedIn, episodeNumber, seriesName, slugOf, toEpisodes, type Series } from "../src/lib/series.ts";
 import { ask } from "./ask-worker.mts";
 
 interface Playlist { id: string; title: string; at: string; count: number }
@@ -45,7 +45,8 @@ await Promise.all(
           videos.push(...(await ask<Listed[]>("library/videos", ids)));
           // The first fifty show whether it is worth going on.
           if (!toEpisodes(videos, !!m.loose)) {
-            no.push(l.title);
+            const closed = videos.filter((v) => v.allowed || v.blocked?.length).length;
+            no.push(`${l.title} [${videos.length} videos, ${videos.filter((v) => v.seconds >= 900).length} long, ${videos.filter((v) => episodeNumber(v.title)).length} numbered, ${closed} closed, e.g. "${videos[0]?.title}" ${videos[0]?.blocked?.length ?? ""} ${videos[0]?.allowed?.length ?? ""}]`);
             continue;
           }
           while (next && ids.length < 250) {
@@ -59,9 +60,9 @@ await Promise.all(
           const name = seriesName(l.title);
           const shown = new Set(episodes.map((e) => e.id));
           const at = videos.filter((v) => shown.has(v.id)).map((v) => v.at.slice(0, 10)).sort().at(-1)!;
-          mine.push({ slug: [m.slug, slugOf(name) || l.id.slice(-8).toLowerCase().replace(/[^a-z0-9]/g, "x")].join("-"), name, by: m.slug, at, episodes });
+          mine.push({ slug: [m.slug, slugOf(name) || l.id.slice(-8).toLowerCase().replace(/[^a-z0-9]/g, "x")].join("-"), name, by: m.slug, at, episodes, ...closedIn(videos, episodes) });
         }
-        console.log(`${m.name}: ${mine.length} series out of ${fit.length} fitting and ${lists.length} lists: ${mine.map((s) => `${s.name} (${s.episodes.length})`).join("; ")} || NOT: ${no.slice(0, 6).join("; ")}`);
+        console.log(`${m.name}: ${mine.length} series out of ${fit.length} fitting and ${lists.length} lists: ${mine.map((s) => `${s.name} (${s.episodes.length}${s.not ? `, not in ${s.not.length}` : ""}${s.only ? `, only in ${s.only.length}` : ""})`).join("; ")} || NOT: ${no.slice(0, 6).join("; ")}`);
       } catch (error) {
         failed.push(m.slug);
         console.log(`${m.name}: ${String(error)}`);
