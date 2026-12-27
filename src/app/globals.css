@@ -696,6 +696,14 @@
   flex: 1;
   min-height: 0;
 }
+.tv-dock .tv-sound {
+  aspect-ratio: auto;
+  min-height: 0;
+  height: 8.5rem;
+}
+.tv-dock .tv-sound:has([data-trouble]) {
+  height: 12.5rem;
+}
 .tv-picture iframe,
 .tv-picture video {
   position: absolute;

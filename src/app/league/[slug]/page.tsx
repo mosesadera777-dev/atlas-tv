@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import BigLeagues from "@/components/BigLeagues";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountryPlate from "@/components/CountryPlate";
+import MatchRadios from "@/components/MatchRadios";
 import FreeRights from "@/components/FreeRights";
 import Fixtures from "@/components/Fixtures";
 import JsonLd from "@/components/JsonLd";
@@ -73,6 +74,7 @@ export default async function LeaguePage({ params }: Props) {
             <BigLeagues only={big} plan={{ [big]: fixtures.slice(0, 40) }} />
           </div>
           <FreeRights only={big} />
+          <MatchRadios only={big} />
           <h2 className="display mt-20 text-3xl sm:text-4xl">From the channels</h2>
         </>
       )}

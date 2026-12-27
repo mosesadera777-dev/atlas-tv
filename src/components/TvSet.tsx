@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, SkipBack, SkipForward, X } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, Radio, RotateCcw, SkipBack, SkipForward, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
 import { archiveUrl, onArchive } from "@/lib/archive";
 import { onDailymotion, playerUrl } from "@/lib/dailymotion";
@@ -47,15 +47,17 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     // A stream that shows nothing for this long is not going to.
     const patience = setTimeout(() => el.readyState < 2 && fail(), 18_000);
 
+    // Most radio stations send one endless sound file.
+    const direct = item.radio && !item.url.includes(".m3u8");
     /** Chrome, Edge and Safari can play these streams themselves, also from servers that do not let scripts read them. */
     const own = () => {
       if (gone) return;
-      if (!el.canPlayType("application/vnd.apple.mpegurl")) return fail();
+      if (!direct && !el.canPlayType("application/vnd.apple.mpegurl")) return fail();
       el.addEventListener("error", fail);
       el.src = item.url;
       void el.play().catch(() => {});
     };
-    if (item.native) own();
+    if (item.native || direct) own();
     else void import("hls.js").then(({ default: Hls }) => {
       if (gone) return;
       if (Hls.isSupported()) {
@@ -97,7 +99,7 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
       el.removeAttribute("src");
       el.load();
     };
-  }, [item.url, item.native]);
+  }, [item.url, item.native, item.radio]);
 
   return <video ref={video} controls playsInline aria-label={item.name} />;
 }
@@ -114,9 +116,9 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     return () => clearTimeout(timer);
   }, [left]);
   return (
-    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-[#07090c] p-4 text-center text-[#eaf0f6]">
+    <div data-trouble className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-[#07090c] p-4 text-center text-[#eaf0f6]">
       <p className="max-w-[40ch] text-sm sm:text-base">
-        <strong className="font-semibold">{item.name} isn’t showing here right now.</strong> It may be off the air, blocked in your
+        <strong className="font-semibold">{item.name} isn’t {item.radio ? "playing" : "showing"} here right now.</strong> It may be off the air, blocked in your
         country, or only allowed on its own website.
       </p>
       {left !== null && (
@@ -129,10 +131,12 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
         </p>
       )}
       <p className="dark flex flex-wrap justify-center gap-2">
-        <button type="button" className="key text-ink" onClick={() => void step(1)}>
-          <ChevronDown className="size-4" aria-hidden="true" />
-          Next channel
-        </button>
+        {!item.radio && (
+          <button type="button" className="key text-ink" onClick={() => void step(1)}>
+            <ChevronDown className="size-4" aria-hidden="true" />
+            Next channel
+          </button>
+        )}
         <button type="button" className="key text-ink" onClick={() => play(item, usePlayer.getState().size)}>
           <RotateCcw className="size-4" aria-hidden="true" />
           Try again
@@ -271,6 +275,7 @@ export default function TvSet() {
   }, [open, stage]);
 
   if (!current) return null;
+  const radio = current.kind === "channel" && current.radio === true;
   const isStation = STATIONS.some((s) => s.id === current.id); // not in the list of channels
   const from = current.kind === "video" ? (current.from ?? getLeague(current.league)?.name) : current.kind === "channel" ? getCountry(current.country)?.name : null;
 
@@ -286,7 +291,7 @@ export default function TvSet() {
             {current.kind === "room" ? <OnScreen room={current.id} /> : from}
           </p>
         </div>
-        {current.kind === "channel" && (
+        {current.kind === "channel" && !radio && (
           <>
             {stage && !isStation && (
               <>
@@ -319,7 +324,7 @@ export default function TvSet() {
           <X className="size-5" aria-hidden="true" />
         </button>
       </div>
-      <div className="tv-picture">
+      <div className={`tv-picture ${radio ? "tv-sound" : ""}`}>
         {current.kind === "room" ? (
           <CinemaRoom key={`${current.id} ${turn}`} room={current.id} />
         ) : current.kind === "video" ? (
@@ -331,6 +336,12 @@ export default function TvSet() {
         ) : (
           <>
             <Stream key={turn} item={current} />
+            {radio && status !== "loading" && status !== "error" && (
+              <p className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2.5 px-3.5 pt-4 text-sm text-[#eaf0f6]">
+                <Radio className="size-5 shrink-0" aria-hidden="true" />
+                Sound only. Keep it on while you follow the scores.
+              </p>
+            )}
             {status === "loading" && <Loader2 className="pointer-events-none absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />}
             {status === "error" && <Trouble key={turn} item={current} />}
           </>

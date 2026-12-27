@@ -153,6 +153,7 @@ To take a series off, add its slug to `src/content/left-out-series.json`. A play
 - **Clubs of the big leagues:** `src/content/clubs.ts`, with the channel ID read from the club's own page. At the start of a season take out the clubs that went down and add those that came up; `npx vitest run tests/football.test.ts` names the ones that are missing.
 - **Club names in other scripts:** `src/content/club-names.ts`, for the Arabic, Japanese and Korean titles of beIN SPORTS, DAZN Japan, U-NEXT and Coupang Play. Add the clubs that came up with the names those channels use.
 - **DAZN, Sky Sports, ESPN, beIN SPORTS:** none of them has a public API for matches. The site uses what they publish on their own YouTube channels, listed under `Broadcasters` in `src/content/leagues.ts`.
+- **Commentary on the radio:** `src/content/match-radio.ts`. Start the workflow "Match radio" and look at the branch `radio`: every station has to play. Check before a new season who still has the rights.
 - **Who shows the big leagues free:** `src/content/free-rights.ts`, looked up by hand, each with its source. Update `FREE_RIGHTS_AT` when you check it, and check it all before a new season.
 - **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
 

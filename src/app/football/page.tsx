@@ -7,6 +7,7 @@ import FreeRights from "@/components/FreeRights";
 import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
 import LiveBoard from "@/components/LiveBoard";
+import MatchRadios from "@/components/MatchRadios";
 import MatchGuide from "@/components/MatchGuide";
 import VideoList from "@/components/VideoList";
 import { BROADCASTERS, COMPETITIONS } from "@/content/leagues";
@@ -53,6 +54,7 @@ export default function FootballPage() {
         <LiveBoard short />
       </section>
       <FreeRights />
+      <MatchRadios />
       <section aria-labelledby="broadcasters" className="mt-20">
         <h2 id="broadcasters" className="display scroll-mt-24 text-3xl sm:text-4xl">
           DAZN, Sky Sports, ESPN and more

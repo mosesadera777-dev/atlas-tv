@@ -1,14 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CLUBS } from "@/content/clubs";
+import channelData from "@/data/channels.json";
+import { MATCH_RADIO } from "@/content/match-radio";
 import { FREE_RIGHTS, FREE_RIGHTS_AT } from "@/content/free-rights";
 import { LEAGUES, getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
 import { CLUB_NAMES } from "@/content/club-names";
 import { BIG, clubReader, isOn, readVideo, scoresIn, type Game } from "@/lib/football";
+import type { Channel } from "@/lib/channel-rules";
+import { fileUnder, parseFeed } from "@/lib/feed";
 import { fixturesOf } from "@/lib/tv";
 import worker, { FootballMemory } from "../worker/index";
 import { cardOf, dueSources, settle, type Memory } from "../worker/football";
 
+const CHANNELS = channelData.channels as Channel[];
 const team = (name: string) => ({ name, short: Object.values(CLUBS).flat().find((c) => c.name === name)?.short ?? name });
 const game = (id: number, league: Game["league"], home: string, away: string, at: string, score?: [number, number]): Game => ({ id, league, at, timed: true, state: score ? "over" : "planned", home: team(home), away: team(away), ...(score && { score }) });
 const GAMES = [
@@ -93,6 +98,14 @@ describe("which match a video shows (real titles)", () => {
   it("finds the matches that ESPN Brasil announces", () => {
     expect(read("ARSENAL X CHELSEA AO VIVO: JOGO DA PREMIER LEAGUE COM IMAGENS E DE GRAÇA | ESPN", undefined, "live", "2026-12-26T18:39:00Z")).toBe("8 cast");
     expect(read("ARSENAL X CHELSEA: PÓS-JOGO DA PREMIER LEAGUE AO VIVO", undefined, "live", "2026-12-30T22:00:00Z")).toBeNull();
+  });
+  it("tells the two shows with match footage from watching along without", () => {
+    const feed = (title: string) => `<feed><entry><yt:videoId>abcdefghijk</yt:videoId><title>${title}</title><published>2026-11-20T19:00:00+00:00</published></entry></feed>`;
+    const filed = (slug: string, title: string) => fileUnder(parseFeed(feed(title), slug, "live"), getLeague(slug)!).filter((v) => v.match).length;
+    expect(filed("vardy-party", "Bayern Munich v FC Köln LIVE | Jamie Vardy's Having A Watch Party 📺")).toBe(1);
+    expect(filed("overlap-daily", "Bayern Munich vs Werder Bremen Bundesliga LIVE with Match Footage")).toBe(1);
+    expect(filed("overlap-daily", "HULL vs LIVERPOOL LIVE Watchalong with Mark Goldbridge")).toBe(0);
+    expect(read("HULL vs LIVERPOOL LIVE Watchalong with Mark Goldbridge", undefined, "live", "2026-12-26T17:30:00Z")).toBeNull();
   });
   it("does not fall for talk, other teams, old matches and wrong scores", () => {
     expect(read("Andoni Iraola's post-match press conference | Hull 1-1 Liverpool", "Liverpool FC")).toBeNull();
@@ -249,9 +262,22 @@ describe("where the big leagues are free", () => {
     for (const r of FREE_RIGHTS) {
       expect(BIG).toContain(r.league);
       expect(r.source).toMatch(/^https:\/\//);
-      expect(r.link).toMatch(/^https:\/\//);
+      if (r.link) expect(r.link).toMatch(/^https:\/\//);
+      if (r.tv) expect(CHANNELS.find((c) => c.id === r.tv)?.country, r.tv).toBe(r.countries[0]);
       for (const c of r.countries) expect(getCountry(c), c).toBeDefined();
       if (r.here) expect(getLeague(r.here)?.covers).toContain(r.league);
+    }
+  });
+  it("lists nobody twice for a league and country", () => {
+    const all = FREE_RIGHTS.flatMap((r) => r.countries.map((c) => `${r.league} ${r.channel} ${c}`));
+    expect(all.filter((x, i) => all.indexOf(x) !== i)).toEqual([]);
+  });
+  it("names radio stations with a source and an encrypted stream", () => {
+    expect(new Set(MATCH_RADIO.map((r) => r.id)).size).toBe(MATCH_RADIO.length);
+    for (const r of MATCH_RADIO) {
+      expect(getCountry(r.country), r.id).toBeDefined();
+      for (const l of r.leagues) expect(BIG).toContain(l);
+      for (const url of [r.site, r.source, r.stream ?? r.site, ...Object.values(r.proof ?? {})]) expect(url).toMatch(/^https:\/\//);
     }
   });
   it("counts a match as on from the start to the end", () => {

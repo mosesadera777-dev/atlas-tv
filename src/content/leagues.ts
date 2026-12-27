@@ -292,6 +292,12 @@ export const LEAGUES: League[] = [
   { slug: "coupang-play", name: "Coupang Play Sports", group: "Broadcasters", country: "KR", channel: "UCnBht7BrOx-A328KFXgysqQ", site: "https://www.youtube.com/@CoupangPlaySports", limited: true, quiet: true,
     covers: ["premier-league"],
     about: "Highlights of every Premier League match for South Korea, in Korean." },
+  { slug: "overlap-daily", name: "Overlap Daily", group: "Broadcasters", country: "GB", channel: "UCFxG3MxHC1ogUglvJeMHmVQ", site: "https://www.youtube.com/@overlapdaily", limited: true, only: "Match Footage",
+    covers: ["bundesliga"],
+    about: "Mark Goldbridge shows 15 Friday matches of the Bundesliga this season, whole and live, for the United Kingdom and Ireland." },
+  { slug: "vardy-party", name: "Jamie Vardy’s Having A Party", group: "Broadcasters", country: "GB", channel: "UCorG8qYplOrVptxZhGtw-jw", site: "https://www.youtube.com/@thevardyparty", limited: true, footballOnly: true,
+    covers: ["bundesliga"],
+    about: "The former England striker shows seven Friday matches of the Bundesliga this season, whole and live, with guests, for the United Kingdom and Ireland." },
 ];
 
 const bySlug = new Map(LEAGUES.map((l) => [l.slug, l]));

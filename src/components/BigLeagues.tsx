@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { Headphones, Play } from "lucide-react";
 import LeagueTable from "@/components/LeagueTable";
 import { getLeague } from "@/content/leagues";
+import { MATCH_RADIO } from "@/content/match-radio";
 import { getCountry, inSentence } from "@/lib/countries";
 import type { Fixture } from "@/lib/fixtures";
 import { BIG, BIG_NAMES, clubOf, isOn, type Big, type Clip, type MatchCard } from "@/lib/football";
@@ -200,6 +201,12 @@ export default function BigLeagues({ plan, only, short = false }: { plan: Partia
               <Line key={m.id} match={m} now={now} named={named} />
             ))}
           </ul>
+          {running.some((m) => MATCH_RADIO.some((r) => r.leagues.includes(m.league))) && (
+            <Link href={only ? "#listen" : "/football#listen"} className="key mt-4">
+              <Headphones className="size-4" aria-hidden="true" />
+              Hear it on the radio
+            </Link>
+          )}
         </section>
       )}
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_21rem]">

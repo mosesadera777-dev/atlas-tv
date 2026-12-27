@@ -30,6 +30,8 @@ export const feedUrl = (channelId: string, list: "videos" | "live") =>
 
 const NOT_A_MATCH =
   /(^|[^\p{L}])(highlights?|melhores momentos|res[uú]men|resumo|draw|draft|sorteo|sorteio|press|coletiva|confer[eê]ncia\w*|conference(?! league)|podcast|convoca\p{L}*|launch|preview|previa|ceremony|\w*awards?|watch ?along|reaction|best of|goals?|training|treino|entrenamiento|warm.?up|irl|show|nominees|relive|film|sav|build.?up|watch ?party|sem imagens|no images|p(r[eé]|[oó]s).?jogo|pre-?match|pre.?show|post.?show|coletiva|debate|futsal|first \d+ minutes|part (one|two|\d))(?!\p{L})|ملخص|مؤتمر|قرعة|matbuot|\be(cpl|football|sports)|\?/iu;
+/** "Watch party" means a match without its pictures, but not in the name of this show, which has the rights. */
+const OWN_SHOW = /(Jamie Vardy)['’]s Having A Watch Party/i;
 const TWO_TEAMS = /\S\s+(vs?\.?|x|-|–|—|🆚)\s+\S/iu;
 /** "The match of A and B", as Arabic channels put it. */
 const ARABIC = /مباراة\s.*\S\s+(و|🆚|-)\s*\S/u;
@@ -46,7 +48,7 @@ export function parseFeed(xml: string, league: string, list: "videos" | "live", 
     .slice(1)
     .flatMap((entry) => {
       const id = between(entry, "yt:videoId");
-      const title = decode(between(entry, "title")).trim();
+      const title = decode(between(entry, "title")).trim().replace(OWN_SHOW, "$1");
       const at = between(entry, "published");
       if (!/^[\w-]{11}$/.test(id) || !title || Number.isNaN(Date.parse(at)) || entry.includes("/shorts/")) return [];
       return [{ id, title, at: new Date(at).toISOString(), league, match: isMatch(title, list) }];

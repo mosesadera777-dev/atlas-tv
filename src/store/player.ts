@@ -1,11 +1,12 @@
 import { create } from "zustand";
+import type { MatchRadio } from "@/content/match-radio";
 import type { Station } from "@/content/stations";
 import { allChannels } from "@/lib/all-channels";
 import type { Channel } from "@/lib/channel-rules";
 import { useLibrary } from "./library";
 
 export type Item =
-  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; native?: true; video?: string; tube?: string; twitch?: string; part?: true }
+  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; native?: true; video?: string; tube?: string; twitch?: string; part?: true; /** Sound only. */ radio?: true }
   /** `from` is who posted it, where that is no league of ours. */
   | { kind: "video"; id: string; name: string; league: string; from?: string }
   /** A cinema room, which shows what the clock says. */
@@ -62,7 +63,7 @@ export async function step(by: 1 | -1) {
     if (at >= 0 && queue[at + by]) playEpisode(queue, at + by, size);
     return;
   }
-  if (current?.kind !== "channel") return;
+  if (current?.kind !== "channel" || current.radio) return;
   const from = list && list.length > 1 ? list : await allChannels().catch(() => []);
   if (from.length === 0 || usePlayer.getState().current?.id !== current.id) return;
   const at = from.findIndex((c) => c.id === current.id);
@@ -71,6 +72,11 @@ export async function step(by: 1 | -1) {
 }
 export const playStation = ({ id, name, country, site, url }: Station) => {
   play({ kind: "channel", id, name, country, url, site });
+  usePlayer.setState({ list: null });
+};
+/** Starts small, so that the scores stay in sight. */
+export const playRadio = ({ id, name, country, site, stream }: MatchRadio) => {
+  play({ kind: "channel", id, name, country, url: stream!, site, radio: true }, "dock");
   usePlayer.setState({ list: null });
 };
 export const cannotPlay = (id: string) =>
