@@ -25,7 +25,7 @@ export function vouchesFor(page: string, stream: string): boolean {
 }
 
 /** Platforms that only allow their own player, servers of advertisements, and addresses made for one visitor and one hour. */
-const NOT_OURS = /\.(ttvnw\.net|okcdn\.ru|googlevideo\.com|dmcdn\.net|dailymotion\.com|fbcdn\.net|vkuser\.net|vkvideo\.ru|mycdn\.me|vimeocdn\.com|vimeo\.com|tiktokcdn\.com|getpublica\.com|vidmind\.com|files\.wordpress\.com|mixcloud\.com|ads\.ottera\.tv)$/;
+const NOT_OURS = /\.(ttvnw\.net|okcdn\.ru|googlevideo\.com|dmcdn\.net|dailymotion\.com|fbcdn\.net|vkuser\.net|vkvideo\.ru|mycdn\.me|vimeocdn\.com|vimeo\.com|tiktokcdn\.com|getpublica\.com|vidmind\.com|files\.wordpress\.com|mixcloud\.com|ads\.ottera\.tv|mux\.dev)$/;
 const FOR_ONE = /[?&/](token|bcdn_token|e|exp|expires?|hash|sig|signature|hdnts|hdnea|wmsAuthSign|nimblesessionid|sid|st|md5|auth|key|policy|spark|hdntl)=|\/(sig|expires|token)\/|\/eyJ|live-video\.net\/v1\/playlist\//i;
 const DAY = 86_400;
 const DECODED = /(^|[^\d.])(?!127\.)\d{1,3}(\.\d{1,3}){3}([^\d.]|$)|"exp":\d/;

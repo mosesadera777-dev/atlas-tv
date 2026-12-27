@@ -33,7 +33,7 @@ describe("a broadcaster's page as proof", () => {
 
 describe("what a player on a broadcaster's page asked for", () => {
   it("leaves out platforms with a player of their own, and addresses for one visitor", () => {
-    for (const url of ["https://usher.ttvnw.net/api/channel/hls/kassmedia.m3u8", "https://vsd195.okcdn.ru/hls/198.m3u8", "https://a.example/bcdn_token=JF_x&token_path=a/live.m3u8", "https://a.example/live.m3u8?exp=17", "https://a.example/x/sig/ABh/expires/17/a.m3u8", "nonsense"]) expect(isLasting(url), url).toBe(false);
+    for (const url of ["https://usher.ttvnw.net/api/channel/hls/kassmedia.m3u8", "https://vsd195.okcdn.ru/hls/198.m3u8", "https://a.example/bcdn_token=JF_x&token_path=a/live.m3u8", "https://a.example/live.m3u8?exp=17", "https://a.example/x/sig/ABh/expires/17/a.m3u8", "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "nonsense"]) expect(isLasting(url), url).toBe(false);
     expect(isLasting("https://rtcg-live-open.morescreens.com/RTCG_1_004/playlist.m3u8")).toBe(true);
   });
   it("knows an address that was made for one visit", () => {

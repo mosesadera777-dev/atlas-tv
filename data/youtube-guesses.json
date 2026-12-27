@@ -459,6 +459,9 @@
  "JoyTV.lr": [
   "@JoyTVLiberia"
  ],
+ "JubaEchoTV.ss": [
+  "@jubaechotvmedia"
+ ],
  "JujuAfricaTV.lr": [
   "@JujuAfricaTV"
  ],
@@ -539,7 +542,7 @@
   "@MARUTelevision"
  ],
  "MBC1.mu": [
-  "@MBCRadioTelevision"
+  "@MBCOnlineMauritius"
  ],
  "MBCITV.ke": [
   "@MBCITV",
