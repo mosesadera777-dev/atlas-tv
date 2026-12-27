@@ -4,10 +4,14 @@ import { fromOurWorkflow } from "./github.ts";
 import type { Env } from "./videos.ts";
 import { NAME, resolve, youtube } from "./youtube-api.ts";
 
-const FIELDS = "items(id,snippet(title,channelTitle,liveBroadcastContent),status/embeddable,contentDetails/regionRestriction,liveStreamingDetails(actualStartTime,concurrentViewers))";
+const FIELDS = "items(id,snippet(title,channelTitle,liveBroadcastContent),status/embeddable,contentDetails/regionRestriction,liveStreamingDetails(actualStartTime,actualEndTime,concurrentViewers))";
 const HOURS = 3600_000;
 /** On the air for longer than this, it is a television channel and not a program. */
 const AROUND_THE_CLOCK = 10 * HOURS;
+
+/** Broadcasts within these days, on so many of them, make a station that is on for some hours a day. */
+const DAYS = 5;
+const ON_DAYS = 3;
 
 const old = (v: Item) => Date.now() - Date.parse(v.liveStreamingDetails?.actualStartTime ?? "") > AROUND_THE_CLOCK;
 
@@ -15,12 +19,13 @@ interface Item {
   id: string;
   snippet: { title: string; channelTitle: string; liveBroadcastContent?: string };
   status?: { embeddable?: boolean };
-  liveStreamingDetails?: { actualStartTime?: string; concurrentViewers?: string };
+  liveStreamingDetails?: { actualStartTime?: string; actualEndTime?: string; concurrentViewers?: string };
   contentDetails?: { regionRestriction?: { allowed?: string[]; blocked?: string[] } };
 }
 
 /**
- * Which YouTube channels are on the air around the clock, and with "?any=1" also those that are on the air just now.
+ * Which YouTube channels are on the air around the clock, and with "?any=1" also those that are
+ * on the air just now, or were on most of the last days.
  * Costs about 3 of 10,000 free units a day for each channel, so only our own workflow may ask (scripts/channels.mts).
  */
 export async function onAir(request: Request, env: Env): Promise<Response> {
@@ -44,6 +49,13 @@ export async function onAir(request: Request, env: Env): Promise<Response> {
         const live = items
           .filter((v) => v.snippet.liveBroadcastContent === "live" && v.status?.embeddable !== false && Date.now() - Date.parse(v.liveStreamingDetails?.actualStartTime ?? "") > longEnough)
           .sort((a, b) => Number(old(b)) - Number(old(a)) || Number(b.liveStreamingDetails?.concurrentViewers ?? 0) - Number(a.liveStreamingDetails?.concurrentViewers ?? 0))[0];
+        if (!live && longEnough === 0) {
+          const recent = items.filter((v) => v.status?.embeddable !== false && Date.now() - Date.parse(v.liveStreamingDetails?.actualEndTime ?? "") < DAYS * 24 * HOURS).sort((a, b) => b.liveStreamingDetails!.actualEndTime!.localeCompare(a.liveStreamingDetails!.actualEndTime!));
+          const days = new Set(recent.map((v) => v.liveStreamingDetails!.actualEndTime!.slice(0, 10)));
+          if (days.size < ON_DAYS) return null;
+          const [v] = recent;
+          return { asked, channel, title: v.snippet.title, video: v.id, name: v.snippet.channelTitle, hours: 0, last: v.liveStreamingDetails!.actualEndTime, ...v.contentDetails?.regionRestriction };
+        }
         return live ? { asked, channel, title: live.snippet.title, video: live.id, name: live.snippet.channelTitle, hours: Math.floor((Date.now() - Date.parse(live.liveStreamingDetails?.actualStartTime ?? "")) / HOURS), ...live.contentDetails?.regionRestriction } : null;
       })
     );
