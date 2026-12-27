@@ -2,6 +2,10 @@
 name: YouTube names
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'IDs of channels with commas between them, such as "ERiTV1.er,TGB.gw". Empty for all'
+        default: ""
 permissions:
   contents: write
   id-token: write
@@ -15,6 +19,8 @@ jobs:
         with:
           node-version: 24
       - run: mkdir result && node scripts/check-youtube.mts result/names.json
+        env:
+          ONLY: ${{ inputs.only }}
       - env:
           TOKEN: ${{ github.token }}
         run: |

@@ -1,1104 +1,1106 @@
 {
-"3StonesTV.ke": [
-"@3StonesTV",
-"@3StonesTVKenya"
-],
-"ABCTV.mw": [
-"@ABCTVMalawi"
-],
-"ABNTV.zm": [
-"@ABNTVZambia"
-],
-"ANTV.cv": [
-"@ANTVCaboVerde"
-],
-"AbleeJayTV.lr": [
-"@AbleeJayTV"
-],
-"AccessTV.bw": [
-"@AccessTV"
-],
-"AfricaUniteTV.zm": [
-"@AfricaUniteTV"
-],
-"AkiliKids.ke": [
-"@AkiliKidsKenya",
-"@AkiliTV",
-"@AkiliTVKenya",
-"@AkiliNetwork"
-],
-"AlBarlemania.mr": [
-"@AlBarlemania"
-],
-"AlHudaTV.ke": [
-"@AlHudaTV",
-"@AlHudaTVKenya"
-],
-"AlNassrTV.td": [
-"@AlNassrTV"
-],
-"AlNassrTV24.td": [
-"@AlNassrTV24"
-],
-"AlltimeTV.ke": [
-"@AlltimeTV",
-"@AlltimeTVKenya"
-],
-"AnfaniTV.ne": [
-"@AnfaniTV"
-],
-"AngalibaTV.mw": [
-"@AngalibaTV"
-],
-"AnnourTV.ne": [
-"@AnnourTV"
-],
-"ArgosTV.bi": [
-"@ArgosTV"
-],
-"Arriadia.mr": [
-"@Arriadia"
-],
-"AstroTelevision.zm": [
-"@AstroTelevision"
-],
-"Athagavia.mr": [
-"@Athagavia"
-],
-"AviationTV.ke": [
-"@AviationTV",
-"@AviationTVKenya"
-],
-"AzamOne.tz": [
-"@AzamTVMax",
-"@azamtvtz"
-],
-"BF1.bf": [
-"@BF1TVOfficiel",
-"@tvbf1"
-],
-"BNPTV.bi": [
-"@BNPTVBurundi"
-],
-"BOSSSTV.lr": [
-"@BOSSSTV"
-],
-"BTLTV.ke": [
-"@BTLTV",
-"@BTLTVKenya"
-],
-"BTNTV.zm": [
-"@BTNTVZambia"
-],
-"BTV.ke": [
-"@BTV",
-"@BTVKenya"
-],
-"BTV1.bw": [
-"@BTV1Botswana",
-"@BtvBotswanaOfficial",
-"@BotswanaTV",
-"@btvnewsbotswana",
-"@DTABotswana"
-],
-"BTV2.bw": [
-"@BTV2Botswana"
-],
-"BTVNews.bw": [
-"@BTVNews"
-],
-"BaiteTV.ke": [
-"@BaiteTV",
-"@BaiteTVKenya"
-],
-"BeatsTV.zm": [
-"@BeatsTV"
-],
-"BlockTV.gm": [
-"@BlockTV"
-],
-"BorderTV.ke": [
-"@BorderTV",
-"@BorderTVKenya"
-],
-"BujaTV.bi": [
-"@BujaTVBurundi"
-],
-"BuloziTV.zm": [
-"@BuloziTV"
-],
-"BurudaniBombaTV.ke": [
-"@BurudaniBombaTV",
-"@BurudaniBombaTVKenya"
-],
-"CANTV.mw": [
-"@CANTVMalawi"
-],
-"CBCTV.zm": [
-"@CBCTVZambia"
-],
-"CLARTV.lr": [
-"@CLARTVLiberia"
-],
-"CMTvKenya.ke": [
-"@CMTvKenya",
-"@CMTv"
-],
-"CRTV.cm": [
-"@CRTVofficiel",
-"@CRTVwebofficial"
-],
-"CTNTV.ke": [
-"@CTNTV",
-"@CTNTVKenya"
-],
-"CableTunesTV.sc": [
-"@CableTunesTV"
-],
-"CalvaryFamilyTelevision.mw": [
-"@CalvaryFamilyTelevision"
-],
-"CamnetTV.zm": [
-"@CamnetTV"
-],
-"Canal3Monde.ne": [
-"@Canal3Monde"
-],
-"CanalK.cv": [
-"@CanalKCaboVerde"
-],
-"CanalSol.gq": [
-"@CanalSol"
-],
-"CapuchinTV.ke": [
-"@CapuchinTV",
-"@CapuchinTVKenya"
-],
-"ChifTV.td": [
-"@ChifTVTchad"
-],
-"ChipataTV.zm": [
-"@ChipataTV"
-],
-"CityTV.zm": [
-"@CityTVZambia"
-],
-"ClassicTV.sl": [
-"@ClassicTV"
-],
-"ClergyTV.ke": [
-"@ClergyTV",
-"@ClergyTVKenya"
-],
-"CloudsTV.tz": [
-"@CloudsMedia",
-"@cloudstvtz"
-],
-"ConquerorTV.ke": [
-"@ConquerorTV",
-"@ConquerorTVKenya"
-],
-"DCTV.lr": [
-"@DCTVLiberia"
-],
-"DGTV.ke": [
-"@DGTV",
-"@DGTVKenya"
-],
-"DOXATV.ke": [
-"@DOXATV",
-"@DOXATVKenya"
-],
-"DacwaTV.ke": [
-"@DacwaTV",
-"@DacwaTVKenya"
-],
-"DavaTV.mr": [
-"@DavaTVMauritanie"
-],
-"DeliveranceTV.ke": [
-"@DeliveranceTV",
-"@DeliveranceTVKenya"
-],
-"DestinyVoicesTV.ke": [
-"@DestinyVoicesTV",
-"@DestinyVoicesTVKenya"
-],
-"DynamicGraceTV.ke": [
-"@DynamicGraceTV",
-"@DynamicGraceTVKenya"
-],
-"ERiTV1.er": [
-"@ERiTV1Eritrea",
-"@ERiTVOfficial",
-"@EriTVEritrea",
-"@shabait"
-],
-"ERiTV2.er": [
-"@ERiTV2Eritrea"
-],
-"ETVNews.et": [
-"@EBCNews",
-"@etvethiopia"
-],
-"EdgeTV.zm": [
-"@EdgeTVZambia"
-],
-"EduChannel.ke": [
-"@KenyaEducationChannel",
-"@EduTVKenya",
-"@KICDEduTV"
-],
-"ElMahadra.mr": [
-"@ElMahadra"
-],
-"ElOussraTV.mr": [
-"@ElOussraTV"
-],
-"ElimuTV.ke": [
-"@ElimuTV",
-"@ElimuTVKenya"
-],
-"ElisamTV.ke": [
-"@ElisamTV",
-"@ElisamTVKenya"
-],
-"ElmourabitonTV.mr": [
-"@ElmourabitonTV"
-],
-"Elmouritania.mr": [
-"@Elmouritania"
-],
-"Elmouritania2.mr": [
-"@Elmouritania2"
-],
-"ElwataniyaTV.mr": [
-"@ElwataniyaTV"
-],
-"EndtimeTV.ke": [
-"@EndtimeTV",
-"@EndtimeTVKenya"
-],
-"EngelosTV.ke": [
-"@EngelosTV",
-"@EngelosTVKenya"
-],
-"EsperanceTV.ne": [
-"@EsperanceTV"
-],
-"FamilyLiberationTV.ke": [
-"@FamilyLiberationTV",
-"@FamilyLiberationTVKenya"
-],
-"FanaTV.et": [
-"@fanabroadcasting",
-"@FanaBroadcastingCorporate",
-"@fanamediacorporation"
-],
-"FarbricTV.lr": [
-"@FarbricTV"
-],
-"FavourofGodTV.ke": [
-"@FavourofGodTV",
-"@FavourofGodTVKenya"
-],
-"FideliteTV.ne": [
-"@FideliteTV"
-],
-"FireTV.ke": [
-"@FireTV",
-"@FireTVKenya"
-],
-"FlavaTV.zm": [
-"@FlavaTV"
-],
-"FreedomTV.ke": [
-"@FreedomTV",
-"@FreedomTVKenya"
-],
-"FreetownTelevisionNetwork.sl": [
-"@FreetownTelevisionNetwork"
-],
-"FreshTV.zm": [
-"@FreshTV"
-],
-"GBNTV.ke": [
-"@GBNTV",
-"@GBNTVKenya"
-],
-"GBSTV.mw": [
-"@GBSTVMalawi"
-],
-"GPGTV.ke": [
-"@GPGTV",
-"@GPGTVKenya"
-],
-"GhimemTV.mr": [
-"@GhimemTV"
-],
-"GichichioTV.ke": [
-"@GichichioTV",
-"@GichichioTVKenya"
-],
-"GikuyuTV.ke": [
-"@GikuyuTVKenya"
-],
-"GithimaTV.ke": [
-"@GithimaTVKenya"
-],
-"GlobalTVAfrica.cf": [
-"@GlobalTVAfrica"
-],
-"GoodwillTV.ke": [
-"@GoodwillTV",
-"@GoodwillTVKenya"
-],
-"GoshenWondersTV.ke": [
-"@GoshenWondersTV",
-"@GoshenWondersTVKenya"
-],
-"GreatCommissionTV.ke": [
-"@GreatCommissionTV",
-"@GreatCommissionTVKenya"
-],
-"GreatDominionTV.mw": [
-"@GreatDominionTV"
-],
-"HLCTV.ke": [
-"@HLCTV",
-"@HLCTVKenya"
-],
-"HOLPACTV.mr": [
-"@HOLPACTV"
-],
-"HOTTV.zm": [
-"@HOTTVZambia"
-],
-"HUBTV.bw": [
-"@HUBTVBotswana"
-],
-"HealingCenterTV.zm": [
-"@HealingCenterTV"
-],
-"HeavenBoundTV.ke": [
-"@HeavenBoundTV",
-"@HeavenBoundTVKenya"
-],
-"HelicopterTV.ke": [
-"@HelicopterTV",
-"@HelicopterTVKenya"
-],
-"HisGraceTV.ke": [
-"@HisGraceTV",
-"@HisGraceTVKenya"
-],
-"HomeboyzTV.ke": [
-"@HomeboyzTVKenya",
-"@HomeboyzEntertainment"
-],
-"HopeChannelMalawi.mw": [
-"@HopeChannelMalawi"
-],
-"HopeChannelZambia.zm": [
-"@HopeChannelZambia"
-],
-"HopeTV.ke": [
-"@HopeTV"
-],
-"HorizonTV.ke": [
-"@HorizonTV"
-],
-"HottTV.lr": [
-"@HottTVLiberia"
-],
-"HumurizaTV.bi": [
-"@HumurizaTV"
-],
-"HuriTV.km": [
-"@HuriTVComores"
-],
-"ICTV.ke": [
-"@ICTV",
-"@ICTVKenya"
-],
-"ImaniTV.ke": [
-"@ImaniTV",
-"@ImaniTVKenya"
-],
-"IngomaTV.zm": [
-"@IngomaTV"
-],
-"InooroTV.ke": [
-"@InooroTVKenya",
-"@inoorotvofficial"
-],
-"IntelSportsTV.lr": [
-"@IntelSportsTV"
-],
-"IthagaTV.ke": [
-"@IthagaTV",
-"@IthagaTVKenya"
-],
-"JCDHTV.ke": [
-"@JCDHTV",
-"@JCDHTVKenya"
-],
-"JCMTV.ke": [
-"@JCMTV",
-"@JCMTVKenya"
-],
-"JIAMJBNTV.ke": [
-"@JIAMJBNTV",
-"@JIAMJBNTVKenya"
-],
-"JambuTv.ke": [
-"@JambuTv",
-"@JambuTvKenya"
-],
-"JoyTV.lr": [
-"@JoyTVLiberia"
-],
-"JujuAfricaTV.lr": [
-"@JujuAfricaTV"
-],
-"KBCChannel1.ke": [
-"@KBCChannel1TV",
-"@KBCKenya",
-"@kbcchannel1official"
-],
-"KBN.zm": [
-"@KBNZambia"
-],
-"KNCTV.zm": [
-"@KNCTVZambia"
-],
-"KTNFarmersTV.ke": [
-"@KTNFarmersTV",
-"@KTNFarmersTVKenya"
-],
-"KTVSierraLeone.sl": [
-"@KTVSierraLeone"
-],
-"KambaTV.ke": [
-"@KambaTVKenya"
-],
-"KarimaTV.sl": [
-"@KarimaTV"
-],
-"KassTV.ke": [
-"@KassMediaGroup",
-"@KassTVKenya"
-],
-"KhudugaTV.bw": [
-"@KhudugaTV"
-],
-"KingdomTelevision.ke": [
-"@KingdomTelevision",
-"@KingdomTelevisionKenya"
-],
-"KirkTV.ke": [
-"@KirkTV",
-"@KirkTVKenya"
-],
-"KissTV.ke": [
-"@KissTV",
-"@KissTVKenya"
-],
-"KyeniTV.ke": [
-"@KyeniTV",
-"@KyeniTVKenya"
-],
-"LTV.ls": [
-"@LTVLesotho",
-"@LesothoTV",
-"@LNBSLesothoTelevision"
-],
-"LiptakoTV.ne": [
-"@LiptakoTV"
-],
-"LitoviaTV.zm": [
-"@LitoviaTV"
-],
-"LivingStoneTelevision.sl": [
-"@LivingStoneTelevision"
-],
-"LookMedia.bi": [
-"@LookMedia"
-],
-"Loyola.zm": [
-"@LoyolaZambia"
-],
-"LumenTVZ.zm": [
-"@LumenTVZ"
-],
-"LuyaaTV.ke": [
-"@LuyaaTVKenya"
-],
-"MARUTelevision.bw": [
-"@MARUTelevision"
-],
-"MBC1.mu": [
-"@MBCRadioTelevision"
-],
-"MBCITV.ke": [
-"@MBCITV",
-"@MBCITVKenya"
-],
-"MERUTV.ke": [
-"@MERUTV",
-"@MERUTVKenya"
-],
-"MOFTV.ke": [
-"@MOFTV",
-"@MOFTVKenya"
-],
-"MOPTVKenya.ke": [
-"@MOPTVKenya",
-"@MOPTV"
-],
-"MOZOTV.zm": [
-"@MOZOTVZambia"
-],
-"MafkenTV.zm": [
-"@MafkenTV"
-],
-"MagicTV.sl": [
-"@MagicTV"
-],
-"MalubaTV.zm": [
-"@MalubaTV"
-],
-"MasharikiTV.ke": [
-"@MasharikiTVKenya"
-],
-"MassaTV.ke": [
-"@MassaTV",
-"@MassaTVKenya"
-],
-"MetropolTV.ke": [
-"@MetropolTVKe"
-],
-"MizpahTV.ke": [
-"@MizpahTV",
-"@MizpahTVKenya"
-],
-"MorningCloudTV.ke": [
-"@MorningCloudTV",
-"@MorningCloudTVKenya"
-],
-"MpiraTV.mw": [
-"@MpiraTV"
-],
-"MtKenyaTV.ke": [
-"@MtKenyaTVKenya"
-],
-"MukeuTV.ke": [
-"@MukeuTV",
-"@MukeuTVKenya"
-],
-"MusanzaTV.zm": [
-"@MusanzaTV"
-],
-"MuthingiTV.ke": [
-"@MuthingiTV",
-"@MuthingiTVKenya"
-],
-"MutongoiTV.ke": [
-"@MutongoiTVKenya"
-],
-"MuugiTV.ke": [
-"@MuugiTV",
-"@MuugiTVKenya"
-],
-"MuviBakadoli.zm": [
-"@MuviBakadoli"
-],
-"MuviNyimbo.zm": [
-"@MuviNyimbo"
-],
-"MuviTV2.zm": [
-"@MuviTV2"
-],
-"MuviTVSports.zm": [
-"@MuviTVSports"
-],
-"MwangazaTV.ke": [
-"@MwangazaTV",
-"@MwangazaTVKenya"
-],
-"MzalendoTV.ke": [
-"@MzalendoTV",
-"@MzalendoTVKenya"
-],
-"MzatiTV.mw": [
-"@MzatiTV"
-],
-"NAC28TV.zm": [
-"@NAC28TV"
-],
-"NBC1.na": [
-"@NBCNamibiaOfficial"
-],
-"NBSTV.ug": [
-"@nbsupdates",
-"@NBSTVUganda"
-],
-"NTVKenya.ke": [
-"@NTVKenyaOfficial",
-"@ntvkenyalive"
-],
-"NdurumeniTV.ke": [
-"@NdurumeniTV",
-"@NdurumeniTVKenya"
-],
-"NenyonTV.ke": [
-"@NenyonTV",
-"@NenyonTVKenya"
-],
-"NewzroomAfrika.za": [
-"@NewzroomAfrika405",
-"@newzroomafrika4051"
-],
-"NiceTVKenya.ke": [
-"@NiceTVKenya",
-"@NiceTV"
-],
-"Niger24.ne": [
-"@Niger24"
-],
-"NissiTelevision.ke": [
-"@NissiTelevision",
-"@NissiTelevisionKenya"
-],
-"NorthWestTV.zm": [
-"@NorthWestTV"
-],
-"NorthernEagleTelevision.zm": [
-"@NorthernEagleTelevision"
-],
-"NuruTV.ke": [
-"@NuruTV",
-"@NuruTVKenya"
-],
-"NyumbaiituTV.ke": [
-"@NyumbaiituTVKenya"
-],
-"ORTM1.ml": [
-"@ORTMMali",
-"@ORTM1Mali",
-"@ORTM"
-],
-"OneAccordTV.ke": [
-"@OneAccordTV",
-"@OneAccordTVKenya"
-],
-"ParadiseTV.gm": [
-"@ParadiseTV"
-],
-"ParliamentTV.zm": [
-"@ParliamentTV"
-],
-"ParliamentofKenya.ke": [
-"@ParliamentofKenyaChannel",
-"@BungeTV",
-"@ParliamentKE"
-],
-"PillarTV.ke": [
-"@PillarTV",
-"@PillarTVKenya"
-],
-"PneumaTV.ke": [
-"@PneumaTV",
-"@PneumaTVKenya"
-],
-"PowerTV.lr": [
-"@PowerTV"
-],
-"PowerTV.zm": [
-"@PowerTV"
-],
-"PrayerCaveTV.ke": [
-"@PrayerCaveTV",
-"@PrayerCaveTVKenya"
-],
-"PrimeTV.zm": [
-"@PrimeTV"
-],
-"PrimeTV2.zm": [
-"@PrimeTV2"
-],
-"PrismAfrica.zm": [
-"@PrismAfrica"
-],
-"PumahTV.lr": [
-"@PumahTV"
-],
-"QTV.ke": [
-"@QTV",
-"@QTVKenya"
-],
-"QTVZambia.zm": [
-"@QTVZambia"
-],
-"RCRTV.lr": [
-"@RCRTVLiberia"
-],
-"RTB.bf": [
-"@RTBTelevision",
-"@RTBOfficielle",
-"@rtbburkinafaso"
-],
-"RTBB.bi": [
-"@RTBBBurundi"
-],
-"RTG1.gn": [
-"@RTGGuinee",
-"@RTGuinee"
-],
-"RTI1.ci": [
-"@RTIOfficielle",
-"@RTICotedIvoire",
-"@RTIgroupe"
-],
-"RTNBDivertissement.bi": [
-"@RTNBDivertissement"
-],
-"RTNBTV.bi": [
-"@RTNBTVBurundi",
-"@RTNBTelevision",
-"@RTNBTV"
-],
-"RTS1.sn": [
-"@RTSSenegalOfficiel",
-"@rtsofficiel"
-],
-"RadioTVSalOne.cv": [
-"@RadioTVSalOne"
-],
-"RaiaTV.ke": [
-"@RaiaTV",
-"@RaiaTVKenya"
-],
-"RedeemerTelevision.sl": [
-"@RedeemerTelevision"
-],
-"RemaTV.bi": [
-"@RemaTVBurundi"
-],
-"RevelationTV.zm": [
-"@RevelationTV"
-],
-"RevivalTV.ke": [
-"@RevivalTV",
-"@RevivalTVKenya"
-],
-"RiriTV.ke": [
-"@RiriTV",
-"@RiriTVKenya"
-],
-"RomanzaPlusAfrica.ke": [
-"@RomanzaAfrica",
-"@RomanzaAfricaKenya"
-],
-"SABCNews.za": [
-"@sabcdigitalnews"
-],
-"SAMTV.lr": [
-"@SAMTVLiberia"
-],
-"SBC1.sc": [
-"@SBCSeychelles",
-"@SeychellesBroadcasting"
-],
-"SLBCTV.sl": [
-"@SLBCTVSierraLeone"
-],
-"SNTVDaljir.so": [
-"@SNTVDaljir"
-],
-"SOATV.ke": [
-"@SOATV",
-"@SOATVKenya"
-],
-"SSBCTV.ss": [
-"@SSBCNews"
-],
-"STARTV.sl": [
-"@STARTVSierraLeone"
-],
-"STNSomaliTV.ke": [
-"@STNSomaliTV",
-"@STNSomaliTVKenya"
-],
-"STV.cv": [
-"@STVCaboVerde"
-],
-"STV.mz": [
-"@STVSoico",
-"@GrupoSoico"
-],
-"SaharaTV.td": [
-"@SaharaTV"
-],
-"SaraouniaTV.ne": [
-"@SaraouniaTV"
-],
-"SasaTV.ke": [
-"@SasaTV"
-],
-"SecretOfFutureTV.ke": [
-"@SecretOfFutureTV",
-"@SecretOfFutureTVKenya"
-],
-"ShahidiTV.ke": [
-"@ShahidiTV",
-"@ShahidiTVKenya"
-],
-"ShifuTV.ke": [
-"@ShifuTV",
-"@ShifuTVKenya"
-],
-"ShilohTV.ke": [
-"@ShilohTV",
-"@ShilohTVKenya"
-],
-"SiloamTV.sz": [
-"@SiloamTV"
-],
-"SkyTV.lr": [
-"@SkyTVLiberia"
-],
-"SolCinema.gq": [
-"@SolCinema"
-],
-"SolEducacion.gq": [
-"@SolEducacion"
-],
-"SolJunior.gq": [
-"@SolJunior"
-],
-"SolMusic.gq": [
-"@SolMusic"
-],
-"SolSeries.gq": [
-"@SolSeries"
-],
-"SomaliNationalTV.so": [
-"@SNTVSomali",
-"@sntvnews"
-],
-"SonyMaxSeychelles.sc": [
-"@SonyMaxSeychelles"
-],
-"SpiceFMTV.ke": [
-"@SpiceFMTV",
-"@SpiceFMTVKenya"
-],
-"SpiritTV.ke": [
-"@SpiritTV",
-"@SpiritTVKenya"
-],
-"SpoonTV.lr": [
-"@SpoonTV"
-],
-"StarAfricaTV.ke": [
-"@StarAfricaTV",
-"@StarAfricaTVKenya"
-],
-"SunFMTV.zm": [
-"@SunFMTV"
-],
-"SunSportsTV.zm": [
-"@SunSportsTV"
-],
-"SunnaTVAyneha.ne": [
-"@SunnaTVAyneha"
-],
-"SuperTV.lr": [
-"@SuperTV"
-],
-"TBC1.tz": [
-"@TBCTanzania",
-"@tbc_online",
-"@TBC1Tanzania"
-],
-"TBNZambia.zm": [
-"@TBNZambia"
-],
-"TCSMTV.cv": [
-"@TCSMTVCaboVerde"
-],
-"TCV.cv": [
-"@RTCCaboVerde",
-"@TCVCaboVerde"
-],
-"TFM.sn": [
-"@TFMTeleFuturMedias",
-"@telefuturmedias"
-],
-"TGB.gw": [
-"@TGBGuineBissau"
-],
-"TPA1.ao": [
-"@TPAAngola",
-"@TelevisaoPublicadeAngola"
-],
-"TVA.cv": [
-"@TVACaboVerde"
-],
-"TVCentrafricaine.cf": [
-"@TVCentrafricaine"
-],
-"TVGE.gq": [
-"@TVGEGuinea"
-],
-"TVM.mg": [
-"@TVMalagasy",
-"@ORTM_Madagascar"
-],
-"TVM.mz": [
-"@TVMOficial",
-"@TelevisaodeMocambique"
-],
-"TVS.st": [
-"@TVSSaoTome"
-],
-"TammaTV.lr": [
-"@TammaTV"
-],
-"TamuTV.ke": [
-"@TamuTV",
-"@TamuTVKenya"
-],
-"TauraruwaTV.ne": [
-"@TauraruwaTV"
-],
-"TchadInfosTV.td": [
-"@TchadInfosTV"
-],
-"TeleSahel.ne": [
-"@ORTNNiger",
-"@ORTNTeleSahel",
-"@RTNTeleSahel"
-],
-"TeleSesel.sc": [
-"@TeleSesel"
-],
-"TestimonyTV.ke": [
-"@TestimonyTV",
-"@TestimonyTVKenya"
-],
-"ThstoneTV.ke": [
-"@ThstoneTV",
-"@ThstoneTVKenya"
-],
-"TinkerTV.ke": [
-"@TinkerTV",
-"@TinkerTVKenya"
-],
-"ToumaiTV.td": [
-"@ToumaiTV"
-],
-"TruthTV.ke": [
-"@TruthTV",
-"@TruthTVKenya"
-],
-"TruthTelevision.sl": [
-"@TruthTelevision"
-],
-"UTV.ke": [
-"@UTV",
-"@UTVKe"
-],
-"UkomboziTV.ke": [
-"@UkomboziTV",
-"@UkomboziTVKenya"
-],
-"UrejeshoTVAfrica.ke": [
-"@UrejeshoTVAfrica",
-"@UrejeshoTVAfricaKenya"
-],
-"UshirikaTV.ke": [
-"@UshirikaTV",
-"@UshirikaTVKenya"
-],
-"UvoroTV.ke": [
-"@UvoroTVKenya"
-],
-"VenusTV.ke": [
-"@VenusTV",
-"@VenusTVKenya"
-],
-"Vision4.cm": [
-"@Vision4Cameroun",
-"@vision4tvofficiel"
-],
-"Vision4RCA.cf": [
-"@Vision4RCA"
-],
-"VoiceOfVictoryTV.ke": [
-"@VoiceOfVictoryTV",
-"@VoiceOfVictoryTVKenya"
-],
-"VybezRadioTV.ke": [
-"@VybezRadioTV",
-"@VybezRadioTVKenya"
-],
-"WangariTV.ne": [
-"@WangariTV"
-],
-"WasafiTV.tz": [
-"@wasafimedia",
-"@WasafiTVTz"
-],
-"WeegaTV.ke": [
-"@WeegaTVKenya"
-],
-"WeruTV.ke": [
-"@WeruTVofficial"
-],
-"WestTV.ke": [
-"@WestTV"
-],
-"YOUNIBMediaTV.ke": [
-"@YOUNIBMediaTV",
-"@YOUNIBMediaTVKenya"
-],
-"ZANISTV.zm": [
-"@ZANISTV"
-],
-"ZBCTV.zw": [
-"@ZBCZimbabwe",
-"@ZBCTVZimbabwe",
-"@ZBCNews"
-],
-"ZNBCTV1.zm": [
-"@ZNBCTV1",
-"@ZNBCOfficial",
-"@znbctv1",
-"@ZNBCZambia"
-],
-"ZNBCTV2.zm": [
-"@ZNBCTV2"
-],
-"ZNBCTV3.zm": [
-"@ZNBCTV3"
-],
-"ZNBCTV4.zm": [
-"@ZNBCTV4"
-],
-"ZambianTV.zm": [
-"@ZambianTV"
-],
-"ZedTV.zm": [
-"@ZedTVZambia"
-],
-"ZoeTV.ke": [
-"@ZoeTV",
-"@ZoeTVKenya"
-],
-"eNewsChannelAfrica.za": [
-"@eNCAnews",
-"@encanewsSA"
-]
+ "3StonesTV.ke": [
+  "@3StonesTV",
+  "@3StonesTVKenya"
+ ],
+ "ABCTV.mw": [
+  "@ABCTVMalawi"
+ ],
+ "ABNTV.zm": [
+  "@ABNTVZambia"
+ ],
+ "ANTV.cv": [
+  "@ANTVCaboVerde"
+ ],
+ "AbleeJayTV.lr": [
+  "@AbleeJayTV"
+ ],
+ "AccessTV.bw": [
+  "@AccessTV"
+ ],
+ "AfricaUniteTV.zm": [
+  "@AfricaUniteTV"
+ ],
+ "AkiliKids.ke": [
+  "@AkiliKidsKenya",
+  "@AkiliTV",
+  "@AkiliTVKenya",
+  "@AkiliNetwork"
+ ],
+ "AlBarlemania.mr": [
+  "@AlBarlemania"
+ ],
+ "AlHudaTV.ke": [
+  "@AlHudaTV",
+  "@AlHudaTVKenya"
+ ],
+ "AlNassrTV.td": [
+  "@AlNassrTV"
+ ],
+ "AlNassrTV24.td": [
+  "@AlNassrTV24"
+ ],
+ "AlltimeTV.ke": [
+  "@AlltimeTV",
+  "@AlltimeTVKenya"
+ ],
+ "AnfaniTV.ne": [
+  "@AnfaniTV"
+ ],
+ "AngalibaTV.mw": [
+  "@AngalibaTV"
+ ],
+ "AnnourTV.ne": [
+  "@AnnourTV"
+ ],
+ "ArgosTV.bi": [
+  "@ArgosTV"
+ ],
+ "Arriadia.mr": [
+  "@Arriadia"
+ ],
+ "AstroTelevision.zm": [
+  "@AstroTelevision"
+ ],
+ "Athagavia.mr": [
+  "@Athagavia"
+ ],
+ "AviationTV.ke": [
+  "@AviationTV",
+  "@AviationTVKenya"
+ ],
+ "AzamOne.tz": [
+  "@AzamTVMax",
+  "@azamtvtz"
+ ],
+ "BF1.bf": [
+  "@BF1TVOfficiel",
+  "@tvbf1"
+ ],
+ "BNPTV.bi": [
+  "@BNPTVBurundi"
+ ],
+ "BOSSSTV.lr": [
+  "@BOSSSTV"
+ ],
+ "BTLTV.ke": [
+  "@BTLTV",
+  "@BTLTVKenya"
+ ],
+ "BTNTV.zm": [
+  "@BTNTVZambia"
+ ],
+ "BTV.ke": [
+  "@BTV",
+  "@BTVKenya"
+ ],
+ "BTV1.bw": [
+  "@BTV1Botswana",
+  "@BtvBotswanaOfficial",
+  "@BotswanaTV",
+  "@btvnewsbotswana",
+  "@DTABotswana"
+ ],
+ "BTV2.bw": [
+  "@BTV2Botswana"
+ ],
+ "BTVNews.bw": [
+  "@BTVNews"
+ ],
+ "BaiteTV.ke": [
+  "@BaiteTV",
+  "@BaiteTVKenya"
+ ],
+ "BeatsTV.zm": [
+  "@BeatsTV"
+ ],
+ "BlockTV.gm": [
+  "@BlockTV"
+ ],
+ "BorderTV.ke": [
+  "@BorderTV",
+  "@BorderTVKenya"
+ ],
+ "BujaTV.bi": [
+  "@BujaTVBurundi"
+ ],
+ "BuloziTV.zm": [
+  "@BuloziTV"
+ ],
+ "BurudaniBombaTV.ke": [
+  "@BurudaniBombaTV",
+  "@BurudaniBombaTVKenya"
+ ],
+ "CANTV.mw": [
+  "@CANTVMalawi"
+ ],
+ "CBCTV.zm": [
+  "@CBCTVZambia"
+ ],
+ "CLARTV.lr": [
+  "@CLARTVLiberia"
+ ],
+ "CMTvKenya.ke": [
+  "@CMTvKenya",
+  "@CMTv"
+ ],
+ "CRTV.cm": [
+  "@CRTVofficiel",
+  "@CRTVwebofficial"
+ ],
+ "CTNTV.ke": [
+  "@CTNTV",
+  "@CTNTVKenya"
+ ],
+ "CableTunesTV.sc": [
+  "@CableTunesTV"
+ ],
+ "CalvaryFamilyTelevision.mw": [
+  "@CalvaryFamilyTelevision"
+ ],
+ "CamnetTV.zm": [
+  "@CamnetTV"
+ ],
+ "Canal3Monde.ne": [
+  "@Canal3Monde"
+ ],
+ "CanalK.cv": [
+  "@CanalKCaboVerde"
+ ],
+ "CanalSol.gq": [
+  "@CanalSol"
+ ],
+ "CapuchinTV.ke": [
+  "@CapuchinTV",
+  "@CapuchinTVKenya"
+ ],
+ "ChifTV.td": [
+  "@ChifTVTchad"
+ ],
+ "ChipataTV.zm": [
+  "@ChipataTV"
+ ],
+ "CityTV.zm": [
+  "@CityTVZambia"
+ ],
+ "ClassicTV.sl": [
+  "@ClassicTV"
+ ],
+ "ClergyTV.ke": [
+  "@ClergyTV",
+  "@ClergyTVKenya"
+ ],
+ "CloudsTV.tz": [
+  "@CloudsMedia",
+  "@cloudstvtz"
+ ],
+ "ConquerorTV.ke": [
+  "@ConquerorTV",
+  "@ConquerorTVKenya"
+ ],
+ "DCTV.lr": [
+  "@DCTVLiberia"
+ ],
+ "DGTV.ke": [
+  "@DGTV",
+  "@DGTVKenya"
+ ],
+ "DOXATV.ke": [
+  "@DOXATV",
+  "@DOXATVKenya"
+ ],
+ "DacwaTV.ke": [
+  "@DacwaTV",
+  "@DacwaTVKenya"
+ ],
+ "DavaTV.mr": [
+  "@DavaTVMauritanie"
+ ],
+ "DeliveranceTV.ke": [
+  "@DeliveranceTV",
+  "@DeliveranceTVKenya"
+ ],
+ "DestinyVoicesTV.ke": [
+  "@DestinyVoicesTV",
+  "@DestinyVoicesTVKenya"
+ ],
+ "DynamicGraceTV.ke": [
+  "@DynamicGraceTV",
+  "@DynamicGraceTVKenya"
+ ],
+ "ERiTV1.er": [
+  "@eritreantelevision",
+  "@eritreantvnews",
+  "@ERiTV1Eritrea",
+  "@ERiTVOfficial",
+  "@EriTVEritrea",
+  "@shabait"
+ ],
+ "ERiTV2.er": [
+  "@ERiTV2Eritrea"
+ ],
+ "ETVNews.et": [
+  "@EBCNews",
+  "@etvethiopia"
+ ],
+ "EdgeTV.zm": [
+  "@EdgeTVZambia"
+ ],
+ "EduChannel.ke": [
+  "@KenyaEducationChannel",
+  "@EduTVKenya",
+  "@KICDEduTV"
+ ],
+ "ElMahadra.mr": [
+  "@ElMahadra"
+ ],
+ "ElOussraTV.mr": [
+  "@ElOussraTV"
+ ],
+ "ElimuTV.ke": [
+  "@ElimuTV",
+  "@ElimuTVKenya"
+ ],
+ "ElisamTV.ke": [
+  "@ElisamTV",
+  "@ElisamTVKenya"
+ ],
+ "ElmourabitonTV.mr": [
+  "@ElmourabitonTV"
+ ],
+ "Elmouritania.mr": [
+  "@Elmouritania"
+ ],
+ "Elmouritania2.mr": [
+  "@Elmouritania2"
+ ],
+ "ElwataniyaTV.mr": [
+  "@ElwataniyaTV"
+ ],
+ "EndtimeTV.ke": [
+  "@EndtimeTV",
+  "@EndtimeTVKenya"
+ ],
+ "EngelosTV.ke": [
+  "@EngelosTV",
+  "@EngelosTVKenya"
+ ],
+ "EsperanceTV.ne": [
+  "@EsperanceTV"
+ ],
+ "FamilyLiberationTV.ke": [
+  "@FamilyLiberationTV",
+  "@FamilyLiberationTVKenya"
+ ],
+ "FanaTV.et": [
+  "@fanabroadcasting",
+  "@FanaBroadcastingCorporate",
+  "@fanamediacorporation"
+ ],
+ "FarbricTV.lr": [
+  "@FarbricTV"
+ ],
+ "FavourofGodTV.ke": [
+  "@FavourofGodTV",
+  "@FavourofGodTVKenya"
+ ],
+ "FideliteTV.ne": [
+  "@FideliteTV"
+ ],
+ "FireTV.ke": [
+  "@FireTV",
+  "@FireTVKenya"
+ ],
+ "FlavaTV.zm": [
+  "@FlavaTV"
+ ],
+ "FreedomTV.ke": [
+  "@FreedomTV",
+  "@FreedomTVKenya"
+ ],
+ "FreetownTelevisionNetwork.sl": [
+  "@FreetownTelevisionNetwork"
+ ],
+ "FreshTV.zm": [
+  "@FreshTV"
+ ],
+ "GBNTV.ke": [
+  "@GBNTV",
+  "@GBNTVKenya"
+ ],
+ "GBSTV.mw": [
+  "@GBSTVMalawi"
+ ],
+ "GPGTV.ke": [
+  "@GPGTV",
+  "@GPGTVKenya"
+ ],
+ "GhimemTV.mr": [
+  "@GhimemTV"
+ ],
+ "GichichioTV.ke": [
+  "@GichichioTV",
+  "@GichichioTVKenya"
+ ],
+ "GikuyuTV.ke": [
+  "@GikuyuTVKenya"
+ ],
+ "GithimaTV.ke": [
+  "@GithimaTVKenya"
+ ],
+ "GlobalTVAfrica.cf": [
+  "@GlobalTVAfrica"
+ ],
+ "GoodwillTV.ke": [
+  "@GoodwillTV",
+  "@GoodwillTVKenya"
+ ],
+ "GoshenWondersTV.ke": [
+  "@GoshenWondersTV",
+  "@GoshenWondersTVKenya"
+ ],
+ "GreatCommissionTV.ke": [
+  "@GreatCommissionTV",
+  "@GreatCommissionTVKenya"
+ ],
+ "GreatDominionTV.mw": [
+  "@GreatDominionTV"
+ ],
+ "HLCTV.ke": [
+  "@HLCTV",
+  "@HLCTVKenya"
+ ],
+ "HOLPACTV.mr": [
+  "@HOLPACTV"
+ ],
+ "HOTTV.zm": [
+  "@HOTTVZambia"
+ ],
+ "HUBTV.bw": [
+  "@HUBTVBotswana"
+ ],
+ "HealingCenterTV.zm": [
+  "@HealingCenterTV"
+ ],
+ "HeavenBoundTV.ke": [
+  "@HeavenBoundTV",
+  "@HeavenBoundTVKenya"
+ ],
+ "HelicopterTV.ke": [
+  "@HelicopterTV",
+  "@HelicopterTVKenya"
+ ],
+ "HisGraceTV.ke": [
+  "@HisGraceTV",
+  "@HisGraceTVKenya"
+ ],
+ "HomeboyzTV.ke": [
+  "@HomeboyzTVKenya",
+  "@HomeboyzEntertainment"
+ ],
+ "HopeChannelMalawi.mw": [
+  "@HopeChannelMalawi"
+ ],
+ "HopeChannelZambia.zm": [
+  "@HopeChannelZambia"
+ ],
+ "HopeTV.ke": [
+  "@HopeTV"
+ ],
+ "HorizonTV.ke": [
+  "@HorizonTV"
+ ],
+ "HottTV.lr": [
+  "@HottTVLiberia"
+ ],
+ "HumurizaTV.bi": [
+  "@HumurizaTV"
+ ],
+ "HuriTV.km": [
+  "@HuriTVComores"
+ ],
+ "ICTV.ke": [
+  "@ICTV",
+  "@ICTVKenya"
+ ],
+ "ImaniTV.ke": [
+  "@ImaniTV",
+  "@ImaniTVKenya"
+ ],
+ "IngomaTV.zm": [
+  "@IngomaTV"
+ ],
+ "InooroTV.ke": [
+  "@InooroTVKenya",
+  "@inoorotvofficial"
+ ],
+ "IntelSportsTV.lr": [
+  "@IntelSportsTV"
+ ],
+ "IthagaTV.ke": [
+  "@IthagaTV",
+  "@IthagaTVKenya"
+ ],
+ "JCDHTV.ke": [
+  "@JCDHTV",
+  "@JCDHTVKenya"
+ ],
+ "JCMTV.ke": [
+  "@JCMTV",
+  "@JCMTVKenya"
+ ],
+ "JIAMJBNTV.ke": [
+  "@JIAMJBNTV",
+  "@JIAMJBNTVKenya"
+ ],
+ "JambuTv.ke": [
+  "@JambuTv",
+  "@JambuTvKenya"
+ ],
+ "JoyTV.lr": [
+  "@JoyTVLiberia"
+ ],
+ "JujuAfricaTV.lr": [
+  "@JujuAfricaTV"
+ ],
+ "KBCChannel1.ke": [
+  "@KBCChannel1TV",
+  "@KBCKenya",
+  "@kbcchannel1official"
+ ],
+ "KBN.zm": [
+  "@KBNZambia"
+ ],
+ "KNCTV.zm": [
+  "@KNCTVZambia"
+ ],
+ "KTNFarmersTV.ke": [
+  "@KTNFarmersTV",
+  "@KTNFarmersTVKenya"
+ ],
+ "KTVSierraLeone.sl": [
+  "@KTVSierraLeone"
+ ],
+ "KambaTV.ke": [
+  "@KambaTVKenya"
+ ],
+ "KarimaTV.sl": [
+  "@KarimaTV"
+ ],
+ "KassTV.ke": [
+  "@KassMediaGroup",
+  "@KassTVKenya"
+ ],
+ "KhudugaTV.bw": [
+  "@KhudugaTV"
+ ],
+ "KingdomTelevision.ke": [
+  "@KingdomTelevision",
+  "@KingdomTelevisionKenya"
+ ],
+ "KirkTV.ke": [
+  "@KirkTV",
+  "@KirkTVKenya"
+ ],
+ "KissTV.ke": [
+  "@KissTV",
+  "@KissTVKenya"
+ ],
+ "KyeniTV.ke": [
+  "@KyeniTV",
+  "@KyeniTVKenya"
+ ],
+ "LTV.ls": [
+  "@LTVLesotho",
+  "@LesothoTV",
+  "@LNBSLesothoTelevision"
+ ],
+ "LiptakoTV.ne": [
+  "@LiptakoTV"
+ ],
+ "LitoviaTV.zm": [
+  "@LitoviaTV"
+ ],
+ "LivingStoneTelevision.sl": [
+  "@LivingStoneTelevision"
+ ],
+ "LookMedia.bi": [
+  "@LookMedia"
+ ],
+ "Loyola.zm": [
+  "@LoyolaZambia"
+ ],
+ "LumenTVZ.zm": [
+  "@LumenTVZ"
+ ],
+ "LuyaaTV.ke": [
+  "@LuyaaTVKenya"
+ ],
+ "MARUTelevision.bw": [
+  "@MARUTelevision"
+ ],
+ "MBC1.mu": [
+  "@MBCRadioTelevision"
+ ],
+ "MBCITV.ke": [
+  "@MBCITV",
+  "@MBCITVKenya"
+ ],
+ "MERUTV.ke": [
+  "@MERUTV",
+  "@MERUTVKenya"
+ ],
+ "MOFTV.ke": [
+  "@MOFTV",
+  "@MOFTVKenya"
+ ],
+ "MOPTVKenya.ke": [
+  "@MOPTVKenya",
+  "@MOPTV"
+ ],
+ "MOZOTV.zm": [
+  "@MOZOTVZambia"
+ ],
+ "MafkenTV.zm": [
+  "@MafkenTV"
+ ],
+ "MagicTV.sl": [
+  "@MagicTV"
+ ],
+ "MalubaTV.zm": [
+  "@MalubaTV"
+ ],
+ "MasharikiTV.ke": [
+  "@MasharikiTVKenya"
+ ],
+ "MassaTV.ke": [
+  "@MassaTV",
+  "@MassaTVKenya"
+ ],
+ "MetropolTV.ke": [
+  "@MetropolTVKe"
+ ],
+ "MizpahTV.ke": [
+  "@MizpahTV",
+  "@MizpahTVKenya"
+ ],
+ "MorningCloudTV.ke": [
+  "@MorningCloudTV",
+  "@MorningCloudTVKenya"
+ ],
+ "MpiraTV.mw": [
+  "@MpiraTV"
+ ],
+ "MtKenyaTV.ke": [
+  "@MtKenyaTVKenya"
+ ],
+ "MukeuTV.ke": [
+  "@MukeuTV",
+  "@MukeuTVKenya"
+ ],
+ "MusanzaTV.zm": [
+  "@MusanzaTV"
+ ],
+ "MuthingiTV.ke": [
+  "@MuthingiTV",
+  "@MuthingiTVKenya"
+ ],
+ "MutongoiTV.ke": [
+  "@MutongoiTVKenya"
+ ],
+ "MuugiTV.ke": [
+  "@MuugiTV",
+  "@MuugiTVKenya"
+ ],
+ "MuviBakadoli.zm": [
+  "@MuviBakadoli"
+ ],
+ "MuviNyimbo.zm": [
+  "@MuviNyimbo"
+ ],
+ "MuviTV2.zm": [
+  "@MuviTV2"
+ ],
+ "MuviTVSports.zm": [
+  "@MuviTVSports"
+ ],
+ "MwangazaTV.ke": [
+  "@MwangazaTV",
+  "@MwangazaTVKenya"
+ ],
+ "MzalendoTV.ke": [
+  "@MzalendoTV",
+  "@MzalendoTVKenya"
+ ],
+ "MzatiTV.mw": [
+  "@MzatiTV"
+ ],
+ "NAC28TV.zm": [
+  "@NAC28TV"
+ ],
+ "NBC1.na": [
+  "@NBCNamibiaOfficial"
+ ],
+ "NBSTV.ug": [
+  "@nbsupdates",
+  "@NBSTVUganda"
+ ],
+ "NTVKenya.ke": [
+  "@NTVKenyaOfficial",
+  "@ntvkenyalive"
+ ],
+ "NdurumeniTV.ke": [
+  "@NdurumeniTV",
+  "@NdurumeniTVKenya"
+ ],
+ "NenyonTV.ke": [
+  "@NenyonTV",
+  "@NenyonTVKenya"
+ ],
+ "NewzroomAfrika.za": [
+  "@NewzroomAfrika405",
+  "@newzroomafrika4051"
+ ],
+ "NiceTVKenya.ke": [
+  "@NiceTVKenya",
+  "@NiceTV"
+ ],
+ "Niger24.ne": [
+  "@Niger24"
+ ],
+ "NissiTelevision.ke": [
+  "@NissiTelevision",
+  "@NissiTelevisionKenya"
+ ],
+ "NorthWestTV.zm": [
+  "@NorthWestTV"
+ ],
+ "NorthernEagleTelevision.zm": [
+  "@NorthernEagleTelevision"
+ ],
+ "NuruTV.ke": [
+  "@NuruTV",
+  "@NuruTVKenya"
+ ],
+ "NyumbaiituTV.ke": [
+  "@NyumbaiituTVKenya"
+ ],
+ "ORTM1.ml": [
+  "@ORTMMali",
+  "@ORTM1Mali",
+  "@ORTM"
+ ],
+ "OneAccordTV.ke": [
+  "@OneAccordTV",
+  "@OneAccordTVKenya"
+ ],
+ "ParadiseTV.gm": [
+  "@ParadiseTV"
+ ],
+ "ParliamentTV.zm": [
+  "@ParliamentTV"
+ ],
+ "ParliamentofKenya.ke": [
+  "@ParliamentofKenyaChannel",
+  "@BungeTV",
+  "@ParliamentKE"
+ ],
+ "PillarTV.ke": [
+  "@PillarTV",
+  "@PillarTVKenya"
+ ],
+ "PneumaTV.ke": [
+  "@PneumaTV",
+  "@PneumaTVKenya"
+ ],
+ "PowerTV.lr": [
+  "@PowerTV"
+ ],
+ "PowerTV.zm": [
+  "@PowerTV"
+ ],
+ "PrayerCaveTV.ke": [
+  "@PrayerCaveTV",
+  "@PrayerCaveTVKenya"
+ ],
+ "PrimeTV.zm": [
+  "@PrimeTV"
+ ],
+ "PrimeTV2.zm": [
+  "@PrimeTV2"
+ ],
+ "PrismAfrica.zm": [
+  "@PrismAfrica"
+ ],
+ "PumahTV.lr": [
+  "@PumahTV"
+ ],
+ "QTV.ke": [
+  "@QTV",
+  "@QTVKenya"
+ ],
+ "QTVZambia.zm": [
+  "@QTVZambia"
+ ],
+ "RCRTV.lr": [
+  "@RCRTVLiberia"
+ ],
+ "RTB.bf": [
+  "@RTBTelevision",
+  "@RTBOfficielle",
+  "@rtbburkinafaso"
+ ],
+ "RTBB.bi": [
+  "@RTBBBurundi"
+ ],
+ "RTG1.gn": [
+  "@RTGGuinee",
+  "@RTGuinee"
+ ],
+ "RTI1.ci": [
+  "@RTIOfficielle",
+  "@RTICotedIvoire",
+  "@RTIgroupe"
+ ],
+ "RTNBDivertissement.bi": [
+  "@RTNBDivertissement"
+ ],
+ "RTNBTV.bi": [
+  "@RTNBTVBurundi",
+  "@RTNBTelevision",
+  "@RTNBTV"
+ ],
+ "RTS1.sn": [
+  "@RTSSenegalOfficiel",
+  "@rtsofficiel"
+ ],
+ "RadioTVSalOne.cv": [
+  "@RadioTVSalOne"
+ ],
+ "RaiaTV.ke": [
+  "@RaiaTV",
+  "@RaiaTVKenya"
+ ],
+ "RedeemerTelevision.sl": [
+  "@RedeemerTelevision"
+ ],
+ "RemaTV.bi": [
+  "@RemaTVBurundi"
+ ],
+ "RevelationTV.zm": [
+  "@RevelationTV"
+ ],
+ "RevivalTV.ke": [
+  "@RevivalTV",
+  "@RevivalTVKenya"
+ ],
+ "RiriTV.ke": [
+  "@RiriTV",
+  "@RiriTVKenya"
+ ],
+ "RomanzaPlusAfrica.ke": [
+  "@RomanzaAfrica",
+  "@RomanzaAfricaKenya"
+ ],
+ "SABCNews.za": [
+  "@sabcdigitalnews"
+ ],
+ "SAMTV.lr": [
+  "@SAMTVLiberia"
+ ],
+ "SBC1.sc": [
+  "@SBCSeychelles",
+  "@SeychellesBroadcasting"
+ ],
+ "SLBCTV.sl": [
+  "@SLBCTVSierraLeone"
+ ],
+ "SNTVDaljir.so": [
+  "@SNTVDaljir"
+ ],
+ "SOATV.ke": [
+  "@SOATV",
+  "@SOATVKenya"
+ ],
+ "SSBCTV.ss": [
+  "@SSBCNews"
+ ],
+ "STARTV.sl": [
+  "@STARTVSierraLeone"
+ ],
+ "STNSomaliTV.ke": [
+  "@STNSomaliTV",
+  "@STNSomaliTVKenya"
+ ],
+ "STV.cv": [
+  "@STVCaboVerde"
+ ],
+ "STV.mz": [
+  "@STVSoico",
+  "@GrupoSoico"
+ ],
+ "SaharaTV.td": [
+  "@SaharaTV"
+ ],
+ "SaraouniaTV.ne": [
+  "@SaraouniaTV"
+ ],
+ "SasaTV.ke": [
+  "@SasaTV"
+ ],
+ "SecretOfFutureTV.ke": [
+  "@SecretOfFutureTV",
+  "@SecretOfFutureTVKenya"
+ ],
+ "ShahidiTV.ke": [
+  "@ShahidiTV",
+  "@ShahidiTVKenya"
+ ],
+ "ShifuTV.ke": [
+  "@ShifuTV",
+  "@ShifuTVKenya"
+ ],
+ "ShilohTV.ke": [
+  "@ShilohTV",
+  "@ShilohTVKenya"
+ ],
+ "SiloamTV.sz": [
+  "@SiloamTV"
+ ],
+ "SkyTV.lr": [
+  "@SkyTVLiberia"
+ ],
+ "SolCinema.gq": [
+  "@SolCinema"
+ ],
+ "SolEducacion.gq": [
+  "@SolEducacion"
+ ],
+ "SolJunior.gq": [
+  "@SolJunior"
+ ],
+ "SolMusic.gq": [
+  "@SolMusic"
+ ],
+ "SolSeries.gq": [
+  "@SolSeries"
+ ],
+ "SomaliNationalTV.so": [
+  "@SNTVSomali",
+  "@sntvnews"
+ ],
+ "SonyMaxSeychelles.sc": [
+  "@SonyMaxSeychelles"
+ ],
+ "SpiceFMTV.ke": [
+  "@SpiceFMTV",
+  "@SpiceFMTVKenya"
+ ],
+ "SpiritTV.ke": [
+  "@SpiritTV",
+  "@SpiritTVKenya"
+ ],
+ "SpoonTV.lr": [
+  "@SpoonTV"
+ ],
+ "StarAfricaTV.ke": [
+  "@StarAfricaTV",
+  "@StarAfricaTVKenya"
+ ],
+ "SunFMTV.zm": [
+  "@SunFMTV"
+ ],
+ "SunSportsTV.zm": [
+  "@SunSportsTV"
+ ],
+ "SunnaTVAyneha.ne": [
+  "@SunnaTVAyneha"
+ ],
+ "SuperTV.lr": [
+  "@SuperTV"
+ ],
+ "TBC1.tz": [
+  "@TBCTanzania",
+  "@tbc_online",
+  "@TBC1Tanzania"
+ ],
+ "TBNZambia.zm": [
+  "@TBNZambia"
+ ],
+ "TCSMTV.cv": [
+  "@TCSMTVCaboVerde"
+ ],
+ "TCV.cv": [
+  "@RTCCaboVerde",
+  "@TCVCaboVerde"
+ ],
+ "TFM.sn": [
+  "@TFMTeleFuturMedias",
+  "@telefuturmedias"
+ ],
+ "TGB.gw": [
+  "@TGBGuineBissau"
+ ],
+ "TPA1.ao": [
+  "@TPAAngola",
+  "@TelevisaoPublicadeAngola"
+ ],
+ "TVA.cv": [
+  "@TVACaboVerde"
+ ],
+ "TVCentrafricaine.cf": [
+  "@TVCentrafricaine"
+ ],
+ "TVGE.gq": [
+  "@TVGEGuinea"
+ ],
+ "TVM.mg": [
+  "@TVMalagasy",
+  "@ORTM_Madagascar"
+ ],
+ "TVM.mz": [
+  "@TVMOficial",
+  "@TelevisaodeMocambique"
+ ],
+ "TVS.st": [
+  "@TVSSaoTome"
+ ],
+ "TammaTV.lr": [
+  "@TammaTV"
+ ],
+ "TamuTV.ke": [
+  "@TamuTV",
+  "@TamuTVKenya"
+ ],
+ "TauraruwaTV.ne": [
+  "@TauraruwaTV"
+ ],
+ "TchadInfosTV.td": [
+  "@TchadInfosTV"
+ ],
+ "TeleSahel.ne": [
+  "@ORTNNiger",
+  "@ORTNTeleSahel",
+  "@RTNTeleSahel"
+ ],
+ "TeleSesel.sc": [
+  "@TeleSesel"
+ ],
+ "TestimonyTV.ke": [
+  "@TestimonyTV",
+  "@TestimonyTVKenya"
+ ],
+ "ThstoneTV.ke": [
+  "@ThstoneTV",
+  "@ThstoneTVKenya"
+ ],
+ "TinkerTV.ke": [
+  "@TinkerTV",
+  "@TinkerTVKenya"
+ ],
+ "ToumaiTV.td": [
+  "@ToumaiTV"
+ ],
+ "TruthTV.ke": [
+  "@TruthTV",
+  "@TruthTVKenya"
+ ],
+ "TruthTelevision.sl": [
+  "@TruthTelevision"
+ ],
+ "UTV.ke": [
+  "@UTV",
+  "@UTVKe"
+ ],
+ "UkomboziTV.ke": [
+  "@UkomboziTV",
+  "@UkomboziTVKenya"
+ ],
+ "UrejeshoTVAfrica.ke": [
+  "@UrejeshoTVAfrica",
+  "@UrejeshoTVAfricaKenya"
+ ],
+ "UshirikaTV.ke": [
+  "@UshirikaTV",
+  "@UshirikaTVKenya"
+ ],
+ "UvoroTV.ke": [
+  "@UvoroTVKenya"
+ ],
+ "VenusTV.ke": [
+  "@VenusTV",
+  "@VenusTVKenya"
+ ],
+ "Vision4.cm": [
+  "@Vision4Cameroun",
+  "@vision4tvofficiel"
+ ],
+ "Vision4RCA.cf": [
+  "@Vision4RCA"
+ ],
+ "VoiceOfVictoryTV.ke": [
+  "@VoiceOfVictoryTV",
+  "@VoiceOfVictoryTVKenya"
+ ],
+ "VybezRadioTV.ke": [
+  "@VybezRadioTV",
+  "@VybezRadioTVKenya"
+ ],
+ "WangariTV.ne": [
+  "@WangariTV"
+ ],
+ "WasafiTV.tz": [
+  "@wasafimedia",
+  "@WasafiTVTz"
+ ],
+ "WeegaTV.ke": [
+  "@WeegaTVKenya"
+ ],
+ "WeruTV.ke": [
+  "@WeruTVofficial"
+ ],
+ "WestTV.ke": [
+  "@WestTV"
+ ],
+ "YOUNIBMediaTV.ke": [
+  "@YOUNIBMediaTV",
+  "@YOUNIBMediaTVKenya"
+ ],
+ "ZANISTV.zm": [
+  "@ZANISTV"
+ ],
+ "ZBCTV.zw": [
+  "@ZBCZimbabwe",
+  "@ZBCTVZimbabwe",
+  "@ZBCNews"
+ ],
+ "ZNBCTV1.zm": [
+  "@ZNBCTV1",
+  "@ZNBCOfficial",
+  "@znbctv1",
+  "@ZNBCZambia"
+ ],
+ "ZNBCTV2.zm": [
+  "@ZNBCTV2"
+ ],
+ "ZNBCTV3.zm": [
+  "@ZNBCTV3"
+ ],
+ "ZNBCTV4.zm": [
+  "@ZNBCTV4"
+ ],
+ "ZambianTV.zm": [
+  "@ZambianTV"
+ ],
+ "ZedTV.zm": [
+  "@ZedTVZambia"
+ ],
+ "ZoeTV.ke": [
+  "@ZoeTV",
+  "@ZoeTVKenya"
+ ],
+ "eNewsChannelAfrica.za": [
+  "@eNCAnews",
+  "@encanewsSA"
+ ]
 }
