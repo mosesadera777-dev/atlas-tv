@@ -38,11 +38,17 @@ for (const row of rows.values()) {
   for (const e of others.get(c.id) ?? []) site.streams.push({ id: c.id, url: e.url });
   sites.set(key, site);
 }
+/** Pages where a station says it is live, for those whose website the list lacks or that do not link there. */
+const live = JSON.parse(await readFile(new URL("../data/live-pages.json", import.meta.url), "utf8")) as Record<string, string[]>;
+const pages: Site[] = Object.entries(live).flatMap(([id, urls]) => {
+  const row = rows.get(id);
+  return row ? urls.map((website) => ({ website, missing: [{ id, name: row.name }], all: 1, streams: (others.get(id) ?? []).map((e) => ({ id, url: e.url })) })) : [];
+});
 const have = Map.groupBy(channels, (c) => c.country);
 const few = (s: Site) => have.get(fromRow(rows.get(s.missing[0].id)!).country)?.length ?? 0;
-const list = [...sites.values()]
+const list = [...pages, ...(process.env.ONLY === "pages" ? [] : sites.values())]
   .filter((s) => s.missing.length > 0)
-  .sort((a, b) => Number(b.streams.length > 0) - Number(a.streams.length > 0) || few(a) - few(b))
+  .sort((a, b) => Number(pages.includes(b)) - Number(pages.includes(a)) || Number(b.streams.length > 0) - Number(a.streams.length > 0) || few(a) - few(b))
   .filter((_, i) => i % parts === part)
   .slice(0, LIMIT);
 
