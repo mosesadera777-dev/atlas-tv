@@ -1,29 +1,1073 @@
 {
  "trailers": [
-  ["Warner Bros.", "https://www.warnerbros.com", "@WarnerBrosPictures"], ["Universal Pictures", "https://www.universalpictures.com", "@UniversalPictures"],
-  ["Sony Pictures", "https://www.sonypictures.com", "@SonyPictures"], ["Paramount Pictures", "https://www.paramountpictures.com", "@ParamountPictures"],
-  ["Walt Disney Studios", "https://movies.disney.com", "@DisneyStudios"], ["Marvel", "https://www.marvel.com", "@marvel"], ["Pixar", "https://www.pixar.com", "@pixar"],
-  ["20th Century Studios", "https://www.20thcenturystudios.com", "@20thCenturyStudios"], ["Star Wars", "https://www.starwars.com", "@StarWars"],
-  ["Lionsgate", "https://www.lionsgate.com", "@LionsgateMovies"], ["A24", "https://a24films.com", "@A24"], ["NEON", "https://neonrated.com", "@neonrated"],
-  ["Focus Features", "https://www.focusfeatures.com", "@FocusFeatures"], ["Searchlight Pictures", "https://www.searchlightpictures.com", "@SearchlightPictures"],
-  ["Amazon MGM Studios", "https://www.amazonmgmstudios.com", "@AmazonMGMStudios"], ["Netflix", "https://www.netflix.com", "@Netflix"], ["Prime Video", "https://www.aboutamazon.com", "@PrimeVideo"],
-  ["Apple TV", "https://tv.apple.com", "@AppleTV"], ["HBO Max", "https://www.hbomax.com", "@hbomax"], ["DreamWorks", "https://www.dreamworks.com", "@Dreamworks"], ["Illumination", "https://www.illumination.com", "@illumination"],
-  ["Blumhouse", "https://www.blumhouse.com", "@Blumhouse"], ["IFC Films", "https://www.ifcfilms.com", "@IFCFilms"], ["Bleecker Street", "https://bleeckerstreetmedia.com", "@bleeckerstreetfilms"],
-  ["Magnolia Pictures", "https://www.magpictures.com", "@MagnoliaPictures"], ["Angel Studios", "https://www.angel.com", "@AngelStudiosInc"], ["Crunchyroll", "https://www.crunchyroll.com", "@crunchyroll"], ["GKIDS", "https://gkids.com", "@GKIDSFilms"],
-  ["StudioCanal UK", "https://www.studiocanal.co.uk", "@STUDIOCANALUK"], ["Pathé", "https://www.pathe.com", "@PatheFilms"], ["Gaumont", "https://www.gaumont.com", "@GaumontFR"], ["Constantin Film", "https://www.constantin.film", "@ConstantinFilm"],
-  ["Yash Raj Films", "https://www.yashrajfilms.com", "@YRF"], ["Dharma Productions", "https://www.dharma-production.com", "@DharmaMovies"], ["T-Series", "https://www.tseries.com", "@tseries"], ["Red Chillies Entertainment", "https://www.redchillies.com", "@RedChilliesEntertainment"],
-  ["Hombale Films", "https://hombalefilms.com", "@HombaleFilms"], ["Mythri Movie Makers", "https://www.mythrimovies.com", "@MythriMovieMakers"], ["Sun TV", "https://www.suntv.in", "@SunTV"],
-  ["CJ ENM", "https://www.cjenm.com", "@CJENMMovie"], ["Toho", "https://www.toho.co.jp", "@TOHOmovie"], ["FilmOne", "https://filmoneng.com", "@FilmOneNG"], ["Ster-Kinekor", "https://www.sterkinekor.com", "@SterKinekor"], ["Rotten Tomatoes", "https://www.rottentomatoes.com", "@RottenTomatoesTRAILERS"]
+  [
+   "Warner Bros.",
+   "https://www.warnerbros.com",
+   "@WarnerBrosPictures"
+  ],
+  [
+   "Universal Pictures",
+   "https://www.universalpictures.com",
+   "@UniversalPictures"
+  ],
+  [
+   "Sony Pictures",
+   "https://www.sonypictures.com",
+   "@SonyPictures"
+  ],
+  [
+   "Paramount Pictures",
+   "https://www.paramountpictures.com",
+   "@ParamountPictures"
+  ],
+  [
+   "Walt Disney Studios",
+   "https://movies.disney.com",
+   "@DisneyStudios"
+  ],
+  [
+   "Marvel",
+   "https://www.marvel.com",
+   "@marvel"
+  ],
+  [
+   "Pixar",
+   "https://www.pixar.com",
+   "@pixar"
+  ],
+  [
+   "20th Century Studios",
+   "https://www.20thcenturystudios.com",
+   "@20thCenturyStudios"
+  ],
+  [
+   "Star Wars",
+   "https://www.starwars.com",
+   "@StarWars"
+  ],
+  [
+   "Lionsgate",
+   "https://www.lionsgate.com",
+   "@LionsgateMovies"
+  ],
+  [
+   "A24",
+   "https://a24films.com",
+   "@A24"
+  ],
+  [
+   "NEON",
+   "https://neonrated.com",
+   "@neonrated"
+  ],
+  [
+   "Focus Features",
+   "https://www.focusfeatures.com",
+   "@FocusFeatures"
+  ],
+  [
+   "Searchlight Pictures",
+   "https://www.searchlightpictures.com",
+   "@SearchlightPictures"
+  ],
+  [
+   "Amazon MGM Studios",
+   "https://www.amazonmgmstudios.com",
+   "@AmazonMGMStudios"
+  ],
+  [
+   "Netflix",
+   "https://www.netflix.com",
+   "@Netflix"
+  ],
+  [
+   "Prime Video",
+   "https://www.aboutamazon.com",
+   "@PrimeVideo"
+  ],
+  [
+   "Apple TV",
+   "https://tv.apple.com",
+   "@AppleTV"
+  ],
+  [
+   "HBO Max",
+   "https://www.hbomax.com",
+   "@hbomax"
+  ],
+  [
+   "DreamWorks",
+   "https://www.dreamworks.com",
+   "@Dreamworks"
+  ],
+  [
+   "Illumination",
+   "https://www.illumination.com",
+   "@illumination"
+  ],
+  [
+   "Blumhouse",
+   "https://www.blumhouse.com",
+   "@Blumhouse"
+  ],
+  [
+   "IFC Films",
+   "https://www.ifcfilms.com",
+   "@IFCFilms"
+  ],
+  [
+   "Bleecker Street",
+   "https://bleeckerstreetmedia.com",
+   "@bleeckerstreetfilms"
+  ],
+  [
+   "Magnolia Pictures",
+   "https://www.magpictures.com",
+   "@MagnoliaPictures"
+  ],
+  [
+   "Angel Studios",
+   "https://www.angel.com",
+   "@AngelStudiosInc"
+  ],
+  [
+   "Crunchyroll",
+   "https://www.crunchyroll.com",
+   "@crunchyroll"
+  ],
+  [
+   "GKIDS",
+   "https://gkids.com",
+   "@GKIDSFilms"
+  ],
+  [
+   "StudioCanal UK",
+   "https://www.studiocanal.co.uk",
+   "@STUDIOCANALUK"
+  ],
+  [
+   "Pathé",
+   "https://www.pathe.com",
+   "@PatheFilms"
+  ],
+  [
+   "Gaumont",
+   "https://www.gaumont.com",
+   "@GaumontFR"
+  ],
+  [
+   "Constantin Film",
+   "https://www.constantin.film",
+   "@ConstantinFilm"
+  ],
+  [
+   "Yash Raj Films",
+   "https://www.yashrajfilms.com",
+   "@YRF"
+  ],
+  [
+   "Dharma Productions",
+   "https://www.dharma-production.com",
+   "@DharmaMovies"
+  ],
+  [
+   "T-Series",
+   "https://www.tseries.com",
+   "@tseries"
+  ],
+  [
+   "Red Chillies Entertainment",
+   "https://www.redchillies.com",
+   "@RedChilliesEntertainment"
+  ],
+  [
+   "Hombale Films",
+   "https://hombalefilms.com",
+   "@HombaleFilms"
+  ],
+  [
+   "Mythri Movie Makers",
+   "https://www.mythrimovies.com",
+   "@MythriMovieMakers"
+  ],
+  [
+   "Sun TV",
+   "https://www.suntv.in",
+   "@SunTV"
+  ],
+  [
+   "CJ ENM",
+   "https://www.cjenm.com",
+   "@CJENMMovie"
+  ],
+  [
+   "Toho",
+   "https://www.toho.co.jp",
+   "@TOHOmovie"
+  ],
+  [
+   "FilmOne",
+   "https://filmoneng.com",
+   "@FilmOneNG"
+  ],
+  [
+   "Ster-Kinekor",
+   "https://www.sterkinekor.com",
+   "@SterKinekor"
+  ],
+  [
+   "Rotten Tomatoes",
+   "https://www.rottentomatoes.com",
+   "@RottenTomatoesTRAILERS"
+  ]
  ],
  "films": [
-  ["Korean Film Archive", "https://www.koreafilm.or.kr", "@KoreanFilm"], ["National Film Board of Canada", "https://www.nfb.ca", "@nfb"], ["BFI", "https://www.bfi.org.uk", "@BFI"], ["Mosfilm", "https://www.mosfilm.ru", "@Mosfilm"],
-  ["FilmRise", "https://filmrise.com", "@FilmRiseMovies"], ["Popcornflix", "https://www.popcornflix.com", "@popcornflix"], ["Maverick Movies", "https://maverickentertainment.cc", "@MaverickMovies"], ["Shout! Studios", "https://shoutstudios.com", "@ShoutStudios"],
-  ["Indie Rights Movies", "https://www.indierights.com", "@IndieRightsMoviesForFree"], ["MovieSphere", "https://www.moviesphere.com", "@MovieSphere"], ["Gravitas Ventures", "https://gravitasventures.com", "@GravitasMovies"], ["Kino Lorber", "https://kinolorber.com", "@KinoLorber"],
-  ["The Asylum", "https://www.theasylum.cc", "@TheAsylumcc"], ["The Film Detective", "https://www.thefilmdetective.tv", "@TheFilmDetective"], ["Vision Films", "https://www.visionfilms.net", "@VisionFilms"], ["Freestyle Digital Media", "https://freestyledigitalmedia.tv", "@FreestyleDigitalMedia"],
-  ["Movie Central", "https://www.moviecentral.tv", "@MovieCentral"], ["Cineverse", "https://www.cineverse.com", "@Cineverse"], ["Paramount Movies", "https://www.paramountmovies.com", "@ParamountMovies"], ["Warner Bros. Entertainment", "https://www.warnerbros.com", "@WarnerBrosEntertainment"], ["Black Cinema", "https://www.kweliTV.com", "@kwelitv"],
-  ["Netzkino", "https://www.netzkino.de", "@Netzkino"], ["Artus Films", "https://www.artusfilms.com", "@ArtusFilms"], ["Minerva Pictures", "https://www.minervapictures.com", "@FilmIsNow"], ["Fida Film", "https://www.fidafilm.com", "@fidafilm"], ["Arzu Film", "https://www.arzufilm.com.tr", "@arzufilm"], ["Gülşah Film", "https://www.gulsahfilm.com", "@GulsahFilm"],
-  ["Rajshri", "https://www.rajshri.com", "@rajshri"], ["Shemaroo Movies", "https://www.shemarooent.com", "@ShemarooMovies"], ["Goldmines", "https://goldmines.co.in", "@GoldminesTelefilms"], ["Ultra", "https://www.ultraindia.com", "@UltraMovieParlour"], ["Pen Movies", "https://www.penstudios.in", "@PenMovies"], ["Venus", "https://www.venusworldwide.in", "@VenusMovies"], ["Eros Now", "https://erosnow.com", "@ErosNowMovies"], ["NH Studioz", "https://www.nhstudioz.tv", "@nhstudioz"], ["NFDC India", "https://www.nfdcindia.com", "@NFDCIndia"], ["SVF", "https://www.svf.in", "@SVFmovies"], ["Eskay Movies", "https://www.eskaymovies.com", "@EskayMovies"],
-  ["iROKOtv", "https://irokotv.com", "@irokotv"], ["APATA TV", "", "@ApataTVplus"], ["Ruth Kadiri", "", "@RuthKadiri247"], ["Omoni Oboli TV", "", "@OmoniOboliTV"], ["Uche Montana TV", "", "@UcheMontanaTV"], ["Maurice Sam TV", "", "@MauriceSamTV"], ["Nollywood Pictures", "", "@NollywoodPicturesTV"], ["Sandra Okunzuwa TV", "", "@SandraOkunzuwaTV"], ["Chinenye Nnebe TV", "", "@ChinenyeNnebeTV"], ["BlessedCJ", "", "@BlessedCJ"], ["Yorubahood", "", "@YorubaHoodTV"], ["Steps Entertainment", "", "@StepsEntertainment"], ["Rotana Cinema", "https://rotana.net", "@RotanaCinema"], ["Misr International", "", "@MisrInternationalFilms"],
-  ["Omeleto", "https://omele.to", "@Omeleto"], ["DUST", "https://watchdust.com", "@watchdust"], ["ALTER", "https://www.watchalter.com", "@WatchALTER"], ["Short of the Week", "https://www.shortoftheweek.com", "@shortoftheweek"], ["Blender Studio", "https://studio.blender.org", "@BlenderStudio"], ["Goethe-Institut", "https://www.goethe.de", "@goetheinstitut"], ["Public Domain Review", "https://publicdomainreview.org", "@publicdomainreview"], ["EYE Filmmuseum", "https://www.eyefilm.nl", "@eyefilmNL"], ["Danish Film Institute", "https://www.dfi.dk", "@DanskFilminstitut"], ["Svensk Filmindustri", "https://www.sfstudios.se", "@SFStudios"]
+  [
+   "Korean Film Archive",
+   "https://www.koreafilm.or.kr",
+   "@KoreanFilm"
+  ],
+  [
+   "National Film Board of Canada",
+   "https://www.nfb.ca",
+   "@nfb"
+  ],
+  [
+   "BFI",
+   "https://www.bfi.org.uk",
+   "@BFI"
+  ],
+  [
+   "Mosfilm",
+   "https://www.mosfilm.ru",
+   "@Mosfilm"
+  ],
+  [
+   "FilmRise",
+   "https://filmrise.com",
+   "@FilmRiseMovies"
+  ],
+  [
+   "Popcornflix",
+   "https://www.popcornflix.com",
+   "@popcornflix"
+  ],
+  [
+   "Maverick Movies",
+   "https://maverickentertainment.cc",
+   "@MaverickMovies"
+  ],
+  [
+   "Shout! Studios",
+   "https://shoutstudios.com",
+   "@ShoutStudios"
+  ],
+  [
+   "Indie Rights Movies",
+   "https://www.indierights.com",
+   "@IndieRightsMoviesForFree"
+  ],
+  [
+   "MovieSphere",
+   "https://www.moviesphere.com",
+   "@MovieSphere"
+  ],
+  [
+   "Gravitas Ventures",
+   "https://gravitasventures.com",
+   "@GravitasMovies"
+  ],
+  [
+   "Kino Lorber",
+   "https://kinolorber.com",
+   "@KinoLorber"
+  ],
+  [
+   "The Asylum",
+   "https://www.theasylum.cc",
+   "@TheAsylumcc"
+  ],
+  [
+   "The Film Detective",
+   "https://www.thefilmdetective.tv",
+   "@TheFilmDetective"
+  ],
+  [
+   "Vision Films",
+   "https://www.visionfilms.net",
+   "@VisionFilms"
+  ],
+  [
+   "Freestyle Digital Media",
+   "https://freestyledigitalmedia.tv",
+   "@FreestyleDigitalMedia"
+  ],
+  [
+   "Movie Central",
+   "https://www.moviecentral.tv",
+   "@MovieCentral"
+  ],
+  [
+   "Cineverse",
+   "https://www.cineverse.com",
+   "@Cineverse"
+  ],
+  [
+   "Paramount Movies",
+   "https://www.paramountmovies.com",
+   "@ParamountMovies"
+  ],
+  [
+   "Warner Bros. Entertainment",
+   "https://www.warnerbros.com",
+   "@WarnerBrosEntertainment"
+  ],
+  [
+   "Black Cinema",
+   "https://www.kweliTV.com",
+   "@kwelitv"
+  ],
+  [
+   "Netzkino",
+   "https://www.netzkino.de",
+   "@Netzkino"
+  ],
+  [
+   "Artus Films",
+   "https://www.artusfilms.com",
+   "@ArtusFilms"
+  ],
+  [
+   "Minerva Pictures",
+   "https://www.minervapictures.com",
+   "@FilmIsNow"
+  ],
+  [
+   "Fida Film",
+   "https://www.fidafilm.com",
+   "@fidafilm"
+  ],
+  [
+   "Arzu Film",
+   "https://www.arzufilm.com.tr",
+   "@arzufilm"
+  ],
+  [
+   "Gülşah Film",
+   "https://www.gulsahfilm.com",
+   "@GulsahFilm"
+  ],
+  [
+   "Rajshri",
+   "https://www.rajshri.com",
+   "@rajshri"
+  ],
+  [
+   "Shemaroo Movies",
+   "https://www.shemarooent.com",
+   "@ShemarooMovies"
+  ],
+  [
+   "Goldmines",
+   "https://goldmines.co.in",
+   "@GoldminesTelefilms"
+  ],
+  [
+   "Ultra",
+   "https://www.ultraindia.com",
+   "@UltraMovieParlour"
+  ],
+  [
+   "Pen Movies",
+   "https://www.penstudios.in",
+   "@PenMovies"
+  ],
+  [
+   "Venus",
+   "https://www.venusworldwide.in",
+   "@VenusMovies"
+  ],
+  [
+   "Eros Now",
+   "https://erosnow.com",
+   "@ErosNowMovies"
+  ],
+  [
+   "NH Studioz",
+   "https://www.nhstudioz.tv",
+   "@nhstudioz"
+  ],
+  [
+   "NFDC India",
+   "https://www.nfdcindia.com",
+   "@NFDCIndia"
+  ],
+  [
+   "SVF",
+   "https://www.svf.in",
+   "@SVFmovies"
+  ],
+  [
+   "Eskay Movies",
+   "https://www.eskaymovies.com",
+   "@EskayMovies"
+  ],
+  [
+   "iROKOtv",
+   "https://irokotv.com",
+   "@irokotv"
+  ],
+  [
+   "APATA TV",
+   "",
+   "@ApataTVplus"
+  ],
+  [
+   "Ruth Kadiri",
+   "",
+   "@RuthKadiri247"
+  ],
+  [
+   "Omoni Oboli TV",
+   "",
+   "@OmoniOboliTV"
+  ],
+  [
+   "Uche Montana TV",
+   "",
+   "@UcheMontanaTV"
+  ],
+  [
+   "Maurice Sam TV",
+   "",
+   "@MauriceSamTV"
+  ],
+  [
+   "Nollywood Pictures",
+   "",
+   "@NollywoodPicturesTV"
+  ],
+  [
+   "Sandra Okunzuwa TV",
+   "",
+   "@SandraOkunzuwaTV"
+  ],
+  [
+   "Chinenye Nnebe TV",
+   "",
+   "@ChinenyeNnebeTV"
+  ],
+  [
+   "BlessedCJ",
+   "",
+   "@BlessedCJ"
+  ],
+  [
+   "Yorubahood",
+   "",
+   "@YorubaHoodTV"
+  ],
+  [
+   "Steps Entertainment",
+   "",
+   "@StepsEntertainment"
+  ],
+  [
+   "Rotana Cinema",
+   "https://rotana.net",
+   "@RotanaCinema"
+  ],
+  [
+   "Misr International",
+   "",
+   "@MisrInternationalFilms"
+  ],
+  [
+   "Omeleto",
+   "https://omele.to",
+   "@Omeleto"
+  ],
+  [
+   "DUST",
+   "https://watchdust.com",
+   "@watchdust"
+  ],
+  [
+   "ALTER",
+   "https://www.watchalter.com",
+   "@WatchALTER"
+  ],
+  [
+   "Short of the Week",
+   "https://www.shortoftheweek.com",
+   "@shortoftheweek"
+  ],
+  [
+   "Blender Studio",
+   "https://studio.blender.org",
+   "@BlenderStudio"
+  ],
+  [
+   "Goethe-Institut",
+   "https://www.goethe.de",
+   "@goetheinstitut"
+  ],
+  [
+   "Public Domain Review",
+   "https://publicdomainreview.org",
+   "@publicdomainreview"
+  ],
+  [
+   "EYE Filmmuseum",
+   "https://www.eyefilm.nl",
+   "@eyefilmNL"
+  ],
+  [
+   "Danish Film Institute",
+   "https://www.dfi.dk",
+   "@DanskFilminstitut"
+  ],
+  [
+   "Svensk Filmindustri",
+   "https://www.sfstudios.se",
+   "@SFStudios"
+  ]
+ ],
+ "series": [
+  [
+   "HUM TV",
+   "https://hum.tv",
+   "@HUMTV"
+  ],
+  [
+   "ARY Digital",
+   "https://arydigital.tv",
+   "@ARYDigitalasia"
+  ],
+  [
+   "Har Pal Geo",
+   "https://harpalgeo.tv",
+   "@HarPalGeoOfficial"
+  ],
+  [
+   "Green TV Entertainment",
+   "https://greenentertainment.tv",
+   "@GreenTVEntertainment"
+  ],
+  [
+   "Express TV",
+   "https://www.express.pk",
+   "@ExpressTVOfficial"
+  ],
+  [
+   "Aan TV",
+   "https://aantv.tv",
+   "@aantvofficial"
+  ],
+  [
+   "Sony SAB",
+   "https://www.sonypicturesnetworks.com",
+   "@SonySAB"
+  ],
+  [
+   "Sony Entertainment Television",
+   "https://www.sonypicturesnetworks.com",
+   "@SETIndia"
+  ],
+  [
+   "Zee TV",
+   "https://www.zeetv.com",
+   "@zeetv"
+  ],
+  [
+   "Colors TV",
+   "https://www.colorstv.com",
+   "@ColorsTV"
+  ],
+  [
+   "Dangal TV",
+   "https://www.dangalplay.com",
+   "@DangalTVChannel"
+  ],
+  [
+   "Shemaroo TV",
+   "https://www.shemarooent.com",
+   "@ShemarooTV"
+  ],
+  [
+   "Ultra TV Series",
+   "https://www.ultraindia.com",
+   "@UltraTvSeries"
+  ],
+  [
+   "Rajshri Serials",
+   "https://www.rajshri.com",
+   "@rajshrimarathi"
+  ],
+  [
+   "TVF",
+   "https://www.tvfplay.com",
+   "@TheViralFever"
+  ],
+  [
+   "Dice Media",
+   "https://www.dicemedia.in",
+   "@DiceMediaIndia"
+  ],
+  [
+   "Doordarshan National",
+   "https://doordarshan.gov.in",
+   "@doordarshan"
+  ],
+  [
+   "Sun TV",
+   "https://www.suntv.in",
+   "@SunTV"
+  ],
+  [
+   "GMA Network",
+   "https://www.gmanetwork.com",
+   "@gmanetwork"
+  ],
+  [
+   "GMA Public Affairs",
+   "https://www.gmanetwork.com/news/publicaffairs",
+   "@gmapublicaffairs"
+  ],
+  [
+   "ABS-CBN Entertainment",
+   "https://www.abs-cbn.com",
+   "@ABSCBNentertainment"
+  ],
+  [
+   "TV5 Philippines",
+   "https://www.tv5.com.ph",
+   "@TV5Philippines"
+  ],
+  [
+   "iQIYI",
+   "https://www.iq.com",
+   "@iQIYIofficial"
+  ],
+  [
+   "WeTV English",
+   "https://wetv.vip",
+   "@WeTVEnglish"
+  ],
+  [
+   "YOUKU English",
+   "https://www.youku.tv",
+   "@YOUKUEnglish"
+  ],
+  [
+   "Mango TV English",
+   "https://w.mgtv.com",
+   "@MangoTVEnglish"
+  ],
+  [
+   "YoYo English Channel",
+   "",
+   "@YoYoEnglishChannel"
+  ],
+  [
+   "China Zone",
+   "https://www.huace.com",
+   "@ChinaZoneEnglish"
+  ],
+  [
+   "KBS WORLD TV",
+   "https://kbsworld.kbs.co.kr",
+   "@kbsworldtv"
+  ],
+  [
+   "SBS World",
+   "https://www.sbs.co.kr",
+   "@SBSDrama.official"
+  ],
+  [
+   "MBC Drama",
+   "https://www.imbc.com",
+   "@MBCdrama"
+  ],
+  [
+   "KBS Drama Classic",
+   "https://www.kbs.co.kr",
+   "@KBSDramaClassic"
+  ],
+  [
+   "Playlist Global",
+   "https://playlist-studio.com",
+   "@PlaylistOriginals"
+  ],
+  [
+   "GMMTV",
+   "https://www.gmm-tv.com",
+   "@GMMTVOFFICIAL"
+  ],
+  [
+   "one31",
+   "https://www.one31.net",
+   "@one31Thailand"
+  ],
+  [
+   "Ch3Thailand",
+   "https://ch3thailand.com",
+   "@Ch3Thailand"
+  ],
+  [
+   "MeleTOP",
+   "https://www.astro.com.my",
+   "@AstroGempak"
+  ],
+  [
+   "Mediacorp Drama",
+   "https://www.mediacorp.sg",
+   "@MediacorpDrama"
+  ],
+  [
+   "SCTV",
+   "https://www.sctv.co.id",
+   "@sctv"
+  ],
+  [
+   "RCTI Layar Drama",
+   "https://www.rctiplus.com",
+   "@LayarDramaIndonesia"
+  ],
+  [
+   "TRT Drama",
+   "https://www.trt.net.tr",
+   "@TRTDrama"
+  ],
+  [
+   "TRT 1",
+   "https://www.trt1.com.tr",
+   "@trt1"
+  ],
+  [
+   "Kanal D",
+   "https://www.kanald.com.tr",
+   "@KanalD"
+  ],
+  [
+   "Kanal 7",
+   "https://www.kanal7.com",
+   "@Kanal7"
+  ],
+  [
+   "ATV Turkiye",
+   "https://www.atv.com.tr",
+   "@atvturkiye"
+  ],
+  [
+   "SHOW TV",
+   "https://www.showtv.com.tr",
+   "@ShowTV"
+  ],
+  [
+   "Star TV",
+   "https://www.startv.com.tr",
+   "@StarTV"
+  ],
+  [
+   "Dirilis Ertugrul",
+   "https://www.trt.net.tr",
+   "@DirilisErtugrulDizisi"
+  ],
+  [
+   "MBC Group",
+   "https://www.mbc.net",
+   "@MBCGroup"
+  ],
+  [
+   "CBC Drama",
+   "https://www.cbc-eg.com",
+   "@CBCDramaStream"
+  ],
+  [
+   "DMC",
+   "https://www.dmc.com.eg",
+   "@dmcdrama"
+  ],
+  [
+   "Caracol Televisión",
+   "https://www.caracoltv.com",
+   "@CaracolTV"
+  ],
+  [
+   "Canal RCN",
+   "https://www.canalrcn.com",
+   "@CanalRCN"
+  ],
+  [
+   "Las Estrellas",
+   "https://www.lasestrellas.tv",
+   "@LasEstrellas"
+  ],
+  [
+   "Azteca Novelas",
+   "https://www.tvazteca.com",
+   "@tvaztecanovelas"
+  ],
+  [
+   "Telemundo",
+   "https://www.telemundo.com",
+   "@Telemundo"
+  ],
+  [
+   "Venevision",
+   "https://www.venevision.com",
+   "@venevision"
+  ],
+  [
+   "Televen",
+   "https://www.televen.com",
+   "@Televen"
+  ],
+  [
+   "Porta dos Fundos",
+   "https://www.portadosfundos.com.br",
+   "@portadosfundos"
+  ],
+  [
+   "RTP",
+   "https://www.rtp.pt",
+   "@rtp"
+  ],
+  [
+   "Studio 100",
+   "https://www.studio100.com",
+   "@Studio100"
+  ],
+  [
+   "FilmRise Television",
+   "https://filmrise.com",
+   "@FilmRiseTelevision"
+  ],
+  [
+   "FilmRise True Crime",
+   "https://filmrise.com",
+   "@FilmRiseTrueCrime"
+  ],
+  [
+   "Shout TV",
+   "https://www.shoutfactory.com",
+   "@ShoutTV"
+  ],
+  [
+   "Nosey",
+   "https://www.nosey.com",
+   "@Nosey"
+  ],
+  [
+   "Taskmaster",
+   "https://www.taskmaster.tv",
+   "@Taskmaster"
+  ],
+  [
+   "Bob Ross",
+   "https://www.bobross.com",
+   "@BobRossInc"
+  ],
+  [
+   "Mr Bean",
+   "https://www.mrbean.com",
+   "@MrBean"
+  ],
+  [
+   "Real Stories",
+   "https://www.littledotstudios.com",
+   "@RealStories"
+  ],
+  [
+   "Timeline",
+   "https://www.littledotstudios.com",
+   "@TimelineChannel"
+  ],
+  [
+   "DW Documentary",
+   "https://www.dw.com",
+   "@DWDocumentary"
+  ],
+  [
+   "FRONTLINE PBS",
+   "https://www.pbs.org/wgbh/frontline",
+   "@frontlinepbs"
+  ],
+  [
+   "NOVA PBS",
+   "https://www.pbs.org/wgbh/nova",
+   "@novapbs"
+  ],
+  [
+   "Free Documentary",
+   "https://www.free-documentary.com",
+   "@FreeDocumentary"
+  ],
+  [
+   "SLICE",
+   "https://www.zed.fr",
+   "@SLICEDocumentary"
+  ],
+  [
+   "Masha and the Bear",
+   "https://mashabear.com",
+   "@MashaBearEN"
+  ],
+  [
+   "Pocoyo",
+   "https://www.pocoyo.com",
+   "@PocoyoEnglish"
+  ],
+  [
+   "Shaun the Sheep",
+   "https://www.shaunthesheep.com",
+   "@shaunthesheep"
+  ],
+  [
+   "Pingu",
+   "https://www.pingu.jp",
+   "@Pingu"
+  ],
+  [
+   "Thomas and Friends",
+   "https://www.mattel.com",
+   "@thomasandfriends"
+  ],
+  [
+   "Peppa Pig",
+   "https://www.peppapig.com",
+   "@PeppaPigOfficial"
+  ],
+  [
+   "Bluey",
+   "https://www.bluey.tv",
+   "@BlueyOfficialChannel"
+  ],
+  [
+   "Totally Spies",
+   "https://www.banijaykidsandfamily.com",
+   "@TotallySpies"
+  ],
+  [
+   "Miraculous",
+   "https://www.miraculousladybug.com",
+   "@MiraculousLadybug"
+  ],
+  [
+   "WildBrain",
+   "https://www.wildbrain.com",
+   "@WildBrain"
+  ],
+  [
+   "Mister Max",
+   "https://www.wildbrain.com",
+   "@WildBrainCartoons"
+  ],
+  [
+   "Soyuzmultfilm",
+   "https://souzmult.ru",
+   "@soyuzmultfilm"
+  ],
+  [
+   "Muse Asia",
+   "https://www.museasia.com",
+   "@MuseAsia"
+  ],
+  [
+   "GundamInfo",
+   "https://en.gundam.info",
+   "@GundamInfo"
+  ],
+  [
+   "TMS Anime",
+   "https://www.tmsanime.com",
+   "@TMSanimeOfficial"
+  ],
+  [
+   "Pokemon",
+   "https://www.pokemon.com",
+   "@pokemon"
+  ],
+  [
+   "Beyblade",
+   "https://beyblade.com",
+   "@beybladeofficial"
+  ],
+  [
+   "NdaniTV",
+   "https://ndani.tv",
+   "@NdaniTV"
+  ],
+  [
+   "REDTV",
+   "https://redtv.africa",
+   "@RedTVAfrica"
+  ],
+  [
+   "Accelerate TV",
+   "https://acceleratetv.com",
+   "@AccelerateTV"
+  ],
+  [
+   "EbonyLife TV",
+   "https://ebonylifetv.com",
+   "@EbonyLifeTV"
+  ],
+  [
+   "Bimbo Ademoye TV",
+   "",
+   "@BimboAdemoyeTV"
+  ],
+  [
+   "SCENEONE TV",
+   "",
+   "@SCENEONETV"
+  ],
+  [
+   "Citizen TV Kenya",
+   "https://www.citizen.digital",
+   "@CitizenTVKenya"
+  ],
+  [
+   "KTN Home",
+   "https://www.standardmedia.co.ke/ktnhome",
+   "@KTNHomeKenya"
+  ],
+  [
+   "NTV Kenya",
+   "https://ntvkenya.co.ke",
+   "@NTVKenya"
+  ],
+  [
+   "Maisha Magic",
+   "https://www.dstv.com",
+   "@MaishaMagicEast"
+  ],
+  [
+   "Joy Prime",
+   "https://www.myjoyonline.com",
+   "@JoyPrimeTV"
+  ],
+  [
+   "UTV Ghana",
+   "https://www.utvghana.com",
+   "@utvghana"
+  ],
+  [
+   "SABC 1",
+   "https://www.sabc1.co.za",
+   "@SABC1"
+  ],
+  [
+   "Marodi TV",
+   "https://www.marodi.tv",
+   "@MarodiTV"
+  ],
+  [
+   "EvenProd",
+   "https://evenprod.com",
+   "@EvenProd"
+  ]
  ]
 }

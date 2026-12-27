@@ -62,6 +62,22 @@ export async function library(what: string, request: Request, env: Env): Promise
       const page = await res.json<{ nextPageToken?: string; items?: { contentDetails: { videoId: string } }[] }>();
       return Response.json({ ids: (page.items ?? []).map((i) => i.contentDetails.videoId), next: page.nextPageToken });
     }
+    // Playlists of a channel, ["UC…", "page token"], or videos of a playlist in its own order, ["PL…", "page token"]
+    if (what === "playlists" && Array.isArray(list) && /^(UC[\w-]{22}|PL[\w-]{10,50})$/.test(String(list[0])) && /^[\w-]{0,200}$/.test(String(list[1] ?? ""))) {
+      const name = String(list[0]);
+      const whole = name.startsWith("UC");
+      const url = new URL(`https://www.googleapis.com/youtube/v3/${whole ? "playlists" : "playlistItems"}`);
+      const query = whole
+        ? { part: "snippet,contentDetails", fields: "nextPageToken,items(id,snippet(title,publishedAt),contentDetails/itemCount)", channelId: name }
+        : { part: "contentDetails", fields: "nextPageToken,items/contentDetails/videoId", playlistId: name };
+      url.search = new URLSearchParams({ ...query, maxResults: "50", key: env.YOUTUBE_API_KEY, ...(list[1] ? { pageToken: String(list[1]) } : {}) }).toString();
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (res.status === 404) return Response.json({ lists: [], ids: [] });
+      if (!res.ok) throw new Error(`YouTube's API answers ${res.status}`);
+      const page = await res.json<{ nextPageToken?: string; items?: { id: string; snippet?: { title: string; publishedAt: string }; contentDetails: { videoId?: string; itemCount?: number } }[] }>();
+      const items = page.items ?? [];
+      return Response.json(whole ? { lists: items.map((i) => ({ id: i.id, title: i.snippet!.title, at: i.snippet!.publishedAt, count: i.contentDetails.itemCount ?? 0 })), next: page.nextPageToken } : { ids: items.map((i) => i.contentDetails.videoId), next: page.nextPageToken });
+    }
     return Response.json({ error: "bad_request" }, { status: 400 });
   } catch (error) {
     return Response.json({ error: String(error) }, { status: 502 });

@@ -1,7 +1,13 @@
 # Finds the official YouTube channels of studios and film owners, and which film channels on television are official.
 # Started by hand. The result goes to the branch "film-makers", not to the site.
 name: Film makers
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Look up only this part of data/film-makers.json
+        type: choice
+        options: [all, trailers, films, series]
 permissions:
   contents: write
   id-token: write
@@ -14,8 +20,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: |
+      - env:
+          ONLY: ${{ inputs.only }}
+        run: |
           mkdir result
+          if [ "$ONLY" != all ]; then node scripts/find-film-makers.mts result/makers.json "$ONLY"; exit; fi
           node scripts/find-film-makers.mts result/makers.json
           for i in 0 1 2; do FILMS=1 node scripts/find-official.mts $i 3 result/part-$i.json & done; wait
       - env:

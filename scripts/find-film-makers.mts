@@ -1,6 +1,6 @@
 /**
  * Finds the YouTube channels of studios and film owners in data/film-makers.json: by the link on their own website, and by
- * the handle in the list, to compare. Runs on GitHub (workflow "Films"): node scripts/find-film-makers.mts OUTPUT
+ * the handle in the list, to compare. Runs on GitHub (workflow "Films"): node scripts/find-film-makers.mts OUTPUT [trailers|films|series]
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { plain, youtubeOn } from "../src/lib/proof.ts";
@@ -8,7 +8,9 @@ import type { About } from "../src/lib/library-types.ts";
 import { ask } from "./ask-worker.mts";
 
 const lists = JSON.parse(await readFile(new URL("../data/film-makers.json", import.meta.url), "utf8")) as Record<string, [string, string, string][]>;
-const all = Object.entries(lists).flatMap(([use, list]) => list.map(([name, site, handle]) => ({ use, name, site, handle, links: [] as string[] })));
+/** Without a name, all of them. */
+const only = process.argv[3];
+const all = Object.entries(lists).filter(([use]) => !only || use === only).flatMap(([use, list]) => list.map(([name, site, handle]) => ({ use, name, site, handle, links: [] as string[] })));
 await Promise.all(
   all.map(async (m) => {
     if (!m.site) return;
