@@ -37,6 +37,7 @@ let status: Record<string, number>;
 let alarm: number | null;
 let memory: { TRAKT: object };
 let ring: () => Promise<void>;
+let own: Record<string, string>;
 beforeEach(() => {
   calls = [];
   tmdbWorks = true;
@@ -44,10 +45,10 @@ beforeEach(() => {
   const store = new Map<string, Response>();
   alarm = null;
   const kept = new Map<string, unknown>();
-  const storage = { get: async (k: string) => kept.get(k), put: async (o: object) => Object.entries(o).forEach(([k, v]) => kept.set(k, v)), getAlarm: async () => alarm, setAlarm: async (at: number) => void (alarm = at) };
-  const own = { TRAKT_CLIENT_ID: ID };
-  const object = new TraktMemory({ storage } as never, own as never);
-  memory = { TRAKT: { idFromName: () => "", get: () => ({ fetch: () => object.fetch() }) } };
+  const storage = { get: async (k: string) => kept.get(k), put: async (o: object) => Object.entries(o).forEach(([k, v]) => kept.set(k, v)), delete: async (ks: string[]) => ks.forEach((k) => kept.delete(k)), getAlarm: async () => alarm, setAlarm: async (at: number) => void (alarm = at) };
+  own = { TRAKT_CLIENT_ID: ID };
+  const object = new TraktMemory({ storage, waitUntil: () => {} } as never, own as never);
+  memory = { TRAKT: { idFromName: () => "", get: () => ({ fetch: (u: string, init?: RequestInit) => object.fetch(new Request(u, init)) }) } };
   // What Cloudflare does when the time has come.
   ring = async () => {
     alarm = null;
@@ -112,7 +113,6 @@ describe("the lists of Trakt", () => {
     await warm();
     for (let i = 0; i < 5; i++) await get("rows");
     expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toHaveLength(4);
-    expect(alarm).toBeNull();
   });
   it("wait as long as Trakt says, and go on where they stopped", async () => {
     status = { "shows/trending": 429 };
@@ -216,6 +216,39 @@ describe("films and series from Trakt", () => {
   it("keeps the page when a part of it fails", async () => {
     status = { "movies/901/people": 500, "movies/901/related": 500 };
     expect(await get("movie/1")).toMatchObject({ title: "A Film", cast: [], similar: [] });
+  });
+  it("shows saved pages while Trakt refuses, and posters with them", async () => {
+    // After the lists come the pages of their titles, slowly.
+    await get("source");
+    await ring();
+    const asked = calls.filter((c) => c.hostname === "api.trakt.tv").length;
+    await ring();
+    expect(alarm).toBeNull();
+    expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toHaveLength(asked);
+    status = { all: 429 };
+    calls = [];
+    expect(await get("movie/1")).toMatchObject({ title: "A Film", cast: [{ name: "Somebody" }], similar: [{ id: 7 }] });
+    expect(await get("tv/2")).toMatchObject({ title: "A Series", on: "HBO" });
+    expect((await ask("picture/of/movie/1")).headers.get("Location")).toBe("/api/titles/picture/walter-r2/movies/000/012/601/posters/thumb/e0d9.jpg.webp");
+    expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toEqual([]);
+    // Nobody has opened this one yet, so there is only an honest answer.
+    const other = await ask("movie/7");
+    expect([other.status, await other.json()]).toEqual([503, { error: "busy" }]);
+    // Once it has refused, films of its lists can still be found.
+    expect((await get<Found>("search?q=film")).titles.map((t) => t.title)).toEqual(["A Film"]);
+  });
+  it("saves the page that somebody opens", async () => {
+    await get("tv/2");
+    status = { all: 429 };
+    await get("search?q=x1");
+    expect(await get("tv/2")).toMatchObject({ title: "A Series", seasons: [{ number: 1 }, { number: 0 }] });
+  });
+  it("collects no pages while TMDB answers", async () => {
+    own.TMDB_API_KEY = "x";
+    await get("source");
+    await ring();
+    expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toEqual([]);
+    expect(alarm).toBeNull();
   });
   it("shows what somebody plays in", async () => {
     expect((await get<Found>("person/5")).titles.map((t) => t.title)).toEqual(["A Film", "A Series"]);

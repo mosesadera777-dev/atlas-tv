@@ -1,6 +1,7 @@
 import type { Episode, Found, Genres, PersonCard, Row, Season, Sort, TitleCard } from "../src/lib/titles.ts";
 import type { Kept } from "./titles.ts";
 import { cached } from "./cache.ts";
+import { readBoxOffice } from "./lists.ts";
 import type { Env } from "./videos.ts";
 import { answer, date, Refused, score, today } from "./source.ts";
 
@@ -106,12 +107,22 @@ interface Standing {
   state: string;
   lists: Lists;
 }
+/** A saved page of a title is good for a week. After that it is only shown when Trakt refuses, and after a month not at all. */
+const PAGE_FRESH = 7 * 86_400_000;
+const PAGE_GONE = 30 * 86_400_000;
+/** Four questions each, and Cloudflare allows fifty at once. */
+const PAGES_AT_ONCE = 10;
+interface Page {
+  at: number;
+  kept: Kept;
+}
 const trouble = (e: unknown) => (e instanceof Refused && e.status ? `refused with ${e.status}${e.wait ? `, try again in ${e.wait} s` : ""}` : "no answer");
 
 /**
  * Keeps the lists of Trakt. Our server shares its address on the internet with many others, and Trakt counts requests by
  * address, so it often refuses for a few minutes. One object for the whole world asks, waits as long as Trakt says (or
- * longer, after several refusals), and keeps each list as soon as it has it.
+ * longer, after several refusals), and keeps each list as soon as it has it. Without TMDB it also keeps the pages of the
+ * titles that the site shows, and of those that visitors open.
  */
 export class TraktMemory {
   private ctx: DurableObjectState;
@@ -124,13 +135,40 @@ export class TraktMemory {
     const lists = (await this.ctx.storage.get<Lists>("lists")) ?? {};
     return (Object.keys(LISTS) as ListId[]).filter((id) => lists[id]?.form !== FORM || Date.now() - lists[id].at > FRESH_FOR);
   }
-  async fetch(): Promise<Response> {
+  /** Which titles the site shows, and whose page is not saved or getting old. */
+  private async missing(): Promise<string[]> {
+    if (this.env.TMDB_API_KEY?.trim()) return [];
+    const { storage } = this.ctx;
+    const lists = (await storage.get<Lists>("lists")) ?? {};
+    const pages = (await storage.get<Record<string, number>>("pages")) ?? {};
+    const shown = [...Object.values(lists).flatMap((l) => l.list.map((t) => `${t.kind}/${t.id}`)), ...((await storage.get<string[]>("others")) ?? [])];
+    return [...new Set(shown)].filter((t) => Date.now() - (pages[t] ?? 0) > PAGE_FRESH);
+  }
+  private async save(title: string, page: Page): Promise<void> {
+    const { storage } = this.ctx;
+    const pages = (await storage.get<Record<string, number>>("pages")) ?? {};
+    const old = Object.keys(pages).filter((t) => Date.now() - pages[t] > PAGE_GONE);
+    if (old.length) await storage.delete(old.slice(0, 100).map((t) => `page:${t}`));
+    for (const t of old.slice(0, 100)) delete pages[t];
+    await storage.put({ [`page:${title}`]: page, pages: { ...pages, [title]: page.at } });
+  }
+  async fetch(request: Request): Promise<Response> {
     const key = this.env.TRAKT_CLIENT_ID?.trim();
     const { storage } = this.ctx;
+    const [, title] = /^\/page\/((?:movie|tv)\/\d+)$/.exec(new URL(request.url).pathname) ?? [];
+    if (title) {
+      if (request.method === "PUT") await this.save(title, await request.json<Page>());
+      const page = await storage.get<Page>(`page:${title}`);
+      return Response.json(page && Date.now() - page.at < PAGE_GONE ? page : null);
+    }
     const name = key && (await stateName(key));
     const isNew = name !== (await storage.get<string>("key"));
-    if (isNew) await storage.put({ key: name, tries: 0, state: "not tried yet" });
-    if (key && (await this.old()).length > 0 && (isNew || (await storage.getAlarm()) === null)) await storage.setAlarm(Date.now());
+    if (isNew) {
+      const known = Object.entries((await storage.get<Lists>("lists")) ?? {});
+      // Fetched again, which shows whether the new key works.
+      await storage.put({ key: name, tries: 0, state: "not tried yet", lists: Object.fromEntries(known.map(([id, l]) => [id, { ...l, form: 0 }])) });
+    }
+    if (key && (isNew || (await this.old()).length > 0 || (await this.missing()).length > 0) && (isNew || (await storage.getAlarm()) === null)) await storage.setAlarm(Date.now());
     const lists = Object.entries((await storage.get<Lists>("lists")) ?? {}).filter(([, l]) => Date.now() - l.at < TOO_OLD);
     return Response.json({ state: (await storage.get<string>("state")) ?? "not tried yet", lists: Object.fromEntries(lists) } satisfies Standing);
   }
@@ -138,11 +176,36 @@ export class TraktMemory {
     const key = this.env.TRAKT_CLIENT_ID?.trim();
     if (!key) return;
     const { storage } = this.ctx;
-    for (const id of await this.old()) {
-      try {
+    const steps = (await this.old()).map((id) => ({
+      name: id as string,
+      run: async () => {
         const found = await LISTS[id](key);
         const lists = (await storage.get<Lists>("lists")) ?? {};
-        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), form: FORM, list: found } }, state: "works", tries: 0 });
+        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), form: FORM, list: found } } });
+      },
+    }));
+    if (!steps.length && !this.env.TMDB_API_KEY?.trim()) {
+      const more = await cached("box-office", 3600, this.ctx as never, readBoxOffice).catch(() => null);
+      if (more) await storage.put({ others: [...(more.year?.films ?? []).flatMap((f) => (f.tmdb ? `movie/${f.tmdb}` : [])), ...(more.hot ?? []).map((t) => `${t.kind}/${t.tmdb}`)] });
+      for (const title of (await this.missing()).slice(0, PAGES_AT_ONCE))
+        steps.push({
+          name: title,
+          run: async () => {
+            const [kind, id] = title.split("/") as [Kind, string];
+            // What Trakt does not know, is not asked for again and again.
+            const found = await traktTitle(key, kind, Number(id), true).catch((e) => {
+              if (e instanceof Refused && e.status === 404) return null;
+              throw e;
+            });
+            if (found) return this.save(title, { at: Date.now(), kept: found.kept });
+            await storage.put({ pages: { ...(await storage.get<Record<string, number>>("pages")), [title]: Date.now() } });
+          },
+        });
+    }
+    for (const { name: id, run } of steps) {
+      try {
+        await run();
+        await storage.put({ state: "works", tries: 0 });
       } catch (e) {
         const tries = ((await storage.get<number>("tries")) ?? 0) + 1;
         await storage.put({ state: trouble(e), tries: tries < MOST_TRIES ? tries : 0 });
@@ -152,12 +215,28 @@ export class TraktMemory {
         return;
       }
     }
+    // Slowly, so that visitors have their share of what Trakt allows.
+    if ((await this.missing()).length) await storage.setAlarm(Date.now() + 40_000);
   }
 }
-const standing = async (env: Env): Promise<Standing> => {
-  const { TRAKT: all } = env;
-  return all ? (await all.get(all.idFromName("trakt")).fetch("https://memory/")).json<Standing>() : { state: "no memory", lists: {} };
-};
+const memory = (env: Env) => (env.TRAKT_CLIENT_ID?.trim() ? env.TRAKT?.get(env.TRAKT.idFromName("trakt")) : undefined);
+const standing = async (env: Env): Promise<Standing> => (await memory(env)?.fetch("https://memory/"))?.json<Standing>() ?? { state: "no memory", lists: {} };
+/** The page of a title as it was saved, however old. */
+const savedPage = async (env: Env, kind: Kind, id: number): Promise<Page | null> => (await memory(env)?.fetch(`https://memory/page/${kind}/${id}`))?.json<Page | null>() ?? null;
+/** The page of a title: a new one, or when Trakt refuses, the saved one. Without a key Trakt is left alone for the moment. */
+export async function traktPage(env: Env, ctx: ExecutionContext, key: string | undefined, kind: Kind, id: number): Promise<Kept> {
+  const saved = await savedPage(env, kind, id);
+  if (saved && (!key || Date.now() - saved.at < PAGE_FRESH)) return saved.kept;
+  if (!key) throw new Refused(429);
+  try {
+    const { kept, whole } = await traktTitle(key, kind, id);
+    if (whole) ctx.waitUntil(memory(env)?.fetch(`https://memory/page/${kind}/${id}`, { method: "PUT", body: JSON.stringify({ at: Date.now(), kept } satisfies Page) }) ?? Promise.resolve());
+    return kept;
+  } catch (e) {
+    if (saved && !(e instanceof Refused && e.status === 404)) return saved.kept;
+    throw e;
+  }
+}
 /** The lists that Trakt has given so far, in the order of the page. */
 export const traktRows = async (env: Env): Promise<Row[]> => {
   const { lists } = await standing(env);
@@ -209,25 +288,34 @@ async function find(key: string, kind: Kind, id: number): Promise<RawTitle> {
   return raw;
 }
 const wide = (raw: RawTitle) => picture(raw.images?.fanart?.map((u) => u.replace("/fanarts/medium/", "/fanarts/full/")));
-export async function traktPictureOf(key: string, kind: Kind, id: number, which: "poster" | "backdrop"): Promise<string | undefined> {
+export async function traktPictureOf(env: Env, key: string | undefined, kind: Kind, id: number, which: "poster" | "backdrop"): Promise<string | undefined> {
+  const saved = await savedPage(env, kind, id);
+  if (saved || !key) return saved?.kept[which];
   const raw = await find(key, kind, id);
   return which === "poster" ? picture(raw.images?.poster) : wide(raw);
 }
 const video = (url: string | null | undefined) => /^https?:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]{11})$/.exec(url ?? "")?.[1];
-export async function traktTitle(key: string, kind: Kind, id: number): Promise<Kept> {
+/** `whole` says whether every part came. `strict` takes nothing less when Trakt refuses. */
+async function traktTitle(key: string, kind: Kind, id: number, strict = false): Promise<{ kept: Kept; whole: boolean }> {
   const raw = await find(key, kind, id);
   const at = `${WORD[kind][1]}/${raw.ids.trakt}`;
+  let whole = true;
   // The page is still good without one of these.
+  const without = <T>(rest: T) => (e: unknown): T => {
+    if (strict && !(e instanceof Refused && e.status === 404)) throw e;
+    whole = false;
+    return rest;
+  };
   const [people, related, seasons] = await Promise.all([
-    trakt<People>(key, `${at}/people`).catch((): People => ({})),
-    trakt<RawTitle[]>(key, `${at}/related`, { limit: "18" }).catch(() => []),
-    kind === "tv" ? trakt<{ number: number; title?: string | null; episode_count?: number; first_aired?: string | null }[]>(key, `${at}/seasons`).catch(() => []) : [],
+    trakt<People>(key, `${at}/people`).catch(without<People>({})),
+    trakt<RawTitle[]>(key, `${at}/related`, { limit: "18" }).catch(without<RawTitle[]>([])),
+    kind === "tv" ? trakt<{ number: number; title?: string | null; episode_count?: number; first_aired?: string | null }[]>(key, `${at}/seasons`).catch(without([])) : [],
   ]);
   const [base] = card(kind, raw);
   if (!base) throw new Refused(404);
   const backdrop = wide(raw);
   const trailer = video(raw.trailer);
-  return {
+  const kept: Kept = {
     ...base,
     ...(raw.overview && { about: raw.overview }),
     ...(raw.tagline && { tagline: raw.tagline }),
@@ -247,6 +335,7 @@ export async function traktTitle(key: string, kind: Kind, id: number): Promise<K
       .sort((a, b) => Number(a.number === 0) - Number(b.number === 0) || a.number - b.number),
     everywhere: {},
   };
+  return { kept, whole };
 }
 export async function traktSeason(key: string, id: number, season: number): Promise<Episode[]> {
   const show = await find(key, "tv", id);

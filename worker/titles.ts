@@ -4,7 +4,7 @@ import { cached } from "./cache.ts";
 import { guide } from "./lists.ts";
 import { answer, date, Refused, score, today } from "./source.ts";
 import { streamTitle } from "./streaming.ts";
-import { ALL_LISTS, pauseTrakt, traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
+import { ALL_LISTS, pauseTrakt, traktBrowse, traktGenres, traktKey, traktPage, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason } from "./trakt.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -294,6 +294,12 @@ async function mazeSearch(query: string): Promise<Found> {
     more: false,
   };
 }
+/** TVmaze knows no films. While Trakt refuses, at least those of its lists can be found. */
+async function fallbackSearch(query: string, env: Env): Promise<Found> {
+  const [found, rows] = await Promise.all([mazeSearch(query), traktRows(env).catch(() => [])]);
+  const films = rows.flatMap((r) => r.list).filter((t) => t.kind === "movie" && t.title.toLowerCase().includes(query));
+  return { ...found, titles: [...new Map(films.map((t) => [t.id, t])).values(), ...found.titles] };
+}
 async function mazeTitle(id: number): Promise<Kept> {
   const s = await maze<MazeShow>(`shows/${id}?embed[]=cast&embed[]=seasons&embed[]=images`);
   const { cast = [], seasons = [], images = [] } = s._embedded ?? {};
@@ -340,7 +346,7 @@ export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", en
   const { key: own } = await traktKey(env, ctx);
   const key = env.TMDB_API_KEY?.trim();
   try {
-    if (!key) return own && (await traktPictureOf(own, kind, Number(id), which));
+    if (!key) return await traktPictureOf(env, own, kind, Number(id), which);
     const path = (await tmdb<RawDetail>(key, `${kind}/${id}`))[which === "poster" ? "poster_path" : "backdrop_path"];
     return path ? pictureUrl(path, which === "poster" ? "poster" : "wide") : undefined;
   } catch {
@@ -370,7 +376,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
       if (q.length < 2) return problem("too_short", 400);
-      return send(await keep(600, `search/${page}/${encodeURIComponent(q)}`, () => (own ? traktSearch(own, q, page) : key ? tmdbSearch(key, ctx, q, page) : mazeSearch(q))), 600);
+      return send(await keep(600, `search/${page}/${encodeURIComponent(q)}`, () => (own ? traktSearch(own, q, page) : key ? tmdbSearch(key, ctx, q, page) : fallbackSearch(q, env))), 600);
     }
     if (what === "stream" && id && !sub) {
       const found = await streamTitle(env, id, country);
@@ -383,7 +389,12 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
       if (!sub) kept = await keep(HOUR, `show/${id}`, () => mazeTitle(id));
       else if (sub === "season" && whole(last)) return send({ episodes: await keep(HOUR, `season/${whole(last)}`, () => mazeSeason(whole(last)!)) }, HOUR);
     } else if (["genres", "browse", "movie", "tv", "person"].includes(what)) {
-      if (!own && !key) return problem("no_key", 503);
+      if (!own && !key) {
+        if (!env.TRAKT_CLIENT_ID?.trim()) return problem("no_key", 503);
+        // Trakt refuses at the moment.
+        if (!id || sub || what === "person") throw new Refused(429);
+        kept = await traktPage(env, ctx, undefined, what as "movie" | "tv", id);
+      }
       if (what === "genres") return send(await (own ? keep(24 * HOUR, "genres", () => traktGenres(own)) : genres(key!, ctx)), 24 * HOUR);
       if (what === "browse") {
         const genre = (name: string) => (own ? /^[a-z][a-z-]{1,30}$/.exec(query.get(name) ?? "")?.[0] : query.get(name) === "any" ? "any" : whole(query.get(name))?.toString());
@@ -394,7 +405,9 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
         return send(await keep(HOUR, `browse/${Object.values(ask).join("/")}`, () => (own ? traktBrowse(own, ask) : tmdbBrowse(key!, ctx, ask))), HOUR);
       }
       if (what === "person" && id) return send(await keep(HOUR, `person/${id}`, () => (own ? traktPerson(own, id) : tmdbPerson(key!, ctx, id))), HOUR);
-      if (id && !sub) kept = await keep(HOUR, `${what}/${id}`, () => (own ? traktTitle(own, what as "movie" | "tv", id) : tmdbTitle(key!, ctx, what as "movie" | "tv", id)));
+      if (kept) {
+        // From the memory.
+      } else if (id && !sub) kept = await keep(HOUR, `${what}/${id}`, () => (own ? traktPage(env, ctx, own, what as "movie" | "tv", id) : tmdbTitle(key!, ctx, what as "movie" | "tv", id)));
       else if (what === "tv" && id && sub === "season" && whole(last) !== undefined) return send({ episodes: await keep(HOUR, `tv/${id}/${whole(last)}`, () => (own ? traktSeason(own, id, whole(last)!) : tmdbSeason(key!, id, whole(last)!))) }, HOUR);
     }
     if (!kept) return problem("not_found", 404);
