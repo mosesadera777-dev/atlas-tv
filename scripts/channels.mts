@@ -130,6 +130,9 @@ const askedNow: Record<string, string> = {};
 /** On the air, but under a name that is not the channel's. For src/content/same-channel.json, if it is the same after all. */
 const others: Record<string, string> = {};
 if (tokenUrl && tokenKey) {
+  /** What plays in its own country only is better seen at YouTube, which plays everywhere, if the station is there around the clock. */
+  const homeOnly = new Set(before.filter((c) => c.home && !c.video).map((c) => c.id));
+  const plays = (id: string) => chosen.has(id) && !chosen.get(id)!.home && !homeOnly.has(id);
   const perCountry: Record<string, number> = {};
   for (const c of chosen.values()) perCountry[c.country] = (perCountry[c.country] ?? 0) + 1;
   const tubeOf = new Map(before.filter((c) => c.tube).map((c) => [c.tube!, c]));
@@ -140,7 +143,7 @@ if (tokenUrl && tokenKey) {
   const wanted = Object.entries(official.youtube)
     .filter(([, [name]]) => linked.get(name)! <= 4)
     .flatMap(([ids, names]) => {
-      const free = ids.split(" ").filter((id) => listable(id) && !chosen.has(id)).map((id) => fromRow(rows.get(id)!)).sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length);
+      const free = ids.split(" ").filter((id) => listable(id) && !plays(id)).map((id) => fromRow(rows.get(id)!)).sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length);
       return free.length === 0 ? [] : names.filter((n) => /^(UC[\w-]{22}|@[\w.%-]{3,60}|user\/[\w.%-]{2,60})$/.test(n)).slice(0, 1).map((name) => ({ list: free, c: free[0], name }));
     })
     // Once a day is enough: the answer costs units that the site needs.
@@ -155,7 +158,7 @@ if (tokenUrl && tokenKey) {
   const tubes = new Set<string>();
   // Those already on the site are asked again every day.
   for (const [tube, c] of tubeOf) {
-    if (!listable(c.id) || chosen.has(c.id)) continue;
+    if (!listable(c.id) || plays(c.id)) continue;
     if (official.asked[tube] === today) tubes.add(chosen.set(c.id, c).get(c.id)!.tube!);
     else byName.set(tube, [c]);
   }
@@ -184,15 +187,16 @@ if (tokenUrl && tokenKey) {
       const says = `${live.name}: ${live.title}`;
       const around = live.hours >= 10;
       if (!around && !tubeOf.has(live.asked) && !byName.get(live.asked)!.some((c) => (perCountry[c.country] ?? 0) < FEW)) continue;
-      const c = byName.get(live.asked)!.find((c) => !chosen.has(c.id) && (same.has(c.id) || sameChannel([c.name, ...(rows.get(c.id)?.alt_names ?? "").split(";")], says)));
+      const c = byName.get(live.asked)!.find((c) => !plays(c.id) && !chosen.get(c.id)?.video && (same.has(c.id) || sameChannel([c.name, ...(rows.get(c.id)?.alt_names ?? "").split(";")], says)));
       if (!c) {
         elsewhere.add(live.asked);
         others[byName.get(live.asked)!.map((c) => c.id).join(" ")] = says;
         continue;
       }
       if ((live.allowed && !live.allowed.includes(c.country)) || live.blocked?.includes(c.country)) continue;
-      tubes.add(live.channel);
       const home = !!live.allowed || (live.blocked?.length ?? 0) > 20;
+      if (chosen.has(c.id) && (!around || home)) continue;
+      tubes.add(live.channel);
       const about = fromRow(rows.get(c.id)!);
       chosen.set(c.id, { ...about, url: "", video: live.video, tube: live.channel, says, ...(!around && { part: true as const }), ...(home && { home }), languages: languages.get(c.id) ?? [] });
     }
