@@ -20,7 +20,9 @@ async function listen(url: string) {
       return { ...about, bytes: deeper.bytes };
     }
     let bytes = 0;
-    for await (const piece of res.body) if ((bytes += piece.length) > ENOUGH) break;
+    const reader = res.body.getReader();
+    for (let piece = await reader.read(); !piece.done && (bytes += piece.value.length) <= ENOUGH; ) piece = await reader.read();
+    await reader.cancel();
     return { ...about, bytes };
   } catch (error) {
     return { status: 0, kind: "", calls: String(error), at: "", bytes: 0 };
