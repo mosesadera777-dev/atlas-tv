@@ -32,12 +32,14 @@ const TRAKT: Record<string, unknown> = {
   "people/5/shows": { cast: [{ show: series }] },
 };
 let calls: URL[];
+let tmdbWorks: boolean;
 let status: Record<string, number>;
 let alarm: number | null;
 let memory: { TRAKT: object };
 let ring: () => Promise<void>;
 beforeEach(() => {
   calls = [];
+  tmdbWorks = true;
   status = {};
   const store = new Map<string, Response>();
   alarm = null;
@@ -63,6 +65,11 @@ beforeEach(() => {
       return Response.json({ syncedAt: day, episodes: [{ id: 7, show: "Maze", on: "HBO", day, genres: [], weight: 90 }] });
     }
     if (url.hostname === "api.tvmaze.com") return Response.json([]);
+    if (url.hostname === "api.themoviedb.org") {
+      if (!tmdbWorks) return new Response("{}", { status: 500 });
+      if (url.pathname.endsWith("/movie/1")) return Response.json({ id: 1, title: "A Film", poster_path: "/tmdb.jpg" });
+      return url.pathname.endsWith("/movie/12345") ? new Response("{}", { status: 404 }) : Response.json({ results: [], genres: [] });
+    }
     if (url.hostname !== "api.trakt.tv") return new Response("{}", { status: 404 });
     const h = new Headers(init?.headers);
     expect([h.get("trakt-api-key"), h.get("trakt-api-version")]).toEqual([ID, "2"]);
@@ -152,9 +159,19 @@ describe("films and series from Trakt", () => {
     await warm();
     calls = [];
   });
-  it("comes before TMDB, which does not allow advertisements", async () => {
-    expect(await get("source", { TMDB_API_KEY: "x" })).toMatchObject({ source: "trakt" });
-    expect(calls.some((c) => c.hostname === "api.themoviedb.org")).toBe(false);
+  it("let nobody wait: while there is TMDB, Trakt only gives its lists, with the posters of TMDB", async () => {
+    const env = { TMDB_API_KEY: "x" };
+    expect(await get("source", env)).toMatchObject({ source: "tmdb", lists: 4 });
+    expect((await get<Rows>("rows", env)).rows[0].list[0]).toMatchObject({ title: "A Film", earned: 41_900_000, poster: "/api/titles/picture/of/movie/1" });
+    const poster = await ask("picture/of/movie/1", env);
+    expect([poster.status, poster.headers.get("Location")]).toEqual([302, "https://image.tmdb.org/t/p/w500/tmdb.jpg"]);
+    expect((await get<Found>("search?q=film", env)).source).toBe("tmdb");
+    expect(calls.some((c) => c.hostname === "api.trakt.tv")).toBe(false);
+    expect((await ask("picture/of/movie/12345", env)).status).toBe(404);
+  });
+  it("answers when TMDB does not", async () => {
+    tmdbWorks = false;
+    expect((await get<Found>("search?q=film", { TMDB_API_KEY: "x" })).source).toBe("trakt");
   });
   it("lets the next source answer when Trakt refuses in between, and leaves Trakt alone for a while", async () => {
     expect(await get("source")).toEqual({ source: "trakt", trakt: "works", lists: 4 });

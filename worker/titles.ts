@@ -8,10 +8,12 @@ import { ALL_LISTS, pauseTrakt, traktBrowse, traktGenres, traktKey, traktPerson,
 import type { Env } from "./videos.ts";
 
 /*
- * Details of films and series: from Trakt with TRAKT_CLIENT_ID, else from TMDB with TMDB_API_KEY, else series from
- * TVmaze. Only TMDB forbids advertisements. A key goes from here to its owner and nowhere else: not into an answer, an address that visitors see, or a log.
+ * Details of films and series: from TMDB with TMDB_API_KEY, else from Trakt with TRAKT_CLIENT_ID, else series from
+ * TVmaze. TMDB answers at once, Trakt often lets our server wait, so while there is TMDB, Trakt is only asked for its
+ * lists, ahead of time. Only TMDB forbids advertisements. A key goes from here to its owner and nowhere else: not into an answer, an address that visitors see, or a log.
  *
  *   /api/titles/rows                       box office, trending, airing today, upcoming
+ *   /api/titles/picture/of/<movie|tv>/ID   sends the browser to the poster of a title
  *   /api/titles/picture/...                pictures of Trakt, which must be kept and not linked
  *   /api/titles/genres                     genres of films and of series
  *   /api/titles/search?q=&page=            films, series and people
@@ -272,6 +274,11 @@ async function rowsOf(key: string | undefined, env: Env, ctx: ExecutionContext):
   });
   // At TVmaze "trending" are series too, so with the series of Trakt there is no need for them.
   const others = rest.rows.filter((r) => !first.some((f) => f.id === r.id || (f.id === "series" && r.id === "trending" && rest.source === "tvmaze")));
+  if (key) {
+    // The pictures of TMDB come straight from its own server, so they are quicker.
+    const known = new Map(rest.rows.flatMap((r) => r.list.map((t) => [`${t.kind}/${t.id}`, t.poster])));
+    for (const r of first) r.list = r.list.map((t) => ({ ...t, poster: known.get(`${t.kind}/${t.id}`) ?? `/api/titles/picture/of/${t.kind}/${t.id}` }));
+  }
   return { source: whole ? "trakt" : rest.source, rows: [...first, ...others].sort((a, b) => ORDER_OF_ROWS.indexOf(a.id) - ORDER_OF_ROWS.indexOf(b.id)) };
 }
 async function mazeSearch(query: string): Promise<Found> {
@@ -333,26 +340,33 @@ export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", en
   const { key: own } = await traktKey(env, ctx);
   const key = env.TMDB_API_KEY?.trim();
   try {
-    if (own) return await traktPictureOf(own, kind, Number(id), which);
-    const path = key && (await tmdb<RawDetail>(key, `${kind}/${id}`))[which === "poster" ? "poster_path" : "backdrop_path"];
+    if (!key) return own && (await traktPictureOf(own, kind, Number(id), which));
+    const path = (await tmdb<RawDetail>(key, `${kind}/${id}`))[which === "poster" ? "poster_path" : "backdrop_path"];
     return path ? pictureUrl(path, which === "poster" ? "poster" : "wide") : undefined;
   } catch {
     return undefined;
   }
 }
-export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string, again = false): Promise<Response> {
+export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string, tried: Source[] = []): Promise<Response> {
   const [what, number, sub, last] = parts;
+  const [, tmdbId] = /^picture\/of\/((?:movie|tv)\/\d{1,10})$/.exec(parts.join("/")) ?? [];
+  if (tmdbId) {
+    const to = await cached(`titles-4/poster/${tmdbId}`, 7 * 24 * HOUR, ctx, async () => (await pictureOf(tmdbId, "poster", env, ctx)) ?? null);
+    return to ? new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "public, max-age=604800" } }) : Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
+  }
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
-  const { key: own, now } = await traktKey(env, ctx);
-  const key = env.TMDB_API_KEY?.trim();
-  const source: Source = own ? "trakt" : key ? "tmdb" : "tvmaze";
+  const { key: client, now } = await traktKey(env, ctx);
+  const tmdbKey = env.TMDB_API_KEY?.trim();
+  const [source, next] = ([tmdbKey && "tmdb", client && "trakt", "tvmaze"] as const).filter((s): s is Source => !!s && !tried.includes(s));
+  const key = source === "tmdb" ? tmdbKey : undefined;
+  const own = source === "trakt" ? client : undefined;
   const id = whole(number);
   const page = whole(query.get("page") ?? "1", LAST_PAGE) || 1;
   // Kept for every visitor, so the source is asked once.
-  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-3/${source}/${name}`, seconds, ctx, make);
+  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-4/${source}/${name}`, seconds, ctx, make);
   try {
     if (what === "source") return send({ source, trakt: now.state, lists: now.lists }, 60);
-    if (what === "rows") return send(await cached(`titles-3/rows/${key ? "tmdb" : ""}/${now.stamp}`, HOUR, ctx, () => rowsOf(key, env, ctx)), 900);
+    if (what === "rows") return send(await cached(`titles-4/rows/${key ? "tmdb" : ""}/${now.stamp}`, HOUR, ctx, () => rowsOf(key, env, ctx)), 900);
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
       if (q.length < 2) return problem("too_short", 400);
@@ -392,10 +406,8 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
     const status = error instanceof Refused ? error.status : -1;
     if (status === 404) return problem("not_found", 404);
     // Now the next source answers. Films and series have the same numbers there, people do not.
-    if (own && !again) {
-      await pauseTrakt(own, now, error);
-      if (what !== "person") return titles(parts, query, env, ctx, country, true);
-    }
+    if (own) await pauseTrakt(own, now, error);
+    if ((next === "trakt" && ["search", "movie", "tv"].includes(what)) || (own && what === "search")) return titles(parts, query, env, ctx, country, [...tried, source]);
     console.warn(`titles ${what}: ${status === -1 ? "unexpected answer" : `refused with ${status}`}`);
     return status === 401 ? problem("bad_key", 503) : status === 429 ? problem("busy", 503) : problem("no_answer", 502);
   }

@@ -257,7 +257,7 @@ export async function streaming(path: string, env: Env, ctx: ExecutionContext, c
     // Their server refuses requests of other servers. So the browser is sent there, but only when our source of films has none.
     const to =
       id && store
-        ? await cached(`streaming-picture/${env.TRAKT_CLIENT_ID ? "trakt" : env.TMDB_API_KEY ? "tmdb" : ""}/${from}/${id}/${which}`, 7 * 86_400, ctx, async () => {
+        ? await cached(`streaming-picture/${env.TMDB_API_KEY ? "tmdb" : env.TRAKT_CLIENT_ID ? "trakt" : ""}/${from}/${id}/${which}`, 7 * 86_400, ctx, async () => {
             const at = await (await store.fetch(`https://memory/picture?country=${from}&id=${id}&which=${which}`)).json<PictureAt>();
             return (at.tmdb && (await pictureOf(at.tmdb, which as Which, env, ctx))) || at.url || null;
           })

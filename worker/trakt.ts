@@ -50,7 +50,7 @@ interface People {
 const WORD = { movie: ["movie", "movies"], tv: ["show", "shows"] } as const;
 
 const trakt = <T>(key: string, path: string, fields: Record<string, string> = {}, seconds = 3600): Promise<T> =>
-  answer(`https://api.trakt.tv/${path}?${new URLSearchParams({ extended: "full", ...fields })}`, { headers: { "Content-Type": "application/json", "User-Agent": "tv-guide/1.0", "trakt-api-version": "2", "trakt-api-key": key } }, seconds);
+  answer(`https://api.trakt.tv/${path}?${new URLSearchParams({ extended: "full,images", ...fields })}`, { headers: { "Content-Type": "application/json", "User-Agent": "tv-guide/1.0", "trakt-api-version": "2", "trakt-api-key": key } }, seconds);
 
 /** "walter-r2.trakt.tv/images/movies/000/012/601/posters/thumb/e0d9dd35c5.jpg.webp" */
 const PICTURE = /^(?:https:\/\/)?(walter(?:-r2)?|media)\.trakt\.tv\/images\/((?:movies|shows|seasons|episodes|people)\/[\w/-]+\/[\w-]+\.(?:jpg|png)(?:\.webp)?)$/;
