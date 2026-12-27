@@ -51,6 +51,14 @@ export interface Kept {
   /** Where the pictures are, signed for a year. Visitors load them from us, as the free plan has 1 GB a month for them. */
   pictures: { poster?: string; backdrop?: string };
 }
+/** Told by its first bytes, as the address of a picture does not always name its kind. */
+function imageType(bytes: ArrayBuffer): string | undefined {
+  const start = String.fromCharCode(...new Uint8Array(bytes.slice(0, 12)));
+  if (start.startsWith("\xff\xd8\xff")) return "image/jpeg";
+  if (start.startsWith("\x89PNG")) return "image/png";
+  if (start.startsWith("RIFF") && start.endsWith("WEBP")) return "image/webp";
+  if (start.slice(4) === "ftypavif") return "image/avif";
+}
 const TYPES = ["free", "subscription", "rent", "buy", "addon"];
 const picture = (url: string | undefined) => (url && new RegExp("^https://[a-z]+\\.movieofthenight\\.com/").test(url) && !url.includes(".svg") ? url : undefined);
 
@@ -124,16 +132,19 @@ export class StreamingMemory {
 
   private async picture(country: string, id: string, which: "poster" | "backdrop"): Promise<Response> {
     const name = `picture:${which}:${id}`;
-    const headers = { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=2592000", "X-Content-Type-Options": "nosniff" };
+    const send = (bytes: ArrayBuffer) => new Response(bytes, { headers: { "Content-Type": imageType(bytes)!, "Cache-Control": "public, max-age=2592000", "X-Content-Type-Options": "nosniff" } });
     const old = await this.ctx.storage.get<ArrayBuffer>(name);
-    if (old) return new Response(old, { headers });
+    if (old) return send(old);
     const url = (await this.ctx.storage.get<Kept>(`show:${country}:${id}`))?.pictures[which];
     const res = url && (await fetch(url, { signal: AbortSignal.timeout(10_000) }).catch(() => null));
-    if (!res || !res.ok || res.headers.get("Content-Type") !== "image/jpeg") return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=3600" } });
-    const bytes = await res.arrayBuffer();
+    const bytes = res && res.ok ? await res.arrayBuffer().catch(() => null) : null;
+    if (!bytes || !imageType(bytes)) {
+      const reason = !url ? "unknown" : !res ? "no answer" : !res.ok ? `status ${res.status}` : `type ${res.headers.get("Content-Type")}`;
+      return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=300", "X-Reason": reason } });
+    }
     // One entry holds at most 2 MB.
     if (bytes.byteLength < 1_900_000) await this.ctx.storage.put(name, bytes);
-    return new Response(bytes, { headers });
+    return send(bytes);
   }
 
   private async edition(country: string): Promise<Edition | undefined> {
