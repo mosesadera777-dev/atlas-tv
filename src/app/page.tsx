@@ -39,19 +39,47 @@ export default function Home() {
       <div className="shell">
         <section aria-labelledby="top" className="mt-16">
           <h2 id="top" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Top movies
+            Top box office movies
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            The big films of the moment, with trailers and where to watch them. More at the{" "}
+            The big films in cinemas now, with trailers and where to watch them.{" "}
             <Link href="/box-office" className="link">
-              box office
-            </Link>{" "}
-            and on{" "}
+              See the box office
+            </Link>
+            , or what is on{" "}
             <Link href="/streaming" className="link">
               Netflix, HBO Max and Prime Video
             </Link>
           </p>
           <TopMovies initial={BOX_OFFICE} />
+        </section>
+        <section aria-labelledby="series" className="mt-20">
+          <h2 id="series" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Series
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            Whole episodes from the channels that made them.{" "}
+            <Link href="/series" className="link">
+              See all series
+            </Link>
+            , or{" "}
+            <Link href="/series/new" className="link">
+              what is new this week
+            </Link>
+          </p>
+          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
+        </section>
+        <section aria-labelledby="demand" className="mt-20">
+          <h2 id="demand" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            New and in demand
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            New episodes and movies that many people are watching, whole and free.{" "}
+            <Link href="/new" className="link">
+              See everything new
+            </Link>
+          </p>
+          <InDemand initial={DEMAND} short />
         </section>
         <section aria-labelledby="free" className="mt-20">
           <h2 id="free" className="display scroll-mt-24 text-3xl sm:text-4xl">
@@ -70,34 +98,6 @@ export default function Home() {
                 <FilmCard key={f.id} film={f} />
               ))}
           </div>
-        </section>
-        <section aria-labelledby="demand" className="mt-20">
-          <h2 id="demand" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            In demand now
-          </h2>
-          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            New episodes and movies that many people are watching, whole and free.{" "}
-            <Link href="/new" className="link">
-              See everything new
-            </Link>
-          </p>
-          <InDemand initial={DEMAND} short />
-        </section>
-        <section aria-labelledby="series" className="mt-20">
-          <h2 id="series" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Series
-          </h2>
-          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            Whole episodes from the channels that made them.{" "}
-            <Link href="/series" className="link">
-              See all series
-            </Link>
-            , or{" "}
-            <Link href="/series/new" className="link">
-              what is new this week
-            </Link>
-          </p>
-          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
         </section>
         <section aria-labelledby="movies" className="mt-20">
           <h2 id="movies" className="display scroll-mt-24 text-3xl sm:text-4xl">

@@ -19,10 +19,13 @@ export default function Hero() {
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-2.5">
         <a href="#top" className="key key-main min-h-12 px-5 text-base">
-          Top movies
+          Box office
         </a>
-        <a href="#live" className="key min-h-12 px-4 text-base">
-          Football
+        <a href="#series" className="key min-h-12 px-4 text-base">
+          Series
+        </a>
+        <a href="#demand" className="key min-h-12 px-4 text-base">
+          New
         </a>
         <a href="#tv" className="key min-h-12 px-4 text-base">
           Live TV

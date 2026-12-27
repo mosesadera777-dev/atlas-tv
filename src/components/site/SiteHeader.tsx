@@ -14,9 +14,9 @@ export default function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="mr-auto hidden h-full items-stretch lg:flex">
           {[...BROWSE_NAV, ...ABOUT_NAV].filter((item) => !item.menuOnly).map((item) => (
-            <NavLink key={item.href} href={item.href}>
-              {item.label}
-            </NavLink>
+            <span key={item.href} className={item.wideOnly ? "hidden xl:contents" : "contents"}>
+              <NavLink href={item.href}>{item.label}</NavLink>
+            </span>
           ))}
         </nav>
         <div className="hidden lg:block">

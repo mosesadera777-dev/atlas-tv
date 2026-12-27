@@ -318,12 +318,10 @@ const whole = (s: string | null | undefined, most = 1e9) => (s && /^\d{1,10}$/.t
 const send = (body: unknown, seconds: number) => Response.json(body, { headers: { "Cache-Control": `public, max-age=${seconds}` } });
 const problem = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 
-const workingTrakt = (env: Env, ctx: ExecutionContext) => traktKey(env, async (make) => (await cached("titles-2/trakt-works", 600, ctx, make)) ?? { works: false });
-
 /** Where the picture of "movie/238" or "tv/9" is. Nothing without a key, or when the source has none. */
 export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", env: Env, ctx: ExecutionContext): Promise<string | undefined> {
   const [kind, id] = tmdbId.split("/") as ["movie" | "tv", string];
-  const own = await workingTrakt(env, ctx);
+  const { key: own } = await traktKey(env, ctx);
   const key = env.TMDB_API_KEY?.trim();
   try {
     if (own) return await traktPictureOf(own, kind, Number(id), which);
@@ -336,7 +334,7 @@ export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", en
 export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
   const [what, number, sub, last] = parts;
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
-  const own = await workingTrakt(env, ctx);
+  const { key: own, state } = await traktKey(env, ctx);
   const key = env.TMDB_API_KEY?.trim();
   const source: Source = own ? "trakt" : key ? "tmdb" : "tvmaze";
   const id = whole(number);
@@ -344,7 +342,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   // Kept for every visitor, so the source is asked once.
   const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-2/${source}/${name}`, seconds, ctx, make);
   try {
-    if (what === "source") return send({ source }, 300);
+    if (what === "source") return send({ source, trakt: state }, 60);
     if (what === "rows") return send(await keep(HOUR, "rows", () => (own ? withToday(traktRows(own), ctx) : key ? tmdbRows(key, ctx) : mazeRows(ctx))), 900);
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);

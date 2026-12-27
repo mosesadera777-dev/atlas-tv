@@ -3,19 +3,21 @@ export interface NavItem {
   label: string;
   /** In the menu and the footer, but not in the bar at the top, which is full. */
   menuOnly?: true;
+  /** In the bar at the top only where the screen has room for it. The footer always has it. */
+  wideOnly?: true;
 }
 
 export const BROWSE_NAV: NavItem[] = [
-  { href: "/movies", label: "Movies" },
+  { href: "/box-office", label: "Box office" },
   { href: "/series", label: "Series" },
+  { href: "/new", label: "New" },
   { href: "/streaming", label: "Streaming" },
   { href: "/discover", label: "Discover" },
-  { href: "/new", label: "New" },
-  { href: "/box-office", label: "Box office", menuOnly: true },
+  { href: "/movies", label: "Movies" },
   { href: "/series/new", label: "Air schedule", menuOnly: true },
   { href: "/channels", label: "Live TV" },
   { href: "/countries", label: "Countries", menuOnly: true },
-  { href: "/trailers", label: "Trailers" },
+  { href: "/trailers", label: "Trailers", wideOnly: true },
   { href: "/live", label: "Live matches" },
   { href: "/football", label: "Football" },
   { href: "/predictor", label: "Predictor" },

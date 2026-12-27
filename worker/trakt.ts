@@ -1,5 +1,6 @@
 import type { Episode, Found, Genres, PersonCard, Rows, Season, Sort, TitleCard } from "../src/lib/titles.ts";
 import type { Kept } from "./titles.ts";
+import { cached } from "./cache.ts";
 import type { Env } from "./videos.ts";
 import { answer, date, Refused, score, today } from "./source.ts";
 
@@ -85,11 +86,13 @@ const cards = (list: Entry[]) => list.flatMap((e) => (e.movie ? card("movie", e.
 const once = (list: TitleCard[]) => [...new Map(list.map((t) => [t.kind + t.id, t])).values()];
 
 /** Whether the key works. Without this, a wrong key would take the page down instead of leaving it to the next source. */
-export const traktWorks = (key: string) =>
+const check = (key: string): Promise<TraktState> =>
   trakt<Entry[]>(key, "movies/boxoffice").then(
-    (l) => Array.isArray(l),
-    () => false
+    (l) => (Array.isArray(l) ? "works" : "unexpected answer"),
+    (e) => (e instanceof Refused && e.status ? `refused with ${e.status}` : "no answer")
   );
+/** "works", or in a few words why not. Shown at /api/titles/source, so it must never hold the key. */
+export type TraktState = string;
 
 export async function traktRows(key: string): Promise<Rows> {
   const list = (path: string, fields: Record<string, string> = {}) => trakt<Entry[]>(key, path, { limit: "20", ...fields });
@@ -209,11 +212,14 @@ export async function traktPerson(key: string, id: number): Promise<Found> {
   return { source: "trakt", titles: once(all.flatMap((c) => cards([c as Entry]))).slice(0, 60), people: [], more: false };
 }
 
-/** The key, if there is one and it works. Asked again every ten minutes. */
-export async function traktKey(env: Env, cached: (make: () => Promise<{ works: boolean }>) => Promise<{ works: boolean }>): Promise<string | undefined> {
+/** The key, if there is one and it works, and how it stands. Asked again every five minutes. */
+export async function traktKey(env: Env, ctx: ExecutionContext): Promise<{ key?: string; state: TraktState }> {
   const key = env.TRAKT_CLIENT_ID?.trim();
-  if (!key) return undefined;
-  const { works } = await cached(async () => ({ works: await traktWorks(key) }));
-  if (!works) console.warn("titles: Trakt does not accept the key, or does not answer. The next source takes over.");
-  return works ? key : undefined;
+  if (!key) return { state: "no key" };
+  // A new key is tried at once, not after five minutes. Only a hash of it is part of the name.
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
+  const name = [...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const { state } = (await cached(`trakt-state/${name}`, 300, ctx, async () => ({ state: await check(key) })))!;
+  if (state !== "works") console.warn(`titles: Trakt: ${state}. The next source takes over.`);
+  return { state, ...(state === "works" && { key }) };
 }

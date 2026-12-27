@@ -80,12 +80,12 @@ describe("films and series from Trakt", () => {
     expect(titleHref(rows[2].list[0])).toBe("/title?tv=2");
   });
   it("comes before TMDB, which does not allow advertisements", async () => {
-    expect(await get("source", { TMDB_API_KEY: "x" })).toEqual({ source: "trakt" });
+    expect(await get("source", { TMDB_API_KEY: "x" })).toEqual({ source: "trakt", trakt: "works" });
     expect(calls.some((c) => c.hostname === "api.themoviedb.org")).toBe(false);
   });
   it("leaves the page to the next source when the key is wrong", async () => {
     status = { all: 403 };
-    expect(await get("source")).toEqual({ source: "tvmaze" });
+    expect(await get("source")).toEqual({ source: "tvmaze", trakt: "refused with 403" });
     expect((await get<Rows>("rows")).source).toBe("tvmaze");
     expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toHaveLength(1);
     expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).not.toContain(ID);
