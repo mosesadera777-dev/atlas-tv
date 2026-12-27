@@ -78,11 +78,15 @@ interface RawDetail extends RawTitle {
   networks?: { name: string }[];
   genres?: { name: string }[];
   seasons?: { season_number: number; name: string; episode_count: number; air_date?: string | null }[];
-  videos?: { results: { key: string; site: string; type: string; official: boolean; name: string; published_at: string }[] };
+  videos?: { results: { key: string; site: string; type: string; official: boolean; name: string; published_at: string; iso_639_1?: string }[] };
+  original_language?: string;
   credits?: { cast: { name: string; character?: string; profile_path?: string | null }[] };
   recommendations?: Page;
   "watch/providers"?: { results: Record<string, Partial<Record<"flatrate" | "free" | "ads" | "rent" | "buy", { provider_name: string }[]>>> };
 }
+
+/** One vote is no rating. Single episodes get few. */
+const voted = (r: { vote_average?: number; vote_count?: number }, least = 5) => ((r.vote_count ?? 0) >= least ? score(r.vote_average) : {});
 
 const genres = (key: string, ctx: ExecutionContext) =>
   cached<Genres>("titles/genres", 86_400, ctx, async () => {
@@ -96,25 +100,35 @@ function reader(list: Genres) {
     const kind = as ?? raw.media_type;
     const title = raw.title ?? raw.name;
     if ((kind !== "movie" && kind !== "tv") || !title) return [];
-    return [{ kind, id: raw.id, title, ...date(raw.release_date ?? raw.first_air_date), ...(raw.vote_count !== 0 && score(raw.vote_average)), ...(raw.poster_path && { poster: raw.poster_path }), genres: (raw.genre_ids ?? []).flatMap((id) => names[kind].get(id) ?? []) }];
+    return [{ kind, id: raw.id, title, ...date(raw.release_date ?? raw.first_air_date), ...voted(raw), ...(raw.poster_path && { poster: raw.poster_path }), genres: (raw.genre_ids ?? []).flatMap((id) => names[kind].get(id) ?? []) }];
   };
 }
 
 async function tmdbRows(key: string, ctx: ExecutionContext): Promise<Rows> {
   const read = reader(await genres(key, ctx));
   const ask = async (path: string, as?: "movie" | "tv") => (await tmdb<Page>(key, path)).results.flatMap((r) => read(r, as));
+  const day = today();
+  // Their list of upcoming films is mostly made of films that came out elsewhere before. The most wanted ones fill it up.
+  const next = async () => {
+    const lists = await Promise.allSettled([
+      ...["1", "2"].map((page) => tmdb<Page>(key, "movie/upcoming", { region: "US", page })),
+      tmdb<Page>(key, "discover/movie", { "primary_release_date.gte": new Date(Date.now() + 86_400_000).toISOString().slice(0, 10), sort_by: "popularity.desc", include_adult: "false" }),
+    ]);
+    const all = lists.flatMap((l) => (l.status === "fulfilled" ? l.value.results : [])).filter((r) => r.release_date && r.release_date > day);
+    const once = [...new Map(all.map((r) => [r.id, r])).values()];
+    return once.sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0)).slice(0, 20).sort((a, b) => a.release_date!.localeCompare(b.release_date!)).flatMap((r) => read(r, "movie"));
+  };
   // One list that fails does not take the others with it.
-  const lists = await Promise.allSettled([ask("trending/all/week"), ask("movie/now_playing", "movie"), ask("tv/airing_today", "tv"), ask("movie/upcoming", "movie")]);
+  const lists = await Promise.allSettled([ask("trending/all/week"), ask("movie/now_playing", "movie"), ask("tv/airing_today", "tv"), next()]);
   if (lists.every((l) => l.status === "rejected")) throw (lists[0] as PromiseRejectedResult).reason;
   const [trending, theaters, airing, upcoming] = lists.map((l) => (l.status === "fulfilled" ? l.value : []));
-  const day = today();
   return {
     source: "tmdb",
     rows: [
       { id: "trending" as const, list: trending },
       { id: "theaters" as const, list: theaters },
       { id: "today" as const, list: airing },
-      { id: "upcoming" as const, list: upcoming.filter((t) => t.date && t.date > day).sort((a, b) => a.date!.localeCompare(b.date!)) },
+      { id: "upcoming" as const, list: upcoming },
     ].filter((r) => r.list.length > 0),
   };
 }
@@ -172,6 +186,8 @@ async function tmdbTitle(key: string, ctx: ExecutionContext, kind: "movie" | "tv
   const read = reader(list);
   const clips = (raw.videos?.results ?? []).filter((v) => v.site === "YouTube" && TRAILER.includes(v.type) && /^[\w-]{11}$/.test(v.key));
   const official = clips.filter((v) => v.official);
+  // English first, then the language of the film itself, then dubbed ones.
+  const far = (language?: string) => (language === "en" ? 0 : language === raw.original_language ? 1 : 2);
   const names = (l?: { provider_name: string }[]) => (l ?? []).map((p) => p.provider_name).slice(0, 8);
   const minutes = raw.runtime || raw.episode_run_time?.[0];
   return {
@@ -184,7 +200,7 @@ async function tmdbTitle(key: string, ctx: ExecutionContext, kind: "movie" | "tv
     ...(raw.status && { status: raw.status }),
     ...(raw.networks?.[0] && { on: raw.networks[0].name }),
     trailers: (official.length ? official : clips)
-      .sort((a, b) => TRAILER.indexOf(a.type) - TRAILER.indexOf(b.type) || b.published_at.localeCompare(a.published_at))
+      .sort((a, b) => far(a.iso_639_1) - far(b.iso_639_1) || TRAILER.indexOf(a.type) - TRAILER.indexOf(b.type) || b.published_at.localeCompare(a.published_at))
       .slice(0, 4)
       .map((v) => ({ id: v.key, name: v.name })),
     cast: (raw.credits?.cast ?? []).slice(0, 18).map((c) => ({ name: c.name, ...(c.character && { as: c.character }), ...(c.profile_path && { photo: c.profile_path }) })),
@@ -195,7 +211,7 @@ async function tmdbTitle(key: string, ctx: ExecutionContext, kind: "movie" | "tv
 }
 async function tmdbSeason(key: string, id: number, season: number): Promise<Episode[]> {
   const raw = await tmdb<{ episodes: { episode_number: number; name: string; air_date?: string | null; runtime?: number | null; vote_average?: number; vote_count?: number; still_path?: string | null; overview?: string }[] }>(key, `tv/${id}/season/${season}`);
-  return raw.episodes.map((e) => ({ number: e.episode_number, name: e.name, ...date(e.air_date), ...(e.runtime && { minutes: e.runtime }), ...(e.vote_count !== 0 && score(e.vote_average)), ...(e.still_path && { still: e.still_path }), ...(e.overview && { about: e.overview }) }));
+  return raw.episodes.map((e) => ({ number: e.episode_number, name: e.name, ...date(e.air_date), ...(e.runtime && { minutes: e.runtime }), ...voted(e, 1), ...(e.still_path && { still: e.still_path }), ...(e.overview && { about: e.overview }) }));
 }
 async function tmdbPerson(key: string, ctx: ExecutionContext, id: number): Promise<Found> {
   const [list, raw] = await Promise.all([genres(key, ctx), tmdb<{ cast: RawTitle[] }>(key, `person/${id}/combined_credits`)]);
@@ -316,7 +332,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   const id = whole(number);
   const page = whole(query.get("page") ?? "1", LAST_PAGE) || 1;
   // Kept for every visitor, so the source is asked once.
-  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles/${key ? "tmdb" : "tvmaze"}/${name}`, seconds, ctx, make);
+  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-2/${key ? "tmdb" : "tvmaze"}/${name}`, seconds, ctx, make);
   try {
     if (what === "source") return send({ source: key ? "tmdb" : "tvmaze" }, 300);
     if (what === "rows") return send(await keep(HOUR, "rows", () => (key ? tmdbRows(key, ctx) : mazeRows(ctx))), 900);

@@ -6,7 +6,7 @@ const KEY = "0123456789abcdef0123456789abcdef";
 let calls: { url: URL; auth: string | null }[];
 let refuse: Record<string, number>;
 const film = { id: 1, title: "A Film", release_date: "2999-01-02", vote_average: 7.849, vote_count: 10, poster_path: "/p.jpg", genre_ids: [28], popularity: 5 };
-const series = { id: 2, name: "A Series", first_air_date: "2026-10-01", vote_average: 0, vote_count: 0, poster_path: null, genre_ids: [18], popularity: 9 };
+const series = { id: 2, name: "A Series", first_air_date: "2026-10-01", vote_average: 9, vote_count: 2, poster_path: null, genre_ids: [18], popularity: 9 };
 const page = (...results: object[]) => ({ page: 1, total_pages: 2, results });
 const TMDB: Record<string, unknown> = {
   "genre/movie/list": { genres: [{ id: 28, name: "Action" }] },
@@ -23,8 +23,9 @@ const TMDB: Record<string, unknown> = {
     ...film, overview: "What happens.", runtime: 120, backdrop_path: "/b.jpg", genres: [{ name: "Action" }],
     videos: { results: [
       { key: "aaaaaaaaaaa", site: "YouTube", type: "Trailer", official: false, name: "By a fan", published_at: "2026-12-03" },
-      { key: "bbbbbbbbbbb", site: "YouTube", type: "Teaser", official: true, name: "Teaser", published_at: "2026-12-02" },
-      { key: "ccccccccccc", site: "YouTube", type: "Trailer", official: true, name: "Trailer", published_at: "2026-12-01" },
+      { key: "bbbbbbbbbbb", site: "YouTube", type: "Teaser", official: true, name: "Teaser", published_at: "2026-12-02", iso_639_1: "en" },
+      { key: "ccccccccccc", site: "YouTube", type: "Trailer", official: true, name: "Trailer", published_at: "2026-12-01", iso_639_1: "en" },
+      { key: "ddddddddddd", site: "YouTube", type: "Trailer", official: true, name: "Bande-annonce", published_at: "2026-12-05", iso_639_1: "fr" },
       { key: "12345", site: "Vimeo", type: "Trailer", official: true, name: "Elsewhere", published_at: "2026-12-04" },
     ] },
     credits: { cast: [{ name: "Somebody", character: "The hero", profile_path: null }] },
@@ -79,9 +80,17 @@ describe("films and series from TMDB", () => {
     expect(body.rows[0].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2999-01-02", rating: 7.8, poster: "/p.jpg", genres: ["Action"] });
     expect(body.rows[0].list[1]).toEqual({ kind: "tv", id: 2, title: "A Series", date: "2026-10-01", genres: ["Drama"] });
   });
-  it("keeps the other rows when one fails, and says so when all do", async () => {
-    refuse = { "movie/now_playing": 500 };
+  it("keeps the other rows when one fails", async () => {
+    refuse = { "movie/now_playing": 500, "discover/movie": 500 };
     expect((await get<Rows>("rows")).body.rows.map((r) => r.id)).toEqual(["trending", "today", "upcoming"]);
+  });
+  it("shows the one row that is left", async () => {
+    refuse = Object.fromEntries(["trending/all/week", "movie/now_playing", "tv/airing_today"].map((p) => [p, 500]));
+    expect((await get<Rows>("rows")).body.rows.map((r) => r.id)).toEqual(["upcoming"]);
+  });
+  it("reports trouble when all rows fail", async () => {
+    refuse = Object.fromEntries(["trending/all/week", "movie/now_playing", "tv/airing_today", "genre/tv/list"].map((p) => [p, 500]));
+    expect((await get("rows")).status).toBe(502);
   });
   it("says what is wrong without giving anything away", async () => {
     refuse = { "search/multi": 401 };
@@ -107,7 +116,7 @@ describe("films and series from TMDB", () => {
   });
   it("shows one film with its official trailers first, and where it runs in the visitor's country", async () => {
     const { body, cache } = await get<TitleDetail>("movie/1");
-    expect(body.trailers.map((t) => t.id)).toEqual(["ccccccccccc", "bbbbbbbbbbb"]);
+    expect(body.trailers.map((t) => t.id)).toEqual(["ccccccccccc", "bbbbbbbbbbb", "ddddddddddd"]);
     expect(body).toMatchObject({ minutes: 120, backdrop: "/b.jpg", about: "What happens.", cast: [{ name: "Somebody", as: "The hero" }], similar: [{ id: 4 }], where: { country: "KE", subscription: ["Showmax"] } });
     expect(JSON.stringify(body)).not.toContain("Apple TV");
     expect(cache).toContain("private");
