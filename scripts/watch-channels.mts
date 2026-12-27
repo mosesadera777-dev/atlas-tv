@@ -7,21 +7,13 @@ import { readFile, writeFile } from "node:fs/promises";
 import { chromium, type Page } from "playwright-core";
 import { SITE_ORIGIN } from "../src/config/site.ts";
 import type { Channel } from "../src/lib/channel-rules.ts";
+import type { Watched } from "../src/lib/watched.ts";
 
 const [part, of, output] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
 const AT_ONCE = 8;
 /** Seconds. The site gives up after about the same time. */
 const PATIENCE = 22;
 
-export interface Watched {
-  /** The picture moved. */
-  ok: boolean;
-  /** Seconds until then. */
-  after?: number;
-  /** Lines of the picture. 0 is sound only. */
-  lines?: number;
-  why?: string;
-}
 const { channels } = JSON.parse(await readFile(new URL("../src/data/channels.json", import.meta.url), "utf8")) as { channels: Channel[] };
 const mine = channels.filter((c) => c.url).filter((_, i) => i % of === part);
 const hls = await readFile(new URL("../node_modules/hls.js/dist/hls.min.js", import.meta.url), "utf8");

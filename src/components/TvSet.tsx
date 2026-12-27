@@ -13,6 +13,11 @@ import ShareButton from "./ShareButton";
 import { STATIONS } from "@/content/stations";
 import { embedUrl, isGone, isRefused, liveUrl, watchForErrors } from "@/lib/youtube";
 
+/** Seconds until the next channel comes by itself, and how often in a row, so that nobody is sent around for ever. */
+const WAIT = 8;
+const IN_A_ROW = 4;
+let skipped = 0;
+
 /** A broadcaster's own HLS stream, straight from its server. */
 function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -25,13 +30,19 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     const fail = () => !gone && usePlayer.setState({ status: "error" });
     const status = (next: "playing" | "paused" | "loading") => () => !gone && usePlayer.getState().status !== "error" && usePlayer.setState({ status: next });
     const on: [string, () => void][] = [
-      ["playing", status("playing")],
+      [
+        "playing",
+        () => {
+          skipped = 0;
+          status("playing")();
+        },
+      ],
       ["pause", status("paused")],
       ["waiting", status("loading")],
     ];
     on.forEach(([name, fn]) => el.addEventListener(name, fn));
     // A stream that shows nothing for this long is not going to.
-    const patience = setTimeout(() => el.readyState < 2 && fail(), 25_000);
+    const patience = setTimeout(() => el.readyState < 2 && fail(), 18_000);
 
     void import("hls.js").then(({ default: Hls }) => {
       if (gone) return;
@@ -79,12 +90,31 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
 }
 
 function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
+  const [left, setLeft] = useState(() => (skipped < IN_A_ROW && (usePlayer.getState().list?.length ?? 0) > 1 ? WAIT : null));
+  useEffect(() => {
+    if (left === null) return;
+    const timer = setTimeout(() => {
+      if (left > 1) return setLeft(left - 1);
+      skipped++;
+      void step(1);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [left]);
   return (
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-[#07090c] p-4 text-center text-[#eaf0f6]">
       <p className="max-w-[40ch] text-sm sm:text-base">
         <strong className="font-semibold">{item.name} isn’t showing here right now.</strong> It may be off the air, blocked in your
         country, or only allowed on its own website.
       </p>
+      {left !== null && (
+        <p className="flex flex-wrap items-center justify-center gap-x-3 text-sm">
+          <span aria-hidden="true">Next channel in {left} s</span>
+          <span className="sr-only">The next channel starts by itself in {WAIT} seconds.</span>
+          <button type="button" className="min-h-9 underline underline-offset-4" onClick={() => setLeft(null)}>
+            Stay here
+          </button>
+        </p>
+      )}
       <p className="dark flex flex-wrap justify-center gap-2">
         <button type="button" className="key text-ink" onClick={() => void step(1)}>
           <ChevronDown className="size-4" aria-hidden="true" />
@@ -240,12 +270,12 @@ export default function TvSet() {
         ) : current.kind === "video" ? (
           status === "error" ? <NotHere /> : onArchive(current.id) || onDailymotion(current.id) ? <OtherVideo key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : current.video ? (
-          status === "error" ? <Trouble item={current} /> : <YouTubeVideo key={turn} item={current} />
+          status === "error" ? <Trouble key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : (
           <>
             <Stream key={turn} item={current} />
             {status === "loading" && <Loader2 className="pointer-events-none absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />}
-            {status === "error" && <Trouble item={current} />}
+            {status === "error" && <Trouble key={turn} item={current} />}
           </>
         )}
       </div>

@@ -28,7 +28,7 @@ import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
 import { CARDS, BOX_OFFICE, DEMAND } from "@/lib/shows";
 import { runs } from "@/lib/cinema";
 import { ALL_FILMS, OPEN_ROOMS, TRAILERS } from "@/lib/movies";
-import { CHOICES, FEATURED } from "@/lib/tv-choices";
+import { CHOICES, FEATURED, TOP_COUNTRIES } from "@/lib/tv-choices";
 import { filmCard, seriesCards } from "@/lib/watch";
 import { HERE } from "@/lib/watch-list";
 
@@ -68,6 +68,18 @@ export default function Home() {
             </Link>
           </p>
           <TopSeries />
+        </section>
+        <section aria-labelledby="tv" className="mt-20">
+          <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Live TV
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each straight from its broadcaster. Pick a country and press play.{" "}
+            <Link href="/channels" className="link">
+              See all channels
+            </Link>
+          </p>
+          <ChannelBrowser initial={FEATURED.slice(0, 9)} total={CHANNELS.length} choices={CHOICES} top={TOP_COUNTRIES} page={9} />
         </section>
         <section aria-labelledby="demand" className="mt-20">
           <h2 id="demand" className="display scroll-mt-24 text-3xl sm:text-4xl">
@@ -138,18 +150,6 @@ export default function Home() {
               <RoomCard key={r.slug} room={r} href={`/movies/${r.slug}`} />
             ))}
           </div>
-        </section>
-        <section aria-labelledby="tv" className="mt-20">
-          <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Live TV
-          </h2>
-          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each straight from its broadcaster.{" "}
-            <Link href="/channels" className="link">
-              See all channels
-            </Link>
-          </p>
-          <ChannelBrowser initial={FEATURED.slice(0, 9)} total={CHANNELS.length} choices={CHOICES} page={9} />
         </section>
         <section aria-labelledby="trailers" className="mt-20">
           <h2 id="trailers" className="display scroll-mt-24 text-3xl sm:text-4xl">

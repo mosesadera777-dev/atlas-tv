@@ -1,7 +1,7 @@
 import featured from "@/content/featured.json";
 import type { Channel } from "@/lib/channel-rules";
 import { KINDS, isKind, type Kind } from "@/lib/kinds";
-import { CHANNELS, TV_COUNTRIES } from "@/lib/tv";
+import { CHANNELS, TV_COUNTRIES, channelsOf } from "@/lib/tv";
 
 const names = new Intl.DisplayNames(["en"], { type: "language" });
 const spoken = Map.groupBy(CHANNELS.flatMap((c) => c.languages ?? []), (l) => l);
@@ -19,9 +19,14 @@ export const CHOICES = {
   kinds: LIVE_KINDS.map(({ slug, name }) => ({ slug, name })),
   languages: LANGUAGES,
 };
+/** The countries with the most channels that anybody can watch, for the row above the list. */
+export const TOP_COUNTRIES = TV_COUNTRIES.map(({ code }) => ({ code, open: channelsOf(code).filter((c) => !c.home && !c.doubt).length }))
+  .sort((a, b) => b.open - a.open)
+  .slice(0, 24)
+  .map((c) => c.code);
 /** What people see first: channels known across borders, picked by hand, then one from each country. */
 export const FEATURED: Channel[] = (() => {
-  const picks = (featured as string[]).flatMap((id) => CHANNELS.find((c) => c.id === id) ?? []);
+  const picks = (featured as string[]).flatMap((id) => CHANNELS.find((c) => c.id === id && !c.doubt && !c.home) ?? []);
   const seen = new Set(picks.map((c) => c.country));
   return [...picks, ...TV_COUNTRIES.filter((c) => !seen.has(c.code)).map((c) => CHANNELS.find((x) => x.country === c.code)!)];
 })();

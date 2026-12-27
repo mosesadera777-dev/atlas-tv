@@ -19,6 +19,8 @@ export interface Channel {
   part?: true;
   /** The broadcaster closes it to other countries. */
   home?: true;
+  /** It showed no picture in our last test. See scripts/watch-channels.mts. */
+  doubt?: true;
   /** On YouTube: the broadcast, and the channel it belongs to. `url` is empty then. */
   video?: string;
   tube?: string;

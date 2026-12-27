@@ -1,11 +1,37 @@
 /**
  * Puts the result of the workflow "Channels" on the site, and says what changes. See README.md.
  * git fetch origin checked && git show FETCH_HEAD:channels.json | npm run data:channels
+ *
+ * Then it adds what the workflow "Watch channels" saw in a real browser. With --watched it does only that.
  */
+import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import type { Channel } from "../src/lib/channel-rules.ts";
+import { applyWatched, type Watched } from "../src/lib/watched.ts";
 
 const read = async (path: string) => JSON.parse(await readFile(new URL(`../src/${path}`, import.meta.url), "utf8")) as unknown;
+
+/** The newest test, unless the list has it already. */
+const file = new URL("../src/data/channels.json", import.meta.url);
+const { watchedAt: usedAt } = JSON.parse(await readFile(file, "utf8")) as { watchedAt?: string };
+execFileSync("git", ["fetch", "-q", "origin", "watched"]);
+const test = JSON.parse(execFileSync("git", ["show", "FETCH_HEAD:watched.json"], { encoding: "utf8", maxBuffer: 1e8 })) as { syncedAt: string; channels: Record<string, Watched> };
+const fresh = test.syncedAt !== usedAt;
+function seen<C extends Channel>(list: C[]): C[] {
+  if (!fresh) console.log("The newest test in a browser is on the list already.");
+  const { channels, gone } = applyWatched(list, fresh ? test.channels : {});
+  console.log(`NO PICTURE ${gone.length}: ${gone.map(({ c, why }) => `${c.id} (${why})`).join(", ")}`);
+  console.log(`${channels.filter((c) => c.doubt).length} are in doubt, ${channels.filter((c) => c.home).length} play at home only`);
+  return channels;
+}
+if (process.argv.includes("--watched")) {
+  const now = JSON.parse(await readFile(file, "utf8")) as { syncedAt: string; channels: Channel[] };
+  const channels = seen(now.channels);
+  console.log(`${now.channels.length} channels before, ${channels.length} now`);
+  await writeFile(file, JSON.stringify({ syncedAt: now.syncedAt, watchedAt: test.syncedAt, channels }, null, 1) + "\n");
+  process.exit(0);
+}
+
 let input = "";
 for await (const chunk of process.stdin) input += String(chunk);
 const { syncedAt, channels: checked, asked = {}, others = {}, failed = {} } = JSON.parse(input) as { syncedAt: string; channels: (Channel & { says?: string })[]; asked?: Record<string, string>; others?: Record<string, string>; failed?: Record<string, string> };
@@ -17,8 +43,8 @@ const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<s
 /** One bad day at a server is no reason to go. A channel that does not play in two checks in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
 const again = old.filter((c) => !answered.has(c.id) && !known.missed?.[c.id] && /^(does not answer|is not a playlist|404|5\d\d)$/.test(failed[c.id] ?? ""));
-const next: (Channel & { says?: string })[] = [...checked, ...again].filter((c) => !leftOut.has(c.id))
-  .sort((a, b) => a.country.localeCompare(b.country));
+const doubted = new Set(old.filter((c) => c.doubt).map((c) => c.id));
+const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map((c) => (doubted.has(c.id) ? { ...c, doubt: true as const } : c)));
 const ids = new Set(next.map((c) => c.id));
 const oldIds = new Set(old.map((c) => c.id));
 
@@ -30,6 +56,6 @@ console.log(`SECOND CHANCE ${again.length}: ${again.map((c) => c.id).join(", ")}
 console.log("FEATURED BUT GONE:", featured.filter((id) => !ids.has(id)).join(", ") || "none");
 console.log(`${old.length} channels before, ${next.length} now, from ${new Set(next.map((c) => c.country)).size} countries`);
 if (next.length < old.length * 0.8 && !process.argv.includes("--anyway")) throw new Error("A fifth of the channels would go. Nothing was changed.");
-await writeFile(new URL("../src/data/channels.json", import.meta.url), JSON.stringify({ syncedAt, channels: next.map((c) => ({ ...c, says: undefined })) }, null, 1) + "\n");
+await writeFile(file, JSON.stringify({ syncedAt, watchedAt: test.syncedAt, channels: next.map((c) => ({ ...c, says: undefined })) }, null, 1) + "\n");
 const missed = Object.fromEntries(again.map((c) => [c.id, syncedAt]));
 await writeFile(official, JSON.stringify({ ...known, asked: { ...known.asked, ...asked }, missed }, null, 1) + "\n");

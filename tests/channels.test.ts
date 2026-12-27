@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isOwnStream, ownDomain, parseCsv, readEntries, type Row } from "@/lib/channel-rules";
 import { firstVariant } from "@/lib/playlist";
 import { CHANNELS } from "@/lib/tv";
+import { applyWatched, order } from "@/lib/watched";
 import official from "../data/official.json";
 import blockedHere from "@/content/left-out.json";
 
@@ -63,4 +64,30 @@ it("reads quoted CSV fields", () => expect(parseCsv('a,b\n"x, ""y""",2\n')).toEq
 it("finds the first quality of a stream", () => {
   expect(firstVariant("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nlow/index.m3u8\n", "https://a.tv/x/master.m3u8")).toBe("https://a.tv/x/low/index.m3u8");
   expect(firstVariant("#EXTM3U\n#EXTINF:2,\n1.ts\n", "https://a.tv/x.m3u8")).toBeNull();
+});
+
+describe("what a real browser saw", () => {
+  const c = (id: string, more: object = {}) => ({ id, name: id, country: "KE", categories: [], site: "", url: `https://${id}.example/a.m3u8`, ...more });
+  const after = (channel: ReturnType<typeof c>, seen: object) => applyWatched([channel], { [channel.id]: seen as never }).channels[0];
+  it("trusts a moving picture more than anything else", () => {
+    expect(after(c("a", { doubt: true, home: true }), { ok: true, lines: 720 })).toEqual(c("a"));
+  });
+  it("gives a channel without a picture one more chance", () => {
+    const once = after(c("a"), { ok: false, why: "manifestLoadError 404" });
+    expect(once).toEqual(c("a", { doubt: true }));
+    expect(after(once, { ok: false, why: "nothing came" })).toBeUndefined();
+    expect(after(c("a"), { ok: false, why: "keyLoadError" })).toEqual(c("a", { doubt: true }));
+    expect(after(c("a"), { ok: true, lines: 0 })).toEqual(c("a", { doubt: true }));
+  });
+  it("takes off what no browser can play", () => {
+    for (const why of ["manifestIncompatibleCodecsError", "bufferAddCodecError"]) expect(after(c("a"), { ok: false, why })).toBeUndefined();
+  });
+  it("knows when a channel is only closed to the country of the test", () => {
+    expect(after(c("a"), { ok: false, why: "fragLoadError 403" })).toEqual(c("a", { home: true }));
+    expect(after(c("a", { home: true }), { ok: false, why: "manifestLoadError" })).toEqual(c("a", { home: true }));
+    expect(after(c("a", { country: "US" }), { ok: false, why: "fragLoadError 403" })).toEqual(c("a", { country: "US", doubt: true }));
+  });
+  it("lists what plays first in every country", () => {
+    for (let i = 1; i < CHANNELS.length; i++) if (CHANNELS[i].country === CHANNELS[i - 1].country) expect(order(CHANNELS[i]), CHANNELS[i].id).toBeGreaterThanOrEqual(order(CHANNELS[i - 1]));
+  });
 });

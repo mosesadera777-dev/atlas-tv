@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Clock, Heart, RefreshCw, Search, Tv, X, type LucideIcon } from "lucide-react";
 import { allChannels } from "@/lib/all-channels";
@@ -7,9 +8,11 @@ import type { Channel } from "@/lib/channel-rules";
 import { getCountry } from "@/lib/countries";
 import { findChannels, type Filters } from "@/lib/find-channels";
 import { count } from "@/lib/format";
+import { useStations } from "@/lib/use-stations";
 import { useLibrary } from "@/store/library";
 import ChannelGrid from "./ChannelGrid";
 import CountryPicker from "./CountryPicker";
+import CountryPlate from "./CountryPlate";
 
 type View = "channels" | "favorites" | "recent";
 const TABS: { id: View; label: string; Icon: LucideIcon }[] = [
@@ -44,8 +47,8 @@ export interface Choices {
   languages: { code: string; name: string }[];
 }
 
-/** Search and filters over every channel. `initial` is rendered on the server, so something is there before any script runs. */
-export default function ChannelBrowser({ initial, total, choices, kind = "", page = 24 }: { initial: Channel[]; total: number; choices: Choices; kind?: string; page?: number }) {
+/** Search and filters over every channel. `top` are countries for a row of their own, after the visitor's. `initial` is rendered on the server, so something is there before any script runs. */
+export default function ChannelBrowser({ initial, total, choices, top, kind = "", page = 24 }: { initial: Channel[]; total: number; choices: Choices; top?: string[]; kind?: string; page?: number }) {
   const start: Filters = { query: "", country: "", kind, language: "" };
   const [filters, setFilters] = useState(start);
   const [all, setAll] = useState<Channel[] | null>(null);
@@ -54,6 +57,8 @@ export default function ChannelBrowser({ initial, total, choices, kind = "", pag
   const view = useSyncExternalStore(subscribe, currentView, () => "channels" as View);
   const { favorites, recent, load, clearRecent } = useLibrary();
   useEffect(() => load(), [load]);
+  const own = useStations()?.country ?? "";
+  const row = top && [...(choices.countries.includes(own) ? [own] : []), ...top.filter((c) => c !== own)];
 
   const changed = (Object.keys(start) as (keyof Filters)[]).some((k) => filters[k] !== start[k]);
   const needsAll = changed || shown > initial.length || view !== "channels";
@@ -98,6 +103,19 @@ export default function ChannelBrowser({ initial, total, choices, kind = "", pag
 
       {view === "channels" && (
         <>
+          {row && (
+            <div role="group" aria-label="Country" className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-2">
+              {["", ...row].map((code) => (
+                <button key={code} type="button" aria-pressed={filters.country === code} onClick={() => update({ country: code })} className={`key min-h-11 shrink-0 ${filters.country === code ? "key-on [&>span]:border-current [&>span]:text-inherit" : ""}`}>
+                  {code && <CountryPlate code={code} />}
+                  {code ? getCountry(code)?.name : "All countries"}
+                </button>
+              ))}
+              <Link href="/countries" className="key min-h-11 shrink-0">
+                All {choices.countries.length}
+              </Link>
+            </div>
+          )}
           <search className="grid grid-cols-2 gap-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
             <label className="relative block max-sm:col-span-2">
               <span className="sr-only">Channel name</span>

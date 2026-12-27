@@ -7,7 +7,7 @@ import { formatDate, formatNumber } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, CHANNELS_AT, TV_COUNTRIES } from "@/lib/tv";
-import { CHOICES, FEATURED, LIVE_KINDS } from "@/lib/tv-choices";
+import { CHOICES, FEATURED, LIVE_KINDS, TOP_COUNTRIES } from "@/lib/tv-choices";
 
 const path = "/channels";
 export const metadata: Metadata = pageMetadata({
@@ -32,7 +32,7 @@ export default function ChannelsPage() {
           then go on with the arrows in the player, like on a remote control. {formatNumber(CHANNELS.filter((c) => c.home).length)} of them play only in their own country, and say so.
         </p>
       </header>
-      <ChannelBrowser initial={FEATURED.slice(0, 24)} total={CHANNELS.length} choices={CHOICES} />
+      <ChannelBrowser initial={FEATURED.slice(0, 24)} total={CHANNELS.length} choices={CHOICES} top={TOP_COUNTRIES} />
       <section aria-labelledby="kinds" className="mt-16">
         <h2 id="kinds" className="display text-2xl">
           By kind
