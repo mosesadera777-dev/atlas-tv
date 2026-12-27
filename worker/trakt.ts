@@ -155,6 +155,11 @@ async function find(key: string, kind: Kind, id: number): Promise<RawTitle> {
   if (!raw) throw new Refused(404);
   return raw;
 }
+const wide = (raw: RawTitle) => picture(raw.images?.fanart?.map((u) => u.replace("/fanarts/medium/", "/fanarts/full/")));
+export async function traktPictureOf(key: string, kind: Kind, id: number, which: "poster" | "backdrop"): Promise<string | undefined> {
+  const raw = await find(key, kind, id);
+  return which === "poster" ? picture(raw.images?.poster) : wide(raw);
+}
 const video = (url: string | null | undefined) => /^https?:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]{11})$/.exec(url ?? "")?.[1];
 export async function traktTitle(key: string, kind: Kind, id: number): Promise<Kept> {
   const raw = await find(key, kind, id);
@@ -167,7 +172,7 @@ export async function traktTitle(key: string, kind: Kind, id: number): Promise<K
   ]);
   const [base] = card(kind, raw);
   if (!base) throw new Refused(404);
-  const backdrop = picture(raw.images?.fanart?.map((u) => u.replace("/fanarts/medium/", "/fanarts/full/")));
+  const backdrop = wide(raw);
   const trailer = video(raw.trailer);
   return {
     ...base,

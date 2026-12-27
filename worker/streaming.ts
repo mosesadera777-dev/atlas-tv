@@ -4,7 +4,8 @@ import type { Film } from "../src/lib/cinema.ts";
 import { SERVICES, type Arrival, type Edition, type Offer, type ServiceId } from "../src/lib/streaming.ts";
 import type { TitleCard, TitleDetail } from "../src/lib/titles.ts";
 import { guide, trailerList } from "./lists.ts";
-import { mazeEpisodeCard } from "./titles.ts";
+import { cached } from "./cache.ts";
+import { mazeEpisodeCard, pictureOf } from "./titles.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -48,16 +49,13 @@ interface RawChanges {
 export interface Kept {
   detail: TitleDetail;
   tmdb?: string;
-  /** Where the pictures are, signed for a year. Visitors load them from us, as the free plan has 1 GB a month for them. */
+  /** Where the pictures are, signed for a year. The free plan has 1 GB a month for them, so they come second. */
   pictures: { poster?: string; backdrop?: string };
 }
-/** Told by its first bytes, as the address of a picture does not always name its kind. */
-function imageType(bytes: ArrayBuffer): string | undefined {
-  const start = String.fromCharCode(...new Uint8Array(bytes.slice(0, 12)));
-  if (start.startsWith("\xff\xd8\xff")) return "image/jpeg";
-  if (start.startsWith("\x89PNG")) return "image/png";
-  if (start.startsWith("RIFF") && start.endsWith("WEBP")) return "image/webp";
-  if (start.slice(4) === "ftypavif") return "image/avif";
+type Which = "poster" | "backdrop";
+interface PictureAt {
+  tmdb?: string;
+  url?: string;
 }
 const TYPES = ["free", "subscription", "rent", "buy", "addon"];
 const picture = (url: string | undefined) => (url && new RegExp("^https://[a-z]+\\.movieofthenight\\.com/").test(url) && !url.includes(".svg") ? url : undefined);
@@ -116,7 +114,7 @@ export class StreamingMemory {
     const { pathname, searchParams } = new URL(request.url);
     const wanted = searchParams.get("country") ?? "";
     const country = servicesIn(wanted) ? wanted : HOME;
-    if (pathname === "/picture") return this.picture(country, searchParams.get("id")!, searchParams.get("which") as "poster" | "backdrop");
+    if (pathname === "/picture") return this.picture(country, searchParams.get("id")!, searchParams.get("which") as Which);
     if (pathname === "/title") {
       const id = searchParams.get("id");
       for (const c of new Set([country, HOME])) {
@@ -130,22 +128,10 @@ export class StreamingMemory {
     return edition ? Response.json(edition) : Response.json({ error: (await this.ctx.storage.get<string>("trouble")) ?? "no_answer" }, { status: 503 });
   }
 
-  private async picture(country: string, id: string, which: "poster" | "backdrop"): Promise<Response> {
-    const name = `picture:${which}:${id}`;
-    const send = (bytes: ArrayBuffer) => new Response(bytes, { headers: { "Content-Type": imageType(bytes)!, "Cache-Control": "public, max-age=2592000", "X-Content-Type-Options": "nosniff" } });
-    const old = await this.ctx.storage.get<ArrayBuffer>(name);
-    if (old) return send(old);
-    const url = (await this.ctx.storage.get<Kept>(`show:${country}:${id}`))?.pictures[which];
-    const res = url && (await fetch(url, { headers: { Accept: "image/*", "User-Agent": "tv-guide/1.0" }, signal: AbortSignal.timeout(10_000) }).catch(() => null));
-    const bytes = res && res.ok ? await res.arrayBuffer().catch(() => null) : null;
-    if (!bytes || !imageType(bytes)) {
-      const refusal = res && !res.ok ? /<(?:Code|H1|TITLE)>([\w :.-]{1,60})/i.exec(await res.text().catch(() => ""))?.[1] : undefined;
-      const reason = !url ? "unknown" : !res ? "no answer" : !res.ok ? `status ${res.status} ${refusal ?? res.headers.get("X-Cache") ?? ""}` : `type ${res.headers.get("Content-Type")}`;
-      return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=300", "X-Reason": reason } });
-    }
-    // One entry holds at most 2 MB.
-    if (bytes.byteLength < 1_900_000) await this.ctx.storage.put(name, bytes);
-    return send(bytes);
+  /** Where a picture can be found: the title at TMDB, and the picture at Movie of the Night. */
+  private async picture(country: string, id: string, which: Which): Promise<Response> {
+    const show = await this.ctx.storage.get<Kept>(`show:${country}:${id}`);
+    return Response.json({ tmdb: show?.tmdb, url: show?.pictures[which] } satisfies PictureAt);
   }
 
   private async edition(country: string): Promise<Edition | undefined> {
@@ -268,7 +254,16 @@ export async function streaming(path: string, env: Env, ctx: ExecutionContext, c
   const store = memory(env);
   if (path) {
     const [, from, id, which] = /^picture\/([a-z]{2})\/(\d{1,12})\/(poster|backdrop)$/.exec(path) ?? [];
-    return id && store ? store.fetch(`https://memory/picture?country=${from}&id=${id}&which=${which}`) : Response.json({ error: "not_found" }, { status: 404 });
+    // Their server refuses requests of other servers. So the browser is sent there, but only when our source of films has none.
+    const to =
+      id && store
+        ? await cached(`streaming-picture/${env.TRAKT_CLIENT_ID ? "trakt" : env.TMDB_API_KEY ? "tmdb" : ""}/${from}/${id}/${which}`, 7 * 86_400, ctx, async () => {
+            const at = await (await store.fetch(`https://memory/picture?country=${from}&id=${id}&which=${which}`)).json<PictureAt>();
+            return (at.tmdb && (await pictureOf(at.tmdb, which as Which, env, ctx))) || at.url || null;
+          })
+        : null;
+    if (!to) return Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
+    return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "public, max-age=86400" } });
   }
   if (store) {
     const res = await store.fetch(`https://memory/edition?country=${country.toLowerCase()}`);

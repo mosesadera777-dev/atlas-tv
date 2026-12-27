@@ -28,7 +28,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
     const url = new URL(input);
     calls.push(url);
-    if (url.hostname === "cdn.movieofthenight.com") return url.pathname.includes("backdrop") ? new Response("<html>", { headers: { "Content-Type": "image/jpeg" } }) : new Response("RIFF1234WEBPpicture", { headers: { "Content-Type": "application/octet-stream" } });
+    if (url.pathname === "/3/tv/9") return Response.json({ id: 9, name: "Second", poster_path: "/nine.jpg" });
     if (url.pathname.endsWith("trailers.json")) return Response.json({ films: [{ id: "aaaaaaaaaaa", title: "First | Official Trailer | Netflix", by: "netflix", seconds: 90, at: "2026-12-01" }], live: [] });
     if (url.pathname.endsWith("new-episodes.json")) return Response.json({ syncedAt: "2026-12-27T00:00:00Z", episodes: [{ id: 7, show: "Maze", on: "HBO", day: "2026-12-28", genres: [], weight: 90 }] });
     if (url.hostname !== "api.movieofthenight.com") return new Response("{}", { status: 404 });
@@ -112,15 +112,18 @@ describe("what the streaming services show", () => {
     expect(t.offers).toEqual([{ service: "Netflix", type: "subscription", link: "https://www.netflix.com/title/1" }, { service: "Apple TV", type: "buy", link: "https://tv.apple.com/1", price: "9.99 USD" }]);
     expect((await get("titles/stream/99")).status).toBe(404);
   });
-  it("loads each picture once, and only its own", async () => {
+  it("sends the browser to the pictures of TMDB, or else to those of the service", async () => {
     await edition();
-    for (let i = 0; i < 3; i++) {
-      const res = await get("streaming/picture/us/1/poster");
-      expect(res.headers.get("Content-Type")).toBe("image/webp");
-      expect(await res.text()).toBe("RIFF1234WEBPpicture");
-    }
-    expect(calls.filter((c) => c.hostname === "cdn.movieofthenight.com")).toHaveLength(1);
-    for (const path of ["picture/us/77/poster", "picture/us/1/other", "picture/us/https:%2F%2Fevil.test/poster", "nothing"]) expect((await get(`streaming/${path}`)).status).toBe(404);
+    const at = async (path: string) => {
+      const res = await get(`streaming/picture/${path}`);
+      return res.headers.get("Location") ?? res.status;
+    };
+    expect(await at("us/1/poster")).toMatch(/^https:\/\/cdn\.movieofthenight\.com\//);
+    env.TMDB_API_KEY = "x";
+    for (let i = 0; i < 3; i++) expect(await at("us/2/poster")).toBe("https://image.tmdb.org/t/p/w500/nine.jpg");
+    expect(calls.filter((c) => c.pathname === "/3/tv/9")).toHaveLength(1);
+    expect(calls.some((c) => c.hostname === "cdn.movieofthenight.com")).toBe(false);
+    for (const path of ["us/77/poster", "us/1/other", "us/https:%2F%2Fevil.test/poster", ""]) expect(await at(path)).toBe(404);
     expect(pictureUrl("/api/streaming/picture/us/1/poster", "poster")).toContain("/api/streaming/picture/us/1/poster");
   });
 });

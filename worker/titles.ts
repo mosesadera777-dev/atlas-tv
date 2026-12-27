@@ -1,10 +1,10 @@
 import type { Guide } from "../src/lib/new-episodes.ts";
-import { SORTS, type Episode, type Found, type Genres, type PersonCard, type Rows, type Season, type Sort, type Source, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
+import { pictureUrl, SORTS, type Episode, type Found, type Genres, type PersonCard, type Rows, type Season, type Sort, type Source, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
 import { cached } from "./cache.ts";
 import { guide } from "./lists.ts";
 import { answer, date, Refused, score, today } from "./source.ts";
 import { streamTitle } from "./streaming.ts";
-import { traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
+import { traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -318,10 +318,25 @@ const whole = (s: string | null | undefined, most = 1e9) => (s && /^\d{1,10}$/.t
 const send = (body: unknown, seconds: number) => Response.json(body, { headers: { "Cache-Control": `public, max-age=${seconds}` } });
 const problem = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 
+const workingTrakt = (env: Env, ctx: ExecutionContext) => traktKey(env, async (make) => (await cached("titles-2/trakt-works", 600, ctx, make)) ?? { works: false });
+
+/** Where the picture of "movie/238" or "tv/9" is. Nothing without a key, or when the source has none. */
+export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", env: Env, ctx: ExecutionContext): Promise<string | undefined> {
+  const [kind, id] = tmdbId.split("/") as ["movie" | "tv", string];
+  const own = await workingTrakt(env, ctx);
+  const key = env.TMDB_API_KEY?.trim();
+  try {
+    if (own) return await traktPictureOf(own, kind, Number(id), which);
+    const path = key && (await tmdb<RawDetail>(key, `${kind}/${id}`))[which === "poster" ? "poster_path" : "backdrop_path"];
+    return path ? pictureUrl(path, which === "poster" ? "poster" : "wide") : undefined;
+  } catch {
+    return undefined;
+  }
+}
 export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
   const [what, number, sub, last] = parts;
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
-  const own = await traktKey(env, async (make) => (await cached("titles-2/trakt-works", 600, ctx, make)) ?? { works: false });
+  const own = await workingTrakt(env, ctx);
   const key = env.TMDB_API_KEY?.trim();
   const source: Source = own ? "trakt" : key ? "tmdb" : "tvmaze";
   const id = whole(number);
