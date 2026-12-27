@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ChannelGrid from "@/components/ChannelGrid";
+import CountryChannels from "@/components/CountryChannels";
 import CountryPlate from "@/components/CountryPlate";
 import JsonLd from "@/components/JsonLd";
 import LocalTime from "@/components/LocalTime";
@@ -55,7 +55,7 @@ export default async function CountryPage({ params }: Props) {
       </header>
       <h2 className="sr-only">Channels</h2>
       <div className="mt-10">
-        <ChannelGrid channels={channels} />
+        <CountryChannels code={country.code} channels={channels} />
       </div>
       {leagues.length > 0 && (
         <section className="mt-14">
