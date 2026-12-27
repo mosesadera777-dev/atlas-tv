@@ -141,6 +141,8 @@ if (tokenUrl && tokenKey) {
       const free = ids.split(" ").filter((id) => listable(id) && !chosen.has(id)).map((id) => fromRow(rows.get(id)!)).sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length);
       return free.length === 0 ? [] : names.filter((n) => /^(UC[\w-]{22}|@[\w.%-]{3,60}|user\/[\w.%-]{2,60})$/.test(n)).slice(0, 1).map((name) => ({ list: free, c: free[0], name }));
     })
+    // Once a day is enough: the answer costs units that the site needs.
+    .filter((w) => official.asked[w.name] !== today)
     // Never asked first, then those asked longest ago.
     .sort((a, b) => (official.asked[a.name] ?? "").localeCompare(official.asked[b.name] ?? "") || weight(a.c) - weight(b.c));
   // One from each country in turn, those with the fewest channels first, so that small countries get their share.
@@ -148,10 +150,14 @@ if (tokenUrl && tokenKey) {
   const order: typeof wanted = wanted.filter((w) => goesFirst.has(w.c.country)).slice(0, ASK);
   for (let i = 0; order.length < Math.min(ASK, wanted.length); i++) for (const q of queues) if (q[i] && order.length < ASK) order.push(q[i]);
   const byName = new Map(order.map((w) => [w.name, w.list]));
-  // Those already on the site are asked again every time.
-  for (const [tube, c] of tubeOf) if (listable(c.id) && !chosen.has(c.id)) byName.set(tube, [c]);
-  const names = [...byName.keys()].reverse();
   const tubes = new Set<string>();
+  // Those already on the site are asked again every day.
+  for (const [tube, c] of tubeOf) {
+    if (!listable(c.id) || chosen.has(c.id)) continue;
+    if (official.asked[tube] === today) tubes.add(chosen.set(c.id, c).get(c.id)!.tube!);
+    else byName.set(tube, [c]);
+  }
+  const names = [...byName.keys()].reverse();
   const pass = async () => {
     const res = await fetch(`${tokenUrl}&audience=${encodeURIComponent(SITE_URL)}`, { headers: { Authorization: `Bearer ${tokenKey}` } });
     return `Bearer ${((await res.json()) as { value: string }).value}`;
