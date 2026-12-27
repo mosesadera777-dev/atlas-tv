@@ -12,7 +12,7 @@ import { fits, namesOf, seriesName, type Candidate } from "../src/lib/match-titl
 import { getMaker } from "../src/content/film-makers.ts";
 import { getSeriesMaker } from "../src/content/series-makers.ts";
 import type { Film } from "../src/lib/cinema.ts";
-import type { Series } from "../src/lib/series.ts";
+import { plainName, type Series } from "../src/lib/series.ts";
 import type { Found, TitleDetail } from "../src/lib/titles.ts";
 import type { WatchList } from "../src/lib/watch.ts";
 import { yearInTitle } from "../src/lib/year-in-title.ts";
@@ -29,14 +29,17 @@ async function ask<T>(path: string): Promise<T | null> {
   throw new Error(`No answer for ${path}`);
 }
 const data = async <T,>(name: string) => JSON.parse(await readFile(new URL(`../src/${name}`, import.meta.url), "utf8")) as T;
-const [{ films }, { films: classics }, { series }, years, fixed, before] = await Promise.all([
+const [{ films }, { films: classics }, { series: allSeries }, leftOut, names, years, fixed, before] = await Promise.all([
   data<{ films: Film[] }>("data/films.json"),
   data<{ films: Film[] }>("data/classics.json"),
   data<{ series: Series[] }>("data/series.json"),
+  data<string[]>("content/left-out-series.json"),
+  data<Record<string, string>>("content/series-names.json"),
   data<Record<string, number>>("data/film-years.json"),
   data<Record<string, number | null>>("content/title-matches.json"),
   data<WatchList>("data/watch.json").catch((): WatchList => ({ films: {}, series: {} })),
 ]);
+const series = allSeries.filter((s) => !leftOut.includes(s.slug)).map((s) => ({ ...s, name: names[s.slug] ?? plainName(s.name) }));
 const all = process.argv.includes("--all");
 const result: WatchList = { films: {}, series: {} };
 

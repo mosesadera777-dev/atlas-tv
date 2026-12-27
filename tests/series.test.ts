@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SERIES_FROM, SERIES_MAKERS } from "@/content/series-makers";
-import { closedIn, episodeNumber, fullName, isClosed, seriesName, slugOf, toEpisodes } from "@/lib/series";
+import { closedIn, episodeNumber, fullName, isClosed, plainName, seriesName, slugOf, toEpisodes } from "@/lib/series";
 import type { Listed } from "@/lib/library-types";
 
 const video = (id: string, title: string, seconds = 2400, more: Partial<Listed> = {}): Listed => ({ id, title, at: "2026-12-01T00:00:00Z", channel: "c", seconds, views: 0, ...more });
@@ -44,4 +44,18 @@ it("lists each owner once, from a known part of the world", () => {
     expect(m.channel).toMatch(/^UC[\w-]{22}$/);
     expect(SERIES_FROM.map((f) => f.slug)).toContain(m.from);
   }
+});
+
+describe("names and episodes for everybody", () => {
+  it("takes pictures and marks out of names", () => {
+    expect(plainName("Masha and the Bear: Season 7 🤗")).toBe("Masha and the Bear: Season 7");
+    expect(plainName("Tomasa Te Quiero ❤️")).toBe("Tomasa Te Quiero");
+    expect(plainName("Кроши 2")).toBe("Кроши 2");
+    expect(plainName("30 Saniye")).toBe("30 Saniye");
+  });
+  it("leaves out videos for paying members", () => {
+    const videos = [1, 2, 3, 4].map((n) => ({ id: `v${n}`, title: `【Kiwi Only | FULL】The Guangzhou Age | EP0${n}`, at: "2026-12-01", channel: "x", seconds: 2700, views: 1 }));
+    expect(toEpisodes(videos, false)).toBeNull();
+    expect(toEpisodes(videos.map((v) => ({ ...v, title: v.title.replace("Kiwi Only | ", "") })), false)).toHaveLength(4);
+  });
 });

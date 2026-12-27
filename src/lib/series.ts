@@ -30,13 +30,15 @@ export function episodeNumber(title: string): number | undefined {
   const n = Number(found?.[1] ?? found?.[2]);
   return n > 0 ? n : undefined;
 }
+/** YouTube shows these only to people who pay the channel. */
+const MEMBERS = /\bkiwi only\b|^\s*vip\s*《|\bmembers?[- ]only\b/i;
 /** Too many countries shut out, and hardly anybody could watch. */
 const open = (v: Listed) => (v.blocked?.length ?? 0) <= 60 && (!v.allowed || v.allowed.length >= 100);
 
 /** Whether a playlist is one series with whole episodes; gives them in order. */
 export function toEpisodes(videos: Listed[], loose: boolean): Episode[] | null {
   const shortest = loose ? 240 : 900;
-  const whole = videos.filter((v) => v.seconds >= shortest && v.seconds <= 3 * 3600 && !isAround(v.title));
+  const whole = videos.filter((v) => !MEMBERS.test(v.title) && v.seconds >= shortest && v.seconds <= 3 * 3600 && !isAround(v.title));
   const list = whole.filter(open).map((v): Episode => ({ id: v.id, title: v.title.trim(), n: episodeNumber(v.title), seconds: v.seconds }));
   const numbered = list.filter((e) => e.n !== undefined);
   // Promos between the episodes do no harm if the episodes are numbered.
@@ -67,6 +69,8 @@ export function seriesName(title: string): string {
   const clean = first.replace(FLUFF, " ").replace(/\s+/g, " ").replace(/^[\s\-–—:,.]+|[\s\-–—:,.]+$/g, "");
   return clean || title;
 }
+/** Without the pictures and marks that owners put around the names of their playlists. */
+export const plainName = (name: string) => name.replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D♥♡♫*#]/gu, " ").replace(/\s+/g, " ").replace(/^[\s\-–—:,.!]+|[\s\-–—:,.]+$/g, "") || name;
 /** "Season 22" says nothing without the name of the show, which is then the name of the channel. */
 export const fullName = (name: string, maker: string) => (/^(season|series|saison|temporada|staffel|sezon)?\s*\d+$/i.test(name) ? `${maker}: ${name}` : name);
 export const slugOf = (name: string) =>
