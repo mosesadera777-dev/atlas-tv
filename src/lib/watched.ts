@@ -1,4 +1,5 @@
 import type { Channel } from "./channel-rules.ts";
+import { byStanding } from "./main-stations.ts";
 
 /** What scripts/watch-channels.mts saw. */
 export interface Watched {
@@ -20,6 +21,8 @@ const NEVER = /Codec/;
 /** Those that showed a picture come first, then those on YouTube and Twitch, then the doubtful, and last what plays at home only. */
 export const order = (c: Channel) => (c.home ? 3 : c.doubt ? 2 : c.video || c.twitch ? 1 : 0);
 
+const standing = byStanding();
+
 /** Applies a test to the list. A channel without a picture is marked the first time, and leaves the second. A new one is not even added. */
 export function applyWatched<C extends Channel>(channels: C[], watched: Record<string, Watched>, isNew: (c: C) => boolean = () => false): { channels: C[]; gone: { c: C; why: string }[] } {
   const gone: { c: C; why: string }[] = [];
@@ -37,5 +40,5 @@ export function applyWatched<C extends Channel>(channels: C[], watched: Record<s
     }
     return [{ ...rest, doubt: true } as C];
   });
-  return { channels: kept.sort((a, b) => a.country.localeCompare(b.country) || order(a) - order(b)), gone };
+  return { channels: kept.sort((a, b) => a.country.localeCompare(b.country) || standing(a, b) || order(a) - order(b)), gone };
 }

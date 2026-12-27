@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isOwnStream, ownDomain, parseCsv, readEntries, type Row } from "@/lib/channel-rules";
+import { byStanding } from "@/lib/main-stations";
 import { firstVariant } from "@/lib/playlist";
 import { isForOneVisit, tidy } from "@/lib/proof";
 import { CHANNELS, CHANNELS_AT } from "@/lib/tv";
@@ -97,7 +98,11 @@ describe("what a real browser saw", () => {
     const seen = { a: { ok: false, why: "manifestLoadError 404" }, b: { ok: false, why: "manifestLoadError 403" }, c: { ok: true, lines: 480, native: true as const } };
     expect(applyWatched([c("a"), c("b"), c("c")], seen, () => true).channels).toEqual([c("c", { native: true }), c("b", { home: true })]);
   });
-  it("lists what plays first in every country", () => {
-    for (let i = 1; i < CHANNELS.length; i++) if (CHANNELS[i].country === CHANNELS[i - 1].country) expect(order(CHANNELS[i]), CHANNELS[i].id).toBeGreaterThanOrEqual(order(CHANNELS[i - 1]));
+  it("lists the stations people know first in every country, then what plays, then the doubtful, then what plays at home only", () => {
+    const standing = byStanding();
+    for (let i = 1; i < CHANNELS.length; i++) {
+      const [before, c] = [CHANNELS[i - 1], CHANNELS[i]];
+      if (c.country === before.country) expect(standing(before, c) || order(before) - order(c), c.id).toBeLessThanOrEqual(0);
+    }
   });
 });

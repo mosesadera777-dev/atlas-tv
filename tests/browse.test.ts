@@ -23,6 +23,14 @@ describe("finding channels", () => {
     expect(ids({ continent: "Africa" })).toBe("");
     expect(findChannels(CHANNELS, { ...none, continent: "Africa" }).some((c) => c.country === "KE")).toBe(true);
   });
+  it("puts the stations people know first, and what plays at home only last, except at home", () => {
+    const kenya = (own: string) => findChannels(CHANNELS, { ...none, country: "KE" }, own);
+    const abroad = kenya("DE");
+    expect(abroad.slice(0, 3).every((c) => !c.home)).toBe(true);
+    expect(abroad.findIndex((c) => c.home)).toBe(abroad.length - abroad.filter((c) => c.home).length);
+    expect(kenya("KE")[0].id).toBe("CitizenTV.ke");
+    expect(kenya("KE")).toHaveLength(abroad.length);
+  });
   it("combines country, kind and language", () => {
     expect(ids({})).toBe("abcd");
     expect(ids({ country: "BE" })).toBe("cd");

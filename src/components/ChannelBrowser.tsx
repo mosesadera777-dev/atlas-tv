@@ -78,11 +78,11 @@ export default function ChannelBrowser({ initial, total, choices, top, kind = ""
   // The picks of the page stay in front for as long as nothing is chosen.
   const found = useMemo(() => {
     if (!all) return initial;
-    const list = findChannels(all, filters);
+    const list = findChannels(all, filters, own);
     if (changed) return list;
     const front = new Set(initial.map((c) => c.id));
     return [...initial, ...list.filter((c) => !front.has(c.id))];
-  }, [all, filters, changed, initial]);
+  }, [all, filters, changed, initial, own]);
   const countries = useMemo(() => choices.countries.flatMap((c) => getCountry(c) ?? []), [choices.countries]);
   const kept = (view === "favorites" ? favorites : recent).flatMap((id) => all?.find((c) => c.id === id) ?? []);
   const counts = { channels: 0, favorites: favorites.length, recent: recent.length };
