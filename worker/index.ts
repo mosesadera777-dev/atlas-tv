@@ -6,7 +6,7 @@ import { library } from "./library.ts";
 import { onAir } from "./on-air.ts";
 import { stations } from "./stations.ts";
 import { TelegramMemory, telegram } from "./telegram.ts";
-import { StreamingMemory, streaming } from "./streaming.ts";
+import { StreamingMemory, freeElsewhere, streaming } from "./streaming.ts";
 import { titles } from "./titles.ts";
 import { TraktMemory } from "./trakt.ts";
 import { table } from "./table.ts";
@@ -45,6 +45,7 @@ export default {
     if (name === "new-episodes") return newEpisodes(ctx);
     if (name === "trailers") return trailers(ctx);
     if (name === "streaming") return streaming(pathname.split("/").slice(3).join("/"), env, ctx, country);
+    if (name === "free") return freeElsewhere(env, ctx, country, url.searchParams.get("country") ?? "");
     if (name === "titles") return titles(pathname.split("/").slice(3), url.searchParams, env, ctx, country);
     if (name === "table") return table(slug, env, ctx);
     return Response.json({ error: "not_found" }, { status: 404 });

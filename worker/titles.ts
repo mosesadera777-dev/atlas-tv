@@ -71,7 +71,7 @@ interface RawDetail extends RawTitle {
   original_language?: string;
   credits?: { cast: { name: string; character?: string; profile_path?: string | null }[] };
   recommendations?: Page;
-  "watch/providers"?: { results: Record<string, Partial<Record<"flatrate" | "free" | "ads" | "rent" | "buy", { provider_name: string }[]>>> };
+  "watch/providers"?: { results: Record<string, { link?: string } & Partial<Record<"flatrate" | "free" | "ads" | "rent" | "buy", { provider_name: string }[]>>> };
 }
 
 /** One vote is no rating. Single episodes get few. */
@@ -196,8 +196,21 @@ async function tmdbTitle(key: string, ctx: ExecutionContext, kind: "movie" | "tv
     cast: (raw.credits?.cast ?? []).slice(0, 18).map((c) => ({ name: c.name, ...(c.character && { as: c.character }), ...(c.profile_path && { photo: c.profile_path }) })),
     similar: (raw.recommendations?.results ?? []).flatMap((r) => read(r, r.media_type ? undefined : kind)).slice(0, 18),
     seasons: (raw.seasons ?? []).map((s): Season => ({ id: s.season_number, number: s.season_number, name: s.name, episodes: s.episode_count, ...date(s.air_date) })).sort((a, b) => Number(a.number === 0) - Number(b.number === 0) || a.number - b.number),
-    everywhere: Object.fromEntries(Object.entries(raw["watch/providers"]?.results ?? {}).map(([c, p]) => [c, { free: [...new Set([...names(p.free), ...names(p.ads)])], subscription: names(p.flatrate), rent: [...new Set([...names(p.rent), ...names(p.buy)])] }])),
+    everywhere: Object.fromEntries(Object.entries(raw["watch/providers"]?.results ?? {}).map(([c, p]) => [c, { free: [...new Set([...names(p.free), ...names(p.ads)])], subscription: names(p.flatrate), rent: [...new Set([...names(p.rent), ...names(p.buy)])], ...(p.link?.startsWith("https://www.themoviedb.org/") && { link: p.link }) }])),
   };
+}
+/** What TMDB, from JustWatch, knows to be free in a country. It covers more countries than the lists of streaming.ts, but does not say in a list where. */
+export async function freeAtTmdb(env: Env, ctx: ExecutionContext, country: string): Promise<{ films: TitleCard[]; series: TitleCard[] } | null> {
+  const key = env.TMDB_API_KEY?.trim();
+  if (!key) return null;
+  return cached(`titles-5/free/${country}`, 86_400, ctx, async () => {
+    const list = await genres(key, ctx);
+    const read = reader(list);
+    const ask = (kind: "movie" | "tv", page: number) => tmdb<Page>(key, `discover/${kind}`, { watch_region: country, with_watch_monetization_types: "free|ads", sort_by: "popularity.desc", include_adult: "false", page: String(page) });
+    const [one, two, tv] = await Promise.all([ask("movie", 1), ask("movie", 2), ask("tv", 1)]);
+    const films = [...one.results, ...two.results].flatMap((r) => read(r, "movie"));
+    return { films: [...new Map(films.map((t) => [t.id, t])).values()], series: tv.results.flatMap((r) => read(r, "tv")) };
+  }).catch(() => null);
 }
 async function tmdbSeason(key: string, id: number, season: number): Promise<Episode[]> {
   const raw = await tmdb<{ episodes: { episode_number: number; name: string; air_date?: string | null; runtime?: number | null; vote_average?: number; vote_count?: number; still_path?: string | null; overview?: string }[] }>(key, `tv/${id}/season/${season}`);
@@ -357,7 +370,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   const [what, number, sub, last] = parts;
   const [, tmdbId] = /^picture\/of\/((?:movie|tv)\/\d{1,10})$/.exec(parts.join("/")) ?? [];
   if (tmdbId) {
-    const to = await cached(`titles-4/poster/${tmdbId}`, 7 * 24 * HOUR, ctx, async () => (await pictureOf(tmdbId, "poster", env, ctx)) ?? null);
+    const to = await cached(`titles-5/poster/${tmdbId}`, 7 * 24 * HOUR, ctx, async () => (await pictureOf(tmdbId, "poster", env, ctx)) ?? null);
     return to ? new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "public, max-age=604800" } }) : Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
   }
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
@@ -369,10 +382,10 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   const id = whole(number);
   const page = whole(query.get("page") ?? "1", LAST_PAGE) || 1;
   // Kept for every visitor, so the source is asked once.
-  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-4/${source}/${name}`, seconds, ctx, make);
+  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-5/${source}/${name}`, seconds, ctx, make);
   try {
     if (what === "source") return send({ source, trakt: now.state, lists: now.lists, posters: now.posters, poster: now.poster }, 60);
-    if (what === "rows") return send(await cached(`titles-4/rows/${key ? "tmdb" : ""}/${now.stamp}`, HOUR, ctx, () => rowsOf(key, env, ctx)), 900);
+    if (what === "rows") return send(await cached(`titles-5/rows/${key ? "tmdb" : ""}/${now.stamp}`, HOUR, ctx, () => rowsOf(key, env, ctx)), 900);
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
       if (q.length < 2) return problem("too_short", 400);

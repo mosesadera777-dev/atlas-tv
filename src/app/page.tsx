@@ -8,6 +8,7 @@ import LiveBoard from "@/components/LiveBoard";
 import MatchGuide from "@/components/MatchGuide";
 import NewTrailers from "@/components/NewTrailers";
 import SeriesList from "@/components/SeriesList";
+import { FreeStrip } from "@/components/titles/FreeElsewhere";
 import Poster, { POSTER_STRIP } from "@/components/titles/Poster";
 import TopMovies from "@/components/titles/TopMovies";
 import TopSeries from "@/components/titles/TopSeries";
@@ -99,6 +100,7 @@ export default function Home() {
               ))}
           </div>
         </section>
+        <FreeStrip />
         <section aria-labelledby="free-series" className="mt-20">
           <h2 id="free-series" className="display scroll-mt-24 text-3xl sm:text-4xl">
             Whole series and shows, free

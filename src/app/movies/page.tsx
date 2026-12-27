@@ -6,6 +6,7 @@ import FilmList from "@/components/FilmList";
 import JsonLd from "@/components/JsonLd";
 import LiveFilms from "@/components/LiveFilms";
 import RoomCard from "@/components/RoomCard";
+import { FreeStrip } from "@/components/titles/FreeElsewhere";
 import WholeFilms from "@/components/titles/WholeFilms";
 import trailers from "@/data/trailers.json";
 import { mostWatched, type LiveFilm } from "@/lib/cinema";
@@ -52,6 +53,7 @@ export default function MoviesPage() {
         <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">Each with its story, cast and rating. Open one and press “Watch the whole film”.</p>
         <WholeFilms initial={posters.slice(0, 18)} total={posters.length} />
       </section>
+      <FreeStrip />
       <section aria-labelledby="films" className="mt-16">
         <h2 id="films" className="display text-3xl sm:text-4xl">
           All free movies

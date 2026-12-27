@@ -78,6 +78,8 @@ export interface Where {
   free: string[];
   subscription: string[];
   rent: string[];
+  /** A page with links to them. */
+  link?: string;
 }
 export interface TitleDetail extends TitleCard {
   about?: string;

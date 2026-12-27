@@ -14,6 +14,7 @@ export const BROWSE_NAV: NavItem[] = [
   { href: "/streaming", label: "Streaming" },
   { href: "/discover", label: "Discover" },
   { href: "/movies", label: "Movies" },
+  { href: "/free", label: "Free elsewhere", menuOnly: true },
   { href: "/series/new", label: "Air schedule", menuOnly: true },
   { href: "/channels", label: "Live TV" },
   { href: "/countries", label: "Countries", menuOnly: true },

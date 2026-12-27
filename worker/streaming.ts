@@ -1,11 +1,12 @@
+import { freeIn } from "../src/content/free-services.ts";
 import { servicesIn } from "../src/content/streaming.ts";
 import { isAbout } from "../src/lib/box-office.ts";
 import type { Film } from "../src/lib/cinema.ts";
-import { SERVICES, type Arrival, type Edition, type Offer, type ServiceId } from "../src/lib/streaming.ts";
+import { SERVICES, type Arrival, type Edition, type FreeList, type Offer, type ServiceId } from "../src/lib/streaming.ts";
 import type { TitleCard, TitleDetail } from "../src/lib/titles.ts";
 import { guide, trailerList } from "./lists.ts";
 import { cached } from "./cache.ts";
-import { mazeEpisodeCard, pictureOf } from "./titles.ts";
+import { freeAtTmdb, mazeEpisodeCard, pictureOf } from "./titles.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -23,6 +24,10 @@ const TOO_OLD = 7 * 86_400_000;
 /** After a failure, so that a broken service does not eat the day's requests. */
 const PAUSE = 3 * 3600_000;
 const HOME = "us";
+/** Three requests for a country, of three countries a day at most, so that the lists of the big services get theirs. */
+const FREE_PER_DAY = 9;
+const FREE_FRESH_FOR = 6 * 86_400_000;
+const FREE_TOO_OLD = 12 * 86_400_000;
 
 interface RawShow {
   id: string;
@@ -51,6 +56,11 @@ export interface Kept {
   tmdb?: string;
   /** Where the pictures are, signed for a year. The free plan has 1 GB a month for them, so they come second. */
   pictures: { poster?: string; backdrop?: string };
+}
+interface FreeAt {
+  at: string;
+  films: { title: Listed; on: string[] }[];
+  series: { title: Listed; on: string[] }[];
 }
 type Which = "poster" | "backdrop";
 interface PictureAt {
@@ -100,6 +110,26 @@ type Listed = TitleCard & { tmdb?: string };
 const card = ({ detail: d, tmdb }: Kept): Listed => ({ ...(tmdb && { tmdb }), kind: d.kind, id: d.id, title: d.title, genres: d.genres, ...(d.series && { series: d.series }), ...(d.date && { date: d.date }), ...(d.rating && { rating: d.rating }), ...(d.poster && { poster: d.poster }) });
 const dayOf = (at: number) => new Date(at).toISOString().slice(0, 10);
 
+/** The requests of a day. `home`: the list that most countries get is among them. */
+interface Spent {
+  day: string;
+  n: number;
+  home: boolean;
+  /** Those for what is free. */
+  free?: number;
+}
+function asker(key: string, country: string) {
+  let trouble = "";
+  const ask = async <T>(path: string, fields: Record<string, string>): Promise<T | null> => {
+    const res = await fetch(`https://api.movieofthenight.com/v4/${path}?${new URLSearchParams({ country, output_language: "en", ...fields })}`, { headers: { "X-API-Key": key, Accept: "application/json" }, signal: AbortSignal.timeout(15_000) }).catch(() => null);
+    if (res?.ok) return res.json<T>();
+    trouble = res?.status === 401 || res?.status === 403 ? "bad_key" : res?.status === 429 ? "busy" : trouble || "no_answer";
+    console.warn(`streaming ${country} ${path}: ${res?.status ?? "no answer"}`);
+    return null;
+  };
+  return { ask, trouble: () => trouble };
+}
+
 /** Keeps the lists, and counts the requests. One object for the whole world, so the count is right. */
 export class StreamingMemory {
   private ctx: DurableObjectState;
@@ -113,6 +143,7 @@ export class StreamingMemory {
   async fetch(request: Request): Promise<Response> {
     const { pathname, searchParams } = new URL(request.url);
     const wanted = searchParams.get("country") ?? "";
+    if (pathname === "/free") return this.free(wanted);
     const country = servicesIn(wanted) ? wanted : HOME;
     if (pathname === "/picture") return this.picture(country, searchParams.get("id")!, searchParams.get("which") as Which);
     if (pathname === "/title") {
@@ -154,6 +185,55 @@ export class StreamingMemory {
     return this.ctx.storage.get<Edition>(name);
   }
 
+  /** What is free elsewhere. Nobody waits for a new list: it is there for the next visitor. */
+  private async free(country: string): Promise<Response> {
+    const old = await this.ctx.storage.get<FreeAt>(`free:${country}`);
+    const age = old ? Date.now() - Date.parse(old.at) : Infinity;
+    if (age > FREE_FRESH_FOR && !this.running.has(`free:${country}`)) {
+      const job = this.renewFree(country)
+        .catch(() => console.warn(`free ${country}: unexpected answer`))
+        .finally(() => this.running.delete(`free:${country}`));
+      this.running.set(`free:${country}`, job);
+      this.ctx.waitUntil(job);
+    }
+    return old && age < FREE_TOO_OLD ? Response.json(old) : Response.json({ error: "not_yet" }, { status: 503 });
+  }
+  private async renewFree(country: string): Promise<void> {
+    const key = this.env.STREAMING_KEY?.trim();
+    const catalogs = freeIn(country);
+    const store = this.ctx.storage;
+    if (!key || catalogs.length === 0 || Date.now() - ((await store.get<number>(`tried-free:${country}`)) ?? 0) < PAUSE) return;
+    const day = dayOf(Date.now());
+    const before = await store.get<Spent>("spent");
+    const spent: Spent = before?.day === day ? before : { day, n: 0, home: false };
+    const free = (spent.free ?? 0) + 3;
+    if (free > FREE_PER_DAY || spent.n + 3 + (spent.home ? 0 : servicesIn(HOME)!.length + 3) > PER_DAY) return;
+    await store.put({ spent: { ...spent, n: spent.n + 3, free }, [`tried-free:${country}`]: Date.now() });
+
+    const { ask } = asker(key, country);
+    const search = (show_type: "movie" | "series", cursor?: string) =>
+      ask<{ shows: RawShow[]; hasMore?: boolean; nextCursor?: string }>("shows/search/filters", { catalogs: catalogs.join(), show_type, series_granularity: "show", order_by: "popularity_1month", order_direction: "desc", ...(cursor && { cursor }) });
+    const [first, series] = await Promise.all([search("movie"), search("series")]);
+    const second = first?.hasMore && first.nextCursor ? await search("movie", first.nextCursor) : null;
+    if (!first?.shows?.length && !series?.shows?.length) return;
+    const known = await trailerList();
+    const trailers = known ? [...known.films, ...known.older] : [];
+    const services = new Set(catalogs.map((c) => c.split(".")[0]));
+    const kept: Record<string, Kept> = {};
+    const take = (list: RawShow[] = []) =>
+      list.flatMap((raw): FreeAt["films"] => {
+        const on = [...new Set((raw.streamingOptions?.[country] ?? []).filter((o) => o.type === "free" && services.has(o.service.id)).map((o) => o.service.name))];
+        const name = `show:${country}:${raw.id}`;
+        if (on.length === 0 || kept[name]) return [];
+        kept[name] = keep(raw, country, trailers);
+        return [{ title: card(kept[name]), on }];
+      });
+    const list: FreeAt = { at: new Date().toISOString(), films: take([...(first?.shows ?? []), ...(second?.shows ?? [])]), series: take(series?.shows) };
+    if (list.films.length + list.series.length === 0) return;
+    await store.put(kept);
+    await store.put(`free:${country}`, list);
+  }
+
   private async renew(country: string): Promise<void> {
     const key = this.env.STREAMING_KEY?.trim();
     const services = servicesIn(country) as ServiceId[] | undefined;
@@ -163,27 +243,20 @@ export class StreamingMemory {
     const rest = services.filter((s) => s !== "prime");
     const need = services.length + 1 + Number(rest.length > 0) + Number(services.includes("prime"));
     const day = dayOf(Date.now());
-    const spent = await store.get<{ day: string; n: number; home: boolean }>("spent");
-    const { n, home } = spent?.day === day ? spent : { n: 0, home: false };
+    const spent = await store.get<Spent>("spent");
+    const { n, home, free } = spent?.day === day ? spent : { n: 0, home: false };
     // The list that most countries get comes first.
     const reserve = country === HOME || home ? 0 : servicesIn(HOME)!.length + 3;
     if (n + need + reserve > PER_DAY) return;
     // Counted before they are sent: better a few too many in the count than in the bill.
-    await store.put({ spent: { day, n: n + need, home: home || country === HOME }, [`tried:${country}`]: Date.now() });
+    await store.put({ spent: { day, n: n + need, home: home || country === HOME, ...(free && { free }) }, [`tried:${country}`]: Date.now() });
 
-    let trouble = "";
-    const ask = async <T>(path: string, fields: Record<string, string>): Promise<T | null> => {
-      const res = await fetch(`https://api.movieofthenight.com/v4/${path}?${new URLSearchParams({ country, output_language: "en", ...fields })}`, { headers: { "X-API-Key": key, Accept: "application/json" }, signal: AbortSignal.timeout(15_000) }).catch(() => null);
-      if (res?.ok) return res.json<T>();
-      trouble = res?.status === 401 || res?.status === 403 ? "bad_key" : res?.status === 429 ? "busy" : trouble || "no_answer";
-      console.warn(`streaming ${country} ${path}: ${res?.status ?? "no answer"}`);
-      return null;
-    };
+    const { ask, trouble } = asker(key, country);
     const tops = await Promise.all(services.map((service) => ask<RawShow[]>("shows/top", { service })));
     const changes = (catalogs: string[], type: "new" | "upcoming") => (catalogs.length ? ask<RawChanges>("changes", { change_type: type, item_type: "show", catalogs: catalogs.join(), order_direction: type === "new" ? "desc" : "asc" }) : null);
     // Prime Video adds so much every day that it would leave no room for the others.
     const [news, prime, next] = await Promise.all([changes(rest, "new"), changes(services.filter((s) => s === "prime"), "new"), changes(services, "upcoming")]);
-    if (trouble) await store.put("trouble", trouble);
+    if (trouble()) await store.put("trouble", trouble());
     if (tops.every((t) => !t?.length)) return;
 
     const known = await trailerList();
@@ -223,7 +296,7 @@ export class StreamingMemory {
     const entries = [...shows].map(([id, kept]) => [`show:${country}:${id}`, kept] as const);
     for (let i = 0; i < entries.length; i += 100) await store.put(Object.fromEntries(entries.slice(i, i + 100)));
     await store.put(`edition:${country}`, edition);
-    if (!trouble) await store.delete("trouble");
+    if (!trouble()) await store.delete("trouble");
   }
 }
 
@@ -249,6 +322,35 @@ async function fromGuide(ctx: ExecutionContext): Promise<Edition | null> {
   };
 }
 
+const linker =
+  (env: Env) =>
+  ({ tmdb, ...t }: Listed): TitleCard => {
+    const [kind, id] = (env.TRAKT_CLIENT_ID || env.TMDB_API_KEY) && tmdb ? tmdb.split("/") : [];
+    return id ? { ...t, kind: kind as "movie" | "tv", id: Number(id), stream: t.id } : t;
+  };
+/**
+ * GET /api/free: whole films and series that other services show free in the visitor's country, or in `wanted`. Only the
+ * services themselves show them. While a country has no list yet, TMDB answers at once.
+ */
+export async function freeElsewhere(env: Env, ctx: ExecutionContext, visitor: string, wanted: string): Promise<Response> {
+  const country = (/^[a-z]{2}$/i.test(wanted) ? wanted : visitor).toUpperCase();
+  const send = (list: FreeList, seconds: number) => Response.json(list, { headers: { "Cache-Control": `private, max-age=${seconds}` } });
+  const none: FreeList = { source: "none", country, films: [], series: [] };
+  if (!/^[A-Z]{2}$/.test(country)) return send(none, 300);
+  const covered = freeIn(country).length > 0;
+  const res = covered ? await memory(env)?.fetch(`https://memory/free?country=${country.toLowerCase()}`) : undefined;
+  if (res?.ok) {
+    const { at, films, series } = await res.json<FreeAt>();
+    const link = linker(env);
+    const linked = (list: FreeAt["films"]) => list.map((f) => ({ ...f, title: link(f.title) }));
+    return send({ source: "streaming", country, at, films: linked(films), series: linked(series) }, 1800);
+  }
+  const other = await freeAtTmdb(env, ctx, country);
+  const plain = (list: TitleCard[]) => list.map((title) => ({ title, on: [] }));
+  // Soon there may be the better list.
+  return other && other.films.length + other.series.length > 0 ? send({ source: "tmdb", country, films: plain(other.films), series: plain(other.series) }, covered ? 60 : 1800) : send(none, covered ? 60 : 1800);
+}
+
 /** GET /api/streaming and /api/streaming/picture/COUNTRY/ID/<poster|backdrop> */
 export async function streaming(path: string, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
   const store = memory(env);
@@ -270,10 +372,7 @@ export async function streaming(path: string, env: Env, ctx: ExecutionContext, c
     // Differs by country, so only the visitor's own browser may keep it.
     if (res.ok) {
       const { services, fresh, soon, ...rest } = await res.json<Edition>();
-      const link = ({ tmdb, ...t }: Listed): TitleCard => {
-        const [kind, id] = (env.TRAKT_CLIENT_ID || env.TMDB_API_KEY) && tmdb ? tmdb.split("/") : [];
-        return id ? { ...t, kind: kind as "movie" | "tv", id: Number(id), stream: t.id } : t;
-      };
+      const link = linker(env);
       const linked = (list: Arrival[]) => list.map((a) => ({ ...a, title: link(a.title) }));
       const edition: Edition = { ...rest, services: services.map((s) => ({ ...s, films: s.films.map(link), series: s.series.map(link) })), fresh: linked(fresh), soon: linked(soon) };
       return Response.json(edition, { headers: { "Cache-Control": "private, max-age=1800" } });

@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/new", DEMAND.syncedAt),
     page("/discover", GUIDE.syncedAt),
     page("/streaming", GUIDE.syncedAt),
+    page("/free", GUIDE.syncedAt),
     page("/box-office", BOX_OFFICE.syncedAt),
     page("/series", SERIES_AT),
     page("/series/new", GUIDE.syncedAt),

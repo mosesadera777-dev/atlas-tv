@@ -152,6 +152,10 @@ export default function Streaming() {
         <Link href="/movies" className="link">
           Free movies
         </Link>
+        , or see what is{" "}
+        <Link href="/free" className="link">
+          free on other services
+        </Link>
         . {country && `Lists for: ${country}${edition.country === "US" ? ", shown everywhere that has no lists of its own" : ""}.`} As of {formatDate(edition.at.slice(0, 10))}.
       </p>
       {!top && (

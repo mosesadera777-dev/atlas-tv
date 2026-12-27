@@ -44,11 +44,28 @@ function Shape() {
 /** Straight to the title at each service. */
 function Offers({ offers, country }: { offers: Offer[]; country?: string }) {
   const name = country && getCountry(country)?.name;
+  const free = offers.filter((o) => o.type === "free");
+  const paid = offers.filter((o) => o.type !== "free");
   return (
     <div className="mt-6">
-      <h2 className="text-sm font-semibold">Watch it at the service{name && ` (${name})`}</h2>
+      {free.length > 0 && (
+        <>
+          <ul className="flex flex-wrap gap-2">
+            {free.map((o) => (
+              <li key={o.service}>
+                <a href={o.link} target="_blank" rel="noopener" className="key key-main h-auto min-h-12 gap-2 whitespace-normal px-5 py-2">
+                  <Play className="size-4 shrink-0" fill="currentColor" aria-hidden="true" /> Watch free on {o.service}
+                  <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-muted">Opens the service{name && `, for ${name}`}. It may show advertisements or ask for a free account.</p>
+        </>
+      )}
+      {paid.length > 0 && <h2 className={`text-sm font-semibold ${free.length > 0 ? "mt-6" : ""}`}>Watch it at the service{name && ` (${name})`}</h2>}
       <ul className="mt-2 flex flex-wrap gap-2">
-        {offers.map((o) => (
+        {paid.map((o) => (
           <li key={o.service + o.type}>
             <a href={o.link} target="_blank" rel="noopener" className="key h-auto min-h-11 gap-1.5 whitespace-normal py-2">
               {o.service}
@@ -138,6 +155,13 @@ function View({ t, stream }: { t: TitleDetail; stream?: TitleDetail }) {
                   {name}: {inWords([...list])}
                 </dd>
               ))}
+              {t.where?.link && (
+                <dd>
+                  <a href={t.where.link} target="_blank" rel="noopener" className="link">
+                    Links to these services, at TMDB
+                  </a>
+                </dd>
+              )}
             </dl>
           )}
         </div>

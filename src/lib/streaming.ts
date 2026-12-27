@@ -31,6 +31,20 @@ export interface Edition {
   fresh: Arrival[];
   soon: Arrival[];
 }
+/** GET /api/free: what can be watched free, and legally, at other services in the visitor's country. */
+export interface FreeList {
+  /** "tmdb" knows more countries, but not which service it is. */
+  source: "streaming" | "tmdb" | "none";
+  country: string;
+  at?: string;
+  films: FreeTitle[];
+  series: FreeTitle[];
+}
+export interface FreeTitle {
+  title: TitleCard;
+  /** Names of the services that show it free. */
+  on: string[];
+}
 /** One way to watch, with the address at the service itself. */
 export interface Offer {
   service: string;
