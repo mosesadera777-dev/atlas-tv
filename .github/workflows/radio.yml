@@ -1,0 +1,32 @@
+# Listens to the stations that commentate matches. The result goes to the branch "radio", not to the site.
+name: Match radio
+on:
+  workflow_dispatch:
+    inputs:
+      more:
+        description: Other stream addresses to try, separated by spaces
+        default: ""
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: mkdir result && node scripts/check-radio.mts result/radio.json $MORE
+        env:
+          MORE: ${{ inputs.more }}
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd result && git init -q -b radio
+          git config user.name mosesadera777-dev
+          git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
+          git add . && git commit -qm "Stations that play [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" radio
