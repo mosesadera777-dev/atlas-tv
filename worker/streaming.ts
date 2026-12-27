@@ -136,10 +136,11 @@ export class StreamingMemory {
     const old = await this.ctx.storage.get<ArrayBuffer>(name);
     if (old) return send(old);
     const url = (await this.ctx.storage.get<Kept>(`show:${country}:${id}`))?.pictures[which];
-    const res = url && (await fetch(url, { signal: AbortSignal.timeout(10_000) }).catch(() => null));
+    const res = url && (await fetch(url, { headers: { Accept: "image/*", "User-Agent": "tv-guide/1.0" }, signal: AbortSignal.timeout(10_000) }).catch(() => null));
     const bytes = res && res.ok ? await res.arrayBuffer().catch(() => null) : null;
     if (!bytes || !imageType(bytes)) {
-      const reason = !url ? "unknown" : !res ? "no answer" : !res.ok ? `status ${res.status}` : `type ${res.headers.get("Content-Type")}`;
+      const refusal = res && !res.ok ? /<(?:Code|H1|TITLE)>([\w :.-]{1,60})/i.exec(await res.text().catch(() => ""))?.[1] : undefined;
+      const reason = !url ? "unknown" : !res ? "no answer" : !res.ok ? `status ${res.status} ${refusal ?? res.headers.get("X-Cache") ?? ""}` : `type ${res.headers.get("Content-Type")}`;
       return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=300", "X-Reason": reason } });
     }
     // One entry holds at most 2 MB.
