@@ -67,7 +67,7 @@ export async function library(what: string, request: Request, env: Env): Promise
       const name = String(list[0]);
       const whole = name.startsWith("UC");
       const url = new URL(`https://www.googleapis.com/youtube/v3/${whole ? "playlists" : "playlistItems"}`);
-      const query = whole
+      const query: Record<string, string> = whole
         ? { part: "snippet,contentDetails", fields: "nextPageToken,items(id,snippet(title,publishedAt),contentDetails/itemCount)", channelId: name }
         : { part: "contentDetails", fields: "nextPageToken,items/contentDetails/videoId", playlistId: name };
       url.search = new URLSearchParams({ ...query, maxResults: "50", key: env.YOUTUBE_API_KEY, ...(list[1] ? { pageToken: String(list[1]) } : {}) }).toString();
