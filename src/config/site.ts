@@ -14,7 +14,7 @@ export const SITE_NAME = "Atlas TV";
 export const CONTACT_EMAIL = "hello@atlas-radio.com";
 
 export const SITE_DESCRIPTION =
-  "Free football from the official channels of leagues around the world, and live TV from broadcasters in every corner of the map. No account needed.";
+  "Live TV from broadcasters around the world, movies that are always running, new trailers, and football from the official channels of the leagues. Free, no account needed.";
 
 /** Absolute URL for a path on the public site. */
 export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL + (BASE_PATH && "/") : `${SITE_URL}${path}`);

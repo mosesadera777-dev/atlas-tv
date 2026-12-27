@@ -5,6 +5,8 @@ import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
 import LiveBoard from "@/components/LiveBoard";
 import MatchGuide from "@/components/MatchGuide";
+import NewTrailers from "@/components/NewTrailers";
+import RoomCard from "@/components/RoomCard";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
 import Stations from "@/components/Stations";
@@ -17,9 +19,10 @@ import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
+import { OPEN_ROOMS, TRAILERS } from "@/lib/movies";
 import { CHOICES, FEATURED } from "@/lib/tv-choices";
 
-const title = `${SITE_NAME}: free football and live TV on one dial`;
+const title = `${SITE_NAME}: live TV, free movies and football on one dial`;
 export const metadata: Metadata = { ...pageMetadata({ title, description: SITE_DESCRIPTION, path: "/" }), title: { absolute: title } };
 
 export default function Home() {
@@ -39,6 +42,35 @@ export default function Home() {
             </Link>
           </p>
           <ChannelBrowser initial={FEATURED.slice(0, 9)} total={CHANNELS.length} choices={CHOICES} page={9} />
+        </section>
+        <section aria-labelledby="movies" className="mt-20">
+          <h2 id="movies" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Movies running now
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            Walk in at any time: everybody in a room sees the same scene. Or{" "}
+            <Link href="/movies" className="link">
+              pick a film
+            </Link>{" "}
+            and start at the beginning.
+          </p>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 min-[30rem]:grid-cols-2 lg:grid-cols-3">
+            {OPEN_ROOMS.map((r) => (
+              <RoomCard key={r.slug} room={r} href={`/movies/${r.slug}`} />
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="trailers" className="mt-20">
+          <h2 id="trailers" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            New trailers
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            From the studios themselves, renewed every day.{" "}
+            <Link href="/trailers" className="link">
+              See all trailers
+            </Link>
+          </p>
+          <NewTrailers initial={TRAILERS.slice(0, 6)} />
         </section>
         <section aria-labelledby="live" className="mt-20">
           <h2 id="live" className="display scroll-mt-24 text-3xl sm:text-4xl">

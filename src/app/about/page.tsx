@@ -29,7 +29,7 @@ export default function AboutPage() {
       <h2>Where the television comes from</h2>
       <p>
         Channels come from a public directory that volunteers look after. We take a channel only if its stream comes from the
-        broadcaster itself: from its own web address, from its account at a delivery company, or because its own website plays it. Broadcasters without such a stream are shown from their official YouTube channel, if they are on the air there day and night. We leave out film channels, streams that work only with a trick, and anything on the directory’s blocklist.
+        broadcaster itself: from its own web address, from its account at a delivery company, or because its own website plays it. Broadcasters without such a stream are shown from their official YouTube channel, if they are on the air there day and night. We leave out most film channels, because few of them own what they show, and also streams that work only with a trick, and anything on the directory’s blocklist.
       </p>
       <p>
         Some broadcasters open their stream only in their own country. Those channels say “home country only”. We work that out from a
@@ -38,6 +38,15 @@ export default function AboutPage() {
       <p>
         The channels under “Football on free TV” we looked up by hand. They come from the broadcaster’s own server, and
         you see those that are open in your country.
+      </p>
+      <h2>Where the films come from</h2>
+      <p>
+        From the YouTube channels of the studios, producers and distributors that own or sell them. We looked up each channel by hand and
+        left out those that only collect other people’s films. Only films that YouTube shows in every country are listed.
+      </p>
+      <p>
+        The cinema rooms are a timetable. The clock decides which film runs and how far it is, so everybody sees the same scene. The film
+        itself still comes from its owner’s channel. Trailers come from the studios’ own channels and are renewed every day.
       </p>
       <h2>Where the predictions come from</h2>
       <p>

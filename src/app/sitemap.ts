@@ -4,6 +4,7 @@ import { LEAGUES } from "@/content/leagues";
 import { KINDS } from "@/lib/kinds";
 import predictor from "@/data/predictor.json";
 import { PREDICTOR_LEAGUES, predictorPath } from "@/content/predictor";
+import { FILMS_AT, OPEN_ROOMS, TRAILERS_AT } from "@/lib/movies";
 import { CHANNELS_AT, FOOTBALL_AT, TV_COUNTRIES } from "@/lib/tv";
 
 export const dynamic = "force-static";
@@ -16,6 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/football", FOOTBALL_AT),
     ...LEAGUES.map((l) => page(`/league/${l.slug}`, FOOTBALL_AT)),
     ...[...PREDICTOR_LEAGUES.map((l) => predictorPath(l.slug)), "/predictor/slips", "/predictor/jackpot", "/predictor/method"].map((p) => page(p, predictor.syncedAt)),
+    page("/movies", FILMS_AT),
+    ...OPEN_ROOMS.map((r) => page(`/movies/${r.slug}`, FILMS_AT)),
+    page("/trailers", TRAILERS_AT),
     page("/channels", CHANNELS_AT),
     ...KINDS.map((k) => page(`/kind/${k.slug}`, CHANNELS_AT)),
     page("/countries", CHANNELS_AT),

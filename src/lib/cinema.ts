@@ -71,7 +71,7 @@ export function runs(seconds: number): string {
 export const isTrailer = (title: string) =>
   /\b(trailer|teaser|tr[aá]iler|bande[- ]annonce|fragman)\b/i.test(title) && !/\b(reaction|review|breakdown|explained|shorts?|behind the scenes|game|gameplay|making of|launch(es)? (event|trailer)|launches|press meet|song|kingdom hearts|fortnite|marvel rivals|galactic racer|announcement trailer|reveal trailer|update trailer|showcase|tomorrow|tga|xbox|playstation|creators react)\b/i.test(title);
 
-const NOT_A_FILM = /\b(trailers?|teasers?|jukebox|songs?|scenes?|compilation|episodes?|ep\.? ?\d+|s\d+ ?e\d+|season|serial|marathon|back to back|collection|podcast|interview|live ?stream|q&a|panel|lecture|making of|behind the scenes|best of|master ?class|conversation|retrospective|concluding|top \d+|recap|full series|web series|concert|soundtrack|double feature|movies? marathon|\d+ (full |hit )?movies|\d+ in 1)\b|\bpart[ -]?(\d|one|two|three)\b|🔴/i;
+const NOT_A_FILM = /\b(trailers?|teasers?|jukebox|songs?|scenes?|compilation|episodes?|ep\.? ?\d+|s\d+ ?e\d+|season|serial|marathon|back to back|collection|podcast|interview|live ?stream|q&a|panel|lecture|making of|behind the scenes|best of|master ?class|conversation|retrospective|concluding|top \d+|recap|full series|web series|concert|soundtrack|double feature|movies? marathon|\d+ (full |hit )?movies|\d+ in 1)\b|\bpart[ -]?(\d|one|two|three)\b|🔴|코멘터리/i;
 /** One whole film: long enough, and not a series, a row of songs or several films in one. */
 export function isFilm(title: string, seconds: number, shows: "films" | "shorts"): boolean {
   if (NOT_A_FILM.test(title)) return false;

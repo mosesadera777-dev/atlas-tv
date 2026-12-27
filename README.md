@@ -45,10 +45,27 @@ A channel that fails one check stays, and leaves after the second in a row. If a
 
 That prints every new channel. Look through them by eye before they go on: an address of its own does not prove that somebody may show what they show.
 
+## Films and trailers
+
+`src/content/film-makers.ts` lists the studios, producers and distributors. The workflow **Films** reads their YouTube channels: trailers every day (branch `trailers`, which the Worker shows by itself) and whole films every Thursday (branch `films`). Take the films over with:
+
+```bash
+git fetch origin films && git show FETCH_HEAD:films.json > src/data/films.json
+```
+
+```bash
+git fetch origin trailers && git show FETCH_HEAD:trailers.json > src/data/trailers.json
+```
+
+To take a film off, add its ID to `src/content/left-out-films.json`.
+
+A cinema room needs no server: the clock alone says which film runs and how far it is (`programme` in `src/lib/cinema.ts`).
+
 ## What may be listed
 
 - **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
 - **Television:** only streams that provably come from the broadcaster: on its own domain, on a second domain of the same owner, in its named account at a delivery company (`src/lib/channel-rules.ts`), or played by its own website (`src/lib/proof.ts`). To take a channel off, add its ID to `src/content/left-out.json` and take the list over again.
+- **Films and trailers:** only channels of whoever made the film or sells it, never of people who collect films, and only videos that are open in every country. Look up each channel with `scripts/find-film-makers.mts`: @DisneyStudios and @MovieSphere, for example, belong to strangers.
 - **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
 
 ## The predictor

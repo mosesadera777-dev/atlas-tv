@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <p>Your favorite channels, the last 24 you watched and your choice of light or dark. We cannot see them. Clearing the site’s data in your browser erases them.</p>
       <h2>YouTube</h2>
       <p>
-        The small pictures on football videos are loaded from YouTube, which therefore sees your IP address when you open a page that
+        The small pictures on football videos, films and trailers are loaded from YouTube, which therefore sees your IP address when you open a page that
         shows them. Nothing else is loaded from YouTube until you press play. Then YouTube’s own player opens, which
         may set cookies and, if you are signed in to YouTube, recognizes your account. By playing a video you use YouTube’s
         services, under the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the{" "}

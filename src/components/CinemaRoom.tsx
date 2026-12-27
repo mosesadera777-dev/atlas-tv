@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { programme, type Film, type Showing } from "@/lib/cinema";
+import { programme, shortTitle, type Film, type Showing } from "@/lib/cinema";
 import { roomFilms } from "@/lib/room-films";
 import { embedUrl, isGone, isRefused, watchForErrors } from "@/lib/youtube";
 import { usePlayer } from "@/store/player";
 
-const hour = (at: number) => new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+export const hour = (at: number) => new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** The film that a room shows, changing by itself when the next one starts. */
 export function useShowing(room: string, length = 2): Showing[] {
@@ -14,7 +14,7 @@ export function useShowing(room: string, length = 2): Showing[] {
   const [list, setList] = useState<Showing[]>([]);
   useEffect(() => {
     let here = true;
-    roomFilms().then((f) => here && setFilms(f), () => {});
+    roomFilms(room).then((f) => here && setFilms(f), () => {});
     return () => {
       here = false;
     };
@@ -47,8 +47,8 @@ export function OnScreen({ room }: { room: string }) {
   if (!now) return null;
   return (
     <span className="truncate">
-      <bdi>{now.film.title}</bdi>
-      {next && `, then at ${hour(next.from)}: ${next.film.title}`}
+      <bdi>{shortTitle(now.film.title)}</bdi>
+      {next && `, then at ${hour(next.from)}: ${shortTitle(next.film.title)}`}
     </span>
   );
 }

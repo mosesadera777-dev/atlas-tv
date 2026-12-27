@@ -4,7 +4,7 @@ export const HOME_QUESTIONS: Question[] = [
   {
     question: "Is this legal?",
     answer:
-      "Every football video comes from the official YouTube channel of a league, a federation or a broadcaster, and plays in YouTube’s own player. TV channels are only listed when the stream comes from the broadcaster itself: from its own address or website, or from its official YouTube channel. Nothing is copied or passed on by us.",
+      "Every football video comes from the official YouTube channel of a league, a federation or a broadcaster, and plays in YouTube’s own player. Films and trailers come from the channels of the studios, producers and distributors that own or sell them. TV channels are only listed when the stream comes from the broadcaster itself: from its own address or website, or from its official YouTube channel. Nothing is copied or passed on by us.",
   },
   {
     question: "Can I watch the Premier League or the Champions League live?",
@@ -15,6 +15,11 @@ export const HOME_QUESTIONS: Question[] = [
     question: "Why is a match blocked in my country?",
     answer:
       "The league has sold the rights there to somebody else. The player then shows a message instead of the match, and there is nothing we can do about it.",
+  },
+  {
+    question: "Why does a film in a cinema room start in the middle?",
+    answer:
+      "Because it is already running. A room works like television: everybody sees the same scene at the same time. To see a film from the beginning, pick it from the list on the Movies page.",
   },
   {
     question: "Why does a TV channel not start?",
