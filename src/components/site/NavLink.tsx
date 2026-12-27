@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 const SECTIONS: Record<string, string> = {
   "/channels": "/kind/",
   "/countries": "/country/",
+  "/movies": "/movies/",
+  "/series": "/series/",
   "/football": "/league/",
   "/predictor": "/predictor/",
 };
@@ -18,12 +20,12 @@ export default function NavLink({ href, children }: { href: string; children: Re
     <Link
       href={href}
       aria-current={path === href ? "page" : active ? "true" : undefined}
-      className={`relative flex h-full items-center px-2.5 text-[0.95rem] font-medium transition-colors hover:text-ink ${
+      className={`relative flex h-full items-center whitespace-nowrap px-1.5 text-[0.95rem] xl:px-2.5 font-medium transition-colors hover:text-ink ${
         active ? "text-ink" : "text-muted"
       }`}
     >
       {children}
-      {active && <span aria-hidden="true" className="absolute inset-x-2.5 bottom-0 h-[3px] bg-needle" />}
+      {active && <span aria-hidden="true" className="absolute inset-x-1.5 bottom-0 xl:inset-x-2.5 h-[3px] bg-needle" />}
     </Link>
   );
 }

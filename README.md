@@ -61,6 +61,16 @@ To take a film off, add its ID to `src/content/left-out-films.json`.
 
 A cinema room needs no server: the clock alone says which film runs and how far it is (`programme` in `src/lib/cinema.ts`).
 
+## Series
+
+`src/content/series-makers.ts` lists broadcasters and producers. The workflow **Series** (every Wednesday, branch `series`) goes through their playlists and keeps those with whole episodes (`src/lib/series.ts`). Take them over with:
+
+```bash
+git fetch origin series && git show FETCH_HEAD:series.json > src/data/series.json
+```
+
+To take a series off, add its slug to `src/content/left-out-series.json`. The workflow **New episodes** asks [TVmaze](https://www.tvmaze.com/api) every day what is new (CC BY-SA: the credit on the page has to stay), and the Worker shows the result from the branch `guide`.
+
 ## What may be listed
 
 - **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.

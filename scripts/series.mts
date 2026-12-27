@@ -6,7 +6,7 @@
 import { writeFile } from "node:fs/promises";
 import { SERIES_MAKERS } from "../src/content/series-makers.ts";
 import type { Listed } from "../src/lib/library-types.ts";
-import { NO_SERIES, closedIn, episodeNumber, seriesName, slugOf, toEpisodes, type Series } from "../src/lib/series.ts";
+import { NO_SERIES, closedIn, episodeNumber, fullName, seriesName, slugOf, toEpisodes, type Series } from "../src/lib/series.ts";
 import { ask } from "./ask-worker.mts";
 
 interface Playlist { id: string; title: string; at: string; count: number }
@@ -57,7 +57,7 @@ await Promise.all(
           }
           const episodes = toEpisodes(videos, !!m.loose);
           if (!episodes) continue;
-          const name = seriesName(l.title);
+          const name = fullName(seriesName(l.title), m.name);
           const shown = new Set(episodes.map((e) => e.id));
           const at = videos.filter((v) => shown.has(v.id)).map((v) => v.at.slice(0, 10)).sort().at(-1)!;
           mine.push({ slug: [m.slug, slugOf(name) || l.id.slice(-8).toLowerCase().replace(/[^a-z0-9]/g, "x")].join("-"), name, by: m.slug, at, episodes, ...closedIn(videos, episodes) });

@@ -24,14 +24,28 @@ interface PlayerState {
   refused: string[];
   /** The channels that the current one was chosen from. Without a list, all of them. */
   list: Channel[] | null;
+  /** The episodes that the current one belongs to. */
+  queue: Episode[] | null;
   /** YouTube will not play the current video, and only its own message says why. */
   doubt: boolean;
 }
 
-export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], list: null, doubt: false }));
+export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], list: null, queue: null, doubt: false }));
+
+type Episode = Extract<Item, { kind: "video" }>;
 
 export const play = (item: Item, size: "stage" | "dock" = "stage") =>
-  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" && !item.video ? "loading" : "playing", turn: s.turn + 1, doubt: false }));
+  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" && !item.video ? "loading" : "playing", turn: s.turn + 1, doubt: false, queue: null }));
+export function playEpisode(queue: Episode[], at: number, size?: "stage" | "dock") {
+  play(queue[at], size);
+  usePlayer.setState({ queue });
+}
+/** The place of the current episode, and how many there are. */
+export const placeOf = (s: Pick<PlayerState, "current" | "queue">) => ({ at: s.queue?.findIndex((e) => e.id === s.current?.id) ?? -1, of: s.queue?.length ?? 0 });
+/** An episode is over: on with the next one. */
+export function ended(id: string) {
+  if (usePlayer.getState().current?.id === id) void step(1);
+}
 export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
 export function playChannel(c: Channel, size?: "stage" | "dock", list: Channel[] | null = null) {
   play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site, video: c.video, tube: c.tube }, size);
@@ -40,7 +54,12 @@ export function playChannel(c: Channel, size?: "stage" | "dock", list: Channel[]
 }
 /** On to the next channel, like the buttons of a remote control. */
 export async function step(by: 1 | -1) {
-  const { current, size, list } = usePlayer.getState();
+  const { current, size, list, queue } = usePlayer.getState();
+  if (queue) {
+    const { at } = placeOf({ current, queue });
+    if (at >= 0 && queue[at + by]) playEpisode(queue, at + by, size);
+    return;
+  }
   if (current?.kind !== "channel") return;
   const from = list && list.length > 1 ? list : await allChannels().catch(() => []);
   if (from.length === 0 || usePlayer.getState().current?.id !== current.id) return;

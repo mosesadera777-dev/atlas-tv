@@ -6,6 +6,7 @@ import LeagueLinks from "@/components/LeagueLinks";
 import LiveBoard from "@/components/LiveBoard";
 import MatchGuide from "@/components/MatchGuide";
 import NewTrailers from "@/components/NewTrailers";
+import SeriesList from "@/components/SeriesList";
 import RoomCard from "@/components/RoomCard";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
@@ -19,6 +20,7 @@ import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
+import { CARDS } from "@/lib/shows";
 import { OPEN_ROOMS, TRAILERS } from "@/lib/movies";
 import { CHOICES, FEATURED } from "@/lib/tv-choices";
 
@@ -59,6 +61,22 @@ export default function Home() {
               <RoomCard key={r.slug} room={r} href={`/movies/${r.slug}`} />
             ))}
           </div>
+        </section>
+        <section aria-labelledby="series" className="mt-20">
+          <h2 id="series" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Series
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            Whole episodes from the channels that made them.{" "}
+            <Link href="/series" className="link">
+              See all series
+            </Link>
+            , or{" "}
+            <Link href="/series/new" className="link">
+              what is new this week
+            </Link>
+          </p>
+          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
         </section>
         <section aria-labelledby="trailers" className="mt-20">
           <h2 id="trailers" className="display scroll-mt-24 text-3xl sm:text-4xl">

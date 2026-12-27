@@ -1,6 +1,6 @@
 /** The part of YouTube's player interface that we use. https://developers.google.com/youtube/iframe_api_reference */
 interface YouTube {
-  Player: new (frame: HTMLIFrameElement, options: { events: { onError: (event: { data: number }) => void } }) => unknown;
+  Player: new (frame: HTMLIFrameElement, options: { events: { onError: (event: { data: number }) => void; onStateChange?: (event: { data: number }) => void } }) => unknown;
 }
 declare global {
   interface Window {
@@ -33,10 +33,10 @@ export const isGone = (code: number) => code === 100;
  */
 export const isRefused = (code: number) => code === 101 || code === 150;
 
-export function watchForErrors(frame: HTMLIFrameElement, onError: (code: number) => void): () => void {
+export function watchForErrors(frame: HTMLIFrameElement, onError: (code: number) => void, onEnd?: () => void): () => void {
   let gone = false;
   youtube().then(
-    (yt) => gone || new yt.Player(frame, { events: { onError: ({ data }) => !gone && onError(data) } }),
+    (yt) => gone || new yt.Player(frame, { events: { onError: ({ data }) => !gone && onError(data), onStateChange: ({ data }) => !gone && data === 0 && onEnd?.() } }),
     () => {}
   );
   return () => {

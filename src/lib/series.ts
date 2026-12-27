@@ -57,14 +57,16 @@ export function closedIn(videos: Listed[], episodes: Episode[]): Pick<Series, "n
 }
 export const isClosed = (s: Pick<Series, "not" | "only">, country: string) => country !== "" && (!!s.not?.includes(country) || (!!s.only && !s.only.includes(country)));
 
-const FLUFF = /\b(all|full|latest|new|complete|official|hd|4k|playlist|episodes?|drama serial|serial|web series|tv series|tv show|series|drama|starring .*|eng(lish)? sub(titles?|bed)?|with|subtitles?|capítulos?|completos?|tüm bölümler|bölümler(i)?|all seasons?)\b/gi;
+const FLUFF = /\b(all|full|latest|new|complete|official|hd|4k|playlist|episodes?|drama serial|serial|web series|tv series|tv show|drama|starring .*|eng(lish)? sub(titles?|bed)?|with|subtitles?|capítulos?|completos?|tüm bölümler|bölümler(i)?|all seasons?)\b/gi;
 /** "Kabli Pulao [Eng Sub] - All Episodes | HD" becomes "Kabli Pulao" */
 export function seriesName(title: string): string {
   const first = title.replace(/[[(【「][^\])】」]*[\])】」]/g, " ").split(/\s*[|｜]\s*/).find((p) => p.replace(FLUFF, "").replace(/[^\p{L}\p{N}]/gu, "").length > 1) ?? title;
   const clean = first.replace(FLUFF, " ").replace(/\s+/g, " ").replace(/^[\s\-–—:,.]+|[\s\-–—:,.]+$/g, "");
   return clean || title;
 }
+/** "Season 22" says nothing without the name of the show, which is then the name of the channel. */
+export const fullName = (name: string, maker: string) => (/^(season|series|saison|temporada|staffel|sezon)?\s*\d+$/i.test(name) ? `${maker}: ${name}` : name);
 export const slugOf = (name: string) =>
   name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ı/g, "i").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 /** Lists of everything, of songs or of the news are no series. */
-export const NO_SERIES = /\b(best|top|songs?|ost|music|news|trailers?|promos?|teasers?|by parts|exclusives?|collections?|halloween|christmas|sahneler|fragman\w*|basında|avances?|shorts?|clips?|highlights?|moments|scenes|live|behind|interviews?|movies?|telefilms?|films?|vlogs?|mix|compilations?|specials?|transmission|ramadan|upcoming|coming soon|podcast|ads?|games?|toys?)\b/i;
+export const NO_SERIES = /\b(best|top|songs?|ost|music|news|trailers?|promos?|teasers?|by parts|exclusives?|collections?|halloween|christmas|sahneler|fragman\w*|basında|avances?|shorts?|clips?|highlights?|moments|scenes|live|videos|comic relief|behind|interviews?|movies?|telefilms?|films?|vlogs?|mix|compilations?|specials?|transmission|ramadan|upcoming|coming soon|podcast|ads?|games?|toys?)\b/i;

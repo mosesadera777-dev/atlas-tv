@@ -16,13 +16,14 @@ export default function PrivacyPage() {
       <p>Your favorite channels, the last 24 you watched and your choice of light or dark. We cannot see them. Clearing the site’s data in your browser erases them.</p>
       <h2>YouTube</h2>
       <p>
-        The small pictures on football videos, films and trailers are loaded from YouTube, which therefore sees your IP address when you open a page that
+        The small pictures on football videos, films, series and trailers are loaded from YouTube, which therefore sees your IP address when you open a page that
         shows them. Nothing else is loaded from YouTube until you press play. Then YouTube’s own player opens, which
         may set cookies and, if you are signed in to YouTube, recognizes your account. By playing a video you use YouTube’s
         services, under the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the{" "}
         <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
       </p>
       <h2>TV channels</h2>
+      <p>The posters in the guide to new episodes are loaded from TVmaze, which sees your IP address when they are on the page.</p>
       <p>When you watch a channel, your browser connects straight to its broadcaster, which sees your IP address like any website does. Channels marked “YouTube” open YouTube’s player, as described above.</p>
       <h2>Our own server</h2>
       <p>

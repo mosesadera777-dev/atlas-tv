@@ -1,0 +1,24 @@
+import data from "@/data/series.json";
+import guide from "@/data/new-episodes.json";
+import leftOut from "@/content/left-out-series.json";
+import { getSeriesMaker } from "@/content/series-makers";
+import type { Guide } from "./new-episodes";
+import type { Series } from "./series";
+import { toCard } from "./series-cards";
+
+/** For pages while they are built. */
+export const SERIES_AT = data.syncedAt;
+export const SERIES = (data.series as Series[]).filter((s) => getSeriesMaker(s.by) && !(leftOut as string[]).includes(s.slug));
+export const GUIDE = guide as Guide;
+export const EPISODES = SERIES.reduce((n, s) => n + s.episodes.length, 0);
+
+/** The newest series of every owner first, so that one busy channel does not fill the page. */
+const place = new Map<string, number>();
+export const CARDS = SERIES.toSorted((a, b) => b.at.localeCompare(a.at) || a.slug.localeCompare(b.slug))
+  .map((s) => {
+    const n = place.get(s.by) ?? 0;
+    place.set(s.by, n + 1);
+    return { card: toCard(s), n };
+  })
+  .sort((a, b) => a.n - b.n)
+  .map((x) => x.card);

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, Loader2, Maximize2, Minimize2, RotateCcw, SkipBack, SkipForward, X } from "lucide-react";
 import { getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
-import { cannotPlay, doubt, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
+import { cannotPlay, doubt, ended, placeOf, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
 import CinemaRoom, { OnScreen } from "./CinemaRoom";
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
@@ -118,7 +118,7 @@ function YouTubeVideo({ item }: { item: Exclude<Item, { kind: "room" }> }) {
         else setNow(true);
       } else if (isGone(code)) cannotPlay(item.id);
       else if (isRefused(code)) doubt(item.id);
-    });
+    }, () => ended(item.id));
   }, [item.id, channel, now]);
   return (
     <iframe
@@ -151,7 +151,8 @@ function NotHere() {
 
 /** Lives in the layout, so the picture keeps going while people browse. */
 export default function TvSet() {
-  const { current, status, size, turn, doubt: refused } = usePlayer();
+  const { current, status, size, turn, doubt: refused, queue } = usePlayer();
+  const place = placeOf({ current, queue });
   const box = useRef<HTMLElement>(null);
   const stage = size === "stage";
   const open = current !== null;
@@ -206,6 +207,16 @@ export default function TvSet() {
             </button>
             <button type="button" className="key-flat" onClick={() => void step(1)} aria-label="Next channel" title="Next channel">
               <ChevronDown className="size-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
+        {place.at >= 0 && (
+          <>
+            <button type="button" className="key-flat" disabled={place.at === 0} onClick={() => void step(-1)} aria-label="Previous episode" title="Previous episode">
+              <SkipBack className="size-4" aria-hidden="true" />
+            </button>
+            <button type="button" className="key-flat" disabled={place.at === place.of - 1} onClick={() => void step(1)} aria-label="Next episode" title="Next episode">
+              <SkipForward className="size-4" aria-hidden="true" />
             </button>
           </>
         )}

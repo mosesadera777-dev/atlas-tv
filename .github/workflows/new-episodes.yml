@@ -1,0 +1,26 @@
+# Collects from TVmaze which series have new episodes. The Worker shows the result from the branch "guide".
+name: New episodes
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: mkdir result && node scripts/new-episodes.mts result/new-episodes.json
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd result && git init -q -b guide
+          git config user.name mosesadera777-dev
+          git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
+          git add . && git commit -qm "New episodes [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" guide

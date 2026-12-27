@@ -19,7 +19,7 @@ export default function TermsPage() {
       </p>
       <h2>Other people’s services</h2>
       <p>
-        Football videos, films and trailers play in YouTube’s player, so the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> apply to
+        Football videos, films, series and trailers play in YouTube’s player, so the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> apply to
         them. TV channels come from their broadcasters, under the broadcasters’ own rules.
       </p>
       <h2>No promises</h2>

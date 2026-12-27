@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SERIES_FROM, SERIES_MAKERS } from "@/content/series-makers";
-import { closedIn, episodeNumber, isClosed, seriesName, slugOf, toEpisodes } from "@/lib/series";
+import { closedIn, episodeNumber, fullName, isClosed, seriesName, slugOf, toEpisodes } from "@/lib/series";
 import type { Listed } from "@/lib/library-types";
 
 const video = (id: string, title: string, seconds = 2400, more: Partial<Listed> = {}): Listed => ({ id, title, at: "2026-12-01T00:00:00Z", channel: "c", seconds, ...more });
@@ -34,6 +34,7 @@ describe("a series", () => {
   it("has a clean name and address", () => {
     expect(seriesName("Kabli Pulao [Eng Sub] - All Episodes | HD")).toBe("Kabli Pulao");
     expect(seriesName("Mere Humsafar")).toBe("Mere Humsafar");
+    expect(fullName(seriesName("Season 22 - Full Episodes"), "Taskmaster")).toBe("Taskmaster: Season 22");
     expect(slugOf("Kızılcık Şerbeti")).toBe("kizilcik-serbeti");
   });
 });

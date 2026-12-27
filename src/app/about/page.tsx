@@ -48,6 +48,13 @@ export default function AboutPage() {
         The cinema rooms are a timetable. The clock decides which film runs and how far it is, so everybody sees the same scene. The film
         itself still comes from its owner’s channel. Trailers come from the studios’ own channels and are renewed every day.
       </p>
+      <h2>Where the series come from</h2>
+      <p>
+        From playlists that broadcasters and producers keep on their own YouTube channels. We list those with whole episodes. Some owners
+        close a series in a few countries, and then it is not listed there. The guide to new episodes uses{" "}
+        <a href="https://www.tvmaze.com">TVmaze</a>, whose data anyone may use under the CC BY-SA licence. Those episodes play on the channel
+        or service named, not here.
+      </p>
       <h2>Where the predictions come from</h2>
       <p>
         From past scores and nothing else. The predictor works them out in your browser, and we{" "}
