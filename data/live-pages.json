@@ -103,7 +103,8 @@
   "https://shabait.com"
  ],
  "EbruTV.ke": [
-  "https://ebrutv.co.ke"
+  "https://ebrutv.co.ke",
+  "http://www.ebru.co.ke"
  ],
  "EchoroukNews.dz": [
   "https://www.echoroukonline.com/live"
@@ -196,6 +197,9 @@
  "KMTVNews.lr": [
   "https://mykmtvnews.com"
  ],
+ "KTNFarmersTV.ke": [
+  "https://www.standardmedia.co.ke/farmers-tv/live"
+ ],
  "KTNHome.ke": [
   "https://www.standardmedia.co.ke/ktnhome/live",
   "https://www.standardmedia.co.ke/ktnhome"
@@ -221,7 +225,8 @@
   "https://lifetv.ci"
  ],
  "LolweTV.ke": [
-  "https://lolwetv.co.ke"
+  "https://lolwetv.co.ke",
+  "https://www.lolwe.tv"
  ],
  "MBC.mw": [
   "https://www.mbc.mw",
@@ -233,7 +238,8 @@
   "https://mbcradio.tv"
  ],
  "MERUTV.ke": [
-  "https://merutv.co.ke"
+  "https://merutv.co.ke",
+  "http://merudigital.co.ke"
  ],
  "Medi1TVMaghreb.ma": [
   "https://www.medi1tv.com/ar/live"
@@ -373,6 +379,9 @@
  "SparkTV.ug": [
   "https://www.sparktv.ug"
  ],
+ "SpiceFMTV.ke": [
+  "https://www.standardmedia.co.ke/spicefm/watch-live"
+ ],
  "SpoonTV.lr": [
   "https://www.spoonfmradio.com"
  ],
@@ -414,6 +423,9 @@
  ],
  "TVCNews.ng": [
   "https://www.tvcnews.tv/live"
+ ],
+ "TVCentrafricaine.cf": [
+  "https://telecentrafricaine.cf"
  ],
  "TVGirassol.ao": [
   "https://www.tvgirassol.co.ao"
@@ -465,6 +477,9 @@
  "VivaMadagascar.mg": [
   "https://www.viva.mg"
  ],
+ "VybezRadioTV.ke": [
+  "https://www.standardmedia.co.ke/vybezradio/watch-live"
+ ],
  "WalfTV.sn": [
   "https://www.walf-groupe.com/direct"
  ],
@@ -478,10 +493,12 @@
   "https://alwasat.ly/live"
  ],
  "WeruTV.ke": [
-  "https://www.werutv.co.ke"
+  "https://www.werutv.co.ke",
+  "https://werudigital.co.ke"
  ],
  "WestTV.ke": [
-  "https://westtv.co.ke"
+  "https://westtv.co.ke",
+  "https://westfm.co.ke"
  ],
  "Y254.ke": [
   "https://www.kbc.co.ke/y254",
