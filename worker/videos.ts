@@ -11,6 +11,9 @@ export interface Env {
   FOOTBALL_DATA_KEY?: string;
   /** Optional: themoviedb.org. Free only while the site earns nothing; see README. */
   TMDB_API_KEY?: string;
+  /** Optional, free, also for commercial use: movieofthenight.com. What the streaming services show. */
+  STREAMING_KEY?: string;
+  STREAMING?: DurableObjectNamespace;
   /** Optional, free: the bot from @BotFather and the channel it posts to. */
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;

@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...OPEN_ROOMS.map((r) => page(`/movies/${r.slug}`, FILMS_AT)),
     page("/new", DEMAND.syncedAt),
     page("/discover", GUIDE.syncedAt),
+    page("/streaming", GUIDE.syncedAt),
     page("/box-office", BOX_OFFICE.syncedAt),
     page("/series", SERIES_AT),
     page("/series/new", GUIDE.syncedAt),

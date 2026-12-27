@@ -2,6 +2,7 @@ import type { Guide } from "../src/lib/new-episodes.ts";
 import { SORTS, type Episode, type Found, type Genres, type PersonCard, type Rows, type Season, type Sort, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
 import { cached } from "./cache.ts";
 import { guide } from "./lists.ts";
+import { streamTitle } from "./streaming.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -13,6 +14,7 @@ import type { Env } from "./videos.ts";
  *   /api/titles/search?q=&page=            films, series and people
  *   /api/titles/browse?movie=&tv=&sort=&year=&page=   by genre ("any" or a number)
  *   /api/titles/<movie|tv|show>/ID         everything about one title
+ *   /api/titles/stream/ID                  one title from the lists of the streaming services
  *   /api/titles/<tv|show>/ID/season/SEASON its episodes
  *   /api/titles/<person|actor>/ID          what somebody plays in
  */
@@ -257,14 +259,14 @@ const text = (html: string) =>
 const mazePicture = (url: string | undefined) => /\/uploads\/images\/[a-z_]+\/(\d+\/\d+\.\w{3,4})$/.exec(url ?? "")?.[1];
 const mazeCard = (s: MazeShow): TitleCard => ({ kind: "show", id: s.id, title: s.name, ...date(s.premiered), ...score(s.rating.average), ...(mazePicture(s.image?.medium) && { poster: mazePicture(s.image?.medium) }), genres: s.genres });
 
+export function mazeEpisodeCard(e: Guide["episodes"][0]): TitleCard {
+  const poster = mazePicture(`/uploads/images/${e.image}`);
+  return { kind: "show", id: e.id, title: e.show, ...date(e.since), ...score(e.rating), genres: e.genres, ...(poster && { poster }) };
+}
 async function mazeRows(ctx: ExecutionContext): Promise<Rows> {
   const list = await guide(ctx);
   if (!list) throw new Refused(0);
-  const cards = (episodes: Guide["episodes"]) =>
-    [...new Map(episodes.map((e) => [e.id, e])).values()]
-      .sort((a, b) => b.weight - a.weight)
-      .slice(0, 20)
-      .map((e): TitleCard => ({ kind: "show", id: e.id, title: e.show, ...date(e.since), ...score(e.rating), genres: e.genres, ...(mazePicture(`/uploads/images/${e.image}`) && { poster: mazePicture(`/uploads/images/${e.image}`) }) }));
+  const cards = (episodes: Guide["episodes"]) => [...new Map(episodes.map((e) => [e.id, e])).values()].sort((a, b) => b.weight - a.weight).slice(0, 20).map(mazeEpisodeCard);
   return {
     source: "tvmaze",
     rows: [
@@ -340,6 +342,11 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
       if (q.length < 2) return problem("too_short", 400);
       return send(await keep(600, `search/${page}/${encodeURIComponent(q)}`, () => (key ? tmdbSearch(key, ctx, q, page) : mazeSearch(q))), 600);
+    }
+    if (what === "stream" && id && !sub) {
+      const found = await streamTitle(env, id, country);
+      if (!found) return problem("not_found", 404);
+      return Response.json({ ...found.detail, offersIn: found.country } satisfies TitleDetail, { headers: { "Cache-Control": "private, max-age=3600" } });
     }
     if (what === "actor" && id) return send(await keep(HOUR, `actor/${id}`, () => mazePerson(id)), HOUR);
     let kept: Kept | null = null;

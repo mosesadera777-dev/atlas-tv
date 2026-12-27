@@ -6,11 +6,12 @@ import { library } from "./library.ts";
 import { onAir } from "./on-air.ts";
 import { stations } from "./stations.ts";
 import { TelegramMemory, telegram } from "./telegram.ts";
+import { StreamingMemory, streaming } from "./streaming.ts";
 import { titles } from "./titles.ts";
 import { table } from "./table.ts";
 import { boxOffice, demand, newEpisodes, trailers } from "./lists.ts";
 
-export { TelegramMemory };
+export { StreamingMemory, TelegramMemory };
 
 /*
  * The site itself is static and is served without running this code. Only
@@ -42,6 +43,7 @@ export default {
     if (name === "demand") return demand(ctx);
     if (name === "new-episodes") return newEpisodes(ctx);
     if (name === "trailers") return trailers(ctx);
+    if (name === "streaming") return streaming(pathname.split("/").slice(3).join("/"), env, ctx, country);
     if (name === "titles") return titles(pathname.split("/").slice(3), url.searchParams, env, ctx, country);
     if (name === "table") return table(slug, env, ctx);
     return Response.json({ error: "not_found" }, { status: 404 });

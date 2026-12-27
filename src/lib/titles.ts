@@ -1,8 +1,11 @@
+import { withBase } from "../config/site.ts";
+import type { Offer } from "./streaming.ts";
+
 /**
  * Films and series as the pages show them, whichever source they come from. The Worker translates (worker/titles.ts).
- * "movie", "tv" and "person" are from TMDB; "show" and "actor" from TVmaze, which needs no key but knows no films.
+ * "stream" is from the lists of the streaming services (worker/streaming.ts), "movie", "tv" and "person" are from TMDB; "show" and "actor" from TVmaze, which needs no key but knows no films.
  */
-export type TitleKind = "movie" | "tv" | "show";
+export type TitleKind = "movie" | "tv" | "show" | "stream";
 export type PersonKind = "person" | "actor";
 export type Source = "tmdb" | "tvmaze";
 
@@ -10,8 +13,12 @@ export interface TitleCard {
   kind: TitleKind;
   id: number;
   title: string;
-  /** YYYY-MM-DD, of the first showing. */
+  /** YYYY-MM-DD, of the first showing, or only the year. */
   date?: string;
+  /** For "stream", which can be both. */
+  series?: true;
+  /** Its number in the lists of the streaming services, for the links to them. */
+  stream?: number;
   /** 0 to 10, by the users of the source. */
   rating?: number;
   poster?: string;
@@ -82,21 +89,25 @@ export interface TitleDetail extends TitleCard {
   similar: TitleCard[];
   seasons: Season[];
   where?: Where;
+  /** Links to the services themselves, for `offersIn`. */
+  offers?: Offer[];
+  offersIn?: string;
 }
 
 export const SORTS = ["popular", "newest", "rating", "a-z"] as const;
 export type Sort = (typeof SORTS)[number];
 
-export const isShow = (kind: TitleKind) => kind !== "movie";
-export const titleHref = (t: Pick<TitleCard, "kind" | "id">) => `/title?${t.kind}=${t.id}`;
+export const isShow = (t: Pick<TitleCard, "kind" | "series">) => t.kind === "tv" || t.kind === "show" || t.series === true;
+export const titleHref = (t: Pick<TitleCard, "kind" | "id" | "stream">) => `/title?${t.kind}=${t.id}${t.stream ? `&on=${t.stream}` : ""}`;
 export const yearOf = (t: Pick<TitleCard, "date">) => t.date?.slice(0, 4);
 
 const TMDB = "https://image.tmdb.org/t/p";
 const MAZE = "https://static.tvmaze.com/uploads/images";
-/** TMDB names a picture "/abc.jpg", TVmaze "652/1630933.jpg". */
+/** TMDB names a picture "/abc.jpg", TVmaze "652/1630933.jpg". Those under "/api/" our own Worker keeps. */
 export function pictureUrl(name: string, size: "small" | "poster" | "still" | "wide" | "original"): string {
+  if (name.startsWith("/api/")) return withBase(name);
   if (!name.startsWith("/")) return `${MAZE}/${{ small: "medium_portrait", poster: "medium_portrait", still: "medium_landscape", wide: "original_untouched", original: "original_untouched" }[size]}/${name}`;
   return `${TMDB}/${{ small: "w185", poster: "w500", still: "w300", wide: "w1280", original: "original" }[size]}${name}`;
 }
 /** Phones get a smaller backdrop. Large screens get the original. */
-export const backdropSet = (name: string) => (name.startsWith("/") ? `${TMDB}/w780${name} 780w, ${TMDB}/w1280${name} 1280w, ${TMDB}/original${name} 3840w` : undefined);
+export const backdropSet = (name: string) => (name.startsWith("/") && !name.startsWith("/api/") ? `${TMDB}/w780${name} 780w, ${TMDB}/w1280${name} 1280w, ${TMDB}/original${name} 3840w` : undefined);

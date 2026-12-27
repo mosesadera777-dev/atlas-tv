@@ -130,7 +130,7 @@ export default function Discover({ boxOffice }: { boxOffice: BoxOffice }) {
   const sort = get("sort");
   const person = /^\d+$/.test(get("person")) ? `person/${get("person")}` : /^\d+$/.test(get("actor")) ? `actor/${get("actor")}` : "";
   const names = [...new Set([...(tab === "tv" ? [] : (genres?.movie ?? [])), ...(tab === "movies" ? [] : (genres?.tv ?? []))].map((g) => g.name))].sort();
-  const fits = (t: TitleCard) => (tab === "" || isShow(t.kind) === (tab === "tv")) && (!genre || t.genres.includes(genre)) && (!year || t.date?.startsWith(year) === true);
+  const fits = (t: TitleCard) => (tab === "" || isShow(t) === (tab === "tv")) && (!genre || t.genres.includes(genre)) && (!year || t.date?.startsWith(year) === true);
 
   let path = "";
   if (person) path = person;

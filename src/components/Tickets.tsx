@@ -9,9 +9,10 @@ import { formatDate, formatNumber } from "@/lib/format";
 import { nowInCinemas } from "@/lib/room-films";
 import { play, usePlayer } from "@/store/player";
 
-const GRID = "grid grid-cols-[minmax(0,1fr)] gap-4 min-[30rem]:grid-cols-2 lg:grid-cols-3";
+export const GRID = "grid grid-cols-[minmax(0,1fr)] gap-4 min-[30rem]:grid-cols-2 lg:grid-cols-3";
 
-function Card({ film, place, day }: { film: Ticket; place: number; day: string }) {
+/** `place` only where the order means something. */
+export function Card({ film, place, day }: { film: Ticket; place?: number; day: string }) {
   const active = usePlayer((s) => !!film.trailer && s.current?.id === film.trailer);
   const refused = usePlayer((s) => !!film.trailer && s.refused.includes(film.trailer));
   const kind = film.clip ? "Preview" : "Trailer";
@@ -38,19 +39,21 @@ function Card({ film, place, day }: { film: Ticket; place: number; day: string }
         </div>
       )}
       <div className="flex flex-1 gap-3 p-3">
-        <p className="display min-w-8 text-3xl leading-none" aria-label={`Number ${place}`}>
-          {place}
-        </p>
+        {place && (
+          <p className="display min-w-8 text-3xl leading-none" aria-label={`Number ${place}`}>
+            {place}
+          </p>
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <h3 className="font-semibold leading-snug">{film.title}</h3>
           <p className="text-sm text-muted">
-            {film.date > day ? "Comes " : "First shown "}
-            <time dateTime={film.date}>{formatDate(film.date)}</time>
+            {!film.vague && (film.date > day ? "Comes " : "First shown ")}
+            <time dateTime={film.vague ? film.date.slice(0, 4) : film.date}>{film.vague ? film.date.slice(0, 4) : formatDate(film.date)}</time>
             {film.from && !refused && `, video from ${film.from}`}
           </p>
           <p className="mt-auto flex flex-wrap gap-x-4 text-sm">
             <a href={wikiUrl(film)} target="_blank" rel="noopener" className="link">
-              About the film
+              About the {film.series ? "series" : "film"}
             </a>
             {film.netflix && (
               <a href={`https://www.netflix.com/title/${film.netflix}`} target="_blank" rel="noopener" className="link">

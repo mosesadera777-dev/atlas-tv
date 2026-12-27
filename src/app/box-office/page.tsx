@@ -31,6 +31,10 @@ export default function BoxOfficePage() {
           <Link href="/movies" className="link">
             Free movies
           </Link>
+          , and for Netflix, HBO Max and the others to{" "}
+          <Link href="/streaming" className="link">
+            Streaming
+          </Link>
           .
         </p>
       </header>

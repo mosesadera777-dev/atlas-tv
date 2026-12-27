@@ -8,17 +8,21 @@ import { cached } from "./cache.ts";
 /** Our workflows on GitHub write their lists to branches of their own, every day. */
 const BRANCHES = "https://raw.githubusercontent.com/mosesadera777-dev/atlas-tv";
 
+export async function trailerList(): Promise<{ films: Film[]; live: LiveFilm[]; older: Film[] } | null> {
+  try {
+    const res = await fetch(`${BRANCHES}/trailers/trailers.json`, { signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) return null;
+    const { films, live, older = [] } = await res.json<{ films: Film[]; live: LiveFilm[]; older?: Film[] }>();
+    const known = (f: { id: string; by: string }) => /^[\w-]{11}$/.test(f.id) && getMaker(f.by);
+    return { films: films.filter(known), live: live.filter(known), older: older.filter(known) };
+  } catch {
+    return null;
+  }
+}
 export async function trailers(ctx: ExecutionContext): Promise<Response> {
   const list = await cached("trailers", 1800, ctx, async () => {
-    try {
-      const res = await fetch(`${BRANCHES}/trailers/trailers.json`, { signal: AbortSignal.timeout(10_000) });
-      if (!res.ok) return null;
-      const { films, live } = await res.json<{ films: Film[]; live: LiveFilm[] }>();
-      const known = (f: { id: string; by: string }) => /^[\w-]{11}$/.test(f.id) && getMaker(f.by);
-      return { films: films.filter(known), live: live.filter(known) };
-    } catch {
-      return null;
-    }
+    const all = await trailerList();
+    return all && { films: all.films, live: all.live };
   });
   // Without an answer, the page keeps the trailers that it was built with.
   if (!list) return Response.json({ error: "no_answer" }, { status: 503 });

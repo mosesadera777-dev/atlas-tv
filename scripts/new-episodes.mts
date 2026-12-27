@@ -4,6 +4,7 @@
  */
 import { writeFile } from "node:fs/promises";
 import type { NewEpisode } from "../src/lib/new-episodes.ts";
+import { SERVICES } from "../src/lib/streaming.ts";
 
 interface Place { name: string; country: { code: string } | null }
 interface Show { id: number; name: string; type: string; language: string | null; genres: string[]; weight: number; premiered?: string | null; rating?: { average: number | null }; officialSite: string | null; image: { medium: string } | null; network: Place | null; webChannel: Place | null }
@@ -14,6 +15,8 @@ const COUNTRIES = ["US", "GB", "CA", "AU", "DE", "FR", "ES", "IT", "KR", "JP"];
 const DAY = 86_400_000;
 const days = Array.from({ length: 13 }, (_, i) => new Date(Date.now() + (i - 5) * DAY).toISOString().slice(0, 10));
 const PER_DAY = 40;
+/** Always listed, for the page "Streaming". */
+const BIG = new Set<string>(SERVICES.flatMap((s) => s.maze));
 
 let failed = 0;
 async function get(path: string): Promise<Entry[]> {
@@ -56,6 +59,6 @@ for (const e of entries) {
   });
 }
 const all = [...groups.values()];
-const episodes = days.flatMap((day) => all.filter((e) => e.day === day).sort((a, b) => b.weight - a.weight || a.show.localeCompare(b.show)).slice(0, PER_DAY));
+const episodes = days.flatMap((day) => all.filter((e) => e.day === day).sort((a, b) => b.weight - a.weight || a.show.localeCompare(b.show)).filter((e, i) => i < PER_DAY || BIG.has(e.on)));
 console.log(`${episodes.length} of ${all.length} shows with new episodes on ${days.length} days, ${failed} requests failed`);
 await writeFile(process.argv[2], JSON.stringify({ syncedAt: new Date().toISOString(), episodes }) + "\n");

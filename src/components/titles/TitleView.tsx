@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Play } from "lucide-react";
+import { ExternalLink, Play } from "lucide-react";
 import { SITE_NAME } from "@/config/site";
 import { formatDate, inWords } from "@/lib/format";
 import { getCountry } from "@/lib/countries";
 import { backdropSet, isShow, pictureUrl, yearOf, type TitleDetail } from "@/lib/titles";
+import { OFFER, type Offer } from "@/lib/streaming";
 import { useTitles } from "@/lib/use-titles";
 import Breadcrumbs from "../Breadcrumbs";
 import Credit from "./Credit";
@@ -39,7 +40,28 @@ function Shape() {
   );
 }
 
-function View({ t }: { t: TitleDetail }) {
+/** Straight to the title at each service. */
+function Offers({ offers, country }: { offers: Offer[]; country?: string }) {
+  const name = country && getCountry(country)?.name;
+  return (
+    <div className="mt-6">
+      <h2 className="text-sm font-semibold">Watch it at the service{name && ` (${name})`}</h2>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {offers.map((o) => (
+          <li key={o.service + o.type}>
+            <a href={o.link} target="_blank" rel="noopener" className="key h-auto min-h-11 gap-1.5 whitespace-normal py-2">
+              {o.service}
+              <span className="font-normal text-muted">{o.price ? `${OFFER[o.type]}, ${o.price}` : OFFER[o.type]}</span>
+              <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function View({ t, stream }: { t: TitleDetail; stream?: TitleDetail }) {
   const [trailer, setTrailer] = useState(false);
   const [broken, setBroken] = useState(false);
   const year = yearOf(t);
@@ -52,7 +74,9 @@ function View({ t }: { t: TitleDetail }) {
   }, [t.title, year]);
   const country = t.where && getCountry(t.where.country)?.name;
   const ways = t.where ? ([["Free", t.where.free], ["With a subscription", t.where.subscription], ["To rent or buy", t.where.rent]] as const).filter(([, l]) => l.length > 0) : [];
-  const facts = [t.date && formatDate(t.date), t.minutes && length(t.minutes), t.on, t.status].filter(Boolean);
+  const facts = [t.date && (t.date.length === 4 ? t.date : formatDate(t.date)), t.minutes && length(t.minutes), t.on, t.status].filter(Boolean);
+  const from = t.offers ? t : stream;
+  const offers = from?.offers ?? [];
   const banner = t.backdrop && !broken;
   return (
     <div className="shell pt-8 sm:pt-12">
@@ -86,7 +110,7 @@ function View({ t }: { t: TitleDetail }) {
             <ul className="mt-4 flex flex-wrap gap-2" aria-label="Genres">
               {t.genres.map((g) => (
                 <li key={g} className="rounded-sm border border-line px-2.5 py-1 text-sm">
-                  {t.kind === "show" ? (
+                  {t.kind === "show" || t.kind === "stream" ? (
                     g
                   ) : (
                     <Link href={`/discover?tab=${t.kind === "tv" ? "tv" : "movies"}&genre=${encodeURIComponent(g)}`} prefetch={false} className="hover:underline">
@@ -103,7 +127,8 @@ function View({ t }: { t: TitleDetail }) {
               <Play className="size-4" fill="currentColor" aria-hidden="true" /> Watch the trailer
             </button>
           )}
-          {ways.length > 0 && (
+          {offers.length > 0 && <Offers offers={offers} country={from?.offersIn} />}
+          {ways.length > 0 && offers.length === 0 && (
             <dl className="mt-6 space-y-1 text-sm">
               <dt className="font-semibold">Where to watch{country && ` in ${country}`}</dt>
               {ways.map(([name, list]) => (
@@ -115,7 +140,7 @@ function View({ t }: { t: TitleDetail }) {
           )}
         </div>
       </div>
-      {isShow(t.kind) && t.seasons.length > 0 && <Episodes title={t} seasons={t.seasons} />}
+      {isShow(t) && t.seasons.length > 0 && <Episodes title={t} seasons={t.seasons} />}
       {t.cast.length > 0 && (
         <section aria-labelledby="cast" className="mt-14">
           <h2 id="cast" className="display mb-5 text-3xl sm:text-4xl">
@@ -144,7 +169,7 @@ function View({ t }: { t: TitleDetail }) {
           </div>
         </section>
       )}
-      <Credit where={ways.length > 0} />
+      <Credit where={ways.length > 0 && offers.length === 0} streaming={from !== undefined} titles={t.kind !== "stream"} />
       {trailer && <TrailerDialog trailers={t.trailers} title={t.title} onClose={() => setTrailer(false)} />}
     </div>
   );
@@ -153,9 +178,11 @@ function View({ t }: { t: TitleDetail }) {
 /** /title?movie=ID, ?tv=ID or ?show=ID. One page for all of them, because the site itself is made of plain files. */
 export default function TitleView() {
   const params = useSearchParams();
-  const kind = (["movie", "tv", "show"] as const).find((k) => /^\d{1,10}$/.test(params.get(k) ?? ""));
+  const kind = (["movie", "tv", "show", "stream"] as const).find((k) => /^\d{1,10}$/.test(params.get(k) ?? ""));
   const path = kind ? `${kind}/${params.get(kind)}` : null;
   const { data, trouble, again } = useTitles<TitleDetail>(path);
+  // Extra: without an answer the page simply has no such links.
+  const { data: stream } = useTitles<TitleDetail>(kind !== "stream" && /^\d{1,10}$/.test(params.get("on") ?? "") ? `stream/${params.get("on")}` : null);
   if (!path || trouble)
     return (
       <div className="shell pt-8 sm:pt-12">
@@ -168,6 +195,6 @@ export default function TitleView() {
         </p>
       </div>
     );
-  return data ? <View key={path} t={data} /> : <Shape />;
+  return data ? <View key={path} t={data} stream={stream} /> : <Shape />;
 }
 export { Shape as TitleShape };

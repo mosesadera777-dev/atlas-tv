@@ -5,12 +5,21 @@ import type { Source } from "@/lib/titles";
 import { useTitles } from "@/lib/use-titles";
 
 /** Who the data is from. TMDB asks for its logo and for this sentence, word for word. */
-export default function Credit({ where = false }: { where?: boolean }) {
+export default function Credit({ where = false, streaming = false, titles = true }: { where?: boolean; streaming?: boolean; titles?: boolean }) {
   const { data } = useTitles<{ source: Source }>("source");
-  if (!data) return null;
+  if (!data && !streaming) return null;
   return (
     <div className="mt-12 max-w-[68ch] space-y-3 text-sm text-muted">
-      {data.source === "tmdb" && (
+      {streaming && (
+        <p>
+          Streaming availability metadata and images are provided by{" "}
+          <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener" className="link">
+            Streaming Availability API by Movie of the Night
+          </a>
+          .
+        </p>
+      )}
+      {titles && data?.source === "tmdb" && (
         <>
           <a href="https://www.themoviedb.org" target="_blank" rel="noopener" className="inline-block rounded-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,17 +29,19 @@ export default function Credit({ where = false }: { where?: boolean }) {
           {where && <p>Where to watch: data from JustWatch.</p>}
         </>
       )}
-      <p>
-        {data.source === "tmdb" ? "Air schedule" : "Series, pictures and ratings"} from{" "}
-        <a href="https://www.tvmaze.com" target="_blank" rel="noopener" className="link">
-          TVmaze
-        </a>{" "}
-        (
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" className="link">
-          CC BY-SA
-        </a>
-        ).
-      </p>
+      {titles && data && (
+        <p>
+          {data.source === "tmdb" ? "Air schedule" : "Series, pictures and ratings"} from{" "}
+          <a href="https://www.tvmaze.com" target="_blank" rel="noopener" className="link">
+            TVmaze
+          </a>{" "}
+          (
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" className="link">
+            CC BY-SA
+          </a>
+          ).
+        </p>
+      )}
     </div>
   );
 }

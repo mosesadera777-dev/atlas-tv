@@ -9,9 +9,9 @@
   // Branches get a preview of their own under a workers.dev address. The block
   // can be empty, but Cloudflare cannot build previews without it.
   "previews": {},
-  // The memory of the Telegram bot. Free, and there is nothing to create by hand.
-  "durable_objects": { "bindings": [{ "name": "TELEGRAM", "class_name": "TelegramMemory" }] },
-  "migrations": [{ "tag": "telegram-1", "new_sqlite_classes": ["TelegramMemory"] }],
+  // The memory of the Telegram bot, and the lists of the streaming services. Free, and there is nothing to create by hand.
+  "durable_objects": { "bindings": [{ "name": "TELEGRAM", "class_name": "TelegramMemory" }, { "name": "STREAMING", "class_name": "StreamingMemory" }] },
+  "migrations": [{ "tag": "telegram-1", "new_sqlite_classes": ["TelegramMemory"] }, { "tag": "streaming-1", "new_sqlite_classes": ["StreamingMemory"] }],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",

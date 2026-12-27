@@ -1,9 +1,9 @@
-# Lists the films in cinemas that most people look up on Wikipedia, and puts them on the branch "box-office", where the Worker reads them.
+# Lists the films in cinemas that most people look up on Wikipedia, and what is new on the streaming services, and puts them on the branch "box-office", where the Worker reads them.
 name: Box office
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 4 * * *"
+    - cron: "17 10 * * *" # after the trailers (films.yml)
 permissions:
   contents: write
 jobs:

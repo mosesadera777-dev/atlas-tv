@@ -1,0 +1,147 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { COVERED, servicesIn } from "@/content/streaming";
+import { SERVICES, type Edition } from "@/lib/streaming";
+import { pictureUrl, titleHref, type TitleDetail } from "@/lib/titles";
+import worker, { StreamingMemory } from "../worker/index";
+import { PER_DAY } from "../worker/streaming";
+
+const KEY = "streaming-key-123";
+const show = (id: number, title: string, more: object = {}) => ({
+  id: String(id), title, showType: "movie", releaseYear: 2026, overview: "What happens.", genres: [{ name: "Drama" }], cast: ["Somebody"], rating: 81, runtime: 100, tmdbId: `movie/${id + 1000}`,
+  imageSet: { verticalPoster: { w240: `https://cdn.movieofthenight.com/show/${id}/240.jpg?Signature=secret` } },
+  streamingOptions: { us: [{ service: { id: "netflix", name: "Netflix" }, type: "subscription", link: `https://www.netflix.com/title/${id}` }, { service: { id: "apple", name: "Apple TV" }, type: "rent", link: "javascript:alert(1)" }, { service: { id: "apple", name: "Apple TV" }, type: "buy", link: "https://tv.apple.com/1", price: { formatted: "9.99 USD" } }] },
+  ...more,
+});
+let calls: URL[];
+let status: number;
+let store: Map<string, unknown>;
+let env: Record<string, unknown>;
+const unix = (day: string) => Date.parse(day) / 1000;
+beforeEach(() => {
+  vi.useFakeTimers({ now: Date.parse("2026-12-27T08:00:00Z") });
+  calls = [];
+  status = 200;
+  store = new Map();
+  const cache = new Map<string, Response>();
+  vi.stubGlobal("caches", { default: { match: async (r: Request) => cache.get(r.url)?.clone(), put: async (r: Request, res: Response) => void cache.set(r.url, res) } });
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
+    const url = new URL(input);
+    calls.push(url);
+    if (url.hostname === "cdn.movieofthenight.com") return new Response("picture", { headers: { "Content-Type": "image/jpeg" } });
+    if (url.pathname.endsWith("trailers.json")) return Response.json({ films: [{ id: "aaaaaaaaaaa", title: "First | Official Trailer | Netflix", by: "netflix", seconds: 90, at: "2026-12-01" }], live: [] });
+    if (url.pathname.endsWith("new-episodes.json")) return Response.json({ syncedAt: "2026-12-27T00:00:00Z", episodes: [{ id: 7, show: "Maze", on: "HBO", day: "2026-12-28", genres: [], weight: 90 }] });
+    if (url.hostname !== "api.movieofthenight.com") return new Response("{}", { status: 404 });
+    expect(new Headers(init?.headers).get("X-API-Key")).toBe(KEY);
+    if (status !== 200) return new Response(KEY, { status });
+    if (url.pathname === "/v4/shows/top") return Response.json([show(1, "First"), show(2, "Second", { showType: "series", releaseYear: undefined, firstAirYear: 2020, seasonCount: 3, tmdbId: "tv/9" })]);
+    const isNew = url.searchParams.get("change_type") === "new";
+    const change = (showId: string, service: string, day: string) => ({ showId, service: { id: service }, timestamp: unix(day) });
+    return Response.json({
+      changes: isNew ? [change("3", "hbo", "2026-12-26"), change("4", "hbo", "2026-12-25"), change("3", "tubi", "2026-12-25")] : [change("3", "netflix", "2027-01-02"), change("3", "netflix", "2027-01-05"), { showId: "4", service: { id: "netflix" } }],
+      shows: { 3: show(3, "Third"), 4: show(4, "Old one", { releaseYear: 1990 }) },
+    });
+  });
+  const waiting: Promise<unknown>[] = [];
+  const storage = { get: async (k: string) => store.get(k), delete: async (k: string) => store.delete(k), put: async (k: string | object, v?: unknown) => (typeof k === "string" ? void store.set(k, v) : Object.entries(k).forEach(([a, b]) => store.set(a, b))) };
+  env = { STREAMING_KEY: KEY };
+  const memory = new StreamingMemory({ storage, waitUntil: (p: Promise<unknown>) => waiting.push(p) } as never, env as never);
+  env.STREAMING = { idFromName: () => "", get: () => ({ fetch: async (url: string) => { const res = await memory.fetch(new Request(url)); return res; } }) };
+  env.settle = () => Promise.all(waiting);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+async function get(path: string, country = "US") {
+  const request = Object.assign(new Request(`https://tv.test/api/${path}`), { cf: { country } });
+  const res = await worker.fetch(request as never, env as never, { waitUntil: () => {} } as never);
+  const text = await res.clone().text();
+  expect(text).not.toContain(KEY);
+  expect(text).not.toContain("Signature");
+  return res;
+}
+const edition = async (country?: string) => (await (await get("streaming", country)).json()) as Edition;
+const asked = () => calls.filter((c) => c.hostname === "api.movieofthenight.com");
+
+describe("what the streaming services show", () => {
+  it("lists what is on top, new and coming, for the visitor's country", async () => {
+    const { source, country, services, fresh, soon } = await edition();
+    expect([source, country]).toEqual(["streaming", "US"]);
+    expect(services.map((s) => s.id)).toEqual(["netflix", "hbo", "prime", "disney", "apple", "hulu", "paramount"]);
+    expect(services[0].films).toEqual([{ kind: "stream", id: 1, title: "First", genres: ["Drama"], date: "2026", rating: 8.1, poster: "/api/streaming/picture/us/1/poster" }]);
+    expect(services[0].series[0]).toMatchObject({ title: "Second", series: true, date: "2020" });
+    // Not the old film, nor a service that we do not list, and each title once.
+    expect(new Set(fresh.map((a) => `${a.service} ${a.date} ${a.title.title}`))).toEqual(new Set(["hbo 2026-12-26 Third"]));
+    expect(soon.map((a) => `${a.service} ${a.date} ${a.title.title}`)).toEqual(["netflix 2027-01-02 Third"]);
+  });
+  it("asks once for everybody, and never more than the free plan has", async () => {
+    await Promise.all([edition(), edition(), edition()]);
+    expect(asked()).toHaveLength(10);
+    await edition("KE"); // not covered, so it is the same list
+    expect(asked()).toHaveLength(10);
+    for (const c of COVERED) await edition(c.toUpperCase());
+    expect(asked().length).toBeLessThanOrEqual(PER_DAY);
+    expect(PER_DAY * 31).toBeLessThanOrEqual(1000);
+    // Countries that wait their turn get the list of the home country meanwhile, and it says so.
+    expect((await edition("VE")).country).toBe("US");
+  });
+  it("leaves enough requests for the home country", async () => {
+    for (const c of ["GB", "DE", "FR", "ZA", "BR"]) await edition(c);
+    expect((await edition("US")).country).toBe("US");
+    expect(asked().filter((c) => c.searchParams.get("country") === "us")).toHaveLength(10);
+    expect(asked().length).toBeLessThanOrEqual(PER_DAY);
+  });
+  it("shows yesterday's list at once and renews it behind", async () => {
+    await edition();
+    vi.setSystemTime(Date.parse("2026-12-28T09:00:00Z"));
+    expect((await edition()).at.slice(0, 10)).toBe("2026-12-27");
+    await (env.settle as () => Promise<unknown>)();
+    expect((await edition()).at.slice(0, 10)).toBe("2026-12-28");
+  });
+  it("links to the page with cast and trailers while there is a key for TMDB", async () => {
+    env.TMDB_API_KEY = "tmdb";
+    const [film] = (await edition()).services[0].films;
+    expect(titleHref(film)).toBe("/title?movie=1001&on=1");
+  });
+  it("shows a title with trailers and links to the services", async () => {
+    await edition();
+    const t = (await (await get("titles/stream/1", "KE")).json()) as TitleDetail;
+    expect(t).toMatchObject({ kind: "stream", about: "What happens.", minutes: 100, offersIn: "US", trailers: [{ id: "aaaaaaaaaaa" }], cast: [{ name: "Somebody" }] });
+    expect(t.offers).toEqual([{ service: "Netflix", type: "subscription", link: "https://www.netflix.com/title/1" }, { service: "Apple TV", type: "buy", link: "https://tv.apple.com/1", price: "9.99 USD" }]);
+    expect((await get("titles/stream/99")).status).toBe(404);
+  });
+  it("loads each picture once, and only its own", async () => {
+    await edition();
+    for (let i = 0; i < 3; i++) expect(await (await get("streaming/picture/us/1/poster")).text()).toBe("picture");
+    expect(calls.filter((c) => c.hostname === "cdn.movieofthenight.com")).toHaveLength(1);
+    for (const path of ["picture/us/77/poster", "picture/us/1/other", "picture/us/https:%2F%2Fevil.test/poster", "nothing"]) expect((await get(`streaming/${path}`)).status).toBe(404);
+    expect(pictureUrl("/api/streaming/picture/us/1/poster", "poster")).toContain("/api/streaming/picture/us/1/poster");
+  });
+});
+describe("without the lists of the services", () => {
+  it("uses TVmaze when there is no key", async () => {
+    delete env.STREAMING_KEY;
+    const { source, services, soon } = await edition();
+    expect(source).toBe("tvmaze");
+    expect(services).toMatchObject([{ id: "hbo", films: [], series: [{ kind: "show", id: 7, title: "Maze" }] }]);
+    expect(soon.map((a) => a.date)).toEqual(["2026-12-28"]);
+    expect(asked()).toHaveLength(0);
+  });
+  it("uses TVmaze when the key is wrong, and does not keep asking", async () => {
+    status = 401;
+    expect((await edition()).source).toBe("tvmaze");
+    const before = asked().length;
+    expect((await edition()).source).toBe("tvmaze");
+    expect(asked()).toHaveLength(before);
+    expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).not.toContain(KEY);
+  });
+});
+it("knows the services by country", () => {
+  expect(COVERED).toHaveLength(70);
+  expect(new Set(COVERED).size).toBe(COVERED.length);
+  const known = new Set<string>(SERVICES.map((s) => s.id));
+  for (const c of COVERED) expect(servicesIn(c)!.every((s) => known.has(s))).toBe(true);
+  expect(servicesIn("KE")).toBeUndefined();
+});

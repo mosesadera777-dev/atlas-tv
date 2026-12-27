@@ -55,6 +55,10 @@ export default function Home() {
             The new films that most people are looking up, with their trailers.{" "}
             <Link href="/box-office" className="link">
               See the whole list
+            </Link>{" "}
+            or{" "}
+            <Link href="/streaming" className="link">
+              what Netflix, HBO Max and Prime Video show
             </Link>
           </p>
           <Tickets initial={BOX_OFFICE} short />

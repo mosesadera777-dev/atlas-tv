@@ -8,6 +8,7 @@ export interface NavItem {
 export const BROWSE_NAV: NavItem[] = [
   { href: "/new", label: "New" },
   { href: "/discover", label: "Discover" },
+  { href: "/streaming", label: "Streaming" },
   { href: "/box-office", label: "Box office", menuOnly: true },
   { href: "/series/new", label: "Air schedule", menuOnly: true },
   { href: "/channels", label: "Live TV" },
@@ -20,7 +21,7 @@ export const BROWSE_NAV: NavItem[] = [
   { href: "/predictor", label: "Predictor" },
 ];
 
-export const ABOUT_NAV: NavItem[] = [{ href: "/about", label: "About" }];
+export const ABOUT_NAV: NavItem[] = [{ href: "/about", label: "About", menuOnly: true }];
 
 /** Policy pages. They must stay reachable from every page. */
 export const LEGAL_NAV: NavItem[] = [

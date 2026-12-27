@@ -68,8 +68,8 @@ export default function AboutPage() {
         or service named, not here.
       </p>
       <h2>Where the details of films and series come from</h2>
-      <p>Titles, cast, ratings and episodes on “Discover” come from the sources named here. They do not run this site.</p>
-      <Credit />
+      <p>Titles, cast, ratings and episodes on “Discover” and “Streaming” come from the sources named here. They do not run this site.</p>
+      <Credit streaming />
       <h2>Where the predictions come from</h2>
       <p>
         From past scores and nothing else. The predictor works them out in your browser, and we{" "}

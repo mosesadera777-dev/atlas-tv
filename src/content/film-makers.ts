@@ -17,7 +17,8 @@ export interface Maker {
   /** Pages of 50 videos to look through. Default 1. */
   pages?: number;
 }
-const trailers = (slug: string, name: string, channel: string): Maker => ({ slug, name, channel, shows: "trailers" });
+/** `pages` for the streaming services: their older trailers are for the page "Streaming". */
+const trailers = (slug: string, name: string, channel: string, pages?: number): Maker => ({ slug, name, channel, shows: "trailers", pages });
 const films = (room: string, slug: string, name: string, channel: string, pages = 3): Maker => ({ slug, name, channel, shows: "films", room, pages });
 const shorts = (slug: string, name: string, channel: string): Maker => ({ slug, name, channel, shows: "shorts", room: "shorts", pages: 2 });
 
@@ -37,10 +38,14 @@ export const MAKERS: Maker[] = [
   trailers("focus", "Focus Features", "UCU4SM3j_9TNWaSu8KdGV50g"),
   trailers("searchlight", "Searchlight Pictures", "UCor9rW6PgxSQ9vUPWQdnaYQ"),
   trailers("amazon-mgm", "Amazon MGM Studios", "UCf5CjDJvsFvtVIhkfmKAwAA"),
-  trailers("netflix", "Netflix", "UCWOA1ZGywLbqmigxE4Qlvuw"),
-  trailers("prime-video", "Prime Video", "UCQJWtTnAHhEG5w4uN0udnUQ"),
-  trailers("apple-tv", "Apple TV", "UC1Myj674wRVXB9I4c6Hm5zA"),
-  trailers("hbo-max", "HBO Max", "UCx-KWLTKlB83hDI6UKECtJQ"),
+  trailers("netflix", "Netflix", "UCWOA1ZGywLbqmigxE4Qlvuw", 24),
+  trailers("prime-video", "Prime Video", "UCQJWtTnAHhEG5w4uN0udnUQ", 12),
+  trailers("apple-tv", "Apple TV", "UC1Myj674wRVXB9I4c6Hm5zA", 12),
+  trailers("hbo-max", "HBO Max", "UCx-KWLTKlB83hDI6UKECtJQ", 12),
+  trailers("disney-plus", "Disney+", "UCIrgJInjLS2BhlHOMDW7v0g", 12),
+  trailers("hulu", "Hulu", "UCE5mQnNl8Q4H2qcv4ikaXeA", 12),
+  trailers("paramount-plus", "Paramount+", "UCrRttZIypNTA1Mrfwo745Sg", 12),
+  trailers("peacock", "Peacock", "UCPgMAS8woHJ_o_OZdTR7kcQ", 12),
   trailers("illumination", "Illumination", "UCq7OHvWO6Z3u-LztFdrcU-g"),
   trailers("blumhouse", "Blumhouse", "UCCEfOHkckMXnoZQAjUZsMig"),
   trailers("bleecker-street", "Bleecker Street", "UCafnP6JPjVq8AahYaThUelg"),

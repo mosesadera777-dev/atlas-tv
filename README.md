@@ -95,6 +95,16 @@ node scripts/classics.mts src/data/classics.json
 
 The Archive's own player shows them. A room with `trial` in `ROOMS` (`src/content/film-makers.ts`) has a page that nothing links to.
 
+
+## Streaming
+
+`/streaming` shows what is on Netflix, HBO Max, Prime Video, Disney+, Apple TV, Hulu, Paramount+ and Peacock. Everything here may be used commercially without a separate contract. It never plays films of these services, only their trailers.
+
+- **Without a key:** films and series of the last twelve months from Wikidata (CC0), collected every day with the box office (`scripts/box-office.mts`), and new episodes from TVmaze (CC BY-SA). Trailers are from the services' own YouTube channels.
+- **With `STREAMING_KEY`:** each service's own top list, what came and what comes, and links to the title at the service, from the Streaming Availability API by Movie of the Night ([terms](https://developers.movieofthenight.com/terms-and-conditions)). `worker/streaming.ts` keeps three rules: at most 31 requests a day (the free plan has 1,000 a month), pictures are loaded once and then kept (1 GB a month), and the data never goes to a branch on GitHub, because it must not be published as a data set.
+
+The countries are in `src/content/streaming.ts`. Visitors from elsewhere get the list of the United States, and the page says so.
+
 ## Series
 
 `src/content/series-makers.ts` lists broadcasters and producers. The workflow **Series** (every Wednesday, branch `series`) goes through their playlists and keeps those with whole episodes (`src/lib/series.ts`). Take them over with:
@@ -132,6 +142,7 @@ The Worker works without them. Never put them in a file; store them in the Cloud
 | :-- | :-- | :-- |
 | `YOUTUBE_API_KEY` | Google Cloud, YouTube Data API v3 | Shows what is live right now and leaves out matches that are blocked in the visitor's country |
 | `TMDB_API_KEY` | themoviedb.org | Films in Discover. Only while the site earns nothing |
+| `STREAMING_KEY` | [Streaming Availability API](https://developers.movieofthenight.com), free plan, no payment card | The services' own top lists and new titles on the page Streaming, with links to each title. Commercial use allowed |
 | `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
 | `TELEGRAM_BOT_TOKEN` | @BotFather on Telegram | The bot. Make it an administrator of the channel |
 | `TELEGRAM_CHAT_ID` | Your channel, such as `@name` | Where slips and results are posted |

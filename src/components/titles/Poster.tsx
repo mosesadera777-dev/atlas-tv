@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { titleHref, yearOf, type TitleCard } from "@/lib/titles";
+import { isShow, titleHref, yearOf, type TitleCard } from "@/lib/titles";
 import Picture from "./Picture";
 
 export function Rating({ value }: { value?: number }) {
@@ -13,11 +13,20 @@ export function Rating({ value }: { value?: number }) {
   );
 }
 
-export default function Poster({ title }: { title: TitleCard }) {
+/** `rank` is the place in a top list, `note` a line below. */
+export default function Poster({ title, rank, note }: { title: TitleCard; rank?: number; note?: string }) {
   const year = yearOf(title);
   return (
     <Link href={titleHref(title)} prefetch={false} className="group flex min-w-0 flex-col gap-2 rounded-lg">
-      <Picture name={title.poster} size="poster" className="aspect-[2/3] w-full rounded-lg border border-line transition-[border-color] group-hover:border-line-strong" />
+      <span className="relative block">
+        <Picture name={title.poster} size="poster" className="aspect-[2/3] w-full rounded-lg border border-line transition-[border-color] group-hover:border-line-strong" />
+        {rank && (
+          <span className="display absolute bottom-2 left-2 flex min-w-9 items-center justify-center rounded-md bg-[#0d1014] px-2 py-1.5 text-xl text-white">
+            <span className="sr-only">Number </span>
+            {rank}
+          </span>
+        )}
+      </span>
       <span className="min-w-0">
         <span className="line-clamp-2 font-semibold leading-snug group-hover:underline">
           <bdi>{title.title}</bdi>
@@ -25,8 +34,9 @@ export default function Poster({ title }: { title: TitleCard }) {
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-sm text-muted">
           {year}
           <Rating value={title.rating} />
-          <span>{title.kind === "movie" ? "Movie" : "Series"}</span>
+          <span>{isShow(title) ? "Series" : "Movie"}</span>
         </span>
+        {note && <span className="block text-sm text-muted">{note}</span>}
       </span>
     </Link>
   );
