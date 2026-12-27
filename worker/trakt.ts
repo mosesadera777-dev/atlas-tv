@@ -69,7 +69,7 @@ export async function traktPicture(path: string, ctx: ExecutionContext): Promise
   if (old) return old as unknown as Response;
   const res = await fetch(url, { signal: AbortSignal.timeout(10_000), cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 30 * 86_400, "300-599": 300 } } } as RequestInit).catch(() => null);
   const type = res?.headers.get("Content-Type") ?? "";
-  if (!res?.ok || !/^image\/(webp|jpeg|png)$/.test(type)) return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
+  if (!res?.ok || !/^image\/(webp|jpeg|png)$/.test(type)) return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=300", "X-Refused": `${res?.status ?? "no answer"} ${type.slice(0, 40)}` } });
   const kept = new Response(res.body, { headers: { "Content-Type": type, "Cache-Control": "public, max-age=2592000", "X-Content-Type-Options": "nosniff" } });
   ctx.waitUntil(caches.default.put(at, kept.clone()));
   return kept;
