@@ -69,7 +69,7 @@ A cinema room needs no server: the clock alone says which film runs and how far 
 git fetch origin series && git show FETCH_HEAD:series.json > src/data/series.json
 ```
 
-Some of these owners also have whole series on Dailymotion, which has an open API without a key. The workflow **Dailymotion** (Wednesdays, branch `dailymotion`) collects them; `node scripts/dailymotion.mts src/data/dailymotion.json` does the same. The owners are in `ON_DAILYMOTION`. **Dailymotion asks for written approval before its player is used commercially, so there must be no ads next to it without that.** Emptying `src/data/dailymotion.json` to `{"syncedAt":"","series":[]}` takes it off.
+Some of these owners also have whole series on Dailymotion, which has an open API without a key. The workflow **Dailymotion** (Wednesdays, branch `dailymotion`) collects them; `node scripts/dailymotion.mts src/data/dailymotion.json` does the same. The owners are in `ON_DAILYMOTION`. **Dailymotion asks for written approval before its player is used commercially, so there must be no ads next to it without that.** The weekly refresh takes these over together with the others (`git fetch origin dailymotion && git show FETCH_HEAD:dailymotion.json > src/data/dailymotion.json`), after a look at the new names: cookery, quiz and talk shows go on `src/content/left-out-series.json`. Emptying `src/data/dailymotion.json` to `{"syncedAt":"","series":[]}` takes it off.
 
 The workflow **In demand** (twice a day, branch `demand`) finds the newest films, episodes and trailers that many people watch, for the page `/new` and its rooms. Rules: `src/lib/demand.ts`.
 
