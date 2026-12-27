@@ -15,9 +15,9 @@ const RULES: [slug: string | null, pattern: RegExp][] = [
   ["efl", /\befl\b|carabao|league (one|two)\b|(^|\|)\s*championship\b/i],
   ["fa-cup", /\bfa cup\b/i],
   ["spfl", /\bspfl\b|scottish premiership/i],
-  ["premier-league", /premier league|\bepl\b/i],
+  ["premier-league", /premier league|\bepl\b|premijer liga(?! bih)|プレミアリーグ|프리미어리그|الدوري ال[إا]نجليزي الممتاز/iu],
   ["laliga-2", /hypermotion/i],
-  ["laliga", /\bla ?liga\b|(^|\|)\s*campeonato espanhol/i],
+  ["laliga", /\bla ?liga\b|ラ・リーガ|(^|\|)\s*campeonato espanhol/i],
   ["dfb", /dfb.?pokal/i],
   ["bundesliga", /bundesliga/i],
   // Brazilians write "Série A" for their own league.
@@ -26,7 +26,7 @@ const RULES: [slug: string | null, pattern: RegExp][] = [
   ["ligue-2", /\bligue 2\b/i],
   ["ligue-1", /\bligue 1\b/i],
   ["turkey", /s[uü]per lig\b/i],
-  ["portugal", /liga portugal|primeira liga/i],
+  ["portugal", /liga portugal|primeira liga|campeonato portugu[eê]s/i],
 ];
 
 export const competitionOf = (title: string): string | null => RULES.find(([, pattern]) => pattern.test(title))?.[0] ?? null;

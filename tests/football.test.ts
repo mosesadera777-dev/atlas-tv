@@ -3,6 +3,7 @@ import { CLUBS } from "@/content/clubs";
 import { FREE_RIGHTS, FREE_RIGHTS_AT } from "@/content/free-rights";
 import { LEAGUES, getLeague } from "@/content/leagues";
 import { getCountry } from "@/lib/countries";
+import { CLUB_NAMES } from "@/content/club-names";
 import { BIG, clubReader, isOn, readVideo, scoresIn, type Game } from "@/lib/football";
 import { fixturesOf } from "@/lib/tv";
 import worker, { FootballMemory } from "../worker/index";
@@ -50,6 +51,16 @@ describe("the clubs", () => {
   });
 });
 
+describe("the names in other scripts", () => {
+  it("belong to clubs that we know, each to one", () => {
+    const known = new Set(Object.values(CLUBS).flat().map((c) => c.name));
+    for (const name of Object.keys(CLUB_NAMES)) expect(known, name).toContain(name);
+    const all = Object.values(CLUB_NAMES).flat();
+    expect(new Set(all).size).toBe(all.length);
+    for (const c of CLUBS["premier-league"]) for (const script of [/\p{Script=Arabic}/u, /\p{Script=Katakana}/u, /\p{Script=Hangul}/u]) expect(CLUB_NAMES[c.name].some((n) => script.test(n)), c.name).toBe(true);
+  });
+});
+
 describe("which match a video shows (real titles)", () => {
   it("reads highlights in many languages", () => {
     expect(read("Highlights: Liverpool 1-1 Hull | Mac Allister scores in Premier League draw", "Liverpool FC")).toBe("1 highlights");
@@ -68,6 +79,20 @@ describe("which match a video shows (real titles)", () => {
     expect(read("50° GOL in rossonero per PULISIC! 🇺🇸 | Milan-Como 1-1 | Full Match", "AC Milan")).toBe("3 whole");
     expect(read("LIVE | Wrexham vs Bolton Wanderers | Championship | SportyTV", undefined, "live")).toBe("9 cast");
     expect(read("WATCHPARTY: ARSENAL X CHELSEA (SEM IMAGENS)", undefined, "live")).toBeNull();
+  });
+  it("reads other scripts (real titles)", () => {
+    expect(read("ملخص مباراة هال سيتي وليفربول | الدوري الانجليزي الممتاز - الجولة 17")).toBe("1 highlights");
+    expect(read("ملخص مباراة فولهام وبرايتون آند هوف ألبيون | الدوري الإنجليزي الممتاز - الجولة 17")).toBe("2 highlights");
+    expect(read("【ハル v リヴァプール｜ショートハイライト】プレミアリーグ2026/27 第17節")).toBe("1 highlights");
+    expect(read("[프리미어리그] 17R 헐 시티 vs 리버풀 2분 하이라이트")).toBe("1 highlights");
+    expect(read("[프리미어리그] 17R 헐 시티 vs 리버풀 도미니크 소보슬라이 주요장면")).toBeNull(); // one player's scenes
+    expect(read("Hull City - Liverpool | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27")).toBe("1 highlights");
+    expect(read("Hull City - Liverpool 1:1 // golovi sa meča // PREMIJER LIGA 17. kolo // SPORT KLUB")).toBe("1 highlights");
+    expect(read("الحصاد | مانشستر سيتي يحسم المواجهة أمام نيوكاسل يونايتد وهال سيتي يفرض التعادل على ليفربول")).toBeNull();
+  });
+  it("finds the matches that ESPN Brasil announces", () => {
+    expect(read("ARSENAL X CHELSEA AO VIVO: JOGO DA PREMIER LEAGUE COM IMAGENS E DE GRAÇA | ESPN", undefined, "live", "2026-12-26T18:39:00Z")).toBe("8 cast");
+    expect(read("ARSENAL X CHELSEA: PÓS-JOGO DA PREMIER LEAGUE AO VIVO", undefined, "live", "2026-12-30T22:00:00Z")).toBeNull();
   });
   it("does not fall for talk, other teams, old matches and wrong scores", () => {
     expect(read("Andoni Iraola's post-match press conference | Hull 1-1 Liverpool", "Liverpool FC")).toBeNull();
@@ -211,7 +236,8 @@ describe("the memory", () => {
     const names = dueSources(m, now).map((s) => s.name);
     expect(names).toEqual(expect.arrayContaining(["Hull City", "Liverpool", "Premier League"]));
     expect(names).not.toContain("Arsenal");
-    for (const s of dueSources(m, now)) m.got[s.id] = now;
+    // More channels cover the Premier League than are read in one go.
+    for (let i = 0; i < 3; i++) for (const s of dueSources(m, now)) m.got[s.id] = now;
     expect(dueSources(m, now + 5 * 60_000)).toEqual([]);
     expect(dueSources(m, now + 21 * 60_000).map((s) => s.name)).toContain("Hull City");
   });

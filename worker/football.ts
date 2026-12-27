@@ -90,7 +90,7 @@ const OPEN_SOURCES: Source[] = [...BIG.map((slug) => source(getLeague(slug)!)), 
 /** Those that broadcast whole matches. */
 const LIVE_SOURCES: Source[] = BROADCASTERS.filter((b) => !b.quiet && b.covers?.some(isBig)).map(source);
 const FEEDS_AT_ONCE = 24;
-const KEPT_PER_MATCH = 12;
+const KEPT_PER_MATCH = 30;
 
 const ended = (g: Game) => Date.parse(g.at) + 105 * MINUTE;
 

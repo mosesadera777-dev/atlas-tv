@@ -1,0 +1,46 @@
+/**
+ * What broadcasters call the clubs in titles that are not in Latin letters. The Arabic, Japanese and Korean names of the
+ * Premier League are those of beIN SPORTS, U-NEXT and Coupang Play in December 2026. A name that is missing or misspelt here
+ * only means that a match goes without that video: both clubs of a match on the plan have to be named.
+ */
+export const CLUB_NAMES: Record<string, string[]> = {
+  "AFC Bournemouth": ["بورنموث", "ボーンマス", "본머스"],
+  "Arsenal FC": ["أرسنال", "アーセナル", "아스널", "아스날"],
+  "Aston Villa FC": ["أستون فيلا", "アストン・ヴィラ", "アストンヴィラ", "아스톤 빌라", "애스턴 빌라"],
+  "Brentford FC": ["برينتفورد", "ブレントフォード", "브렌트포드", "브렌트퍼드"],
+  "Brighton & Hove Albion FC": ["برايتون", "ブライトン", "브라이튼", "브라이턴"],
+  "Chelsea FC": ["تشيلسي", "チェルシー", "첼시"],
+  "Coventry City FC": ["كوفنتري سيتي", "コヴェントリー", "코번트리"],
+  "Crystal Palace FC": ["كريستال بالاس", "クリスタル・パレス", "크리스탈 팰리스", "크리스털 팰리스"],
+  "Everton FC": ["إيفرتون", "エヴァートン", "에버턴", "에버튼"],
+  "Fulham FC": ["فولهام", "フラム", "풀럼", "풀엄"],
+  "Hull City AFC": ["هال سيتي", "ハル", "헐 시티"],
+  "Ipswich Town FC": ["إبسويتش تاون", "イプスウィッチ", "입스위치"],
+  "Leeds United FC": ["ليدز يونايتد", "リーズ", "리즈"],
+  "Liverpool FC": ["ليفربول", "リヴァプール", "리버풀"],
+  "Manchester City FC": ["مانشستر سيتي", "マンチェスター・C", "マンチェスター・シティ", "맨시티"],
+  "Manchester United FC": ["مانشستر يونايتد", "マンチェスター・U", "マンチェスター・ユナイテッド", "맨유"],
+  "Newcastle United FC": ["نيوكاسل يونايتد", "ニューカッスル", "뉴캐슬"],
+  "Nottingham Forest FC": ["نوتنغهام فورست", "ノッティンガム・フォレスト", "노팅엄", "노팅엄 포레스트"],
+  "Sunderland AFC": ["سندرلاند", "サンダーランド", "선덜랜드"],
+  "Tottenham Hotspur FC": ["توتنهام هوتسبير", "توتنهام", "トッテナム・ホットスパー", "トッテナム", "토트넘"],
+  // For DAZN Japan.
+  "Athletic Club": ["アトレティック"],
+  "Club Atlético de Madrid": ["アトレティコ・マドリード", "A・マドリード"],
+  "FC Barcelona": ["バルセロナ"],
+  "Real Madrid CF": ["レアル・マドリード", "R・マドリード"],
+  "Real Betis Balompié": ["ベティス"],
+  "Real Sociedad de Fútbol": ["レアル・ソシエダ", "R・ソシエダ"],
+  "Sevilla FC": ["セビージャ"],
+  "Valencia CF": ["バレンシア"],
+  "Villarreal CF": ["ビジャレアル"],
+  "RC Celta de Vigo": ["セルタ"],
+  "RCD Espanyol de Barcelona": ["エスパニョール"],
+  "Getafe CF": ["ヘタフェ"],
+  "CA Osasuna": ["オサスナ"],
+  "Rayo Vallecano de Madrid": ["ラージョ・バジェカーノ", "ラージョ"],
+  "Deportivo Alavés": ["アラベス"],
+  "Elche CF": ["エルチェ"],
+  "Levante UD": ["レバンテ"],
+  "Málaga CF": ["マラガ"],
+};

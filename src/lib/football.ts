@@ -1,3 +1,4 @@
+import { CLUB_NAMES } from "../content/club-names.ts";
 import { CLUBS, type Club } from "../content/clubs.ts";
 import { isMatch } from "./feed.ts";
 
@@ -71,7 +72,9 @@ export const plain = (s: string): string =>
 const bare = (name: string) => plain(name).replace(/\b(a?fc|cf|sc|fk|sk|bk|ac|nk|if|cp|psv|club|\d{4})\b/g, " ").replace(/\s+/g, " ").trim();
 export function namesOf(team: Team): string[] {
   const club = known.get(team.name);
-  return [...new Set([plain(team.name), plain(team.short), ...(club ? [plain(club.short), ...(club.also ?? [])] : [bare(team.name)])])].filter((n) => n.length > 1);
+  // Arabic writes "and" onto the next word.
+  const abroad = (CLUB_NAMES[team.name] ?? []).map(plain).flatMap((n) => (/\p{Script=Arabic}/u.test(n) ? [n, `و${n}`] : [n]));
+  return [...new Set([plain(team.name), plain(team.short), ...(club ? [plain(club.short), ...(club.also ?? [])] : [bare(team.name)]), ...abroad])].filter((n) => n.length > 1);
 }
 
 /** Finds the clubs in a title. Longer names go first, so that "Inter Milan" is not taken for Milan. */
@@ -94,10 +97,10 @@ export function clubReader(teams: Team[]): (title: string) => Set<string> {
 const OTHERS =
   /(^|[^\p{L}\p{N}])(wom[ae]n\p{L}*|ladies|femenin[oa]|f[eé]minin\p{L}*|femminile|f[eé]minas|frauen\p{L}*|reina|u?w[cs]l|arkema|liga f|primavera|under[ -]?\d\d|u[ -]?(1\d|2[0-3])s?|youth|juvenil|academy|jugend|pl2|uyl|futuro|fabril|cantera|rfef|legends?|retro|rewind|classics?|throwback|archives?|through the years|e-?sports|efootball|futsal|nextgen|coppa italia|copa del rey|coupe de france|carabao|fa cup|dfb.?pokal|super ?cup|supercopp?a|conference league|europa league)(?![\p{L}\p{N}])/iu;
 const TALK =
-  /(^|[^\p{L}])(press|pressekonferenz|pk|prensa|conf[eé]rence de presse|point presse|r[eé]actions?|reacts?|post.?match|pos.?t?.?partido|pre.?match|preview|previa|vor dem spiel|inside|behind|tunnel|access|pitchside|vlog|predict\p{L}*|fpl|podcast|training|build.?up|watch ?(along|party)|sem imagens|every touch|every angle|ref ?cam|comparecencia|declaraciones|press room)(?!\p{L})/iu;
+  /(^|[^\p{L}])(press|pressekonferenz|pk|prensa|conf[eé]rence de presse|point presse|r[eé]actions?|reacts?|post.?match|pos.?t?.?partido|pre.?match|preview|previa|p[oó]s.?jogo|vor dem spiel|inside|behind|tunnel|access|pitchside|vlog|predict\p{L}*|fpl|podcast|training|build.?up|watch ?(along|party)|sem imagens|every touch|every angle|ref ?cam|comparecencia|declaraciones|press room)(?!\p{L})/iu;
 const PEOPLE = /(^|[^\p{L}])(interviews?|entrevista|stimmen|intervista|post ?game|analys\p{L}*)(?!\p{L})/iu;
 const REPORT =
-  /(^|[^\p{L}])(highlights?|hl|resumen|r[eé]sum[eé]?s?|resumo|melhores momentos|sintesi|zusammenfassung|alle tore|all goals|tous les buts|mini.?match|recap|обзор)(?!\p{L})/iu;
+  /(^|[^\p{L}])(highlights?|hl|resumen|r[eé]sum[eé]?s?|resumo|melhores momentos|sintesi|zusammenfassung|alle tore|all goals|tous les buts|mini.?match|recap|обзор|özet\p{L}*|golovi sa \p{L}+)(?!\p{L})|ハイライト|하이라이트|ملخص/iu;
 const WHOLE = /\bfull (match|replay|game)\b|\bjogo completo\b|\bpartido completo\b|\bmatch (complet|int[eé]gral)\b|\bpartita (intera|completa)\b|\bganzes spiel\b/i;
 
 /** The scores in a title. "26/27" and "2026-27" are none, and neither is "26-27". */

@@ -1,7 +1,21 @@
 {
- "syncedAt": "2026-12-26",
+ "syncedAt": "2026-12-27",
  "videos": {
   "fifa": [
+   {
+    "id": "DUhXLl8SR3A",
+    "title": "Portugal Held To A Draw By Resilient Congo DR",
+    "at": "2026-12-27T16:30:37.000Z",
+    "league": "fifa",
+    "match": false
+   },
+   {
+    "id": "mPahX24inaQ",
+    "title": "Historic 150th Goal! | Paraguay v France | 2026 World Cup Highlights",
+    "at": "2026-12-26T21:30:03.000Z",
+    "league": "fifa",
+    "match": false
+   },
    {
     "id": "JsxuicYeoYs",
     "title": "Stunners Scored in Group L | England, Croatia, Ghana, Panama | 2026 World Cup",
@@ -90,20 +104,6 @@
     "id": "jLkyDOeZpvg",
     "title": "60 Second Highlights | Cote d'Ivoire v Norway | 2026 World Cup",
     "at": "2026-12-19T02:30:04.000Z",
-    "league": "fifa",
-    "match": false
-   },
-   {
-    "id": "N0y4lnD4bB8",
-    "title": "Ronaldo And Ramos To The Rescue | Portugal v Croatia | 2026 World Cup Highlights",
-    "at": "2026-12-18T16:30:27.000Z",
-    "league": "fifa",
-    "match": false
-   },
-   {
-    "id": "CNHDIkv5jtg",
-    "title": "Mbappe and France Breeze Past Sweden In Style | World Cup 2026 Highlights",
-    "at": "2026-12-18T15:30:28.000Z",
     "league": "fifa",
     "match": false
    },
@@ -513,6 +513,13 @@
   ],
   "womens-super-league": [
    {
+    "id": "uDYAA0WnLaw",
+    "title": "BWSL Stars React to the Funniest, Craziest and Most Iconic Moments In The League | Barclays WSL",
+    "at": "2026-12-27T13:00:29.000Z",
+    "league": "womens-super-league",
+    "match": false
+   },
+   {
     "id": "vTERVdbwKZc",
     "title": "Elisha N'Dow and Kiera Skeels | Charlton Guess My Fantasy XI | Barclays WSL 26/27",
     "at": "2026-12-24T13:00:11.000Z",
@@ -663,13 +670,6 @@
     "id": "KSyxjjkCCkI",
     "title": "Olsson Strikes FOUR IN 16 MINUTES 😱 | Birmingham City v Liverpool | Barclays WSL 26/27",
     "at": "2026-12-13T17:01:38.000Z",
-    "league": "womens-super-league",
-    "match": false
-   },
-   {
-    "id": "i9ytcs4m2LM",
-    "title": "What a BRACE from Kelly Gago! | West Ham v Aston Villa | Barclays WSL 26/27",
-    "at": "2026-12-13T16:28:45.000Z",
     "league": "womens-super-league",
     "match": false
    },
@@ -853,107 +853,107 @@
   ],
   "efl": [
    {
-    "id": "87yIs7LFBHg",
-    "title": "Expect Everything with the EFL and ‪@skysports‬ this Christmas! ⚽️🎄",
-    "at": "2026-12-24T13:47:35.000Z",
+    "id": "TSG_P2JUNu4",
+    "title": "Oldham Athletic v York City Highlights",
+    "at": "2026-12-27T00:01:37.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "s0jzW0T7egM",
-    "title": "Luton Town v Crystal Palace U21 Highlights",
-    "at": "2026-12-23T00:01:20.000Z",
+    "id": "O-Szud3Gjic",
+    "title": "Bolton Wanderers v Burnley Highlights",
+    "at": "2026-12-27T00:01:33.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "jFsXLM8tQnE",
-    "title": "Barnet v Leicester City Highlights",
-    "at": "2026-12-23T00:01:16.000Z",
+    "id": "pnxV-DBMMZw",
+    "title": "Leicester City v AFC Wimbledon Highlights",
+    "at": "2026-12-27T00:01:31.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "NgQMTVKrvaQ",
-    "title": "Luton Town v Crystal Palace U21 Highlights",
-    "at": "2026-12-23T00:01:02.000Z",
+    "id": "hHJajQ8AA58",
+    "title": "Portsmouth v Watford Highlights",
+    "at": "2026-12-27T00:01:29.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "Me1WOOw1CTY",
-    "title": "Barnet v Leicester City Highlights",
-    "at": "2026-12-23T00:01:01.000Z",
+    "id": "99duy8UDv54",
+    "title": "Wolverhampton Wanderers v Swansea City Highlights",
+    "at": "2026-12-27T00:01:27.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "IftrOimv64Y",
-    "title": "Carabao Cup Goal of the Round | Quarter-Final nominees",
-    "at": "2026-12-22T09:40:16.000Z",
+    "id": "spHWDcKE_to",
+    "title": "Charlton Athletic v Southampton Highlights",
+    "at": "2026-12-27T00:01:27.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "1nc2qztZizw",
-    "title": "Carabao Cup Player of the Round: Quarter-Final Nominees",
-    "at": "2026-12-20T16:24:05.000Z",
+    "id": "ve4RdzXAe0Y",
+    "title": "Sheffield United v Middlesbrough Highlights",
+    "at": "2026-12-27T00:01:19.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "Kz2IHxXvyDw",
-    "title": "Birmingham City v West Ham United Highlights",
-    "at": "2026-12-20T00:01:24.000Z",
+    "id": "d6k2z0rGsTM",
+    "title": "Barnet v Colchester United Highlights",
+    "at": "2026-12-27T00:01:09.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "zpYiRIt48eA",
-    "title": "Burnley v Stoke City Highlights",
-    "at": "2026-12-20T00:01:21.000Z",
+    "id": "Ml5MLRj09Ek",
+    "title": "West Ham United v Norwich City Highlights",
+    "at": "2026-12-27T00:01:07.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "rLPOav0RSG8",
-    "title": "Watford v Bolton Wanderers Highlights",
-    "at": "2026-12-20T00:01:17.000Z",
+    "id": "zo3mzjTyn9U",
+    "title": "Luton Town v Bromley Highlights",
+    "at": "2026-12-27T00:01:06.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "yaQNArHtzKg",
-    "title": "Southampton v Blackburn Rovers Highlights",
-    "at": "2026-12-20T00:01:15.000Z",
+    "id": "oZ4igYwHdqQ",
+    "title": "McCLAREN BACK! | Rotherham United v Rochdale extended highlights",
+    "at": "2026-12-26T22:13:38.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "tB-dlTd8RhQ",
-    "title": "Norwich City v Wolverhampton Wanderers Highlights",
-    "at": "2026-12-20T00:01:13.000Z",
+    "id": "Y40NzGJ_RGY",
+    "title": "MAD GOAL! | Notts County v Cambridge United extended highlights",
+    "at": "2026-12-26T22:05:25.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "aK9WpPIALtc",
-    "title": "Burnley v Stoke City Highlights",
-    "at": "2026-12-20T00:01:12.000Z",
+    "id": "NKWq64htgg4",
+    "title": "LAST GASP! | Wolves v Swansea City extended highlights",
+    "at": "2026-12-26T22:00:30.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "JeP56J6DbRI",
-    "title": "Norwich City v Wolverhampton Wanderers Highlights",
-    "at": "2026-12-20T00:01:06.000Z",
+    "id": "RGsc04NdgD0",
+    "title": "EIGHT GOAL THRILLER! | Portsmouth v Watford extended highlights",
+    "at": "2026-12-26T21:55:08.000Z",
     "league": "efl",
     "match": false
    },
    {
-    "id": "mG_jrmHXIJo",
-    "title": "Grimsby Town v Barnet Highlights",
-    "at": "2026-12-20T00:01:06.000Z",
+    "id": "A-3wpKGkf6I",
+    "title": "TOP SCORING TEAMS! | West Ham v Norwich City extended highlights",
+    "at": "2026-12-26T21:51:53.000Z",
     "league": "efl",
     "match": false
    },
@@ -1022,6 +1022,41 @@
    }
   ],
   "spfl": [
+   {
+    "id": "lsUDTIFVU_0",
+    "title": "St. Johnstone 2-3 Aberdeen | HIGHLIGHTS | William Hill Premiership",
+    "at": "2026-12-27T00:00:37.000Z",
+    "league": "spfl",
+    "match": false
+   },
+   {
+    "id": "hGF7fBW7mrc",
+    "title": "Falkirk 0-1 Dundee United | HIGHLIGHTS | William Hill Premiership",
+    "at": "2026-12-27T00:00:33.000Z",
+    "league": "spfl",
+    "match": false
+   },
+   {
+    "id": "njgNMBLf-x0",
+    "title": "Dundee 3-2 St. Mirren | HIGHLIGHTS | William Hill Premiership",
+    "at": "2026-12-27T00:00:25.000Z",
+    "league": "spfl",
+    "match": false
+   },
+   {
+    "id": "wXlG0xxO1PQ",
+    "title": "Celtic 1-1 Motherwell | HIGHLIGHTS | William Hill Premiership",
+    "at": "2026-12-27T00:00:14.000Z",
+    "league": "spfl",
+    "match": false
+   },
+   {
+    "id": "61aKCNQQq3c",
+    "title": "Kilmarnock 1-4 Rangers | HIGHLIGHTS | William Hill Premiership",
+    "at": "2026-12-27T00:00:00.000Z",
+    "league": "spfl",
+    "match": false
+   },
    {
     "id": "xFzziMoYKa0",
     "title": "Scottish Football Round-Up | 21st Dec 2026 | William Hill SPFL",
@@ -1093,41 +1128,6 @@
     "match": false
    },
    {
-    "id": "-_7gzuvoz6A",
-    "title": "Dundee United 0-2 St. Mirren | HIGHLIGHTS | William Hill Premiership",
-    "at": "2026-12-13T00:00:14.000Z",
-    "league": "spfl",
-    "match": false
-   },
-   {
-    "id": "GNM_Tyu9NlA",
-    "title": "Kilmarnock 3-1 Dundee | HIGHLIGHTS | William Hill Premiership",
-    "at": "2026-12-13T00:00:08.000Z",
-    "league": "spfl",
-    "match": false
-   },
-   {
-    "id": "Qm-HCnM0yz0",
-    "title": "Falkirk 0-0 Aberdeen | HIGHLIGHTS | William Hill Premiership",
-    "at": "2026-12-13T00:00:01.000Z",
-    "league": "spfl",
-    "match": false
-   },
-   {
-    "id": "EOXPKr3FDCQ",
-    "title": "Hibernian 1-2 Rangers | HIGHLIGHTS | William Hill Premiership",
-    "at": "2026-12-08T00:00:50.000Z",
-    "league": "spfl",
-    "match": false
-   },
-   {
-    "id": "s0D_O85FMoY",
-    "title": "Scottish Football Round-Up | 7th Dec 2026 | William Hill SPFL",
-    "at": "2026-12-07T12:00:31.000Z",
-    "league": "spfl",
-    "match": false
-   },
-   {
     "id": "mhbnlwWTRus",
     "title": "LIVE | KDM Evolution Trophy Quarter-Final and Semi-Final Draw",
     "at": "2026-11-26T13:11:49.000Z",
@@ -1192,6 +1192,27 @@
    }
   ],
   "laliga": [
+   {
+    "id": "MQaIxG5zWWo",
+    "title": "Lo MEJOR de LEE KANG-IN en 2026 en LALIGA",
+    "at": "2026-12-27T21:00:31.000Z",
+    "league": "laliga",
+    "match": false
+   },
+   {
+    "id": "Wy4hMw1SKhw",
+    "title": "LALIGA FC FUTURES en DIRECTO: DOMINGO (Fase de grupos) | XXX TORNEO INTERNACIONAL GRAN CANARIA",
+    "at": "2026-12-27T20:42:58.000Z",
+    "league": "laliga",
+    "match": false
+   },
+   {
+    "id": "DH27EpTYiRc",
+    "title": "LALIGA FC FUTURES en DIRECTO: DOMINGO (Fase de grupos) | XXX TORNEO INTERNACIONAL GRAN CANARIA",
+    "at": "2026-12-27T14:04:35.000Z",
+    "league": "laliga",
+    "match": false
+   },
    {
     "id": "7AA8MATzJ9w",
     "title": "¡LAS 20 MEJORES ASISTENCIAS de 2026 en LALIGA!",
@@ -1298,13 +1319,6 @@
     "match": false
    },
    {
-    "id": "4Xh2J4SzQk8",
-    "title": "ATHLETIC CLUB 2 - 1 REAL BETIS | RESUMEN LALIGA EA SPORTS",
-    "at": "2026-12-21T22:13:39.000Z",
-    "league": "laliga",
-    "match": false
-   },
-   {
     "id": "U5zwc5qQtEs",
     "title": "🔴 ATHLETIC CLUB vs REAL BETIS - PREVIA DEL PARTIDO",
     "at": "2026-12-21T20:02:14.000Z",
@@ -1343,20 +1357,6 @@
     "id": "5g4DNPO8Zrc",
     "title": "🔴 DEPORTIVO ALAVÉS vs ELCHE CF - PREVIA DEL PARTIDO",
     "at": "2026-12-20T18:41:10.000Z",
-    "league": "laliga",
-    "match": false
-   },
-   {
-    "id": "4ArG42QNXCk",
-    "title": "Simeone: \"Hemos sido contundentes en los pequeños detalles\"",
-    "at": "2026-12-20T18:35:43.000Z",
-    "league": "laliga",
-    "match": false
-   },
-   {
-    "id": "-t8JZ0adhRM",
-    "title": "🔴 GETAFE CF vs LEVANTE UD - PREVIA DEL PARTIDO",
-    "at": "2026-12-20T18:32:37.000Z",
     "league": "laliga",
     "match": false
    }
@@ -1533,6 +1533,13 @@
   ],
   "dfb": [
    {
+    "id": "Ljv5uO_OM2Q",
+    "title": "\"Dass du das aufnimmst, ist klar!\" 🤣🎥 | Die lustigsten Outtakes der DFB-Frauen 2026",
+    "at": "2026-12-27T08:00:16.000Z",
+    "league": "dfb",
+    "match": false
+   },
+   {
     "id": "oSdCmlf3qt0",
     "title": "HAUTNAH in der Kabine nach dem 5:0-Sieg gegen die Niederlande 😍🎥",
     "at": "2026-12-23T11:00:39.000Z",
@@ -1692,16 +1699,23 @@
     "at": "2026-11-21T13:10:46.000Z",
     "league": "dfb",
     "match": true
-   },
-   {
-    "id": "xOAnmcrI_Og",
-    "title": "5 Goals Despite MASSIVE Rain! | Croatia vs Germany | U-21 Friendly Highlights",
-    "at": "2026-11-17T20:14:46.000Z",
-    "league": "dfb",
-    "match": false
    }
   ],
   "serie-a": [
+   {
+    "id": "vDR4GxfGd4A",
+    "title": "EVERY GOAL Scored By LAZIO So Far This Season | Serie A 2026/27",
+    "at": "2026-12-27T14:00:10.000Z",
+    "league": "serie-a",
+    "match": false
+   },
+   {
+    "id": "cVi0y8frpq4",
+    "title": "Behind The Scenes Of Milan-Como | Inside The Match | Serie A 2026/27",
+    "at": "2026-12-27T09:00:30.000Z",
+    "league": "serie-a",
+    "match": false
+   },
    {
     "id": "N_7N44fYIk8",
     "title": "EVERY GOAL Scored By Marcus Thuram So Far This Season | Serie A 2026/27",
@@ -1794,20 +1808,6 @@
     "match": false
    },
    {
-    "id": "ifKj3vYnQ_0",
-    "title": "UP CLOSE With FROSINONE-LAZIO 🎥🔥 | REFCAM | Serie A 2026/27",
-    "at": "2026-12-22T17:00:09.000Z",
-    "league": "serie-a",
-    "match": false
-   },
-   {
-    "id": "3_PnwnmtKug",
-    "title": "ROMA-JUVENTUS 0-3 | EXTENDED HIGHLIGHTS | SERIE A 2026/27",
-    "at": "2026-12-22T12:00:38.000Z",
-    "league": "serie-a",
-    "match": false
-   },
-   {
     "id": "cLzlQ05RD-Y",
     "title": "🔴 LIVE | Lazio Press Conference | INTER-LAZIO | EA SPORTS FC SUPERCUP 2026/27",
     "at": "2026-12-21T17:48:29.000Z",
@@ -1872,6 +1872,13 @@
    }
   ],
   "ligue-1": [
+   {
+    "id": "5GVTbjgEr8M",
+    "title": "LE MANS FC : DE LA 6E DIVISION À LA LIGUE 1, L'INCROYABLE RENAISSANCE",
+    "at": "2026-12-27T11:00:10.000Z",
+    "league": "ligue-1",
+    "match": false
+   },
    {
     "id": "7DMvl_a57aE",
     "title": "DANS L'INTIMITÉ DE WILL STILL : UNE JOURNÉE AVEC EMMA À AUXERRE",
@@ -1978,13 +1985,6 @@
     "match": false
    },
    {
-    "id": "JIEFIYzga2s",
-    "title": "TOP BUT de Maja, Bodart XXL, Le HAC ENCHAINE face au Mans | 14ème journée - Ligue 1 McDonald's 26/27",
-    "at": "2026-12-13T23:00:34.000Z",
-    "league": "ligue-1",
-    "match": false
-   },
-   {
     "id": "3pHHv4O0HCM",
     "title": "PSG années 2000 ou OM d'aujourd'hui, quels supporters ont le plus souffert ? - Le SAV de la Ligue 1",
     "at": "2026-12-07T20:23:47.000Z",
@@ -2042,6 +2042,13 @@
    }
   ],
   "ekstraklasa": [
+   {
+    "id": "OnJ-GHoSXfY",
+    "title": "ZGADNIJ to po JEDNYM obrazku! Alan Czerwiński kontra Ekstraklasowy Geoguesser",
+    "at": "2026-12-27T13:00:19.000Z",
+    "league": "ekstraklasa",
+    "match": false
+   },
    {
     "id": "af13X8swndQ",
     "title": "JAK TO NIE WPADŁO! PUDŁA, KIKSY, ZMARNOWANE OKAZJE | TOP 10 | Ekstraklasa 2026/27",
@@ -2162,13 +2169,6 @@
     "match": false
    },
    {
-    "id": "4yTTS1f7vzk",
-    "title": "Legia Warszawa - Pogoń Szczecin | SKRÓT | Ekstraklasa 2026/27",
-    "at": "2026-12-11T21:54:35.000Z",
-    "league": "ekstraklasa",
-    "match": false
-   },
-   {
     "id": "5vEo0XLpYg4",
     "title": "🔴 LIVE IRL | WIOSNA W GRUDNIU?! | Legia - Pogoń | Ekstraklasa 26/27 | Mecz w Canal+ Sport 3",
     "at": "2026-12-11T19:31:47.000Z",
@@ -2212,6 +2212,34 @@
    }
   ],
   "wales": [
+   {
+    "id": "PvBWEv0Genc",
+    "title": "LIVE FOOTBALL: Colwyn Bay v Caernarfon Town | Novira Cymru Premier | English Language Commentary",
+    "at": "2026-12-27T14:25:43.000Z",
+    "league": "wales",
+    "match": true
+   },
+   {
+    "id": "DBKW1Td6_mA",
+    "title": "PÊL-DROED BYW: Bae Colwyn v Caernarfon | Cymru Premier Novira | Sylwebaeth Gymraeg",
+    "at": "2026-12-27T14:23:50.000Z",
+    "league": "wales",
+    "match": true
+   },
+   {
+    "id": "djF1MDrWgBE",
+    "title": "Pigion y penwythnos ar Ŵyl San Steffan 💥 Action from Boxing Day in the #NoviraCymruPremier 🥊",
+    "at": "2026-12-27T09:00:41.000Z",
+    "league": "wales",
+    "match": false
+   },
+   {
+    "id": "vFLa5gXIuG8",
+    "title": "Y GÊM LAWN: Trefelin v Llansawel | Cymru Premier Novira | Sylwebaeth Gymraeg",
+    "at": "2026-12-27T03:04:27.000Z",
+    "league": "wales",
+    "match": true
+   },
    {
     "id": "-jGUnFT7rO0",
     "title": "Uchafbwyntiau | Highlights: Treffynnon 0-2 Y Fflint | Cymru Premier Novira",
@@ -2283,13 +2311,6 @@
     "match": false
    },
    {
-    "id": "vFLa5gXIuG8",
-    "title": "Y GÊM LAWN: Trefelin v Llansawel | Cymru Premier Novira | Sylwebaeth Gymraeg",
-    "at": "2026-12-21T15:57:28.000Z",
-    "league": "wales",
-    "match": true
-   },
-   {
     "id": "aLBXDjFHspY",
     "title": "Holl goliau a chyffro'r penwythnos! Catch up on all the Week 20 action here!",
     "at": "2026-12-20T10:00:51.000Z",
@@ -2339,13 +2360,6 @@
     "match": false
    },
    {
-    "id": "j-w8A6KxJjw",
-    "title": "Uchafbwyntiau | Highlights: Pen-y-bont 3-2 Treffynnon | Cymru Premier Novira",
-    "at": "2026-12-18T22:21:51.000Z",
-    "league": "wales",
-    "match": false
-   },
-   {
     "id": "U8UkS1Y37VY",
     "title": "Y GÊM LAWN: Pen-y-bont v Hotspur Caergybi | Cwpan Cymru | Sylwebaeth Cymraeg",
     "at": "2026-12-14T07:34:33.000Z",
@@ -2365,20 +2379,6 @@
     "at": "2026-12-06T18:56:08.000Z",
     "league": "wales",
     "match": false
-   },
-   {
-    "id": "kJeFMC-lj_c",
-    "title": "Y GÊM LAWN: Y Seintiau Newydd v Wrecsam | Adran Premier Genero | Sylwebaeth Gymraeg",
-    "at": "2026-11-23T07:58:19.000Z",
-    "league": "wales",
-    "match": true
-   },
-   {
-    "id": "2n_HPPApaRg",
-    "title": "FULL MATCH: The New Saints v Wrexham | Genero Adran Premier | English Language Commentary",
-    "at": "2026-11-22T19:21:37.000Z",
-    "league": "wales",
-    "match": true
    }
   ],
   "france-women": [
@@ -4544,6 +4544,41 @@
   ],
   "portugal": [
    {
+    "id": "1jdAQu2XVAU",
+    "title": "Resumo: Santa Clara 4-0 Estrela Amadora (Liga 26/27 #16)",
+    "at": "2026-12-27T17:53:29.000Z",
+    "league": "portugal",
+    "match": false
+   },
+   {
+    "id": "wJOY7q5-YRE",
+    "title": "Golo Luan Patrick (p.b.): Santa Clara (4)-0 Estrela Amadora (Liga 26/27 #16)",
+    "at": "2026-12-27T17:47:49.000Z",
+    "league": "portugal",
+    "match": false
+   },
+   {
+    "id": "NGRVQ7KF79c",
+    "title": "Golo Pedro Pacheco: Santa Clara (3)-0 Estrela Amadora (Liga 26/27 #16)",
+    "at": "2026-12-27T17:29:17.000Z",
+    "league": "portugal",
+    "match": false
+   },
+   {
+    "id": "89TK44ddTZ8",
+    "title": "Golo Luis: Santa Clara (2)-0 Estrela Amadora (Liga 26/27 #16)",
+    "at": "2026-12-27T17:28:41.000Z",
+    "league": "portugal",
+    "match": false
+   },
+   {
+    "id": "q-XcWw3ILxg",
+    "title": "Golo Pedro Ferreira: Santa Clara (1)-0 Estrela Amadora (Liga 26/27 #16)",
+    "at": "2026-12-27T16:48:56.000Z",
+    "league": "portugal",
+    "match": false
+   },
+   {
     "id": "ARUBdCOZju4",
     "title": "Top Defesas da Jornada (Liga 26/27 #15)",
     "at": "2026-12-23T14:57:56.000Z",
@@ -4610,41 +4645,6 @@
     "id": "7F3CmYbJO7o",
     "title": "I Liga (#15) | Sporting 3-1 Estoril: Flash Interview Luis Guilherme",
     "at": "2026-12-22T23:39:55.000Z",
-    "league": "portugal",
-    "match": false
-   },
-   {
-    "id": "Nu8N4ZHy-dM",
-    "title": "I Liga (#15) | Sporting 3-1 Estoril: Flash Interview Begraoui",
-    "at": "2026-12-22T23:38:43.000Z",
-    "league": "portugal",
-    "match": false
-   },
-   {
-    "id": "ZyLSD4CvJbY",
-    "title": "Resumo: Sporting 3-1 Estoril (Liga 26/27 #15)",
-    "at": "2026-12-22T23:22:17.000Z",
-    "league": "portugal",
-    "match": false
-   },
-   {
-    "id": "8AHulSswiSY",
-    "title": "Golo F. Ioannidis: Sporting (3)-1 Estoril (Liga 26/27 #15)",
-    "at": "2026-12-22T23:00:35.000Z",
-    "league": "portugal",
-    "match": false
-   },
-   {
-    "id": "nnyx7tHXiUQ",
-    "title": "Golo Luis Guilherme: Sporting (2)-1 Estoril (Liga 26/27 #15)",
-    "at": "2026-12-22T22:43:59.000Z",
-    "league": "portugal",
-    "match": false
-   },
-   {
-    "id": "gTfBXqdQYWg",
-    "title": "Golo Zalazar: Sporting (1)-1 Estoril (Liga 26/27 #15)",
-    "at": "2026-12-22T22:22:48.000Z",
     "league": "portugal",
     "match": false
    },
@@ -4949,6 +4949,13 @@
   ],
   "austria": [
    {
+    "id": "bG4IFFEicio",
+    "title": "12 TORE in 11 Spielen! 🤯 Diakite ist Sturms Tor Garantie",
+    "at": "2026-12-27T12:00:28.000Z",
+    "league": "austria",
+    "match": false
+   },
+   {
     "id": "HbuiE0mPxRM",
     "title": "13 TORE! 🤯 Marco Hoffmann ist der beste Torschütze des Herbstes!",
     "at": "2026-12-25T16:30:04.000Z",
@@ -5043,13 +5050,6 @@
     "id": "OK8Tmta-M0U",
     "title": "SC Austria Lustenau - TSV Egger Glas Hartberg 16. Runde ADMIRAL Bundesliga 2026/27",
     "at": "2026-12-12T06:01:26.000Z",
-    "league": "austria",
-    "match": false
-   },
-   {
-    "id": "ofUhZBtpZ08",
-    "title": "SK Puntigamer Sturm Graz - FK Austria Wien 15. Runde ADMIRAL Bundesliga 2026/27",
-    "at": "2026-12-07T06:11:29.000Z",
     "league": "austria",
     "match": false
    },
@@ -6295,25 +6295,67 @@
   ],
   "morocco": [
    {
+    "id": "q45X0Swucng",
+    "title": "بث مباشر | الوداد الرياضي - حسنية أكادير | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-27T20:15:06.000Z",
+    "league": "morocco",
+    "match": true
+   },
+   {
+    "id": "B0kIHcMeGnI",
+    "title": "بث مباشر | وداد تمارة - اتحاد طنجة | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-27T19:59:35.000Z",
+    "league": "morocco",
+    "match": true
+   },
+   {
+    "id": "-DNYjN681YY",
+    "title": "بث مباشر | الدفاع الحسني الجديدي - نهضة بركان | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-27T19:55:17.000Z",
+    "league": "morocco",
+    "match": true
+   },
+   {
+    "id": "gbKCgSeqRCY",
+    "title": "ملخص | أمل تيزنيت - الرجاء الرياضي | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-27T19:35:48.000Z",
+    "league": "morocco",
+    "match": false
+   },
+   {
+    "id": "Ycv8i9Tx10Y",
+    "title": "بث مباشر | أمل تيزنيت - الرجاء الرياضي | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-27T18:03:52.000Z",
+    "league": "morocco",
+    "match": true
+   },
+   {
+    "id": "oD7sphuj0S8",
+    "title": "ملخص | النادي المكناسي - المغرب الفاسي | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-26T22:29:01.000Z",
+    "league": "morocco",
+    "match": false
+   },
+   {
+    "id": "NUYKs-Xo03s",
+    "title": "بث مباشر | النادي المكناسي - المغرب الفاسي | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-26T22:03:46.000Z",
+    "league": "morocco",
+    "match": true
+   },
+   {
+    "id": "oXBtJwG91iw",
+    "title": "ملخص | المغرب التطواني - الجيش الملكي | البطولة الاحترافية «إنوي» | الجولة 12",
+    "at": "2026-12-26T21:47:13.000Z",
+    "league": "morocco",
+    "match": false
+   },
+   {
     "id": "Jlb9u5zUeko",
     "title": "بث مباشر | المغرب التطواني - الجيش الملكي | البطولة الاحترافية «إنوي» | الجولة 12",
     "at": "2026-12-26T20:07:15.000Z",
     "league": "morocco",
     "match": true
-   },
-   {
-    "id": "NUYKs-Xo03s",
-    "title": "بث مباشر | النادي المكناسي - المغرب الفاسي | البطولة الاحترافية «إنوي» | الجولة 12",
-    "at": "2026-12-26T19:16:55.000Z",
-    "league": "morocco",
-    "match": true
-   },
-   {
-    "id": "I-LQXmdmRWo",
-    "title": "ملخص | اتحاد تواركة الرياضي - نهضة الزمامرة | البطولة الاحترافية «إنوي» | الجولة 12",
-    "at": "2026-12-26T18:25:30.000Z",
-    "league": "morocco",
-    "match": false
    },
    {
     "id": "nR3XMaNRCfE",
@@ -6323,25 +6365,11 @@
     "match": true
    },
    {
-    "id": "Rhj30f4f16w",
-    "title": "ملخص | الكوكب المراكشي - الفتح الرياضي | البطولة الاحترافية «إنوي» | الجولة 12",
-    "at": "2026-12-25T18:38:18.000Z",
-    "league": "morocco",
-    "match": false
-   },
-   {
     "id": "YNwjzZaB4AY",
     "title": "بث مباشر | الكوكب المراكشي - الفتح الرياضي | البطولة الاحترافية «إنوي» | الجولة 12",
     "at": "2026-12-25T18:02:17.000Z",
     "league": "morocco",
     "match": true
-   },
-   {
-    "id": "2Ohgns7UZCk",
-    "title": "ملخص | الرجاء الرياضي - الوداد الرياضي | البطولة الاحترافية «إنوي» | الجولة 11",
-    "at": "2026-12-24T21:22:05.000Z",
-    "league": "morocco",
-    "match": false
    },
    {
     "id": "vvSeEXUusQs",
@@ -6391,36 +6419,43 @@
     "at": "2026-12-19T18:05:28.000Z",
     "league": "morocco",
     "match": true
-   },
-   {
-    "id": "nN9CSfDkpIA",
-    "title": "بث مباشر | الفتح الرياضي - الدفاع الحسني الجديدي | البطولة الاحترافية «إنوي» | الجولة 11",
-    "at": "2026-12-18T22:03:01.000Z",
-    "league": "morocco",
-    "match": true
-   },
-   {
-    "id": "MpWpe9vXivY",
-    "title": "بث مباشر | الفتح الرياضي - اتحاد تواركة الرياضي | البطولة الاحترافية لكرة القدم النسوية | الجولة 7",
-    "at": "2026-12-14T16:56:37.000Z",
-    "league": "morocco",
-    "match": true
-   },
-   {
-    "id": "zlWlr_DE910",
-    "title": "بث مباشر | اتحاد تواركة الرياضي - الجيش الملكي | البطولة الاحترافية «إنوي» | الجولة 10",
-    "at": "2026-12-13T22:03:00.000Z",
-    "league": "morocco",
-    "match": true
    }
   ],
   "ghana": [
    {
-    "id": "b4EF512GNHk",
+    "id": "YiwgwLKfJW8",
     "title": "LIVE: Hearts of Oak SC vs FC Ashantigold 04 || 27-12-2026",
-    "at": "2026-12-26T19:21:23.000Z",
+    "at": "2026-12-27T18:20:37.000Z",
     "league": "ghana",
     "match": true
+   },
+   {
+    "id": "b4EF512GNHk",
+    "title": "LIVE: Hearts of Oak SC vs FC Ashantigold 04 || 27-12-2026",
+    "at": "2026-12-27T17:21:50.000Z",
+    "league": "ghana",
+    "match": true
+   },
+   {
+    "id": "mohi7jfQDTA",
+    "title": "NASCO MVP Ruben Quaye on Vision FC's impressive victory over Asante Kotoko. #GPL #GPLMW16",
+    "at": "2026-12-27T03:04:12.000Z",
+    "league": "ghana",
+    "match": false
+   },
+   {
+    "id": "vuVHdVCbJ7g",
+    "title": "Vision FC 3-0 Asante Kotoko | QUICK HIGHLIGHTS | GPLMW16",
+    "at": "2026-12-27T03:02:50.000Z",
+    "league": "ghana",
+    "match": false
+   },
+   {
+    "id": "5hzeuGo4GFo",
+    "title": "Vision FC 3-0 Asante Kotoko | EXTENDED HIGHLIGHTS | GPLMW16",
+    "at": "2026-12-27T02:54:44.000Z",
+    "league": "ghana",
+    "match": false
    },
    {
     "id": "Q3IdWaKZefo",
@@ -6554,34 +6589,6 @@
     "at": "2026-12-13T18:32:09.000Z",
     "league": "ghana",
     "match": true
-   },
-   {
-    "id": "YrE29xRDrA0",
-    "title": "LIVE: Dreams FC vs Asante Kotoko SC || 13-12-2026",
-    "at": "2026-12-13T18:31:54.000Z",
-    "league": "ghana",
-    "match": true
-   },
-   {
-    "id": "VuRt_pVACHo",
-    "title": "LIVE: Dreams FC vs Asante Kotoko SC || 13-12-2026",
-    "at": "2026-12-13T16:59:24.000Z",
-    "league": "ghana",
-    "match": true
-   },
-   {
-    "id": "8UsrBUIVzzw",
-    "title": "NASCO MVP Ali Mohammed reacts to Hearts of Oak win over Swedru All Blacks | GPLMW14",
-    "at": "2026-12-13T02:29:04.000Z",
-    "league": "ghana",
-    "match": false
-   },
-   {
-    "id": "5Guwx-V76QY",
-    "title": "Hearts of Oak 1-0 Swedru All Blacks | Coaches Reaction | GPLMW14",
-    "at": "2026-12-13T02:21:44.000Z",
-    "league": "ghana",
-    "match": false
    }
   ],
   "cosafa": [
@@ -8456,6 +8463,20 @@
   ],
   "costa-rica": [
    {
+    "id": "vvbMBVxE5gA",
+    "title": "Cartaginés 3-0 Alajuelense | Final vuelta del Apertura 2026 por FUTV",
+    "at": "2026-12-27T05:43:14.000Z",
+    "league": "costa-rica",
+    "match": false
+   },
+   {
+    "id": "0NCYbZuI4x4",
+    "title": "Resumen: Cartaginés 3-0 Alajuelense / Final Vuelta / Apertura 2026",
+    "at": "2026-12-27T05:20:36.000Z",
+    "league": "costa-rica",
+    "match": false
+   },
+   {
     "id": "a2mJFjK_C9o",
     "title": "Alajuelense 1-0 Cartaginés | Final ida del Apertura 2026 por FUTV",
     "at": "2026-12-24T06:28:53.000Z",
@@ -8575,13 +8596,6 @@
     "match": false
    },
    {
-    "id": "5pvjmdBDXLQ",
-    "title": "Resumen: Cartaginés 0-0 Sporting (4-2) / Semifinal Vuelta / Apertura 2026",
-    "at": "2026-12-13T20:40:51.000Z",
-    "league": "costa-rica",
-    "match": false
-   },
-   {
     "id": "EeqFwpdlArY",
     "title": "Saprissa vs Alajuelense | Semifinal vuelta del Apertura 2026 por FUTV",
     "at": "2026-12-13T19:00:56.000Z",
@@ -8615,13 +8629,6 @@
     "at": "2026-12-10T04:53:23.000Z",
     "league": "costa-rica",
     "match": false
-   },
-   {
-    "id": "FiixdkGy9-I",
-    "title": "Alajuelense vs Cartaginés | Jornada 17 del Apertura 2026 por FUTV",
-    "at": "2026-11-24T05:57:02.000Z",
-    "league": "costa-rica",
-    "match": true
    }
   ],
   "paulistao": [
@@ -8796,6 +8803,13 @@
   ],
   "liga-mx-femenil": [
    {
+    "id": "c0EffVlmr7U",
+    "title": "🎬 ¡UNA FINAL CON UNA TECNOLOGÍA INNOVADORA! | América vs. Rayadas | Apertura 2026",
+    "at": "2026-12-27T00:30:30.000Z",
+    "league": "liga-mx-femenil",
+    "match": false
+   },
+   {
     "id": "RlJm2QbtI1s",
     "title": "AMÉRICA BICAMPEÓN 🏆🏆 | LO QUE NO VISTE de la GRAN FINAL ante RAYADAS | ACCESO CANON",
     "at": "2026-12-24T18:57:46.000Z",
@@ -8939,13 +8953,6 @@
     "id": "ffGI8g8hCK4",
     "title": "🧤🔥 ¡REFLEJOS QUE MARCARON LA DIFERENCIA! Valeria Martínez, Blanca Félix y Esthefanny Barreras Top 3",
     "at": "2026-11-22T02:49:16.000Z",
-    "league": "liga-mx-femenil",
-    "match": false
-   },
-   {
-    "id": "PdnATIfCda0",
-    "title": "🏆❤️‍🔥 ¡PARTIDAZOS QUE NOS HICIERON VIBRAR! Los Cuartos de Final nos regalaron grandes emociones.⚽️🔥",
-    "at": "2026-11-20T19:09:11.000Z",
     "league": "liga-mx-femenil",
     "match": false
    },
@@ -9306,6 +9313,62 @@
   ],
   "a-leagues": [
    {
+    "id": "OtiHo5cT8ns",
+    "title": "Adelaide United v Central Coast Mariners | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek 10",
+    "at": "2026-12-27T11:36:07.000Z",
+    "league": "a-leagues",
+    "match": false
+   },
+   {
+    "id": "zGXT0K4xCC8",
+    "title": "Adelaide United v Central Coast Mariners - A-League Men 2026/27 - Matchweek 10",
+    "at": "2026-12-27T11:00:01.000Z",
+    "league": "a-leagues",
+    "match": true
+   },
+   {
+    "id": "SdbyVXx-bXk",
+    "title": "Melbourne City v Auckland FC | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek 10",
+    "at": "2026-12-27T10:06:18.000Z",
+    "league": "a-leagues",
+    "match": false
+   },
+   {
+    "id": "cYlYMzuUvtY",
+    "title": "Melbourne City v Auckland FC - A-League Men 2026/27 - Matchweek 10",
+    "at": "2026-12-27T08:57:24.000Z",
+    "league": "a-leagues",
+    "match": true
+   },
+   {
+    "id": "rSWiZ0q5x24",
+    "title": "Adelaide United v Central Coast Mariners | SHARK HIGHLIGHTS | Ninja A-League 2026-27 | Matchweek 9",
+    "at": "2026-12-27T08:26:57.000Z",
+    "league": "a-leagues",
+    "match": false
+   },
+   {
+    "id": "dqpzvvCw1fs",
+    "title": "Adelaide United v Central Coast Mariners - Ninja A-League 2026/27 - Matchweek 9",
+    "at": "2026-12-27T07:55:51.000Z",
+    "league": "a-leagues",
+    "match": true
+   },
+   {
+    "id": "mifFF9Evo0M",
+    "title": "Melbourne City v Sydney FC | SHARK HIGHLIGHTS | Ninja A-League 2026-27 | Matchweek 9",
+    "at": "2026-12-27T06:59:42.000Z",
+    "league": "a-leagues",
+    "match": false
+   },
+   {
+    "id": "25WqkH-7ozI",
+    "title": "Melbourne City v Sydney FC - Ninja A-League 2026/27 - Matchweek 9",
+    "at": "2026-12-27T06:17:55.000Z",
+    "league": "a-leagues",
+    "match": true
+   },
+   {
     "id": "s-Vnz_Jamao",
     "title": "Western Sydney Wanderers v Newcastle Jets | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek 10",
     "at": "2026-12-26T11:31:24.000Z",
@@ -9416,62 +9479,6 @@
     "at": "2026-12-20T04:03:47.000Z",
     "league": "a-leagues",
     "match": true
-   },
-   {
-    "id": "Vcfkv2IOb_E",
-    "title": "Melbourne City v Melbourne Victory - Ninja A-League 2026/27 - Matchweek 8",
-    "at": "2026-12-19T19:59:44.000Z",
-    "league": "a-leagues",
-    "match": true
-   },
-   {
-    "id": "f_sSsP7jcYc",
-    "title": "Canberra United v Newcastle Jets - Ninja A-League 2026/27 - Matchweek 8",
-    "at": "2026-12-19T19:58:10.000Z",
-    "league": "a-leagues",
-    "match": true
-   },
-   {
-    "id": "muNmo65670g",
-    "title": "Perth Glory v Western Sydney Wanderers | SHARK HIGHLIGHTS | Ninja A-League 2026-27 | Matchweek 8",
-    "at": "2026-12-19T13:33:15.000Z",
-    "league": "a-leagues",
-    "match": false
-   },
-   {
-    "id": "3kBpCkHy9o0",
-    "title": "Perth Glory v Western Sydney Wanderers - Ninja A-League 2026/27 - Matchweek 8",
-    "at": "2026-12-19T13:03:40.000Z",
-    "league": "a-leagues",
-    "match": true
-   },
-   {
-    "id": "_HeV4GfylK4",
-    "title": "Melbourne City v Melbourne Victory | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek 9",
-    "at": "2026-12-19T11:28:43.000Z",
-    "league": "a-leagues",
-    "match": false
-   },
-   {
-    "id": "IHBHYrN9qhg",
-    "title": "Melbourne City v Melbourne Victory - A-League Men 2026/27 - Matchweek 9",
-    "at": "2026-12-19T10:43:57.000Z",
-    "league": "a-leagues",
-    "match": true
-   },
-   {
-    "id": "qu8oIhi2hbA",
-    "title": "Melbourne City v Melbourne Victory | SHARK HIGHLIGHTS | Ninja A-League 2026-27 | Matchweek 8",
-    "at": "2026-12-19T09:30:35.000Z",
-    "league": "a-leagues",
-    "match": false
-   },
-   {
-    "id": "_0hGVs1uUug",
-    "title": "Brisbane Roar v Western Sydney Wanderers | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek 9",
-    "at": "2026-12-19T09:10:37.000Z",
-    "league": "a-leagues",
-    "match": false
    }
   ],
   "saudi-pro-league": [
@@ -9816,6 +9823,20 @@
   ],
   "afc-clubs": [
    {
+    "id": "45dDyKgcnBQ",
+    "title": "TAREMI STRIKES as Al Wasl leapfrog Al Nassr! | Al Nassr 🇸🇦 vs Al Wasl 🇦🇪 | Highlights ACL Elite™",
+    "at": "2026-12-27T19:15:45.000Z",
+    "league": "afc-clubs",
+    "match": false
+   },
+   {
+    "id": "Wk4pYkd2xlo",
+    "title": "Al Nassr 🇸🇦 vs Al Wasl 🇦🇪  | Full Match | AFC Champions League Elite™ 2026/27",
+    "at": "2026-12-27T18:06:26.000Z",
+    "league": "afc-clubs",
+    "match": true
+   },
+   {
     "id": "SwgLNGyHwQk",
     "title": "EVERY GOAL FROM KASHIWA REYSOL! | ACL Elite™",
     "at": "2026-12-25T06:30:16.000Z",
@@ -9963,23 +9984,9 @@
     "match": false
    },
    {
-    "id": "aCMivdEsFAI",
-    "title": "João Felix sets up late victory! | Al Gharafa SC v Al Nassr Club | Extended Highlights | ACL Elite™",
-    "at": "2026-12-09T06:19:38.000Z",
-    "league": "afc-clubs",
-    "match": false
-   },
-   {
     "id": "qiCAht4ZeOo",
     "title": "Al Ahli Saudi FC 🇸🇦 vs Shabab Al Ahli 🇦🇪 | Full Match | AFC Champions League Elite™ 2026/27",
     "at": "2026-12-08T20:22:00.000Z",
-    "league": "afc-clubs",
-    "match": true
-   },
-   {
-    "id": "FLv9_ugyUhk",
-    "title": "Al Shorta 🇮🇶 vs East Bengal 🇮🇳 | Full Match | AFC Champions League Two™ 2026/27",
-    "at": "2026-12-08T18:19:55.000Z",
     "league": "afc-clubs",
     "match": true
    }
@@ -10156,6 +10163,27 @@
   ],
   "jordan": [
    {
+    "id": "4dwsior-MDs",
+    "title": "مباراة الاتحاد و الاستقلال | الدوري الأردني للمحترفات |  2026",
+    "at": "2026-12-27T18:35:08.000Z",
+    "league": "jordan",
+    "match": true
+   },
+   {
+    "id": "5pbNBOu6Vpk",
+    "title": "ملخص وأهداف مباراة الاتحاد و الاستقلال 1-0 | الدوري الأردني للمحترفات |  2026",
+    "at": "2026-12-27T16:30:06.000Z",
+    "league": "jordan",
+    "match": false
+   },
+   {
+    "id": "r7FygCcIMNs",
+    "title": "مباراة عمان اف سي و نشامى المستقبل | الدوري الأردني للمحترفات |  2026",
+    "at": "2026-12-27T04:48:42.000Z",
+    "league": "jordan",
+    "match": true
+   },
+   {
     "id": "lW23kpbDROc",
     "title": "ملخص وأهداف مباراة الفيصلي و البقعة 1 - 1 | الدوري الأردني للمحترفين - سي أف أي | 2026-2027",
     "at": "2026-12-26T17:07:44.000Z",
@@ -10182,13 +10210,6 @@
     "at": "2026-12-25T16:14:22.000Z",
     "league": "jordan",
     "match": false
-   },
-   {
-    "id": "r7FygCcIMNs",
-    "title": "مباراة عمان اف سي و نشامى المستقبل | الدوري الأردني للمحترفات |  2026",
-    "at": "2026-12-25T16:12:28.000Z",
-    "league": "jordan",
-    "match": true
    },
    {
     "id": "TdRicMDFR3Y",
@@ -10308,34 +10329,34 @@
     "at": "2026-12-19T14:57:58.000Z",
     "league": "jordan",
     "match": true
-   },
-   {
-    "id": "-FGK9vHATiI",
-    "title": "مباراة عمان اف سي  و الأرثوذكسي | كأس الأردن  للمحترفات |  2026",
-    "at": "2026-12-19T06:01:50.000Z",
-    "league": "jordan",
-    "match": true
-   },
-   {
-    "id": "e-aF1v9u_wg",
-    "title": "مباراة الاتحاد  و الاستقلال | كأس الأردن  للمحترفات |  2026",
-    "at": "2026-12-19T02:58:23.000Z",
-    "league": "jordan",
-    "match": true
    }
   ],
   "bahrain": [
    {
-    "id": "7bQFh5ZVv3Q",
-    "title": "مباراة الاهلي و الرفاع ضمن الجولة الحادية عشر لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧",
-    "at": "2026-12-26T19:50:07.000Z",
+    "id": "aZRCjuSFkWY",
+    "title": "مباراة الخالدية و سترة ضمن الجولة الحادية عشر لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧",
+    "at": "2026-12-27T20:14:47.000Z",
+    "league": "bahrain",
+    "match": true
+   },
+   {
+    "id": "wVM2F42uOyg",
+    "title": "مباراة المحرق و الحد ضمن الجولة الحادية عشر لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧",
+    "at": "2026-12-27T18:30:26.000Z",
     "league": "bahrain",
     "match": true
    },
    {
     "id": "LYLR2L4OaT0",
     "title": "مباراة المالكية و الرفاع الشرقي ضمن الجولة الحادية عشر لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧",
-    "at": "2026-12-26T13:41:41.000Z",
+    "at": "2026-12-27T05:14:36.000Z",
+    "league": "bahrain",
+    "match": true
+   },
+   {
+    "id": "7bQFh5ZVv3Q",
+    "title": "مباراة الاهلي و الرفاع ضمن الجولة الحادية عشر لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧",
+    "at": "2026-12-26T19:50:07.000Z",
     "league": "bahrain",
     "match": true
    },
@@ -10417,20 +10438,6 @@
     "match": true
    },
    {
-    "id": "W0Zx-Gf-hdM",
-    "title": "مباراة سترة و البحرين  ضمن دور ثمن النهائي لمسابقة كأس جلالة الملك المعظم 26/27",
-    "at": "2026-12-19T07:13:30.000Z",
-    "league": "bahrain",
-    "match": true
-   },
-   {
-    "id": "5_mL6DPMY7I",
-    "title": "مباراة عالي و البديع ضمن دور ثمن النهائي مسابقة كأس جلالة الملك المعظم 26/27",
-    "at": "2026-12-19T06:30:34.000Z",
-    "league": "bahrain",
-    "match": true
-   },
-   {
     "id": "rGiURC8-5k4",
     "title": "مباراة المحرق و الخالدية ضمن الجولة الرابعة لدوري ناصر بن حمد الممتاز ٢٠٢٦ - ٢٠٢٧",
     "at": "2026-10-11T08:27:22.000Z",
@@ -10495,6 +10502,13 @@
    }
   ],
   "uzbekistan": [
+   {
+    "id": "AYK7CdobK9w",
+    "title": "Koffi Kouao — Superliga-2026 ramziy terma jamoasi a'zosi",
+    "at": "2026-12-27T14:26:48.000Z",
+    "league": "uzbekistan",
+    "match": false
+   },
    {
     "id": "V62Xl2I3ioI",
     "title": "Superliganing eng yaxshi futbolchisi nominatsiyasi uchun nomzodlar uchligi bilan tanishing",
@@ -10594,13 +10608,6 @@
     "match": false
    },
    {
-    "id": "NxeouMCO7vw",
-    "title": "Superliga pley-off. Surxon - Olimpik Mobiuz bahsida kiritilgan gol va xavfli vaziyatlar (Highlights)",
-    "at": "2026-12-12T17:03:15.000Z",
-    "league": "uzbekistan",
-    "match": false
-   },
-   {
     "id": "xDhQPBA_Nnw",
     "title": "Surxon — Olimpik Mobiuz. Pley-off",
     "at": "2026-12-12T12:52:10.000Z",
@@ -10666,6 +10673,13 @@
   ],
   "bangladesh": [
    {
+    "id": "fYg8omVTL74",
+    "title": "LIVE || Fakirerpool YMC vs Brothers Union Ltd. || BFL 2026-27 || Round - 10",
+    "at": "2026-12-26T22:51:32.000Z",
+    "league": "bangladesh",
+    "match": true
+   },
+   {
     "id": "t83Peg0suEc",
     "title": "LIVE || Rahamatgonj MFS vs Fortis FC Ltd. || BFL 2026-27 || Round - 10",
     "at": "2026-12-26T11:57:51.000Z",
@@ -10676,13 +10690,6 @@
     "id": "bUjFZ5Qu5d0",
     "title": "LIVE || City Club vs Abahani Ltd. Dhaka || BFL 2026-27 || Round - 10",
     "at": "2026-12-26T11:04:05.000Z",
-    "league": "bangladesh",
-    "match": true
-   },
-   {
-    "id": "fYg8omVTL74",
-    "title": "LIVE || Fakirerpool YMC vs Brothers Union Ltd. || BFL 2026-27 || Round - 10",
-    "at": "2026-12-26T05:22:52.000Z",
     "league": "bangladesh",
     "match": true
    },
@@ -10838,7 +10845,7 @@
    {
     "id": "g-_RZ4JwUjQ",
     "title": "LIVE | Gokulam Kerala FC vs Sethu FC | Lxme Indian Women's League 2026-27",
-    "at": "2026-12-26T04:44:11.000Z",
+    "at": "2026-12-26T22:02:50.000Z",
     "league": "india-national",
     "match": true
    },
@@ -11006,6 +11013,41 @@
   ],
   "indonesia": [
    {
+    "id": "YBN1ev8PLqc",
+    "title": "PERSITA vs Garudayaksa FC | Indonesia Womens League 2026/27 | Week 12",
+    "at": "2026-12-27T15:56:45.000Z",
+    "league": "indonesia",
+    "match": true
+   },
+   {
+    "id": "izzXOA7-jxc",
+    "title": "PERSIKAD vs FC Bekasi City | Indonesia Womens League 2026/27 | Week 12",
+    "at": "2026-12-27T15:05:07.000Z",
+    "league": "indonesia",
+    "match": true
+   },
+   {
+    "id": "VoNF9FCN0nY",
+    "title": "Persib Bandung vs PSIM Yogyakarta | Highlight | Pekan 17",
+    "at": "2026-12-27T14:14:46.000Z",
+    "league": "indonesia",
+    "match": false
+   },
+   {
+    "id": "JhNLi-A9Hbc",
+    "title": "Bhayangkara Lampung FC vs Persik Kediri| Highlight | Pekan 17",
+    "at": "2026-12-27T12:21:52.000Z",
+    "league": "indonesia",
+    "match": false
+   },
+   {
+    "id": "HJeX6Tp_gz0",
+    "title": "PERSIJA Jakarta vs Dewa United Banten FC | Indonesia Womens League 2026/27 | Week 12",
+    "at": "2026-12-27T03:16:06.000Z",
+    "league": "indonesia",
+    "match": true
+   },
+   {
     "id": "XlswMQ2TH9E",
     "title": "Garudayaksa FC vs Isenmulang Kalteng  FC | Highlight | Pekan 17",
     "at": "2026-12-26T15:00:20.000Z",
@@ -11104,13 +11146,6 @@
     "match": true
    },
    {
-    "id": "luKid27ZN9Y",
-    "title": "Isenmulang Kalteng FC vs PSM Makassar | Highlight | Pekan 16",
-    "at": "2026-12-21T12:30:16.000Z",
-    "league": "indonesia",
-    "match": false
-   },
-   {
     "id": "4KIdLtceQ-E",
     "title": "PERSITARA Jakarta Utara vs PESIK Kuningan | Liga Nusantara 2026\\27 | Week 10",
     "at": "2026-12-21T11:43:25.000Z",
@@ -11144,34 +11179,6 @@
     "at": "2026-12-21T10:35:40.000Z",
     "league": "indonesia",
     "match": true
-   },
-   {
-    "id": "J0GCdXuz77I",
-    "title": "Pekanbaru FC vs PERSIKOTAS Nusantara | Liga Nusantara 2026/27 | Week 10",
-    "at": "2026-12-21T10:35:32.000Z",
-    "league": "indonesia",
-    "match": true
-   },
-   {
-    "id": "KJqMniI6-2E",
-    "title": "Garudayaksa FC vs FC Bekasi City | Indonesia Womens League 2026\\27 | Week 11",
-    "at": "2026-12-20T17:24:15.000Z",
-    "league": "indonesia",
-    "match": true
-   },
-   {
-    "id": "YsD1OkVve50",
-    "title": "PERSIKAD vs PERSIJA Jakarta | Indonesia Womens League | Week 11",
-    "at": "2026-12-20T15:03:39.000Z",
-    "league": "indonesia",
-    "match": true
-   },
-   {
-    "id": "ejKi7lYsYjg",
-    "title": "Bhayangkara Lampung FC vs Borneo FC Samarinda | Pekan 15",
-    "at": "2026-12-20T12:00:26.000Z",
-    "league": "indonesia",
-    "match": false
    }
   ],
   "philippines": [
@@ -11418,6 +11425,13 @@
   ],
   "myanmar": [
    {
+    "id": "BzmL_ajFiIE",
+    "title": "Shan United 0-5 Ayeyawady",
+    "at": "2026-12-27T11:34:26.000Z",
+    "league": "myanmar",
+    "match": false
+   },
+   {
     "id": "VFg2p_VyqYk",
     "title": "AYA Challenge Cup 2026-27 (First Stage) Enjoy Brother FC (White) Vs Yarmanya Utd FC (Yellow) [Live]",
     "at": "2026-12-24T12:00:23.000Z",
@@ -11572,13 +11586,6 @@
     "match": true
    },
    {
-    "id": "bvr3O8dllOo",
-    "title": "Thitsar Arman 0-1 Chinland FC",
-    "at": "2026-12-14T15:52:59.000Z",
-    "league": "myanmar",
-    "match": false
-   },
-   {
     "id": "fX-kcIkGBkM",
     "title": "Grand Royal M League  2026-27(Week-10) Myawady FC (Red) Vs ISPE FC (Yellow)[LIVE]",
     "at": "2026-12-14T11:20:05.000Z",
@@ -11588,6 +11595,70 @@
   ],
   "sportytv": [
    {
+    "id": "l-ywd4zN_YA",
+    "title": "LIVE | Al Nassr vs Al Hilal | Saudi Pro League | SportyTV",
+    "at": "2026-12-27T14:15:48.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "iJVyQAzMXc0",
+    "title": "LIVE | Al Nassr vs Al Hilal | Saudi Pro League | SportyTV",
+    "at": "2026-12-27T14:15:13.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "TFljhQMNpfQ",
+    "title": "LIVE | Wrexham vs Bolton Wanderers | Championship | SportyTV",
+    "at": "2026-12-27T14:13:35.000Z",
+    "league": "efl",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "4roXYU9AOic",
+    "title": "LIVE | Millwall vs Wolverhampton | Championship | SportyTV",
+    "at": "2026-12-27T14:10:06.000Z",
+    "league": "efl",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "Bv_2S-hVj8I",
+    "title": "LIVE | Al Ittihad vs Al Taawoun | Saudi Pro League | SportyTV",
+    "at": "2026-12-27T14:06:34.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "O-O_X6BpKAM",
+    "title": "LIVE | Benfica vs Sporting CP | Primeira Liga | SportyTV",
+    "at": "2026-12-27T14:04:24.000Z",
+    "league": "portugal",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "heA2weRznCA",
+    "title": "LIVE | FC Porto vs Nacional | Primeira Liga | SportyTV",
+    "at": "2026-12-27T13:58:20.000Z",
+    "league": "portugal",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
+    "id": "7KEdZgnxy7U",
+    "title": "LIVE | Maritimo vs Braga | Primeira Liga | SportyTV",
+    "at": "2026-12-27T13:56:05.000Z",
+    "league": "portugal",
+    "match": true,
+    "by": "sportytv"
+   },
+   {
     "id": "ofoKTH3eVZ4",
     "title": "Fulham 0-4 Brighton | 26/27 | Premier League - Game highlights | SportyTV",
     "at": "2026-12-26T17:21:00.000Z",
@@ -11596,51 +11667,11 @@
     "by": "sportytv"
    },
    {
-    "id": "Ou12-c-tFs8",
-    "title": "LIVE | Blackburn vs Birmingham | Championship | SportyTV",
-    "at": "2026-12-26T17:03:45.000Z",
-    "league": "efl",
-    "match": true,
-    "by": "sportytv"
-   },
-   {
-    "id": "NX7zIOTHVOE",
-    "title": "LIVE | Sheffield Utd vs Middlesbrough | Championship | SportyTV",
-    "at": "2026-12-26T15:01:59.000Z",
-    "league": "efl",
-    "match": true,
-    "by": "sportytv"
-   },
-   {
-    "id": "8mVSjONGzXc",
-    "title": "LIVE | Sheffield Utd vs Middlesbrough | Championship | SportyTV",
-    "at": "2026-12-26T14:26:32.000Z",
-    "league": "efl",
-    "match": true,
-    "by": "sportytv"
-   },
-   {
     "id": "ov456Ak02Ko",
     "title": "Inside Serie A (Ep.17) | SportyTV",
     "at": "2026-12-24T11:11:19.000Z",
     "league": "serie-a",
     "match": false,
-    "by": "sportytv"
-   },
-   {
-    "id": "-sQ8j5iz13g",
-    "title": "🐐 CR7 chases another trophy today! 🏆 | Al Nassr vs Al Ahli | Saudi Super Cup Final | SportyNews",
-    "at": "2026-12-23T19:04:57.000Z",
-    "league": "saudi-pro-league",
-    "match": true,
-    "by": "sportytv"
-   },
-   {
-    "id": "7tHOtbg7TEM",
-    "title": "LIVE | Al Ahli vs Al Nassr | Final Saudi Super Cup | SportyTV",
-    "at": "2026-12-23T19:01:18.000Z",
-    "league": "saudi-pro-league",
-    "match": true,
     "by": "sportytv"
    },
    {
@@ -11668,14 +11699,6 @@
     "by": "sportytv"
    },
    {
-    "id": "x_cVnuTtz7U",
-    "title": "LIVE | Sporting CP vs Estoril | Primeira Liga | SportyTV",
-    "at": "2026-12-22T23:02:58.000Z",
-    "league": "portugal",
-    "match": true,
-    "by": "sportytv"
-   },
-   {
     "id": "kenwHNMdP6o",
     "title": "Serie A 26/27 | ALL GOALS GameWeek 16 | Full Highlights | SportyTV",
     "at": "2026-12-22T18:11:34.000Z",
@@ -11697,14 +11720,6 @@
     "at": "2026-12-22T14:39:45.000Z",
     "league": "laliga",
     "match": false,
-    "by": "sportytv"
-   },
-   {
-    "id": "eVD6k6jCaXc",
-    "title": "LIVE | Blackburn vs Birmingham | Championship | SportyTV",
-    "at": "2026-12-21T12:11:10.000Z",
-    "league": "efl",
-    "match": true,
     "by": "sportytv"
    },
    {
@@ -11734,6 +11749,14 @@
   ],
   "livemodetv": [
    {
+    "id": "ptbtuz1gIlE",
+    "title": "HULL CITY 1-1 LIVERPOOL | JOGO COMPLETO | BOXING DAY | PREMIER LEAGUE 2026/27",
+    "at": "2026-12-26T21:34:32.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "livemodetv"
+   },
+   {
     "id": "AyDpwKCynlw",
     "title": "HIGHLIGHTS: Hull City 1 X 1 Liverpool | Premier League 2026/2027",
     "at": "2026-12-26T19:32:57.000Z",
@@ -11753,14 +11776,6 @@
     "id": "U7UcjfauRp8",
     "title": "HIGHLIGHTS: Forest 2 X 1 Everton | Premier League 2026/2027",
     "at": "2026-12-20T16:14:41.000Z",
-    "league": "premier-league",
-    "match": false,
-    "by": "livemodetv"
-   },
-   {
-    "id": "ptbtuz1gIlE",
-    "title": "EM DIRETO 🔴 HULL CITY 1-1 LIVERPOOL | BOXING DAY | PREMIER LEAGUE 2026/2027",
-    "at": "2026-12-19T11:22:09.000Z",
     "league": "premier-league",
     "match": false,
     "by": "livemodetv"
@@ -12082,33 +12097,17 @@
     "league": "laliga",
     "match": false,
     "by": "cazetv"
-   },
-   {
-    "id": "xFAFcCJastM",
-    "title": "JOGO COMPLETO: DEPORTIVO ALAVÉS X ELCHE | LALIGA 26/27 | 17ª RODADA",
-    "at": "2026-12-20T19:30:38.000Z",
-    "league": "laliga",
-    "match": true,
-    "by": "cazetv"
-   },
-   {
-    "id": "Ufm4qUabess",
-    "title": "MELHORES MOMENTOS: ALAVÉS 2 X 0 ELCHE | LALIGA 26/27 | 17ª RODADA",
-    "at": "2026-12-20T19:28:49.000Z",
-    "league": "laliga",
-    "match": false,
-    "by": "cazetv"
-   },
-   {
-    "id": "lmRm0cAy9ls",
-    "title": "JOGO COMPLETO: CELTA X ATLÉTICO DE MADRID | LALIGA 26/27 | 17ª RODADA",
-    "at": "2026-12-20T18:50:14.000Z",
-    "league": "laliga",
-    "match": true,
-    "by": "cazetv"
    }
   ],
   "canal-goat": [
+   {
+    "id": "dzcW_CLNgA4",
+    "title": "AL NASSR X AL KHOLOOD | REPRISE | SAUDI PRO LEAGUE",
+    "at": "2026-12-27T17:08:25.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "canal-goat"
+   },
    {
     "id": "KXGvawDhrDo",
     "title": "AL AHLI X AL NASSR | FINAL | REPRISE | SUPERCOPA SAUDITA",
@@ -12227,14 +12226,6 @@
     "at": "2026-12-21T20:25:15.000Z",
     "league": "saudi-pro-league",
     "match": false,
-    "by": "canal-goat"
-   },
-   {
-    "id": "9PDzCd5P9pQ",
-    "title": "AL ITTIHAD X AL SHABAB | JOGO COMPLETO | SAUDI PRO LEAGUE",
-    "at": "2026-12-21T20:21:08.000Z",
-    "league": "saudi-pro-league",
-    "match": true,
     "by": "canal-goat"
    },
    {
@@ -12696,89 +12687,113 @@
   ],
   "dazn-portugal": [
    {
-    "id": "EAb5NHNII1g",
-    "title": "Golo de Haaland | Newcastle 0-1 Man City | Premier League 26/27",
-    "at": "2026-12-26T20:26:51.000Z",
+    "id": "8NZijYHFWHo",
+    "title": "Resumo | Crystal Palace 1-1 Arsenal | Premier League 26/27",
+    "at": "2026-12-27T21:12:57.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "_2pFEmnphvk",
-    "title": "Resumo | Hull City 1-1 Liverpool | Premier League 26/27",
-    "at": "2026-12-26T19:39:30.000Z",
+    "id": "GsuyGNGkVVk",
+    "title": "Golo de Disasi | Crystal Palace 0-1 Arsenal | Premier League 26/27",
+    "at": "2026-12-27T20:46:36.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "EzzEi6X1gbo",
-    "title": "Golo de Egan | Hull 1-1 Liverpool | Premier League 26/27",
-    "at": "2026-12-26T18:59:14.000Z",
+    "id": "hbfps4R7Xl8",
+    "title": "Golo de Havertz | Crystal Palace 0-1 Arsenal | Premier League 26/27",
+    "at": "2026-12-27T20:40:35.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "b8UD9VPyKSw",
-    "title": "Golo de Mac Allister | Hull 0-1 Liverpool | Premier League 26/27",
-    "at": "2026-12-26T18:23:39.000Z",
+    "id": "Yg95S3HOy9E",
+    "title": "Resumo | Man United 2-0 Nottingham | Premier League 26/27",
+    "at": "2026-12-27T18:40:45.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "pfqQsbYukZI",
-    "title": "Resumo | Tottenham 1-0 Bournemouth | Premier League 26/27",
-    "at": "2026-12-26T17:20:31.000Z",
+    "id": "XQ0l8wSa-9s",
+    "title": "Golo de Rashford | Man United 2-0 Nottingham | Premier League 26/27",
+    "at": "2026-12-27T17:48:50.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "jl4FvgDcTv0",
-    "title": "Resumo | Ipswich 0-0 Brentford | Premier League 26/27",
-    "at": "2026-12-26T17:18:09.000Z",
+    "id": "21zIsNSDYDk",
+    "title": "Golo de Tielemans | Man United 1-0 Nottingham | Premier League 26/27",
+    "at": "2026-12-27T17:46:10.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "wOMOyJVdbOY",
-    "title": "Resumo | Everton 0-2 Sunderland | Premier League 26/27",
-    "at": "2026-12-26T17:16:48.000Z",
+    "id": "ukAmY0-fgl4",
+    "title": "Resumo | Coventry 1-3 Chelsea | Premier League 26/27",
+    "at": "2026-12-27T16:11:14.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "3jbHaaelz6M",
-    "title": "Resumo | Fulham 0-4 Brighton | Premier League 26/27",
-    "at": "2026-12-26T17:06:12.000Z",
+    "id": "zJ6XV09AWPA",
+    "title": "Golo de Mason-Clarke | Coventry 1-3 Chelsea | Premier League 26/27",
+    "at": "2026-12-27T15:48:02.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "XD5lvB-4Ueg",
-    "title": "Resumo | Aston Villa 2-0 Leeds | Premier League 26/27",
-    "at": "2026-12-26T14:35:50.000Z",
+    "id": "cSDa-XUi6SY",
+    "title": "Golo de João Pedro | Coventry 0-3 Chelsea | Premier League 26/27",
+    "at": "2026-12-27T15:25:41.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "Uf6035ni0hw",
-    "title": "BRUNO FERNANDES: As 18 ASSISTÊNCIAS em 2026 | Premier League",
-    "at": "2026-12-25T23:48:38.000Z",
+    "id": "uEWMMSsf0Wg",
+    "title": "Golo de João Pedro | Coventry 0-2 Chelsea | Premier League 26/27",
+    "at": "2026-12-27T15:22:07.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
    },
    {
-    "id": "g0cUm7vDGiI",
-    "title": "QUANDO A ASSISTÊNCIA SUPERA O GOLO | Premier League, LALIGA & Bundesliga",
-    "at": "2026-12-25T22:43:12.000Z",
+    "id": "pjoBRHz7s28",
+    "title": "Golo de João Pedro | Coventry 0-1 Chelsea | Premier League 26/27",
+    "at": "2026-12-27T14:28:13.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "wsmEdYrUEdU",
+    "title": "Resumo | Newcastle 1-2 Man City | Premier League 26/27",
+    "at": "2026-12-26T22:12:15.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "SSqzSCfOhHM",
+    "title": "Golo de Doku | Newcastle 1-2 Man City | Premier League 26/27",
+    "at": "2026-12-26T20:54:49.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-portugal"
+   },
+   {
+    "id": "0mr80GSFQuU",
+    "title": "Golo de Murphy | Newcastle 1-1 Man City | Premier League 26/27",
+    "at": "2026-12-26T20:52:52.000Z",
     "league": "premier-league",
     "match": false,
     "by": "dazn-portugal"
@@ -12913,52 +12928,2280 @@
     "match": false,
     "by": "cbs-golazo"
    }
+  ],
+  "sportynet": [
+   {
+    "id": "E0EKUiBdnrQ",
+    "title": "ESPANYOL x REAL BÉTIS: AO VIVO, COM IMAGENS E EXCLUSIVO | LALIGA | RODADA 19",
+    "at": "2026-12-22T19:44:41.000Z",
+    "league": "laliga",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "WNOwlPdBQ1E",
+    "title": "ATLHETIC BILBAO x REAL BÉTIS: AO VIVO, COM IMAGENS E EXCLUSIVO | LALIGA | RODADA 17",
+    "at": "2026-12-21T22:23:00.000Z",
+    "league": "laliga",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "Rtpy31j3JCc",
+    "title": "ATALANTA X NAPOLI: AO VIVO E COM IMAGENS | RODADA 16 | SERIE A",
+    "at": "2026-12-20T21:46:28.000Z",
+    "league": "serie-a",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "aVLTnKuvWQQ",
+    "title": "FREIBURG X STUTTGART AO VIVO E COM IMAGENS | RODADA 14 | BUNDESLIGA",
+    "at": "2026-12-20T16:40:52.000Z",
+    "league": "bundesliga",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "_aYc7n2VRSY",
+    "title": "VIRADAÇA DO BOLOGNA EM FLORENÇA! Fiorentina 1x3 Bologna - Serie A - Melhores Momentos",
+    "at": "2026-12-20T14:10:14.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "sportynet"
+   },
+   {
+    "id": "Hg3ouIKWveM",
+    "title": "FIORENTINA X BOLOGNA: AO VIVO E COM IMAGENS | RODADA 16 | SERIE A",
+    "at": "2026-12-20T13:40:24.000Z",
+    "league": "serie-a",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "cN-D5LpqOyo",
+    "title": "O VILLARREAL É O TIME DA VIRADA! 🟡 Osasuna 1x3 Villarreal - LALIGA - Melhores Momentos",
+    "at": "2026-12-19T20:13:26.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "sportynet"
+   },
+   {
+    "id": "wEMd6Wxnvr8",
+    "title": "OSASUNA X VILLAREAL: AO VIVO, COM IMAGENS E EXCLUSIVO | LALIGA | RODADA 17",
+    "at": "2026-12-19T19:36:12.000Z",
+    "league": "laliga",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "nLBln95rgJc",
+    "title": "O LEVERKUSEN É UM ROLO COMPRESSOR! Bayer Leverkusen 4x1 Frankfurt - Bundesliga - Melhores Momentos",
+    "at": "2026-12-19T17:10:53.000Z",
+    "league": "bundesliga",
+    "match": false,
+    "by": "sportynet"
+   },
+   {
+    "id": "zG7-hqnnCJg",
+    "title": "BAYER LEVERKUSEN X EINTRACHT FRANKFURT AO VIVO E COM IMAGENS | RODADA 14 | BUNDESLIGA",
+    "at": "2026-12-19T16:36:59.000Z",
+    "league": "bundesliga",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "YT1rBJG4p2U",
+    "title": "VALENCIA X MÁLAGA: AO VIVO, COM IMAGENS E EXCLUSIVO | LALIGA | RODADA 19",
+    "at": "2026-12-17T17:53:00.000Z",
+    "league": "laliga",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "sVjtPaOTGvU",
+    "title": "VENEZIA X ROMA: AO VIVO, COM IMAGENS E EXCLUSIVO | 18ª RODADA | SERIE A ITALIANA",
+    "at": "2026-12-17T17:42:58.000Z",
+    "league": "serie-a",
+    "match": true,
+    "by": "sportynet"
+   },
+   {
+    "id": "YH932axcTB0",
+    "title": "TOP DEFESAS ABSURDAS DA BUNDESLIGA 🤯",
+    "at": "2026-12-16T12:23:32.000Z",
+    "league": "bundesliga",
+    "match": false,
+    "by": "sportynet"
+   },
+   {
+    "id": "TsAcc4K4evo",
+    "title": "A ATALANTA JOGA BOLA! Atalanta 3x0 Genoa - Serie A Italiana - Melhores Momentos",
+    "at": "2026-12-14T19:44:29.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "sportynet"
+   }
+  ],
+  "nbc-sports": [
+   {
+    "id": "mqcSdDwdcrc",
+    "title": "Axel Disasi rises to head home Crystal Palace equalizer v. Arsenal | Premier League",
+    "at": "2026-12-27T21:03:51.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "7h0139LlgYE",
+    "title": "Kai Havertz's sharp finish breaks deadlock against Crystal Palace | Premier League",
+    "at": "2026-12-27T20:52:19.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "-lKT4B7jO6U",
+    "title": "Manchester United display 'grown up' performance for massive three points | Premier League",
+    "at": "2026-12-27T19:30:39.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "ZDBKut-3tDk",
+    "title": "Manchester United v. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | 12/27/2026",
+    "at": "2026-12-27T19:27:02.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "oTfnsUeENJY",
+    "title": "'A ROCKET FROM RASHFORD!' Marcus Rashford doubles Manchester United's lead | Premier League",
+    "at": "2026-12-27T18:24:09.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "HK7rhQvTOxc",
+    "title": "Youri Tielemans finishes from tight angle to open scoring for Manchester United | Premier League",
+    "at": "2026-12-27T18:23:52.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "GP4EvjjA_n0",
+    "title": "Coventry City v. Chelsea | PREMIER LEAGUE HIGHLIGHTS | 12/27/2026",
+    "at": "2026-12-27T17:45:59.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "uJO6_0JyHjQ",
+    "title": "Ephron Mason-Clark pulls one back for Coventry City on the counter | Premier League",
+    "at": "2026-12-27T15:58:37.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "4XB4-iIJYMk",
+    "title": "'I'M BACK!' Joao Pedro completes hat trick; Chelsea go 3-0 up v. Coventry City | Premier League",
+    "at": "2026-12-27T15:56:28.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "lFXcb1_pnEY",
+    "title": "Cole Palmer tees up Joao Pedro for Chelsea brace against Coventry City | Premier League",
+    "at": "2026-12-27T15:56:06.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "sDDtP4p6NdY",
+    "title": "Joao Pedro nets early tap in to put Chelsea in front of Coventry City | Premier League",
+    "at": "2026-12-27T15:55:41.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "cdrBJwbDLMs",
+    "title": "Unpacking where Chelsea's struggles come from this season under Xabi Alonso | Premier League",
+    "at": "2026-12-27T14:06:12.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "vV17VqRiOnI",
+    "title": "Manchester City manage Magpies; Hull hinder Liverpool in draw | Premier League Update",
+    "at": "2026-12-26T23:27:55.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "-VNeB-upNCM",
+    "title": "Enzo Maresca hints at resting Gianluigi Donnarumma after Newcastle win | Premier League",
+    "at": "2026-12-26T23:15:13.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   },
+   {
+    "id": "JHY3xG6n5iI",
+    "title": "Manchester City ‘strong, tough, durable’ in win over Newcastle United | Premier League",
+    "at": "2026-12-26T23:08:25.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "nbc-sports"
+   }
+  ],
+  "sky-sports-pl": [
+   {
+    "id": "r7eOMURNVi4",
+    "title": "Disasi header cancels out Havertz goal ❌ | Crystal Palace 1-1 Arsenal | Premier League Highlights",
+    "at": "2026-12-27T21:16:10.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sports-pl"
+   },
+   {
+    "id": "zAGtb7-0RB8",
+    "title": "Rashford stunner as Man Utd out of bottom three! 🔥 | Man Utd 2-0 Forest | Premier League Highlights",
+    "at": "2026-12-27T18:44:24.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sports-pl"
+   },
+   {
+    "id": "DgXgxckRdWg",
+    "title": "Joao Pedro bags hat-trick on return! 🔥 | Coventry 1-3 Chelsea | Premier League Highlights",
+    "at": "2026-12-27T16:25:29.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sports-pl"
+   },
+   {
+    "id": "xUkbiy_4Iak",
+    "title": "Doku beauty spares Donnarumma’s blushes! 🔥 | Newcastle 1-2 Man City | Premier League Highlights",
+    "at": "2026-12-26T22:30:28.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sports-pl"
+   }
+  ],
+  "stan-sport": [
+   {
+    "id": "F2WCNlXtjRU",
+    "title": "Crystal Palace v Arsenal | Highlights | Premier League 2026/27",
+    "at": "2026-12-27T21:17:17.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "stan-sport"
+   },
+   {
+    "id": "BYRV2fA_v6A",
+    "title": "Coventry City v Chelsea | Highlights | Premier League 2026/27",
+    "at": "2026-12-27T19:00:35.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "stan-sport"
+   },
+   {
+    "id": "15o0hoHvdRw",
+    "title": "Manchester United v Nottingham Forest | Highlights | Premier League 2026/27",
+    "at": "2026-12-27T19:00:30.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "stan-sport"
+   },
+   {
+    "id": "XeJgs3LL2J4",
+    "title": "Newcastle United v Manchester City | Highlights | Premier League 2026/27",
+    "at": "2026-12-26T22:36:45.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "stan-sport"
+   },
+   {
+    "id": "YKwqufFaCTM",
+    "title": "Hull City v Liverpool | Highlights | Premier League 2026/27",
+    "at": "2026-12-26T20:09:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "stan-sport"
+   },
+   {
+    "id": "O-kvBpVzp0k",
+    "title": "Aston Villa v Leeds United | Highlights | Premier League 2026/27",
+    "at": "2026-12-26T19:00:37.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "stan-sport"
+   }
+  ],
+  "dazn-futbol": [
+   {
+    "id": "6loe93lw4Kk",
+    "title": "Manchester United vs Nottingham Forest (2-0) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-27T20:31:18.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "ygyWyn3qvEM",
+    "title": "Coventry City vs Chelsea (1-3) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-27T19:36:59.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "6fL5f9UHci4",
+    "title": "Newcastle vs Manchester City (1-2) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-26T22:23:03.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "JCD7r8xMTMU",
+    "title": "Hull City vs Liverpool (1-1) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-26T20:09:43.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "o9HK2nqgJms",
+    "title": "Ipswich vs Brentford (0-0) | Resumen | Highlights Premier League",
+    "at": "2026-12-26T18:24:28.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "buzngSpB6Rk",
+    "title": "Tottenham vs Bournemouth (1-0) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-26T18:16:00.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "_A5eTkt_Gr4",
+    "title": "Everton vs Sunderland (0-2) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-26T18:08:19.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "coXmo_9N_u4",
+    "title": "Fulham vs Brighton (0-4) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-26T17:59:50.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "CqML37yuUn8",
+    "title": "Aston Villa vs Leeds (2-0) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-26T15:19:17.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "C9UwvHMSZPs",
+    "title": "Chelsea vs Aston Villa (0-2) | Resumen y goles | Highlights Premier League",
+    "at": "2026-12-21T22:39:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "5hqrBujFHKE",
+    "title": "Athletic Club vs Real Betis (2-1) | Resumen y goles | Highlights LALIGA EA SPORTS",
+    "at": "2026-12-21T22:29:56.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "TWwgmK7nq8w",
+    "title": "Celta Fortuna vs CD Eldense (1-3) | Resumen | Highlights LALIGA HYPERMOTION",
+    "at": "2026-12-21T22:21:15.000Z",
+    "league": "laliga-2",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "f_Vf3Mle-QY",
+    "title": "CD Castellón vs Granada CF (1-0) | Resumen | Highlights LALIGA HYPERMOTION",
+    "at": "2026-12-20T22:46:14.000Z",
+    "league": "laliga-2",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "SP_a4qDF6cM",
+    "title": "RC Deportivo vs Real Madrid (0-3) | Resumen y goles | Highlights LALIGA EA SPORTS",
+    "at": "2026-12-20T22:34:19.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-futbol"
+   },
+   {
+    "id": "pk9bMOBnsKs",
+    "title": "Atalanta vs Napoli (2-2) | Resumen y goles | Highlights Serie A",
+    "at": "2026-12-20T22:16:22.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-futbol"
+   }
+  ],
+  "dazn-fussball": [
+   {
+    "id": "n48DlnOKPK8",
+    "title": "Unfassbare Final-Show: Inter Mailand - Lazio | Finale | Supercoppa | DAZN Highlight",
+    "at": "2026-12-22T22:48:54.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "6TnbE38HPJU",
+    "title": "Unterzahl-Drama in Bilbao: Athletic Bilbao - Real Betis | 17. Spieltag | LALIGA | DAZN Highlight",
+    "at": "2026-12-21T23:50:01.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "6er48BC4wHE",
+    "title": "Bellingham mit der Entscheidung: A Coruña - Real Madrid | 17. Spieltag | LaLiga | DAZN",
+    "at": "2026-12-20T22:41:01.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "ApszUoWwrbg",
+    "title": "Ex-United-Stars treffsicher: Atalanta Bergamo - SSC Neapel | 16. Spieltag | Serie A | DAZN Highlight",
+    "at": "2026-12-20T22:40:56.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "EPSBl2Rq_t8",
+    "title": "Weihnachtsgeschenk für Simeone: Celta Vigo - Atletico Madrid | 17. Spieltag LALIGA | DAZN Highlights",
+    "at": "2026-12-20T17:30:01.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "VdsYS9BiM4U",
+    "title": "UFC-Kick bei Raphinha-Party: FC Barcelona - Real Sociedad | 17. Spieltag | LaLiga | DAZN Highlights",
+    "at": "2026-12-19T22:23:54.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "KaF4G1epZGU",
+    "title": "Woltemade-Show mit Tor & Assist: AS Rom - Juventus Turin | 16. Spieltag | Serie A | DAZN Highlights",
+    "at": "2026-12-19T21:54:11.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "mzpAAFKDSes",
+    "title": "Paz kontert Pulisic: AC Milan - Como | 16. Spieltag | Serie A | DAZN Highlights",
+    "at": "2026-12-19T19:23:26.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "PefS1nA9D0g",
+    "title": "Barella trifft doppelt: US Lecce - Inter Mailand | 16. Spieltag | Serie A | DAZN",
+    "at": "2026-12-18T22:11:27.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "XtwTfVxAO9c",
+    "title": "Gattuso-Elf feuert aus allen Rohren: Frosinone - Lazio Rom | 16. Spieltag | Serie A | DAZN Highlight",
+    "at": "2026-12-18T20:13:23.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "36GG6IZC-lo",
+    "title": "Nur noch 9 Treffer bis zur 1.000! Al-Fayha - Al-Nassr | 16. Spieltag | Saudi Pro League | DAZN",
+    "at": "2026-12-17T00:00:01.000Z",
+    "league": "saudi-pro-league",
+    "match": false,
+    "by": "dazn-fussball"
+   },
+   {
+    "id": "eTbkHPbKwgM",
+    "title": "Kampf-Szenen in der Schlussphase: Neapel - Fiorentina | Achtelfinale | Coppa Italia | DAZN",
+    "at": "2026-12-16T22:58:01.000Z",
+    "league": "serie-a",
+    "match": false,
+    "by": "dazn-fussball"
+   }
+  ],
+  "sky-sport-it": [
+   {
+    "id": "kheoUOiUzF0",
+    "title": "Manchester United-Nottingham Forest 2-0: gol e highlights | Premier League",
+    "at": "2026-12-27T18:57:40.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-it"
+   },
+   {
+    "id": "xIrsSTj8mko",
+    "title": "Coventry-Chelsea 1-3: gol e highlights | Premier League",
+    "at": "2026-12-27T16:19:54.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-it"
+   },
+   {
+    "id": "wi_VpdVsxiw",
+    "title": "Newcastle-Manchester City 1-2: gol e highlights | Premier League",
+    "at": "2026-12-26T22:15:17.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-it"
+   },
+   {
+    "id": "qWq0HJgqlk0",
+    "title": "Hull City-Liverpool 1-1: gol e highlights | Premier League",
+    "at": "2026-12-26T20:00:50.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-it"
+   },
+   {
+    "id": "4W9_BPuMQtY",
+    "title": "Champions League: Manchester City-Napoli e Como-AEK Atene, il prepartita LIVE con Sky Calcio Show",
+    "at": "2026-11-25T07:56:49.000Z",
+    "league": "uefa",
+    "match": false,
+    "by": "sky-sport-it"
+   },
+   {
+    "id": "iOaiTZZiiz8",
+    "title": "Bundesliga, G2: Eintracht F.-Augsburg LIVE in diretta streaming",
+    "at": "2026-09-07T05:28:16.000Z",
+    "league": "bundesliga",
+    "match": false,
+    "by": "sky-sport-it"
+   },
+   {
+    "id": "EW-3smE4PU4",
+    "title": "Sorteggi Europa League e Conference League 2026 LIVE: avversarie delle italiane in diretta streaming",
+    "at": "2026-08-28T12:20:02.000Z",
+    "league": "uefa",
+    "match": false,
+    "by": "sky-sport-it"
+   }
+  ],
+  "canal-sport": [
+   {
+    "id": "cD4OSJVGbp8",
+    "title": "Tous les buts du Boxing Day et du weekend de Noël - Premier League 2026/27 (J17)",
+    "at": "2026-12-27T21:22:34.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "canal-sport"
+   },
+   {
+    "id": "l6Ec7KgB-jE",
+    "title": "Le résumé de Chelsea / Aston Villa - Premier League 2026-27 (J16)",
+    "at": "2026-12-21T22:30:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "canal-sport"
+   },
+   {
+    "id": "CqjRZb0wPFw",
+    "title": "Le résumé de Arsenal / Man. United - Premier League 2026-27 (J16)",
+    "at": "2026-12-20T18:44:08.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "canal-sport"
+   },
+   {
+    "id": "ZEU5D89WH9Q",
+    "title": "Le jour où Manchester United a HUMILIÉ Arsenal - Retro Premier League 2011-12",
+    "at": "2026-12-14T11:00:52.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "canal-sport"
+   },
+   {
+    "id": "TCtaV5B7MLA",
+    "title": "Le MATCH DE LA PEUR : résumé de Crystal Palace / Man United - Premier League 2026-27 (J15)",
+    "at": "2026-12-13T21:49:28.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "canal-sport"
+   },
+   {
+    "id": "IhYAwbpySwQ",
+    "title": "Le résumé du MATCH ÉPIQUE entre Man City / Chelsea - Premier League 2026-27 (J15)",
+    "at": "2026-12-12T19:59:39.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "canal-sport"
+   },
+   {
+    "id": "Sg017DshaHY",
+    "title": "Youth League : Arsenal vs Real Madrid 🔥",
+    "at": "2026-12-09T15:02:41.000Z",
+    "league": "uefa",
+    "match": true,
+    "by": "canal-sport"
+   },
+   {
+    "id": "J0-uBSsbAAA",
+    "title": "Youth League : Paris SG/AS Roma 🔥",
+    "at": "2026-11-25T17:04:25.000Z",
+    "league": "uefa",
+    "match": false,
+    "by": "canal-sport"
+   }
+  ],
+  "bein-australia": [
+   {
+    "id": "TTpFa4b3ZDE",
+    "title": "Celtic v Motherwell | Scottish Premiership 26/27 | Match Highlights",
+    "at": "2026-12-27T21:27:57.000Z",
+    "league": "spfl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "U22b8dAU5FQ",
+    "title": "Shrewsbury Town v Swindon Town | EFL League Two 26/27 | Match Highlights",
+    "at": "2026-12-26T19:47:14.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "ILenI3iu1ZA",
+    "title": "Exeter City v Newport County | EFL League Two 26/27 | Match Highlights",
+    "at": "2026-12-26T19:47:00.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "C2ls_3rDb74",
+    "title": "Bristol Rovers v Walsall | EFL League Two 26/27 | Match Highlights",
+    "at": "2026-12-26T19:46:47.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "N7PFeihB3H4",
+    "title": "Stevenage v Reading | EFL League One 26/27 | Match Highlights",
+    "at": "2026-12-26T19:46:35.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "KYIdY8ejftI",
+    "title": "Bradford City v Stockport County | EFL League One 26/27 | Match Highlights",
+    "at": "2026-12-26T19:46:17.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "EJ22AbDyx8g",
+    "title": "Mansfield Town v Barnsley | EFL League One 26/27 | Match Highlights",
+    "at": "2026-12-26T19:46:07.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "q6ZnUjctkUE",
+    "title": "Blackburn Rovers v Birmingham City | EFL Championship 26/27 | Match Highlights",
+    "at": "2026-12-26T19:45:55.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "KVqdT92Sy2k",
+    "title": "Preston North End v Derby County | EFL Championship 26/27 | Match Highlights",
+    "at": "2026-12-26T19:45:41.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "lgWcCoovpA0",
+    "title": "Charlton Athletic v Southampton | EFL Championship 26/27 | Match Highlights",
+    "at": "2026-12-26T19:45:28.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "tJNxamtTlEA",
+    "title": "Kilmarnock v Rangers | Scottish Premiership 26/27 | Match Highlights",
+    "at": "2026-12-26T19:42:35.000Z",
+    "league": "spfl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "2TZzmlXyG1U",
+    "title": "Rotherham United v Rochdale | EFL League Two 26/27 | Match Highlights",
+    "at": "2026-12-26T19:35:23.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "iuYnEqDI1AM",
+    "title": "Fleetwood Town v Crewe Alexandra | EFL League Two 26/27 | Match Highlights",
+    "at": "2026-12-26T19:34:44.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "SUPaTecMIpI",
+    "title": "Lincoln City v West Bromwich Albion | EFL Championship 26/27 | Match Highlights",
+    "at": "2026-12-26T19:34:24.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "9V7ynZR_fss",
+    "title": "Milton Keynes Dons v Leyton Orient | EFL League One 26/27 | Match Highlights",
+    "at": "2026-12-26T19:34:07.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "bein-australia"
+   },
+   {
+    "id": "EGbbHVz0a8s",
+    "title": "WATCH LIVE!! Bundesliga pre-match",
+    "at": "2023-05-27T13:36:54.000Z",
+    "league": "bundesliga",
+    "match": false,
+    "by": "bein-australia"
+   }
+  ],
+  "espn-brasil": [
+   {
+    "id": "fFc2J387pa8",
+    "title": "ARSENAL É SURPREENDIDO E EMPATA COM O PALACE EM JOGO MARCADO POR GOL POLÊMICO NA PREMIER LEAGUE!",
+    "at": "2026-12-27T21:32:50.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "vp0HXFzxJwU",
+    "title": "SAIU DA LANTERNA! MANCHESTER UNITED SUPERA FOREST E VOLTA A VENCER APÓS 3 JOGOS NA PREMIER LEAGUE",
+    "at": "2026-12-27T18:50:02.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "S6Aiw7-s0Nk",
+    "title": "SANTA CLARA X ESTRELA AMADORA AO VIVO: JOGO DO CAMPEONATO PORTUGUÊS COM IMAGENS E DE GRAÇA | ESPN",
+    "at": "2026-12-27T17:31:38.000Z",
+    "league": "portugal",
+    "match": true,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "Csd_ABcxFnY",
+    "title": "DONNARUMMA FALHA FEIO, HAALAND MARCA E MANCHESTER CITY BATE NEWCASTLE COM GOLAÇO NA PREMIER LEAGUE",
+    "at": "2026-12-26T22:59:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "sDjTj6m1n3o",
+    "title": "UDINESE X ATALANTA AO VIVO: JOGO DO CAMPEONATO ITALIANO COM IMAGENS E DE GRAÇA | ESPN",
+    "at": "2026-12-26T20:15:05.000Z",
+    "league": "serie-a",
+    "match": true,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "Ihn3UTOP1J8",
+    "title": "ALISSON 'ACEITA' CHUTE, E LIVERPOOL EMPATA COM O HULL CITY NA PREMIER LEAGUE | MELHORES MOMENTOS",
+    "at": "2026-12-26T19:54:28.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "PQ37s9GksJE",
+    "title": "NOTTINGHAM FOREST X FULHAM AO VIVO: JOGO DA PREMIER LEAGUE COM IMAGENS E DE GRAÇA | ESPN",
+    "at": "2026-12-26T19:51:49.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "_FamoeTRdQs",
+    "title": "TOTTENHAM TIRA A SECA, BATE BOURNEMOUTH E RESPIRA NA PREMIER LEAGUE | MELHORES MOMENTOS",
+    "at": "2026-12-26T19:45:50.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "0rfyO3VqrUo",
+    "title": "CRYSTAL PALACE X BOURNEMOUTH AO VIVO: JOGO DA PREMIER LEAGUE COM IMAGENS E DE GRAÇA | ESPN",
+    "at": "2026-12-26T18:39:44.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "espn-brasil"
+   },
+   {
+    "id": "KAyFeu9yaAs",
+    "title": "EVERTON X SUNDERLAND AO VIVO: JOGO DA PREMIER LEAGUE COM IMAGENS E DE GRAÇA | ESPN",
+    "at": "2026-12-26T17:03:17.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "espn-brasil"
+   }
+  ],
+  "sky-sports-wsl": [
+   {
+    "id": "t41Z3C44TRY",
+    "title": "EVERYTHING you missed from the WSL this weekend! | WSL Highlights",
+    "at": "2026-12-21T08:00:19.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "_hzL4ubylhk",
+    "title": "Spurs end Eva Olid's 10-game unbeaten run! 😯 | Man Utd 0-1 Spurs | WSL Highlights",
+    "at": "2026-12-20T16:55:02.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "gqGYhXOuZvA",
+    "title": "Fantastic Effa Effa strike earns Blues victory! 💪 | West Ham 1-2 Birmingham | WSL Highlights",
+    "at": "2026-12-20T16:48:31.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "UYv-QrtKNzw",
+    "title": "Lloyd-Smith secures equaliser in thrilling draw! 🔥 | Liverpool 1-1 Crystal Palace | WSL Highlights",
+    "at": "2026-12-20T16:20:09.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "3cbJ7wLgI5A",
+    "title": "LIVE! | West Ham vs Birmingham City | Women's Super League | FULL MATCH",
+    "at": "2026-12-20T16:10:08.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "CmYvdMpMVrU",
+    "title": "Man City back to winning ways with Everton THUMPING! 🤩 | Man City 5-1 Everton | WSL Highlights",
+    "at": "2026-12-20T14:34:33.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "9umbdkJQv48",
+    "title": "Arsenal impress ahead of Cushing's arrival! 🔥 | Charlton 0-3 Arsenal | WSL Highlights",
+    "at": "2026-12-20T14:27:05.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "itOByXtxDpE",
+    "title": "LIVE! | Charlton Athletic vs Arsenal | Women's Super League | FULL MATCH",
+    "at": "2026-12-20T14:19:41.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "Yxay1CotVFM",
+    "title": "Chelsea top at Christmas! Brighton 1-2 Chelsea | Women's Super League Highlights",
+    "at": "2026-12-19T15:12:38.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "6eh9RNP6FKg",
+    "title": "LIVE! | Brighton vs Chelsea | Women's Super League | FULL MATCH",
+    "at": "2026-12-19T14:52:05.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "RoUB98mr0wE",
+    "title": "LIVE! | Birmingham City vs Liverpool | Women's Super League | FULL MATCH",
+    "at": "2026-12-14T04:08:13.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "cy0yjVUuobs",
+    "title": "LIVE! | West Ham vs Aston Villa | Women's Super League | FULL MATCH",
+    "at": "2026-12-14T04:07:56.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "tWUVGFx3pE8",
+    "title": "LIVE! | Manchester United vs Brighton | Women's Super League | FULL MATCH",
+    "at": "2026-12-13T14:14:33.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "M8ewck0WweI",
+    "title": "LIVE! | Everton vs Brighton | Women's Super League | FULL MATCH",
+    "at": "2026-11-22T16:11:15.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "wxHIF2_H600",
+    "title": "LIVE! | Charlton vs Aston Villa | Women's Super League | FULL MATCH",
+    "at": "2026-11-22T16:08:51.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "MPTOQDt4iyQ",
+    "title": "LIVE! | Birmingham vs Manchester United | Women's Super League | FULL-MATCH",
+    "at": "2026-11-22T14:10:06.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "YeFw99PI808",
+    "title": "LIVE! | London City Lionesses vs Crystal Palace | Women's Super League",
+    "at": "2026-11-21T19:25:34.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "JFNq-dzaVPY",
+    "title": "LIVE! | West Ham vs Charlton Athletic | Women's Super League | FULL MATCH",
+    "at": "2026-11-15T16:12:44.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "x9XNeCUMcUk",
+    "title": "LIVE! | Brighton vs Liverpool | Women's Super League | FULL MATCH",
+    "at": "2026-11-15T07:14:01.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "nrZTUAzwOl4",
+    "title": "LIVE! | Crystal Palace vs Charlton Athletic | Women's Super League | FULL MATCH",
+    "at": "2026-11-09T04:18:41.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "qpgid6gZg-Q",
+    "title": "LIVE! | Tottenham Hotspur vs Brighton | Women's Super League | FULL MATCH",
+    "at": "2026-11-09T04:14:44.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   },
+   {
+    "id": "htkwsiDxKF4",
+    "title": "LIVE! | London City Lionesses vs Birmingham City | Women's Super League",
+    "at": "2026-11-08T16:42:36.000Z",
+    "league": "womens-super-league",
+    "match": true,
+    "by": "sky-sports-wsl"
+   }
+  ],
+  "fox-deportes": [
+   {
+    "id": "Oos56DAJyTU",
+    "title": "¡QUIERE UN ARSENAL AÚN MÁS FUERTE! Pese a Mikel Arteta no se conforma | Premier League",
+    "at": "2026-12-27T16:15:41.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "044ueECdqk0",
+    "title": "¿El ASCENSO y DESCENSO subiría el NIVEL de la LIGA MX o sería lo mismo? | Cuadro Titular",
+    "at": "2026-12-27T05:51:21.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "30yzRojIiwk",
+    "title": "¿LA MAYOR HAZAÑA? Pachuca hizo historia al conquistar la Copa Sudamericana | Referentes",
+    "at": "2026-12-25T18:37:22.000Z",
+    "league": "conmebol",
+    "match": false,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "N5UcGTlMj6s",
+    "title": "¡TOLUCA CONQUISTÓ LA CONCACAF! Los 'Diablos' tocaron la gloria internacional | Referentes",
+    "at": "2026-12-25T18:29:07.000Z",
+    "league": "concacaf",
+    "match": false,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "xoqkRqhnhfA",
+    "title": "Al Ahli vs Al Nassr | Saudi Super Cup",
+    "at": "2026-12-23T18:35:21.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "4g0qCB4MI7o",
+    "title": "Al Ittihad vs Al Shabab | Saudi Pro League",
+    "at": "2026-12-21T19:15:22.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "3xez7ogRpw4",
+    "title": "Al Nassr vs Al Kholood | Saudi Super Cup",
+    "at": "2026-12-20T18:03:22.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "hiW0-hPloK4",
+    "title": "Al Qadsiah vs Al Ahli  | Saudi Pro League",
+    "at": "2026-12-19T18:05:17.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "gd6yWBjTztg",
+    "title": "Al Hilal vs Abha | Saudi Pro League",
+    "at": "2026-12-17T18:03:24.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "xtHuhSjirO8",
+    "title": "Al Fayha vs Al Nassr | Saudi Pro League",
+    "at": "2026-12-16T18:15:15.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "M_uVtvCCPwQ",
+    "title": "Al Hazem vs Al Qadsiah | Saudi Pro League",
+    "at": "2026-12-16T04:54:00.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "ZTP4Rg-JBGI",
+    "title": "Al Nassr v Al Shabab | Saudi Pro League",
+    "at": "2026-12-12T18:14:40.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "GjteKNDk50c",
+    "title": "Al Qadsiah vs Al Fateh | Saudi Pro League",
+    "at": "2026-12-12T01:48:07.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "OLaR34pZzsM",
+    "title": "Al Kholood vs AL Hilal | Saudi Pro League",
+    "at": "2026-12-11T17:07:17.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   },
+   {
+    "id": "iSxb8bQ41ag",
+    "title": "Al Ahli vs Al Faisaly | Saudi Pro League",
+    "at": "2026-12-05T05:16:59.000Z",
+    "league": "saudi-pro-league",
+    "match": true,
+    "by": "fox-deportes"
+   }
+  ],
+  "sky-sports-football": [
+   {
+    "id": "NaoJa6pYp8Y",
+    "title": "Altena free-kick earns hosts Edinburgh derby win | Hearts 1-0 Hibernian | SPFL Highlights",
+    "at": "2026-12-27T20:11:29.000Z",
+    "league": "spfl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "sjq8a_8TByM",
+    "title": "Rangers move FOUR points clear! | Kilmarnock 1-4 Rangers | SPFL Highlights",
+    "at": "2026-12-27T07:58:07.000Z",
+    "league": "spfl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "l4vsI0Yk56w",
+    "title": "Late drama as Celtic DROP points! | Celtic 1-1 Motherwell | SPFL Highlights",
+    "at": "2026-12-27T07:50:50.000Z",
+    "league": "spfl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "hTmDUckN4FY",
+    "title": "WILD own-goal! 🤯 | Notts County 2-0 Cambridge United | EFL Highlights",
+    "at": "2026-12-26T19:31:36.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "sj-HevUeqPw",
+    "title": "Wells scores brace in THUMPING win | Luton 5-0 Bromley | EFL Highlights",
+    "at": "2026-12-26T18:45:52.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "diiG13NXxLQ",
+    "title": "Stockport go top with HUGE win! | Bradford 0-2 Stockport | EFL Highlights",
+    "at": "2026-12-26T18:36:23.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "LxtEY4YpDgE",
+    "title": "Foxes come from behind to seal convincing win! | Leicester 4-1 AFC Wimbledon | EFL Highlights",
+    "at": "2026-12-26T18:26:35.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "g2dMI86ei3k",
+    "title": "Devine delivers stoppage-time equaliser for Lilywhites! 🙌 | Preston 1-1 Derby | EFL Highlights",
+    "at": "2026-12-26T18:25:18.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "hxD428ZXu5Q",
+    "title": "Servais winner denies Bluebirds! 🚫 | Cardiff 0-1 Millwall | EFL Highlights",
+    "at": "2026-12-26T18:24:36.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "btomXhSCMQI",
+    "title": "Wrexham end Stoke's five-match winning run at home! | Stoke 1-2 Wrexham | EFL Highlights",
+    "at": "2026-12-26T17:44:44.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "nw2PuyonOEY",
+    "title": "Hornets seal stunning comeback in eight-goal thriller! | Portsmouth 4-4 Watford | EFL Highlights",
+    "at": "2026-12-26T17:40:03.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "zthGy3s6vSc",
+    "title": "Opoku injury-time goal denies Wolves chance to go joint-top! 😯 | Wolves 2-2 Swansea | EFL Highlights",
+    "at": "2026-12-26T17:38:08.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "whM1soU8ZUw",
+    "title": "Godden brace makes it FIVE unbeaten for Addicks at home! | Charlton 2-1 Southampton | EFL Highlights",
+    "at": "2026-12-26T17:35:59.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "YuCkGZAMYx4",
+    "title": "Vicente and Gray help Blues win on road AGAIN! 🔥  | Blackburn 0-2 Birmingham | EFL Highlights",
+    "at": "2026-12-26T17:34:16.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "YVV9I8njX3E",
+    "title": "Carabao Cup semi-final draw! 🏆",
+    "at": "2026-12-17T22:27:01.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "-5unf7gwhpg",
+    "title": "LIVE MATCH! Bayern Munich vs Borussia Dortmund Tactical Feed | Bundesliga",
+    "at": "2026-10-31T23:06:02.000Z",
+    "league": "bundesliga",
+    "match": true,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "7nT8sIgTVLM",
+    "title": "Carabao Cup Fourth Round draw! 🏆",
+    "at": "2026-09-16T21:36:02.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "35cObaA4K3w",
+    "title": "Carabao Cup Round Three draw! 🏆",
+    "at": "2026-08-26T21:27:29.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "CJ72T_txakI",
+    "title": "Carabao Cup Round Two draw! 🏆",
+    "at": "2026-08-10T18:53:51.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "ZSH7_vD_Tcw",
+    "title": "LIVE Carabao Cup Round One draw!",
+    "at": "2026-06-25T15:53:26.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "maqnwE9q2U4",
+    "title": "EFL Trophy group stage draw and reaction!",
+    "at": "2026-06-25T13:54:55.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "14tsKPLRBZk",
+    "title": "FULL COVERAGE! Bayer Leverkusen vs RB Leipzig | Bundesliga",
+    "at": "2026-05-02T20:39:11.000Z",
+    "league": "bundesliga",
+    "match": true,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "NtCLk207UUU",
+    "title": "EFL Awards 2026 LIVE!",
+    "at": "2026-04-19T22:08:57.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   },
+   {
+    "id": "48tRG5EpZ3o",
+    "title": "FULL DRAW! Carabao Cup semi-final draw and reaction",
+    "at": "2025-12-17T22:54:39.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "sky-sports-football"
+   }
+  ],
+  "sky-sport-nz": [
+   {
+    "id": "vr3-V-Rwgy8",
+    "title": "HIGHLIGHTS | Crystal Palace vs Arsenal | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-27T21:26:10.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "xT6SltPUD6o",
+    "title": "HIGHLIGHTS | Man Utd vs Nottingham Forest | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-27T18:51:51.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "KqWOpPu-1PI",
+    "title": "HIGHLIGHTS | Coventry City vs Chelsea | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-27T16:28:31.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "yAPCPmJiA1s",
+    "title": "HIGHLIGHTS | Newcastle vs Manchester City | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T22:31:10.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "91ATrT2eSpg",
+    "title": "HIGHLIGHTS | Hull FC vs Liverpool | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T19:57:35.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "xo1Ap5ye3K0",
+    "title": "HIGHLIGHTS | Spurs vs Bournemouth | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T17:39:25.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "DkYnC5dBdWU",
+    "title": "HIGHLIGHTS | Fulham vs Brighton | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T17:30:20.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "zMgKw0PgSUo",
+    "title": "HIGHLIGHTS | Everton vs Sunderland | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T17:24:25.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "bxl_JszH1pQ",
+    "title": "HIGHLIGHTS | Ipswich Town vs Brentford | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T17:19:57.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   },
+   {
+    "id": "V9QdyGhwzXc",
+    "title": "HIGHLIGHTS | Aston Villa vs Leeds Utd | Premier League | Matchweek 17 | Sky Sport NZ",
+    "at": "2026-12-26T16:22:18.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sky-sport-nz"
+   }
+  ],
+  "tnt-sports-mx": [
+   {
+    "id": "z2Ps789zcC4",
+    "title": "RESUMEN: CRYSTAL PALACE 1-1 ARSENAL | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-27T21:09:33.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "LxN0E_2MoPA",
+    "title": "¡HAVERTZ FIRMÓ EL PRIMER GOL! I CRYSTAL PALACE VS ARSENAL | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-27T20:39:30.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "6Ep7iAsQ4Ew",
+    "title": "MANCHESTER UTD VS NOTT'M FOREST I NARRACIÓN EN VIVO | PREMIER LEAGUE | JORNADA 17 I DESDE LA GRADA",
+    "at": "2026-12-27T18:53:09.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "8zJhocVzEs8",
+    "title": "RESUMEN: MANCHESTER UNITED 2-0 NOTTINGHAM FOREST | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-27T18:33:52.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "UyGxcB0mayE",
+    "title": "IMPRESIONANTE GOL DE RASHFORD I MANCHESTER UNITED VS NOTTINGHAM FOREST | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-27T17:47:10.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "0AWLYqv_Ta0",
+    "title": "¡ZURDAZO Y GOL DE TIELEMANS! I MANCHESTER UNITED VS NOTTINGHAM FOREST | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-27T17:44:46.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "OscL-ynoC6w",
+    "title": "RESUMEN: COVENTRY CITY 1-3 CHELSEA | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-27T16:36:42.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "PgWf7oligsY",
+    "title": "RESUMEN: NEWCASTLE 1-2 MANCHESTER CITY | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T22:12:41.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "MF6SpotnZgA",
+    "title": "RESUMEN: HULL CITY 1-1 LIVERPOOL | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T19:38:59.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "0sQOfLfBsMA",
+    "title": "RESUMEN: ASTON VILLA 2-0 LEEDS UNITED | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T17:44:57.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "TxwlOYxy3dM",
+    "title": "RESUMEN: EVERTON 0-2 SUNDERLAND | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T17:39:41.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "Y4WGaGguD1Q",
+    "title": "RESUMEN: TOTTENHAM HOTSPUR 1-0 BOURNEMOUTH | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T17:30:58.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "VrIog9a3LBU",
+    "title": "RESUMEN: IPSWICH TOWN 0-0 BRENTFORD | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T17:13:53.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "yoqSsZAnGac",
+    "title": "RESUMEN: FULHAM 0-4 BRIGHTON | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-26T17:04:52.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "m5Jk_XlvR7M",
+    "title": "PIERO HINCAPIÉ: “MI SUEÑOS ES GANAR LA CHAMPIONS LEAGUE CON ARSENAL” I PREMIER LEAGUE I ENTREVISTA",
+    "at": "2026-12-24T15:26:09.000Z",
+    "league": "uefa",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "KtdJV-1TaEQ",
+    "title": "CRYSTAL PALACE VS ARSENAL | JORNADA 17 | PREMIER LEAGUE",
+    "at": "2026-12-22T04:39:34.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "QtWFXl5eYk8",
+    "title": "ARSENAL VS MANCHESTER UNITED | NARRACIÓN EN VIVO | PREMIER LEAGUE | JORNADA 16 | DESDE LA GRADA",
+    "at": "2026-12-20T18:51:34.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "uGF8FPcBLKQ",
+    "title": "MANCHESTER CITY VS HULL CITY | NARRACIÓN EN VIVO | PREMIER LEAGUE | JORNADA 16 I DESDE LA GRADA",
+    "at": "2026-12-19T17:24:33.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "SFWVFa6_Cr8",
+    "title": "¡LOS MEJORES JUGADORES DE LA LIGA MX EN EL 2026! | DE CERO A DIEZ",
+    "at": "2026-12-16T22:25:55.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "BveHqMHVdOg",
+    "title": "COVENTRY CITY VS ASTON VILLA | NARRACIÓN EN VIVO | PREMIER LEAGUE | JORNADA 15 I DESDE LA GRADA",
+    "at": "2026-12-13T18:56:19.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "yCDXfN90y-U",
+    "title": "¡AQUÍ TERMINA LA FECHA 6 DE LA CHAMPIONS LEAGUE | PSV VS ATLETI | LIVERPOOL VS PORTO | LA PREVIA",
+    "at": "2026-12-09T17:36:47.000Z",
+    "league": "uefa",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "3pRUUje2w4w",
+    "title": "¡BARCELONA ES LÍDER EN LA CHAMPIONS LEAGUE! ¿QUIÉN PODRÁ DETENERLOS | TODOS SOMOS TÉCNICOS",
+    "at": "2026-12-09T00:01:49.000Z",
+    "league": "uefa",
+    "match": false,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "WTvl-z67TvA",
+    "title": "TOTTENHAM HOTSPUR VS ARSENAL I NARRACIÓN EN VIVO | PREMIER LEAGUE | JORNADA 14 I DESDE LA GRADA",
+    "at": "2026-12-06T19:42:08.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "tnt-sports-mx"
+   },
+   {
+    "id": "Pbq44CpLPD0",
+    "title": "¡LA ARDIENTE LUCHA DE REAL MADRID, BARCELONA Y ATLÉTICO POR LA CIMA DE LALIGA! I CONEXIÓN EUROPA",
+    "at": "2026-12-02T23:10:32.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "tnt-sports-mx"
+   }
+  ],
+  "espn-fans": [
+   {
+    "id": "EdHWP-IVYDs",
+    "title": "JOAO PEDRO VOLVIÓ CON UN HATTRICK PARA LOS BLUES | Coventry 1-3 Chelsea | RESUMEN | Premier League",
+    "at": "2026-12-27T16:40:48.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "nDqbY-qvPSY",
+    "title": "EL CITY FESTEJÓ CON ENZO Y VOLVIÓ A SER ESCOLTA | Newcastle 1-2 Man. City | RESUMEN | Premier League",
+    "at": "2026-12-26T22:14:45.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "tYyECTdtEhs",
+    "title": "GOL DE MAC ALLISTER EN EL EMPATE DEL LIVERPOOL | Hull City 1-1 Liverpool | RESUMEN | Premier League",
+    "at": "2026-12-26T19:45:02.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "ihVAAI0i_rM",
+    "title": "MADDISON LE DIO EL TRIUNFO A LOS SPURS | Tottenham 1-0 Bournemouth | RESUMEN | Premier League",
+    "at": "2026-12-26T17:27:27.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "kFZ_Mme_CRc",
+    "title": "EL BRIGHTON DE DIEGO GÓMEZ GOLEÓ AL FULHAM | Fulham 0-4 Brighton | RESUMEN | Premier League",
+    "at": "2026-12-26T17:08:51.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "CHEZiNFFIKU",
+    "title": "ANGULO FUE CLAVE EN EL TRIUNFO DE SUNDERLAND | Everton 0-2 Sunderland | RESUMEN | Premier League",
+    "at": "2026-12-26T17:08:48.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "eMHrar58RX0",
+    "title": "EMPATE CON GUSTO A POCO ENTRE IPSWICH Y BRENTFORD| Ipswich 0-0 Brentford | RESUMEN | Premier League",
+    "at": "2026-12-26T17:08:45.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "mx1gsAfdApw",
+    "title": "CON EMI BUENDIA, LOS VILLANOS SUPERARON AL LEEDS | Aston Villa 2-0 Leeds | RESUMEN | Premier League",
+    "at": "2026-12-26T14:41:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "espn-fans"
+   },
+   {
+    "id": "ug374xxhP2w",
+    "title": "🔴EN VIVO | SE SORTEA LA CONMEBOL LIBERTADORES Y SUDAMERICANA 2027",
+    "at": "2026-12-17T15:44:51.000Z",
+    "league": "libertadores",
+    "match": false,
+    "by": "espn-fans"
+   }
+  ],
+  "bein-sports": [
+   {
+    "id": "Lnmpr-Kppc4",
+    "title": "ملخص مباراة كريستال بالاس وأرسنال | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-27T21:19:44.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "6ef-s61wj0g",
+    "title": "ملخص مباراة مانشستر يونايتد ونوتنغهام فورست | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-27T19:13:45.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "Vp-Ovmr6sv8",
+    "title": "ملخص مباراة كوفنتري سيتي وتشيلسي | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-27T16:47:30.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "kRPr3aHyYrw",
+    "title": "ملخص مباراة نيوكاسل يونايتد ومانشستر سيتي | الدوري الانجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T22:10:53.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "X-6WPCgd7TM",
+    "title": "ملخص مباراة هال سيتي وليفربول | الدوري الانجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T20:20:02.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "F4upwU_ptYU",
+    "title": "ملخص مباراة فولهام وبرايتون آند هوف ألبيون | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T17:35:23.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "e4osFonyOnA",
+    "title": "ملخص مباراة إيفرتون وسندرلاند | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T17:27:47.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "ocG6JFKlx-Y",
+    "title": "ملخص مباراة توتنهام هوتسبير وبورنموث | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T17:23:52.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "ZK4Hot2MsaQ",
+    "title": "ملخص مباراة إبسويتش تاون وبرينتفورد | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T17:18:00.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   },
+   {
+    "id": "Y8zUXJIjEb8",
+    "title": "ملخص مباراة أستون فيلا وليدز يونايتد | الدوري الإنجليزي الممتاز - الجولة 17",
+    "at": "2026-12-26T15:15:32.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-sports"
+   }
+  ],
+  "bein-turkey": [
+   {
+    "id": "WGWJkCJ6ONs",
+    "title": "Manchester United - Nottingham Forest | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-27T19:00:10.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "T0aiMPziPwM",
+    "title": "Coventry City - Chelsea | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-27T16:45:47.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "Mr4RnVpBJ_c",
+    "title": "Newcastle United - Manchester City | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T22:48:35.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "wNY9zpM1nwA",
+    "title": "Hull City - Liverpool | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T20:16:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "O3Y2HyFY46g",
+    "title": "Everton - Sunderland  | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T18:12:35.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "00bl_i1t9Bw",
+    "title": "Ipswich Town - Brentford | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T18:07:15.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "kLdksEc6tlI",
+    "title": "Tottenham - Bournemouth | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T17:35:08.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "gBLfsHLIyo4",
+    "title": "Fulham - Brighton | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T17:31:21.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "ZQvalA27sKs",
+    "title": "Aston Villa - Leeds United | 17. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+    "at": "2026-12-26T15:15:13.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "6sEjC7g7GN4",
+    "title": "Fenerbahçe - Trabzonspor | Dev Derbi Öncesi Son Gelişmeler & Özel Röportajlar! | beIN Süper Lig",
+    "at": "2026-12-13T15:53:33.000Z",
+    "league": "turkey",
+    "match": true,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "MCcT-uxespc",
+    "title": "BEŞİKTAŞ - GALATASARAY | Dev Derbi Öncesi Son Gelişmeler & Özel Röportajlar! | beIN Süper Lig",
+    "at": "2026-11-30T18:23:16.000Z",
+    "league": "turkey",
+    "match": true,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "fivrF0l5h-0",
+    "title": "GALATASARAY - FENERBAHÇE | Süper Derbi Öncesi Son Gelişmeler & Özel Röportajlar! | beIN Süper Lig",
+    "at": "2026-10-26T15:54:11.000Z",
+    "league": "turkey",
+    "match": true,
+    "by": "bein-turkey"
+   },
+   {
+    "id": "ME57LChGumo",
+    "title": "TRABZONSPOR - BEŞİKTAŞ | Maç Öncesi Son Gelişmeler & Özel Röportajlar! | beIN Süper Lig",
+    "at": "2026-10-19T18:05:59.000Z",
+    "league": "turkey",
+    "match": true,
+    "by": "bein-turkey"
+   }
+  ],
+  "sport-klub": [
+   {
+    "id": "SGjbRXIlUt4",
+    "title": "Crystal Palace vs. Arsenal 1:1 // Golovi sa utakmice // PREMIER LEAGUE - 17. kolo",
+    "at": "2026-12-27T21:08:44.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "vuSpJH3pWws",
+    "title": "Man United vs. Nottingham Forest 2:0 // Pobeda 'Đavola' za beg iz Zone Ispadanja // PREMIER LEAGUE",
+    "at": "2026-12-27T18:39:23.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "eHjhTw6zq-g",
+    "title": "Coventry vs. Chelsea 0:3 // Žoao Pedro het-trikom doneo pobedu gostima // PREMIER LEAGUE - 17. kolo",
+    "at": "2026-12-27T16:13:21.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "yBwHbhDmQz0",
+    "title": "Newcastle United - Manchester City 1:2 / Golovi sa meča // PREMIJER LIGA 17. kolo // SK FUDBAL",
+    "at": "2026-12-26T22:24:31.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "-1YGpCFl_wg",
+    "title": "Hull City - Liverpool 1:1 // golovi sa meča // PREMIJER LIGA 17. kolo // SK FUDBAL",
+    "at": "2026-12-26T19:44:24.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "vt5Kvxlbc4w",
+    "title": "Tottenham Hotspur - AFC Bournemouth 1:0 // pregled utakmice // PREMIJER LIGA 17. kolo // SK FUDBAL",
+    "at": "2026-12-26T18:34:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "9C1mwDnNVlo",
+    "title": "Fulham vs. Brighton 0:4 // Golovi sa utakmice // PREMIER LEAGUE  - 17. kolo",
+    "at": "2026-12-26T18:32:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "0k3LBY9pr_Q",
+    "title": "Ipswich Town - Brentford 0:0 // PREGLED UTAMICE // PREMIJER LIGA // 17. kolo // SK FUDBAL",
+    "at": "2026-12-26T18:31:53.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   },
+   {
+    "id": "6J4DRs8rRKg",
+    "title": "Everton - Sunderland 0:2 // Golovi sa utakmice // PREMIER LEAGUE - 17. kolo",
+    "at": "2026-12-26T17:41:51.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "sport-klub"
+   }
+  ],
+  "sport-tv": [
+   {
+    "id": "4E4zk3tgNXA",
+    "title": "Resumo: Felgueiras 1932 2-1 A. Académica - Liga Portugal Meu Super | sport tv",
+    "at": "2026-12-27T20:22:15.000Z",
+    "league": "portugal",
+    "match": false,
+    "by": "sport-tv"
+   },
+   {
+    "id": "8vr_siu7LEc",
+    "title": "Resumo: Santa Clara 4-0 Estrela Amadora - Liga Portugal Betclic | sport tv",
+    "at": "2026-12-27T17:53:05.000Z",
+    "league": "portugal",
+    "match": false,
+    "by": "sport-tv"
+   },
+   {
+    "id": "K9cEwbujDoE",
+    "title": "Resumo: AFS 2-3 FC Porto B - Liga Portugal Meu Super | sport tv",
+    "at": "2026-12-27T16:28:12.000Z",
+    "league": "portugal",
+    "match": false,
+    "by": "sport-tv"
+   },
+   {
+    "id": "L8lP8p1x1l8",
+    "title": "Resumo: Chaves 0-2 Torreense - Liga Portugal Meu Super | sport tv",
+    "at": "2026-12-27T13:18:41.000Z",
+    "league": "portugal",
+    "match": false,
+    "by": "sport-tv"
+   },
+   {
+    "id": "GjGZzUr_ueE",
+    "title": "Resumo: Tondela 2-2 Benfica B - Liga Portugal Meu Super | sport tv",
+    "at": "2026-12-23T22:39:36.000Z",
+    "league": "portugal",
+    "match": false,
+    "by": "sport-tv"
+   },
+   {
+    "id": "YWzfaCi5ioQ",
+    "title": "Resumo: Portimonense 1-0 Lourosa FC - Liga Portugal Meu Super | sport tv",
+    "at": "2026-12-23T20:12:19.000Z",
+    "league": "portugal",
+    "match": false,
+    "by": "sport-tv"
+   }
+  ],
+  "dazn-japan": [
+   {
+    "id": "NgG-mY8yE7U",
+    "title": "【大橋祐紀、岩田智輝がフル出場｜ブラックバーン×バーミンガム】EFLチャンピオンシップ第23節｜2025-26シーズン",
+    "at": "2026-12-26T21:48:05.000Z",
+    "league": "efl",
+    "match": false,
+    "by": "dazn-japan"
+   },
+   {
+    "id": "C2tSIf63bPo",
+    "title": "【アトレティック×ベティス｜ハイライト】ラ・リーガ第17節｜2026-27シーズン",
+    "at": "2026-12-21T22:23:27.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "dazn-japan"
+   }
+  ],
+  "u-next": [
+   {
+    "id": "Sbvv4wy4wmc",
+    "title": "【マンチェスター・U v ノッティンガム・フォレスト｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-27T20:00:20.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "tl0nP8kKOog",
+    "title": "【🇯🇵坂元達裕が先発フル出場｜コヴェントリー v チェルシー｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-27T17:16:21.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "RGLE2My5x98",
+    "title": "【🇯🇵日本代表 藤野あおば(マンチェスター・C) 圧巻の2ゴール👏】WSL 2026/27 第13節 エヴァートン戦",
+    "at": "2026-12-27T08:30:23.000Z",
+    "league": "womens-super-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "EOk1ytl9YTI",
+    "title": "【ニューカッスル v マンチェスター・C｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-27T00:00:33.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "LNfgMlV6SX4",
+    "title": "【ハル v リヴァプール｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-26T22:07:44.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "aM5qJ-B5K0Y",
+    "title": "【🇯🇵前田大然が途中出場｜イプスウィッチ v ブレントフォード｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-26T21:00:26.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "YxQH9dh6CC0",
+    "title": "【フラム v ブライトン｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-26T21:00:22.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "UUPoqOafNts",
+    "title": "【トッテナム・ホットスパー v ボーンマス｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-26T21:00:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "eglEWsWUauI",
+    "title": "【エヴァートン v サンダーランド｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-26T21:00:04.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "x08iV1K5J34",
+    "title": "【🇯🇵鈴木彩艶がフル出場｜アストン・ヴィラ v リーズ｜ショートハイライト】プレミアリーグ2026/27 第17節",
+    "at": "2026-12-26T15:45:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "eJC50Mb39XE",
+    "title": "【好プレーまとめ】🇯🇵日本人対決をもう一度👀｜鈴木彩艶（アストン・ヴィラ）vs 田中碧（リーズ）｜プレミアリーグ26/27 第17節",
+    "at": "2026-12-26T15:43:07.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "1fIxEUy3C2I",
+    "title": "【「タツは地球上で一番いい人」🤝｜ルドーニ（コヴェントリー） インタビュー🎙️】プレミアリーグ 2026/27",
+    "at": "2026-12-26T09:00:31.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "TVVe7t3kd5Q",
+    "title": "【リーズ躍進の中心的存在🔥｜ボーグル＆アンパドゥ（リーズ） インタビュー🎙️】プレミアリーグ 2026/27",
+    "at": "2026-12-26T07:00:34.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "ypRR3sX3DlM",
+    "title": "【スーパーストップ連発💥】鈴木彩艶（アストン・ヴィラ）｜チェルシー v アストン・ヴィラ｜プレミアリーグ2026/27 第16節 #今週の鈴木彩艶",
+    "at": "2026-12-25T11:00:07.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "9prl8FeemvA",
+    "title": "【特別企画！原大悟アナの実況スキルを深堀り】LA-LA-LALIGA 2026/27第18節プレビュー",
+    "at": "2026-12-24T13:17:03.000Z",
+    "league": "laliga",
+    "match": false,
+    "by": "u-next"
+   },
+   {
+    "id": "kGpX7WD_Xm8",
+    "title": "人気VTuber 綺々羅々ヴィヴィが、自身のYouTubeチャンネルでウォッチパーティー開催中！｜マンチェスター・C vs アーセナル｜プレミアリーグ25/26 第33節",
+    "at": "2026-04-19T17:56:58.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "u-next"
+   },
+   {
+    "id": "l7XqlXWnlYo",
+    "title": "【 🔥U-NEXTで無料ライブ配信中🔥無料視聴URLは概要欄をチェック！｜ブライトン v ニューカッスル 】プレミアリーグ24/25 第35節",
+    "at": "2025-05-04T15:12:42.000Z",
+    "league": "premier-league",
+    "match": true,
+    "by": "u-next"
+   }
+  ],
+  "coupang-play": [
+   {
+    "id": "EyKxSxOL4SY",
+    "title": "[프리미어리그] 17R 코번트리 vs 첼시 주앙 페드루 주요장면",
+    "at": "2026-12-27T20:00:36.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "NkAYVuhRpFw",
+    "title": "[프리미어리그] 17R 코번트리 vs 첼시 2분 하이라이트",
+    "at": "2026-12-27T20:00:11.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "UcuvSg3kO-k",
+    "title": "[프리미어리그] 17R 뉴캐슬 vs 맨시티 엘링 홀란 주요장면",
+    "at": "2026-12-26T23:01:01.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "NT4iEj-jR2Y",
+    "title": "[프리미어리그] 17R 뉴캐슬 vs 맨시티 2분 하이라이트",
+    "at": "2026-12-26T23:00:41.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "le9t7PSYdfU",
+    "title": "[프리미어리그] 17R 헐 시티 vs 리버풀 도미니크 소보슬라이 주요장면",
+    "at": "2026-12-26T22:00:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "g_E1cecHtPc",
+    "title": "[프리미어리그] 17R 헐 시티 vs 리버풀 2분 하이라이트",
+    "at": "2026-12-26T22:00:07.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "0jkqIdu-QaI",
+    "title": "[프리미어리그] 17R 토트넘 vs 본머스 제임스 매디슨 주요장면",
+    "at": "2026-12-26T21:00:14.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "ras7tP2vMSk",
+    "title": "[프리미어리그] 17R 토트넘 vs 본머스 2분 하이라이트",
+    "at": "2026-12-26T21:00:10.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "NNTjnhsqG2E",
+    "title": "[프리미어리그] 17R 아스톤 빌라 vs 리즈 요안 만잠비 주요장면",
+    "at": "2026-12-26T18:30:25.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   },
+   {
+    "id": "94M0q3MORxI",
+    "title": "[프리미어리그] 17R 아스톤 빌라 vs 리즈 2분 하이라이트",
+    "at": "2026-12-26T18:30:01.000Z",
+    "league": "premier-league",
+    "match": false,
+    "by": "coupang-play"
+   }
   ]
  },
  "fixtures": {
   "premier-league": [
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T12:30:00.000Z",
-    "home": "Aston Villa FC",
-    "away": "Leeds United FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Everton FC",
-    "away": "Sunderland AFC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Fulham FC",
-    "away": "Brighton & Hove Albion FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Tottenham Hotspur FC",
-    "away": "AFC Bournemouth"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Ipswich Town FC",
-    "away": "Brentford FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T17:30:00.000Z",
-    "home": "Hull City AFC",
-    "away": "Liverpool FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T20:00:00.000Z",
-    "home": "Newcastle United FC",
-    "away": "Manchester City FC"
-   },
    {
     "day": "2026-12-27",
     "at": "2026-12-27T14:00:00.000Z",
@@ -14239,78 +16482,6 @@
    }
   ],
   "efl": [
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T12:30:00.000Z",
-    "home": "Bolton Wanderers FC",
-    "away": "Burnley FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T12:30:00.000Z",
-    "home": "Sheffield United FC",
-    "away": "Middlesbrough FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Portsmouth FC",
-    "away": "Watford FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Blackburn Rovers FC",
-    "away": "Birmingham City FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "West Ham United FC",
-    "away": "Norwich City FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Wolverhampton Wanderers FC",
-    "away": "Swansea City AFC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Queens Park Rangers FC",
-    "away": "Bristol City FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Stoke City FC",
-    "away": "Wrexham AFC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Cardiff City FC",
-    "away": "Millwall FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Lincoln City FC",
-    "away": "West Bromwich Albion FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Preston North End FC",
-    "away": "Derby County FC"
-   },
-   {
-    "day": "2026-12-26",
-    "at": "2026-12-26T15:00:00.000Z",
-    "home": "Charlton Athletic FC",
-    "away": "Southampton FC"
-   },
    {
     "day": "2026-12-29",
     "at": "2026-12-29T18:00:00.000Z",

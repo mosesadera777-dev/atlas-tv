@@ -151,6 +151,8 @@ To take a series off, add its slug to `src/content/left-out-series.json`. A play
 - **Television:** only streams that provably come from the broadcaster: on its own domain, on a second domain of the same owner, in its named account at a delivery company (`src/lib/channel-rules.ts`), or played by its own website (`src/lib/proof.ts`). To take a channel off, add its ID to `src/content/left-out.json` and take the list over again.
 - **Films and trailers:** only channels of whoever made the film or sells it, never of people who collect films, and only videos that are open in every country. Look up each channel with `scripts/find-film-makers.mts`: @DisneyStudios and @MovieSphere, for example, belong to strangers.
 - **Clubs of the big leagues:** `src/content/clubs.ts`, with the channel ID read from the club's own page. At the start of a season take out the clubs that went down and add those that came up; `npx vitest run tests/football.test.ts` names the ones that are missing.
+- **Club names in other scripts:** `src/content/club-names.ts`, for the Arabic, Japanese and Korean titles of beIN SPORTS, DAZN Japan, U-NEXT and Coupang Play. Add the clubs that came up with the names those channels use.
+- **DAZN, Sky Sports, ESPN, beIN SPORTS:** none of them has a public API for matches. The site uses what they publish on their own YouTube channels, listed under `Broadcasters` in `src/content/leagues.ts`.
 - **Who shows the big leagues free:** `src/content/free-rights.ts`, looked up by hand, each with its source. Update `FREE_RIGHTS_AT` when you check it, and check it all before a new season.
 - **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
 

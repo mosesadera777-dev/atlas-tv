@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BigLeagues from "@/components/BigLeagues";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import Broadcasters from "@/components/Broadcasters";
 import FreeRights from "@/components/FreeRights";
 import JsonLd from "@/components/JsonLd";
 import LeagueLinks from "@/components/LeagueLinks";
@@ -52,6 +53,16 @@ export default function FootballPage() {
         <LiveBoard short />
       </section>
       <FreeRights />
+      <section aria-labelledby="broadcasters" className="mt-20">
+        <h2 id="broadcasters" className="display scroll-mt-24 text-3xl sm:text-4xl">
+          DAZN, Sky Sports, ESPN and more
+        </h2>
+        <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+          The big sports broadcasters sell most of their matches. What they give away on their own official channels plays here: highlights in many
+          languages, and from some of them whole live matches. Each opens its videos only in certain countries, and we leave out those closed in yours.
+        </p>
+        <Broadcasters />
+      </section>
       <MatchGuide short />
       <h2 className="display mb-6 mt-20 text-3xl sm:text-4xl">Whole matches, all leagues</h2>
       <VideoList initial={allMatches().slice(0, 48)} source={MATCHES} by="region" />
