@@ -86,7 +86,7 @@ export default function FreeElsewhere() {
       <Part id="films" title={`Movies, free ${placeOf(list)}`} list={list.films} />
       <Part id="series" title={`Series, free ${placeOf(list)}`} list={list.series} />
       <p className="max-w-[62ch] text-sm text-muted">
-        We are not connected with these services. Most show advertisements, and some ask for a free account. What is free changes, so the service has the last word.
+        We are not connected with these services. Most show advertisements, and some ask for a free account{list.source === "tmdb" && " or a library card"}. What is free changes, so the service has the last word.
         {list.at && ` As of ${formatDate(list.at)}.`}
       </p>
       <Credit streaming={list.source === "streaming"} where={list.source === "tmdb"} />

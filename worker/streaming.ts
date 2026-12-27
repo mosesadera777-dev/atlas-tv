@@ -26,6 +26,8 @@ const PAUSE = 3 * 3600_000;
 const HOME = "us";
 /** Three requests for a country, of three countries a day at most, so that the lists of the big services get theirs. */
 const FREE_PER_DAY = 9;
+/** Under which name the lists are kept. A new one makes them anew. */
+const FREE = "free-2";
 const FREE_FRESH_FOR = 6 * 86_400_000;
 const FREE_TOO_OLD = 12 * 86_400_000;
 
@@ -187,13 +189,13 @@ export class StreamingMemory {
 
   /** What is free elsewhere. Nobody waits for a new list: it is there for the next visitor. */
   private async free(country: string): Promise<Response> {
-    const old = await this.ctx.storage.get<FreeAt>(`free:${country}`);
+    const old = await this.ctx.storage.get<FreeAt>(`${FREE}:${country}`);
     const age = old ? Date.now() - Date.parse(old.at) : Infinity;
-    if (age > FREE_FRESH_FOR && !this.running.has(`free:${country}`)) {
+    if (age > FREE_FRESH_FOR && !this.running.has(`${FREE}:${country}`)) {
       const job = this.renewFree(country)
         .catch(() => console.warn(`free ${country}: unexpected answer`))
-        .finally(() => this.running.delete(`free:${country}`));
-      this.running.set(`free:${country}`, job);
+        .finally(() => this.running.delete(`${FREE}:${country}`));
+      this.running.set(`${FREE}:${country}`, job);
       this.ctx.waitUntil(job);
     }
     return old && age < FREE_TOO_OLD ? Response.json(old) : Response.json({ error: "not_yet" }, { status: 503 });
@@ -202,17 +204,17 @@ export class StreamingMemory {
     const key = this.env.STREAMING_KEY?.trim();
     const catalogs = freeIn(country);
     const store = this.ctx.storage;
-    if (!key || catalogs.length === 0 || Date.now() - ((await store.get<number>(`tried-free:${country}`)) ?? 0) < PAUSE) return;
+    if (!key || catalogs.length === 0 || Date.now() - ((await store.get<number>(`tried-${FREE}:${country}`)) ?? 0) < PAUSE) return;
     const day = dayOf(Date.now());
     const before = await store.get<Spent>("spent");
     const spent: Spent = before?.day === day ? before : { day, n: 0, home: false };
     const free = (spent.free ?? 0) + 3;
     if (free > FREE_PER_DAY || spent.n + 3 + (spent.home ? 0 : servicesIn(HOME)!.length + 3) > PER_DAY) return;
-    await store.put({ spent: { ...spent, n: spent.n + 3, free }, [`tried-free:${country}`]: Date.now() });
+    await store.put({ spent: { ...spent, n: spent.n + 3, free }, [`tried-${FREE}:${country}`]: Date.now() });
 
     const { ask } = asker(key, country);
     const search = (show_type: "movie" | "series", cursor?: string) =>
-      ask<{ shows: RawShow[]; hasMore?: boolean; nextCursor?: string }>("shows/search/filters", { catalogs: catalogs.join(), show_type, series_granularity: "show", order_by: "popularity_1month", order_direction: "desc", ...(cursor && { cursor }) });
+      ask<{ shows: RawShow[]; hasMore?: boolean; nextCursor?: string }>("shows/search/filters", { catalogs: catalogs.join(), show_type, series_granularity: "show", order_by: show_type === "movie" ? "popularity_alltime" : "popularity_1year", order_direction: "desc", ...(cursor && { cursor }) });
     const [first, series] = await Promise.all([search("movie"), search("series")]);
     const second = first?.hasMore && first.nextCursor ? await search("movie", first.nextCursor) : null;
     if (!first?.shows?.length && !series?.shows?.length) return;
@@ -231,7 +233,7 @@ export class StreamingMemory {
     const list: FreeAt = { at: new Date().toISOString(), films: take([...(first?.shows ?? []), ...(second?.shows ?? [])]), series: take(series?.shows) };
     if (list.films.length + list.series.length === 0) return;
     await store.put(kept);
-    await store.put(`free:${country}`, list);
+    await store.put(`${FREE}:${country}`, list);
   }
 
   private async renew(country: string): Promise<void> {
