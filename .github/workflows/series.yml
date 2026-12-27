@@ -1,0 +1,34 @@
+# Collects series with whole episodes from their owners' YouTube channels (src/content/series-makers.ts). Changes nothing
+# on the site: the result goes to the branch "series", to be looked through first.
+name: Series
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Slugs of a few owners, to try something out
+        default: ""
+  schedule:
+    - cron: "42 9 * * 3"
+permissions:
+  contents: write
+  id-token: write # to show the Worker who is asking
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: mkdir result && node scripts/series.mts result/series.json "$ONLY"
+        env:
+          ONLY: ${{ inputs.only }}
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd result && git init -q -b series
+          git config user.name mosesadera777-dev
+          git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
+          git add . && git commit -qm "Series [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" series
