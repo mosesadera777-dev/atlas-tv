@@ -46,8 +46,14 @@ const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<s
 const answered = new Set(checked.map((c) => c.id));
 const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
 const onSite = new Set(old.map((c) => c.id));
-const doubted = new Set(old.filter((c) => c.doubt).map((c) => c.id));
-const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map((c) => (doubted.has(c.id) ? { ...c, doubt: true as const } : c)), (c) => !onSite.has(c.id));
+/** What earlier tests in a browser found out about the same stream still holds. */
+const marks = new Map(old.map((c) => [c.id, c]));
+const marked = <C extends Channel>(c: C): C => {
+  const before = marks.get(c.id);
+  if (!before || before.url !== c.url || before.video) return c;
+  return { ...c, ...(before.doubt && { doubt: true as const }), ...(before.home && { home: true as const }), ...(before.native && { native: true as const }) };
+};
+const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map(marked), (c) => !onSite.has(c.id));
 const ids = new Set(next.map((c) => c.id));
 const oldIds = new Set(old.map((c) => c.id));
 
