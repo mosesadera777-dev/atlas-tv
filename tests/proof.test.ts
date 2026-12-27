@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closed, isLasting, linksTo, nextPages, plain, streamsOn, tidy, vouchesFor, youtubeOn } from "@/lib/proof";
+import { closed, isForOneVisit, isLasting, linksTo, nextPages, plain, streamsOn, tidy, vouchesFor, youtubeOn } from "@/lib/proof";
 
 describe("a broadcaster's page as proof", () => {
   const stream = "https://5caf24a595d94.streamlock.net:1937/8014/8014/playlist.m3u8";
@@ -36,10 +36,28 @@ describe("what a player on a broadcaster's page asked for", () => {
     for (const url of ["https://usher.ttvnw.net/api/channel/hls/kassmedia.m3u8", "https://vsd195.okcdn.ru/hls/198.m3u8", "https://a.example/bcdn_token=JF_x&token_path=a/live.m3u8", "https://a.example/live.m3u8?exp=17", "https://a.example/x/sig/ABh/expires/17/a.m3u8", "nonsense"]) expect(isLasting(url), url).toBe(false);
     expect(isLasting("https://rtcg-live-open.morescreens.com/RTCG_1_004/playlist.m3u8")).toBe(true);
   });
+  it("knows an address that was made for one visit", () => {
+    const now = 1_798_360_000;
+    const inBase64 = (text: string) => btoa(text).replaceAll("=", "");
+    for (const url of [
+      "https://a.example/live/1798379390-QZt4keeBxdep7XCC5Cfjxg/almaty/llhls.m3u8",
+      "https://a.example/live.m3u8?_upt=5d49c7921798367672",
+      "https://a.example/live.m3u8?wowzatokenendtime=1798443690",
+      "https://a.example/hls/x.m3u8?ip=20.0.113.97",
+      `https://a.example/nn_live/${inBase64("chs=&uip=57.0.113.84&term=4")}/live.m3u8`,
+      `https://a.example/live.m3u8?akes=x.${inBase64('{"exp":1798361031}')}.mkC9`,
+    ])
+      expect(isForOneVisit(url, now), url).toBe(true);
+    for (const url of ["https://a.example/1826926230/index.m3u8", "https://a.example/w1793286201.m3u8", `https://a.example/${inBase64("uip=127.0.0.1&uid=cms-of-the-house")}/live.m3u8`, "https://a.example/6384196213112/live.m3u8", "https://a.example/live.m3u8"])
+      expect(isForOneVisit(url, now), url).toBe(false);
+  });
   it("takes off numbers against caches", () => {
     expect(tidy("https://a.example/play.m3u8?_=1798357030293")).toBe("https://a.example/play.m3u8");
     expect(tidy("https://a.example/play.m3u8?a=1&_=1798357030293")).toBe("https://a.example/play.m3u8?a=1");
     expect(tidy("https://a.example/play.m3u8?_=17&a=1")).toBe("https://a.example/play.m3u8?a=1");
+    expect(tidy("https://a.example/live.m3u8?clientId=1798358139535-uF2bY&sessionId=1798358139535-w01CJ")).toBe("https://a.example/live.m3u8");
+    expect(tidy("https://a.example/live.m3u8?session=LLm7RzPpeqpP62RwXTcyfQ")).toBe("https://a.example/live.m3u8");
+    expect(tidy("https://a.example/live.m3u8?t=main&id=17")).toBe("https://a.example/live.m3u8?t=main&id=17");
   });
   it("finds the page of each channel of a house", () => {
     const channels = [{ id: "DR1.dk", name: "DR1" }, { id: "DR2.dk", name: "DR2" }, { id: "Nova.dk", name: "Kanal Nova" }];

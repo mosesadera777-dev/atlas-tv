@@ -55,6 +55,17 @@ const watch = (page: Page, { url, native }: Channel): Promise<Watched & { frame?
             return ""; // the browser's own player does not give its pictures away
           }
         };
+        /** Nothing but black: a radio station, or a station that is off the air. */
+        const isBlack = () => {
+          try {
+            const canvas = Object.assign(document.createElement("canvas"), { width: 50, height: 28 });
+            const brush = canvas.getContext("2d")!;
+            brush.drawImage(video, 0, 0, 50, 28);
+            return brush.getImageData(0, 0, 50, 28).data.every((v, i) => i % 4 === 3 || v < 24);
+          } catch {
+            return false;
+          }
+        };
         let player = native ? null : new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
         let alone = false;
         /** The browser's own player, as in src/components/TvSet.tsx. */
@@ -82,7 +93,11 @@ const watch = (page: Page, { url, native }: Channel): Promise<Watched & { frame?
         const look = setInterval(() => {
           if (video.readyState >= 2 && first < 0) first = video.currentTime;
           const after = Math.round((performance.now() - from) / 100) / 10;
-          if (first >= 0 && video.currentTime - first > 0.8) end({ ok: true, after, frame: frame(video), lines: video.videoHeight, ...(alone && { native: true }) });
+          const moves = first >= 0 && video.currentTime - first > 0.8;
+          // A picture may begin in the dark, so black gets some seconds more.
+          if (moves && video.videoHeight > 0 && isBlack()) {
+            if (video.currentTime - first > 8 || after > patience) end({ ok: false, why: "black picture" });
+          } else if (moves) end({ ok: true, after, frame: frame(video), lines: video.videoHeight, ...(alone && { native: true }) });
           else if (after > patience) end({ ok: false, why: why || (first < 0 ? "nothing came" : "stands still") });
         }, 250);
         if (!player) return own();

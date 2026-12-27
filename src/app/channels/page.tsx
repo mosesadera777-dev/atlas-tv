@@ -29,7 +29,8 @@ export default function ChannelsPage() {
         <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Live TV</h1>
         <p className="mt-5 text-lg leading-relaxed">
           {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each straight from its own broadcaster. Pick one,
-          then go on with the arrows in the player, like on a remote control. {formatNumber(CHANNELS.filter((c) => c.home).length)} of them play only in their own country, and say so.
+          then go on with the arrows in the player, like on a remote control. {formatNumber(CHANNELS.filter((c) => c.home).length)} of them play only in their own country, and say so.{" "}
+          {formatNumber(CHANNELS.filter((c) => c.part).length)} are on the air for some hours a day, and show their newest broadcast in between.
         </p>
       </header>
       <ChannelBrowser initial={FEATURED.slice(0, 24)} total={CHANNELS.length} choices={CHOICES} top={TOP_COUNTRIES} />

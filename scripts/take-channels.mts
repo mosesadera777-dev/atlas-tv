@@ -7,6 +7,7 @@
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import type { Channel } from "../src/lib/channel-rules.ts";
+import { isForOneVisit, tidy } from "../src/lib/proof.ts";
 import { applyWatched, type Watched } from "../src/lib/watched.ts";
 
 const read = async (path: string) => JSON.parse(await readFile(new URL(`../src/${path}`, import.meta.url), "utf8")) as unknown;
@@ -34,15 +35,16 @@ if (process.argv.includes("--watched")) {
 
 let input = "";
 for await (const chunk of process.stdin) input += String(chunk);
-const { syncedAt, channels: checked, asked = {}, others = {}, failed = {} } = JSON.parse(input) as { syncedAt: string; channels: (Channel & { says?: string })[]; asked?: Record<string, string>; others?: Record<string, string>; failed?: Record<string, string> };
+const { syncedAt, channels: all, asked = {}, others = {}, failed = {} } = JSON.parse(input) as { syncedAt: string; channels: (Channel & { says?: string })[]; asked?: Record<string, string>; others?: Record<string, string>; failed?: Record<string, string> };
+const checked = all.filter((c) => !isForOneVisit(c.url)).map((c) => ({ ...c, url: tidy(c.url) }));
 const leftOut = new Set((await read("content/left-out.json")) as string[]);
 const old = ((await read("data/channels.json")) as { channels: Channel[] }).channels;
 const featured = (await read("content/featured.json")) as string[];
 const official = new URL("../data/official.json", import.meta.url);
 const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<string, string>; missed?: Record<string, string> };
-/** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play in two checks in a row leaves. */
+/** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play on two days in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
-const again = old.filter((c) => !answered.has(c.id) && !known.missed?.[c.id] && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
+const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
 const onSite = new Set(old.map((c) => c.id));
 const doubted = new Set(old.filter((c) => c.doubt).map((c) => c.id));
 const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map((c) => (doubted.has(c.id) ? { ...c, doubt: true as const } : c)), (c) => !onSite.has(c.id));

@@ -25,11 +25,35 @@ export function vouchesFor(page: string, stream: string): boolean {
 }
 
 /** Platforms that only allow their own player, servers of advertisements, and addresses made for one visitor and one hour. */
-const NOT_OURS = /\.(ttvnw\.net|okcdn\.ru|googlevideo\.com|dmcdn\.net|dailymotion\.com|fbcdn\.net|vkuser\.net|vkvideo\.ru|mycdn\.me|vimeocdn\.com|vimeo\.com|tiktokcdn\.com|getpublica\.com|vidmind\.com|files\.wordpress\.com|mixcloud\.com)$/;
+const NOT_OURS = /\.(ttvnw\.net|okcdn\.ru|googlevideo\.com|dmcdn\.net|dailymotion\.com|fbcdn\.net|vkuser\.net|vkvideo\.ru|mycdn\.me|vimeocdn\.com|vimeo\.com|tiktokcdn\.com|getpublica\.com|vidmind\.com|files\.wordpress\.com|mixcloud\.com|ads\.ottera\.tv)$/;
 const FOR_ONE = /[?&/](token|bcdn_token|e|exp|expires?|hash|sig|signature|hdnts|hdnea|wmsAuthSign|nimblesessionid|sid|st|md5|auth|key|policy|spark|hdntl)=|\/(sig|expires|token)\/|\/eyJ|live-video\.net\/v1\/playlist\//i;
-export const isLasting = (url: string) => URL.canParse(url) && !NOT_OURS.test(new URL(url).hostname) && !PLATFORMS.test(new URL(url).hostname) && !FOR_ONE.test(url);
-/** Without the number that some players add against caches. */
-export const tidy = (url: string) => url.replace(/([?&])_=\d+&/, "$1").replace(/[?&]_=\d+$/, "");
+const DAY = 86_400;
+const DECODED = /(^|[^\d.])(?!127\.)\d{1,3}(\.\d{1,3}){3}([^\d.]|$)|"exp":\d/;
+/**
+ * Addresses with the hour at which they end, or with the visitor's own number on the internet. Many players get one from
+ * their website for every visit, so it would be dead a few hours after it came on the list.
+ */
+export function isForOneVisit(url: string, now = Date.now() / 1000): boolean {
+  if (/[?&](u?ip=\d|_upt=)/i.test(url)) return true;
+  if ([...url.matchAll(/(?<!\d)1\d{9}(?!\d)/g)].some(([time]) => Number(time) > now - 10 * DAY && Number(time) < now + 30 * DAY)) return true;
+  // The same, but written in base64.
+  return [...url.matchAll(/[\w+/-]{20,}/g)].some(([word]) => word.split("/").some((part) => part.length >= 20 && DECODED.test(atob64(part))));
+}
+const atob64 = (text: string) => {
+  try {
+    return atob(text.replaceAll("-", "+").replaceAll("_", "/"));
+  } catch {
+    return "";
+  }
+};
+export const isLasting = (url: string) => URL.canParse(url) && !NOT_OURS.test(new URL(url).hostname) && !PLATFORMS.test(new URL(url).hostname) && !FOR_ONE.test(url) && !isForOneVisit(url);
+/** Without the numbers that some players add against caches, or to count their visitors. */
+export const tidy = (url: string) =>
+  url
+    .replace(/([?&])(_=\d+|(_t|t|cb|avcb|(client|session)Id)=\d{13}(-\w+)?|session=\w{22})(?=&|$)/g, "$1")
+    .replace(/&&+/g, "&")
+    .replace("?&", "?")
+    .replace(/[?&]$/, "");
 
 /** Streams that the page itself plays. */
 export const streamsOn = (page: string): string[] => {

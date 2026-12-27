@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { isOwnStream, ownDomain, parseCsv, readEntries, type Row } from "@/lib/channel-rules";
 import { firstVariant } from "@/lib/playlist";
-import { CHANNELS } from "@/lib/tv";
+import { isForOneVisit, tidy } from "@/lib/proof";
+import { CHANNELS, CHANNELS_AT } from "@/lib/tv";
 import { applyWatched, order } from "@/lib/watched";
 import official from "../data/official.json";
 import blockedHere from "@/content/left-out.json";
@@ -54,8 +55,13 @@ describe("which channels may be listed", () => {
         expect([c.video, c.tube, c.url], c.id).toEqual([expect.stringMatching(/^[\w-]{11}$/), expect.stringMatching(/^UC[\w-]{22}$/), ""]);
         continue;
       }
+      if (c.twitch) {
+        expect([(official.twitch as Record<string, string>)[c.id], c.url], c.id).toEqual([c.twitch, ""]);
+        continue;
+      }
       expect(c.url.startsWith("https://"), c.id).toBe(true);
-      expect(isOwnStream(c.url, c.site) || vouched(c.id).includes(c.url), c.id).toBe(true);
+      expect(isOwnStream(c.url, c.site) || vouched(c.id).some((url) => tidy(url) === c.url), c.id).toBe(true);
+      expect(isForOneVisit(c.url, Date.parse(CHANNELS_AT) / 1000), c.id).toBe(false);
     }
   });
 });

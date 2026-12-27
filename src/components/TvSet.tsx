@@ -281,7 +281,7 @@ export default function TvSet() {
           <p className={`truncate font-semibold leading-tight ${stage ? "" : "text-sm"}`}>{current.name}</p>
           <p className="flex items-center gap-2 truncate text-xs text-muted">
             {current.kind === "channel" && (
-              <span aria-hidden="true" className={`lamp ${status === "playing" ? "lamp-on" : status === "error" ? "lamp-error" : status === "loading" ? "lamp-busy" : ""}`} />
+              <span aria-hidden="true" className={`lamp ${status === "playing" ? (recorded === null ? "lamp-on" : "") : status === "error" ? "lamp-error" : status === "loading" ? "lamp-busy" : ""}`} />
             )}
             {current.kind === "room" ? <OnScreen room={current.id} /> : from}
           </p>

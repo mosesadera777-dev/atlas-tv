@@ -4530,6 +4530,10 @@
    "https://cdn-globecast.akamaized.net/live/eds/akaal_tv/hls1_smart_akaal/index.m3u8",
    "https://cdn-globecast.akamaized.net/live/eds/akaal_tv/hls1_smart_akaal/akaal_tv-avc1_400000=1-mp4a_104000_eng=4.m3u8"
   ],
+  "AkiliKids.ke": [
+   "https://m3.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8",
+   "https://m3.livecdn.io/akilikids.co.ke/akilikids.smil/chunklist_w1880202711_b2728000_t64SEQ=.m3u8"
+  ],
   "AlAlam.ir": [
    "https://live2.alalam.ir/alalam.m3u8",
    "https://live2.alalam.ir/live/Alalam/index.m3u8",
@@ -6445,6 +6449,9 @@
    "https://1a-1791.com/live/lvp39gn1/live-hls/u5y0-fv4q/chunklist_i0_DVR.m3u8",
    "https://ch14.tv/live/ch4teenquran/playlist.m3u8",
    "https://ch14.tv/live/ch4teenkids/playlist.m3u8"
+  ],
+  "ChadaTV.ma": [
+   "https://chadatv.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8"
   ],
   "ChamberofRepresentatives.be": [
    "https://5f43d883c9907.streamlock.net/vod/_definst_/amlst:vod/56/020681-P159.mp4/playlist.m3u8"
@@ -11331,6 +11338,12 @@
    "https://42a973443acc.eu-west-1.playback.live-video.net/api/video/v1/eu-west-1.876200201271.channel.3J8NHmTgHTpZ.m3u8",
    "https://42a973443acc.use23.playlist.live-video.net/v1/playlist/CoYGfF2GtSVM_UJCdZG9WF75v3IWpeFb4MUdn5cIPCaK_VVdKiZso4fpqVTF3GhlynetF2zq5tRknhItJ603628yaIeHZiG1jeNHWqkqhKmuQyPTcSdqJYWU2NZGJPHKgA1xMZNzrzbMT8sN0xrX5KSMKHfrlG5GVqpIern6FE6_r9kSCs7eUrR7GHY_dZaot8iAwcQjG1UFd2UcT27NR333Hi5ed1uPzDXyrsDJ5GzttGmdpHJsfzaONQdMPfhF6tluN8Nlwjrm9HyRfObTuwRZVSJ56jdNoC_b41J_oF7XQ4-k6vFtnKwu4QvU20076nsaNwtn2DAhkHjLv2xYgme0MsmAhUk-jCr9F6Ml1FyKaoVD2SQsL94fhbq2IRVyLaGjH8zAtkAE1eaNZhBz_yvcVZy0_MuI4Z8y7uytgbIXuzwFgxDAXNslyk3hKfMWKkjgQKclMWNbzH-BCsEDXWabRQINhvatFjIxxAP236U4UO7uPexhLLk2dz9DjjxPI92bpeGYRJB40hmOTdlV3bVlBZkgMDOIUrswwuDzji3wEsTSYtoLIPkH1SIgvwjPNaIEvaQuLimhGtSbQQAeqm3ge3xv0bdbPOSzD4gtx_mZmdGp3-QfmqadwLgBs5yh3zbIcqwok20JLRV5WKZiDirkO-tiUIRYDm3SKZyeazBVcXSYiH5Zb6ulY5NLfOg8X2n51w1PikOoraDTNkFwWpZDMAip7yQCtny4wWG_Stt0c5v0XbJYR0QqaS7CEANSUP_h7lU7T6biT9vsWYExCcv_abrquPy4RS6VXCjviMSc7uKoB0m71AwPN3xRlwcX3tSkD62GAbe6RPHmvPgECTSC4Wqb7NYk7Q-IZtEn-guheH1nQFF2BrBM-NVFMQCYqtx1V81f0GE8O-6F5m22_sLtHxqPXg7i7F7UkoPqVFISRwjUWdyoU7G2q4HqSL5i57tZdcEdl9RSP4_Aqoy6vRFv6ZrT1EnSgmoX0YSR8OtStcl_aOkqjT9uNxNieQECHRousNytHLWnGgziyye8S_hWGhWU32YgASoJdXMtZWFzdC0yMPEQ.m3u8"
   ],
+  "NTVUganda.ug": [
+   "https://stream.sparktv.co.ug/hls/ntv/master.m3u8",
+   "https://stream.sparktv.co.ug/hls/ntv/720p/index.m3u8",
+   "https://stream.sparktv.co.ug/hls/ntv/480p/index.m3u8",
+   "https://stream.sparktv.co.ug/hls/ntv/360p/index.m3u8"
+  ],
   "NYTV.hu": [
    "https://nytvlive.hu/nytv/playlist.m3u8"
   ],
@@ -11704,6 +11717,9 @@
   "OPENRotterdamTV.nl": [
    "https://ms2.mx-cd.net/tv/141-573555/OPEN_Rotterdam.smil/playlist.m3u8",
    "https://ms7.mx-cd.net/tv/141-573565/Podium_Rotterdam.smil/playlist.m3u8"
+  ],
+  "ORTBTV.bj": [
+   "https://srtblive.streamakaci.tv/ortb/ortb1-multi/playlist.m3u8"
   ],
   "ORTSTV.nl": [
    "https://tv.streaming.bredanu.nl/hls/stream.m3u8",
@@ -13491,6 +13507,10 @@
    "https://cdn-th-vip2.livestreaming.in.th/watsanghathan/watsanghathan/playlist.m3u8",
    "https://cdn-th-vip2.livestreaming.in.th/watsanghathan/watsanghathan/chunklist_w875757970.m3u8"
   ],
+  "SBC1.sc": [
+   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/low/index.m3u8?session_id=KTGpMBZOuRobf92&device_id=t19qrQbo",
+   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/index.m3u8"
+  ],
   "SBTV.hr": [
    "https://live.leveex.hr/hls/live.m3u8"
   ],
@@ -14640,7 +14660,8 @@
    "https://livecdn.euw1-0005.jwplive.com/live/sites/nkFvCoRA/media/y6u3VSWN/live.isml/live-video=3000000.m3u8"
   ],
   "TV3.gh": [
-   "https://cdn.adesaplus.com/TV3/index.m3u8"
+   "https://cdn.adesaplus.com/TV3/index.m3u8",
+   "https://cdn.adesaplus.com/TV3/tracks-v3a1/mono.ts.m3u8"
   ],
   "TV30.us": [
    "https://cdn3.wowza.com/1/bmxaWFdSMkhsK2dj/bFBIWTRa/hls/live/playlist.m3u8"
@@ -17612,6 +17633,9 @@
    "UC4simUfklnTFPS-FrbTnZPg",
    "user/naiznankutv"
   ],
+  "1TV.ge": [
+   "UCNFAwk1As-qyvbbm2almNpQ"
+  ],
   "1TV.md": [
    "UCwsyD3HHRV_rFov_hzW_Ffg"
   ],
@@ -17620,6 +17644,9 @@
   ],
   "20MinutesTV.fr": [
    "UCD25QI36ly-8hWm9OPOz7aw"
+  ],
+  "218TV.ly": [
+   "UCJaQYZQ8X3wOWtNDT6Wn3Rg"
   ],
   "21Junior.xk 21Mix.xk 21Plus.xk 21Popullore.xk RTV21.xk": [
    "@rtv21"
@@ -17660,8 +17687,14 @@
    "user/2GB873Radio",
    "UC6cCEIYYbau4ZduSrVQydTA"
   ],
+  "2M.ma": [
+   "UClozwh5URilIQpDFeXch8qw"
+  ],
   "2Plus2.ua": [
    "UC0rUcXe-tsu_MA33brxjDNg"
+  ],
+  "2STV.sn": [
+   "UCeLEGbj240J6JhpP7ba8GwA"
   ],
   "2TV.lt": [
    "user/laisvaskanalas"
@@ -17733,6 +17766,12 @@
   "365News.pk": [
    "@365NewsOfficial"
   ],
+  "365daysTV.ru": [
+   "UCtcZd-fiwT4nc0m89pnbiyQ"
+  ],
+  "366TV.ua": [
+   "UCgTtc85imXRRKZ-e2Huxe7A"
+  ],
   "3ABNCanada.ca": [
    "@3abncanada",
    "UCyxe3g0khLIXRxRd3G9qSrw",
@@ -17758,6 +17797,9 @@
   "3AW.au": [
    "@3AWMelbourne693",
    "user/3AWRadio"
+  ],
+  "3HD.th": [
+   "UC48h7Dst_hX82HxOf3xJw_w"
   ],
   "3sat.de": [
    "UCHnmeuSOn1Hscizw6otqWrA"
@@ -17822,8 +17864,14 @@
   "7080TV.it": [
    "UCaHNWhFZqIwkmwi9fVNTPyw"
   ],
+  "78.ru": [
+   "UCtE_tb6_EBJMSMW8TS49ZAw"
+  ],
   "7DSGHTV.gh": [
    "@7dsghtv"
+  ],
+  "7Gold.it": [
+   "UCBhPrOyiOcbRQZSJDfJomxA"
   ],
   "7Info.ci": [
    "@7infoci"
@@ -17903,6 +17951,9 @@
    "UCvLPRhhEHLSFE8Gc15mGLZg",
    "@associationofafricanuniver9897"
   ],
+  "AB1.fr": [
+   "UCRfb80dks15Cfx6HKaJfQPw"
+  ],
   "ABCArts.au": [
    "UCd2KNtfphz8HvYzM4pwtHmg",
    "user/newsonabc",
@@ -17949,6 +18000,9 @@
   ],
   "ABCtv.ec Enlace.cr Enlace13TV.mx EnlaceTBN.us": [
    "user/televisionenlace"
+  ],
+  "ABEMANews.jp": [
+   "UCk5a240pQsTVT9CWPnTyIJw"
   ],
   "ABHPTV.us": [
    "UCA4NPLOic1aDKWlvTV3GjIg",
@@ -18053,8 +18107,16 @@
   "AGRFMTV.py": [
    "UCDRKTtETGequA8pLwIn-Nlg"
   ],
+  "AHaber.tr": [
+   "UCKQhfw-lzz0uKnE1fY1PsAA"
+  ],
   "AISTTV.ru": [
    "UCFsote9j1TewigKqrUncVrg"
+  ],
+  "AITInternational.ng": [
+   "@ait_live",
+   "@AfricaIndependentTv",
+   "UCKu6gqmaSudQI0YEfGvho2Q"
   ],
   "AITInternational.ng AITLagos.ng AITNational.ng AITPartners.ng": [
    "@ait_live",
@@ -18063,6 +18125,9 @@
   ],
   "AKCTV.us AKCTVMeettheBreeds.us AKCTVPuppies.us": [
    "@americankennelclub"
+  ],
+  "AL24News.dz": [
+   "UC2TJu-b6OCHIxW-TvoF5NSQ"
   ],
   "ALTTV.am": [
    "@alttvam"
@@ -18102,6 +18167,9 @@
   ],
   "ANPITV.uy": [
    "user/Anteldetodos"
+  ],
+  "ANT1.gr": [
+   "UC0smvAbfczoN75dP0Hw4Pzw"
   ],
   "ANTV.dk": [
    "user/ANTV08",
@@ -18158,6 +18226,9 @@
   "APlusV.uy": [
    "UCEo-n3nuExKkMEgFifsW8BQ"
   ],
+  "ARB.az": [
+   "UCe54DqT48ciGag8kQWSQBbA"
+  ],
   "ARBGunes.az": [
    "@arbguns1623"
   ],
@@ -18174,8 +18245,14 @@
    "@ARTTVNetwork",
    "UCafWi4WXAkH2eT_0xEYMa_A"
   ],
+  "ARTSTV.et": [
+   "UCSnwxtpNr-2QupM0qi11Y6Q"
+  ],
   "ARTTV.gr": [
    "@arttvchannel9493"
+  ],
+  "ARYNews.pk": [
+   "UCMmpLL2ucRHAXbNHiCPyIyg"
   ],
   "ARYQtv.pk": [
    "UCE2oY4S4wOu6WofU2YbfWsw"
@@ -18185,6 +18262,12 @@
   ],
   "ASUTV19.us": [
    "c/asutv19"
+  ],
+  "ASpor.tr": [
+   "UCJElRTCNEmLemgirqvsW63Q"
+  ],
+  "ASports.pk": [
+   "UCCLdGxMC4fwkaQ4AIcL7Z8w"
   ],
   "AT5.nl": [
    "user/AT5Amsterdam"
@@ -18231,6 +18314,9 @@
   ],
   "ATV.sr ATV2.sr ATV3.sr": [
    "user/atvsuriname"
+  ],
+  "ATV.tr": [
+   "UCUVZ7T_kwkxDOGFcDlFI-hg"
   ],
   "ATV.xk": [
    "@ATVofficialchannel"
@@ -18440,6 +18526,9 @@
   "AfricaTV1.et": [
    "@AfricaTV1"
   ],
+  "AfricableTV.ml": [
+   "UClcGoJsvU36E7GOJZ5Og49Q"
+  ],
   "AfricanewsEnglish.fr": [
    "UC1_E8NeF5QHY2dtdLRBCCLA",
    "c/africanews"
@@ -18524,6 +18613,9 @@
   "AhasaTV.lk": [
    "@AhasaTVOfficial"
   ],
+  "AhlebaitTV.uk": [
+   "UCAPHc46G6sf7l7iVnSfuWLA"
+  ],
   "AhlouSunnahTV.sn": [
    "@sunnahmediagroupe"
   ],
@@ -18575,6 +18667,9 @@
    "c/AkakMauiCommunityMedia",
    "@AkakuMaui"
   ],
+  "AkiliKids.ke": [
+   "@AkiliTV_Kenya"
+  ],
   "AkitTV.tr": [
    "UCbaLyHJp6S9Lsj6oT9aJsQw",
    "c/akittv"
@@ -18594,6 +18689,9 @@
   "AlAlam.ir": [
    "@alalamarabic"
   ],
+  "AlAnisTV.dz": [
+   "UClhc_0qfdQHMmiHRii5TOPA"
+  ],
   "AlArabyTV.qa": [
    "UC65i3Fyq91uiUkIS0i5GLNQ"
   ],
@@ -18606,14 +18704,29 @@
   "AlFadyTV.us": [
    "UCLQboUGfxQKee9leGBjKj_w"
   ],
+  "AlFallujahTV.iq": [
+   "UCICTBvthtTxttlNPWU1wl6A"
+  ],
+  "AlGhadTV.eg": [
+   "UCH4UNKBHSNwstan99YDoCVg"
+  ],
+  "AlHadath.sa": [
+   "UCrj5BGAhtWxDfqbza9T9hqA"
+  ],
   "AlHayatTV.us": [
    "@AlHayatTV",
    "@alhayatchanneltv",
    "@DrKhalidAlShammari",
    "@hayatbiblicalschool5512"
   ],
+  "AlHiwarTV.uk": [
+   "UC_fNP2ettM5ius4BZ6G7MOg"
+  ],
   "AlHorreyaTV.us": [
    "user/ALHorreyaTV"
+  ],
+  "AlHudaTV.ke": [
+   "UCdTAsRrQEp-IVoMzKoRG4ZQ"
   ],
   "AlImanTV.id": [
    "@AlimanTV"
@@ -18621,14 +18734,26 @@
   "AlImanTV.lb": [
    "UCQ-svmj8hSm9_Z9qsutDRFw"
   ],
+  "AlInsenTV.tn": [
+   "UCHGo-gQ_H6dnFJ9XwUxgTsA"
+  ],
   "AlIttihadTV.lb": [
    "c/TVAlittihad"
+  ],
+  "AlJadeed.lb": [
+   "UC5f_fxJa5G9AR9L3J5Z2I4A"
   ],
   "AlJanoubTV.iq": [
    "@aljanubtv"
   ],
   "AlJanoubiyaTV.tn": [
    "c/ALJANOUBIATVREPLAY-TN"
+  ],
+  "AlJazeera.qa": [
+   "UCfiwzLy-8yKzIbsmZTzxDgw"
+  ],
+  "AlJazeeraDocumentary.qa": [
+   "UC0LSnqrwqtMwl2YwfUpO66g"
   ],
   "AlJazeeraMubasher.qa": [
    "@aljazeera"
@@ -18653,6 +18778,15 @@
   ],
   "AlMajdAlHadeethAlNabawy.sa AlMajdAlTabeeaiyah.sa AlMajdDocumentary.sa AlMajdHolyQuran.sa AlMajdKids.sa AlMajdPublicChannel.sa AlMajdScientific.sa Besma.sa Masah.sa Rawdah.sa": [
    "@almajdchannels"
+  ],
+  "AlMamlakaTV.jo": [
+   "UC0jiFAzTgl17k7awGbuoYew"
+  ],
+  "AlMashhad.ae": [
+   "UCWnBTuzUUDpKhJPGuDQMynA"
+  ],
+  "AlNahar.eg": [
+   "UCtpL6HyBK-z16GbJguHf3JQ"
   ],
   "AlNajahNews.ps": [
    "UCMw-SyCeouC5XgNAZrXZTig"
@@ -18682,17 +18816,35 @@
   "AlSahatTV.ye": [
    "@user-dh7xg6th4e"
   ],
+  "AlSaudiya.sa": [
+   "UC2mWeEHv9IY6i74okFMkGPw"
+  ],
   "AlShallalTV.ae": [
    "user/alshallaltv"
   ],
+  "AlSharqiya.iq": [
+   "UC4wI0bNpRBauwbKgRaQyTVQ"
+  ],
+  "AlSouriyaTV.sy": [
+   "UCUoKu7F5tdWfSLyfiiySKYg"
+  ],
+  "AlWathaeqya.eg": [
+   "UCs1XyCCdk9q15Lec94zd5JQ"
+  ],
   "AlacantiTV.es": [
    "UCDsRCNpkfNY6E2Wjrtibx_Q"
+  ],
+  "AlahadTV.iq": [
+   "UCo5_TwnMKtCD__YaaKS2kCA"
   ],
   "AlalamNewsChannelSyria.sy": [
    "@user-zb4pu2sk5s"
   ],
   "AlanyaPostaTV.tr": [
    "UCNXFg82kQnBcVp7NkeoJAHg"
+  ],
+  "Alarabiya.ae": [
+   "UCahpxixMCwoANAftn6IxkTg"
   ],
   "AlawlaTV.iq": [
    "@alawlatv"
@@ -18735,11 +18887,17 @@
   "AlfoldTV.hu": [
    "user/alfoldtelevizio"
   ],
+  "AlhayatTV.eg": [
+   "UCWuj6cpZL_T1U508Y082u3g"
+  ],
   "Alhurra.us AlhurraIraq.us": [
    "@MBNEnglish"
   ],
   "AlientoVision.us": [
    "UCnqc2O6nrg5bYCvZbR1Eq6g"
+  ],
+  "AlikhbariaSyria.sy": [
+   "UClm30t2F4FHzzkN9Irtr-8A"
   ],
   "AlistiqamaTV.om": [
    "@alistiqamatv"
@@ -18775,6 +18933,9 @@
   "AllehassenChris.de": [
    "@PlutoTV"
   ],
+  "AllgauTV.de": [
+   "UCewOKosqlmfY8AvksH8Psiw"
+  ],
   "AlmagharibiaTV.uk": [
    "UCwKS2U-DwjPZZvM6mSXPKgA"
   ],
@@ -18802,6 +18963,9 @@
   ],
   "AlphaTVCyprus.cy": [
    "UCxO8Xtg_dmOxubozdzLw3AA"
+  ],
+  "AlraiTV.kw": [
+   "UCTny7s_VPsTS_TtnWIlJF6w"
   ],
   "Alsace20.fr BFMAlsace.fr": [
    "@BFMAlsace"
@@ -18893,6 +19057,9 @@
    "UCSDLVU18_B695NFSU1TTZTg",
    "UCqhn5GuVSjr2B6ivXFYf3Uw"
   ],
+  "AmericanCountryNetwork.us": [
+   "UC9depPiZijkug50cDGvIGow"
+  ],
   "AmericasNextTopModel.us": [
    "@PlutoTV"
   ],
@@ -18905,6 +19072,13 @@
   "Ameritrade.us": [
    "UCToe3dspZyw2L_JY-JmP3Mw"
   ],
+  "AmharaTV.et": [
+   "c/AmharaMediaCorporation",
+   "UCx8pCDzeiIQaKuVsj46G3Dg"
+  ],
+  "AmmanTV.jo": [
+   "UCSuFrGdFpUSrBHp6sR-uR6w"
+  ],
   "AmozhgaryTV.iq": [
    "@amozhgaryofficial"
   ],
@@ -18913,6 +19087,9 @@
   ],
   "AmuTV.us": [
    "UCSvJ4Tkd-RqFry7stR1Jjmw"
+  ],
+  "AnVienTV.vn": [
+   "UCFxtalGxcbPg9d9Yg2SfKcg"
   ],
   "AnaadiTV.in": [
    "@AnaadiTVUPUK"
@@ -19141,6 +19318,10 @@
   "ArenaSport1.si ArenaSport1Premium.si ArenaSport2.si ArenaSport3.si ArenaSport4.si": [
    "@arenasportslovenija"
   ],
+  "Arewa24.ng": [
+   "@AREWA24",
+   "UCJyFkDxxIgPVz-x_0UZPqfg"
+  ],
   "Argentina12.ar": [
    "UCJNDedOnljCssaiRZqg8-Dg",
    "@Argentina12ok",
@@ -19162,6 +19343,9 @@
   "ArirangTV.kr": [
    "user/arirang"
   ],
+  "AriseNews.uk": [
+   "UCyEJX-kSj0kOOCS7Qlq2G7g"
+  ],
   "AriseShineTV.tz": [
    "@ariseandshinetanzania6592"
   ],
@@ -19171,6 +19355,9 @@
   "Armenia1.am": [
    "UCSnr4wFDHDZZMeeHQvaHpjA",
    "@ArmenianPublicTV"
+  ],
+  "ArmeniaTV.am": [
+   "UCLE2DRceHB_EZJA0esMjU4g"
   ],
   "ArmeniaTVSatellite.am": [
    "UCSnr4wFDHDZZMeeHQvaHpjA",
@@ -19215,8 +19402,14 @@
   "AruljothiTV.in": [
    "UC__dvO3Cf7elH9T8ygzz7Tg"
   ],
+  "ArutzHaYeladim.il": [
+   "UCOFp2_GttW3ljCuOc7r4l7g"
+  ],
   "ArvasTV.fi": [
    "UC__baaN73Zp5Hn0N_d4BTdg"
+  ],
+  "AryenTV.se": [
+   "UCW3xG7VPo8px1qyQtKN2Qdw"
   ],
   "AsAventurasdeJackieChan.us": [
    "@PlutoTV"
@@ -19253,6 +19446,9 @@
    "c/mytvsuper_official",
    "user/voiceentgp"
   ],
+  "AsianFoodNetwork.sg": [
+   "UCFkimS8-ErM7JoEkxVB5Bwg"
+  ],
   "AsianFoodNetwork.tw": [
    "user/MrJackHsiao"
   ],
@@ -19278,6 +19474,9 @@
   ],
   "AsomLive24.in": [
    "UCtcUT3cRr6csO92A09oQXzQ"
+  ],
+  "AsongaTV.gq": [
+   "UCGJsQXEMNI4MklAHwDI3N7A"
   ],
   "Aspire.us": [
    "@tvASPiRE",
@@ -19336,6 +19535,9 @@
    "UC_afQvdOAF2vZhePws9Bzyw",
    "c/auftankentv"
   ],
+  "AugsburgTV.de": [
+   "UCewOKosqlmfY8AvksH8Psiw"
+  ],
   "AugustaGovernmentAccess.us": [
    "UCj33t_Opz-YZ7auj6-RIs_A",
    "user/augustagagov"
@@ -19373,6 +19575,9 @@
   ],
   "Automotolachaine.fr": [
    "user/ABMoteurs"
+  ],
+  "AvaEntertainment.iq": [
+   "UCl2vffa9EyOQg_9jBXklIQw"
   ],
   "AvangTV.us": [
    "user/avangmusic"
@@ -19510,6 +19715,9 @@
   "BBCBrit.uk": [
    "UCe63OVYiFzc3klMKS9JRq4A"
   ],
+  "BBCEarth.uk": [
+   "UCwmZiChSryoWQCZMIQezgTg"
+  ],
   "BBCFood.us": [
    "@PlutoTV"
   ],
@@ -19619,6 +19827,9 @@
   ],
   "BETThrowbacks.us": [
    "@PlutoTV"
+  ],
+  "BETV.bi": [
+   "UCVUc3kOEQYPyyNO8t65PuNg"
   ],
   "BF1.bf": [
    "@bf1burkina"
@@ -19761,6 +19972,9 @@
   "BRTV.tr": [
    "@brtv78"
   ],
+  "BRTVNewsChannel.cn": [
+   "UCRS8o9ksGZLWMA6R_EOmi2Q"
+  ],
   "BRVMTV.ci": [
    "UCaiyaVDfL2Csb0-10G4s4EQ",
    "UC6l4ZBi_sT_sS7dliZA9lyQ"
@@ -19796,11 +20010,20 @@
    "UCDEeABz_ppd3jVG1bmQQc_A",
    "UCsdnLkDqVulHA2wROQOFlsQ"
   ],
+  "BSNipponTV4K.jp": [
+   "UC9wH9xklRekMi6oOS_spMWA"
+  ],
   "BSOpenUniversityMain.jp BSOpenUniversitySub.jp": [
    "UCd8zAzjHkIcPbnTDyn-q50w"
   ],
+  "BST.ru": [
+   "UCcxCmlJG2E6jYndjlCSl10Q"
+  ],
   "BSTBS.jp": [
    "user/BSTBS6"
+  ],
+  "BSTBS4K.jp": [
+   "UChoziCRbOWoPlliSL8h6QTA"
   ],
   "BSTV.in": [
    "@BSTVdigital"
@@ -19820,6 +20043,9 @@
    "UCV9ai1L_ot7fQROLE2c7c5Q",
    "@btltv"
   ],
+  "BTV.id": [
+   "UCqLsfkQSM0yfyGvONAGWd3Q"
+  ],
   "BTV.lt": [
    "user/laisvaskanalas"
   ],
@@ -19828,6 +20054,12 @@
   ],
   "BTVBusiness.np": [
    "UCgP0esIBgi6ihaFH3Ooutdg"
+  ],
+  "BTVChattogram.bd": [
+   "UCNZkfDaHICAcbhyDa6CR04g"
+  ],
+  "BTVChittagong.bd": [
+   "UCNZkfDaHICAcbhyDa6CR04g"
   ],
   "BTVKarnten.at": [
    "UCNiMebO5K-UungyO55puBbA",
@@ -19856,6 +20088,9 @@
   "BaanBaanTV73.th": [
    "@baanbaantv73channel24"
   ],
+  "BabaTV.ug": [
+   "UCilQ77_bUV7m9fFAmyfB9hQ"
+  ],
   "BabySharkTV.us": [
    "@PlutoTV"
   ],
@@ -19873,6 +20108,9 @@
   "BadukTV.kr": [
    "UC_kyhuCGhgbur6g7NJ_Nrqw"
   ],
+  "BaiteTV.ke": [
+   "UCKk2VU9VEXwpHTX0G1YELZw"
+  ],
   "BajaiTV.hu": [
    "user/BajaiTV"
   ],
@@ -19885,6 +20123,9 @@
   ],
   "BalafonTV.cm": [
    "@balafonmedia237"
+  ],
+  "BalageruTV.et": [
+   "UCScCjYbR_WiJkQcxBvmvwtA"
   ],
   "BalatonTV.hu": [
    "UCjDXUOySIafxwdWpNvIZDUA"
@@ -19900,6 +20141,27 @@
   ],
   "BalleBalle.in": [
    "UC6m9ucGGSnYdwi6QIdSnc_A"
+  ],
+  "BandAmazonas.br": [
+   "UCi0ftpk_k9UhC2oNrnxatNA"
+  ],
+  "BandBahia.br": [
+   "UClXz2Nus3ASfscB60dC5gxQ"
+  ],
+  "BandCuritiba.br": [
+   "UCsO2cCvQPPDl7MC_nsfnnwg"
+  ],
+  "BandMais.br": [
+   "UCgIkaEvC4jBudVhxoZx9pGA"
+  ],
+  "BandRS.br": [
+   "UC8PdrO-xSiQm7L_PJpDqbrA"
+  ],
+  "BandRioInterior.br": [
+   "UCSeKP4wWZKjcI8my3baRqzw"
+  ],
+  "BandTriangulo.br": [
+   "UC2v6ld0iLyzDJBlyh3HC-Bw"
   ],
   "Bandamax.mx BandamaxUSA.us": [
    "c/bandamax"
@@ -19979,6 +20241,18 @@
   "BelBiznesChenel.by": [
    "user/PESNYARYBAND"
   ],
+  "Belarus2.by": [
+   "UCWssHvvokPN6Cwj6m6XIUVA"
+  ],
+  "Belarus24.by": [
+   "UCaCnE0gvL1FJ0Vf8hR-Z8cg"
+  ],
+  "Belarus3.by": [
+   "UCyLsvwRuXDmGS_l8uF_oCbw"
+  ],
+  "Belarus5.by": [
+   "UCWXMSLt1_6xoqt2bokXQEZA"
+  ],
   "Belgorod24.ru": [
    "user/Belgorod24tv"
   ],
@@ -20023,6 +20297,9 @@
   ],
   "BeritaRTM.my": [
    "UCjUxj4cyy_F0tVCT8WfmdZQ"
+  ],
+  "BeritaSatu.id": [
+   "UCqLsfkQSM0yfyGvONAGWd3Q"
   ],
   "BerksCommunityTV.us": [
    "@bctvberks"
@@ -20072,6 +20349,9 @@
   "BethelPlus.pe BethelTV.pe": [
    "@Betheloficial"
   ],
+  "BeyazTV.tr": [
+   "UCephDYPmoVrQhEaZb0gS0Iw"
+  ],
   "BeybladeBurst.us": [
    "@PlutoTV"
   ],
@@ -20104,6 +20384,9 @@
   ],
   "BigBrother.us": [
    "@PlutoTV"
+  ],
+  "BigTenNetwork.us": [
+   "UC4LeRw7pIZ_kseS4Krn_DQA"
   ],
   "BigTimeRush.us": [
    "@PlutoTV"
@@ -20151,6 +20434,9 @@
   "BlackThrowbacks.us": [
    "@PlutoTV"
   ],
+  "Blaze.it": [
+   "UC3V-AZMXhBSJlq2-fEY260A"
+  ],
   "BlazeLive.us": [
    "@PlutoTV"
   ],
@@ -20168,6 +20454,9 @@
   "BloombergHT.tr": [
    "@bloomberght"
   ],
+  "BloombergTVMalaysia.my": [
+   "UCjDIs8Kr8z_rxAdqOc0ih8g"
+  ],
   "BloombergTVMongolia.mn": [
    "@bloombergtvmongoliaofficial"
   ],
@@ -20179,6 +20468,12 @@
   ],
   "BlueMountainTelevision.us": [
    "c/BlueMountainTelevision"
+  ],
+  "BlueNileChannel.sd": [
+   "UC3xHkSn2j4YqfZRKGskS6eA"
+  ],
+  "BlueNileChannel2.sd": [
+   "@hitclubvnmexcom"
   ],
   "BlueZoomF.ch": [
    "@bluenews_ch",
@@ -20229,6 +20524,9 @@
   ],
   "BoimaTV.bf": [
    "UC2wsMquOPe0aVtvp77tEwVw"
+  ],
+  "BoingPlus.it": [
+   "UCOwErxm6tWS7OQs45nHGzAA"
   ],
   "BoiseStateTelevision.us": [
    "UCHspxVPBzVJHpxRG4eiQACA",
@@ -20366,6 +20664,9 @@
   "BrunoMasiTV.py": [
    "@brunomasitv"
   ],
+  "BrytTV.gh": [
+   "UC53lVOR_C1Cp4ZRed06Huyg"
+  ],
   "BubbleGuppies.us": [
    "@PlutoTV"
   ],
@@ -20381,6 +20682,12 @@
   "BugTV.by": [
    "UCVgvYYnkOMo6nXYiJrtlZZA"
   ],
+  "BukeddeTV1.ug": [
+   "UCbL0amMi8Ggvtzrmq5W_xTQ"
+  ],
+  "BukeddeTV2.ug": [
+   "@bukeddeonline"
+  ],
   "Bulgaria24.bg": [
    "UCuVRmceoeYqL6Dc_lNKIrRA"
   ],
@@ -20389,6 +20696,9 @@
   ],
   "BungoTV.id": [
    "@bungotvselaludihati818"
+  ],
+  "BursaTV.tr": [
+   "UCSe1AE8e84G6859VHeryhbg"
   ],
   "BusinessAccessTV.jm": [
    "@businessaccesstvja"
@@ -20405,6 +20715,9 @@
   "BustedTV.us": [
    "@BUSTEDTVNetwork"
   ],
+  "BustopTV.zw": [
+   "UCGXpCeZNe7kzeHqMlg96Ebg"
+  ],
   "BusuiocTV.md": [
    "@BusuiocTV1"
   ],
@@ -20419,6 +20732,9 @@
   ],
   "ByMSport.ve": [
    "@bym_sport"
+  ],
+  "C5N.ar": [
+   "UCFgk2Q2mVO1BklRQhSv6p0w"
   ],
   "CABTV.cd": [
    "@cabtvbkv",
@@ -20454,8 +20770,14 @@
   "CBBC.uk": [
    "@BBC_Global"
   ],
+  "CBC.eg": [
+   "UCB6sc84dcg6VQGB_d89sx2g"
+  ],
   "CBCSofra.eg": [
    "UCCdCsHQRURiTXwDwwW6fx0w"
+  ],
+  "CBCSport.az": [
+   "UCYxk3XRMeFF0HBTrKZhedxw"
   ],
   "CBCTV8.bb": [
    "c/cbcbarbados",
@@ -20553,6 +20875,18 @@
   "CCPlutoTV.de": [
    "@PlutoTV"
   ],
+  "CCTV14.cn": [
+   "UCu0S0RcDd_zAavMtsuv2qyw"
+  ],
+  "CCTV17.cn": [
+   "UC7BxcGj6oGEMdjxR6Ld4YLw"
+  ],
+  "CCTV3.cn": [
+   "UCbPGTXpszh94pJYVfJ8lHbQ"
+  ],
+  "CCTV4K.cn": [
+   "UCcLK3j-XWdGBnt5bR9NJHaQ"
+  ],
   "CCTVPlus1.cn CCTVPlus2.cn": [
    "UCmv5DbNpxH8X2eQxJBqEjKQ"
   ],
@@ -20578,6 +20912,9 @@
   ],
   "CGNTVSouthKorea.kr": [
    "@cgn"
+  ],
+  "CGTN.cn": [
+   "UCgrNz-aDmcr2uuto8_DL2jg"
   ],
   "CGTNAfrica.ke": [
    "@cgtnafrica"
@@ -20651,6 +20988,9 @@
    "@UCT7KFGv6s2a-rh2Jq8ZdM1g",
    "UCT7KFGv6s2a-rh2Jq8ZdM1g"
   ],
+  "CMMTV.es": [
+   "UCVSbd6GI-De_XiycLB0BXRA"
+  ],
   "CMRTV.ky": [
    "UCeaJpHyBT63-d8un-mATu_g"
   ],
@@ -20723,6 +21063,9 @@
   "CNMNoticias.ar": [
    "UCJWyvMm-3oS8sdmbXaYK2Kg"
   ],
+  "CNNBrasil.br": [
+   "UCvdwhh_fDyWccR42-rReZLw"
+  ],
   "CNNBusinessArabic.ae": [
    "@cnnbusinessar"
   ],
@@ -20739,6 +21082,9 @@
   "CNTVInfantil.cl": [
    "user/NovasurTV",
    "UCau4-kG-esaX6dc3X1g44vg"
+  ],
+  "CNews.fr": [
+   "UCXKJrYczY2_fJEZgFPGY0HQ"
   ],
   "COATV.us": [
    "user/CityofAnnapolis"
@@ -20774,6 +21120,9 @@
   "CRTV.cl": [
    "@canaldedeportescrtvchile"
   ],
+  "CRTV.cm": [
+   "@Crtvweb"
+  ],
   "CRTV.cm CRTVNews.cm CRTVSportsandEntertainment.cm": [
    "@Crtvweb"
   ],
@@ -20785,6 +21134,9 @@
   ],
   "CSIenespanol.us": [
    "@PlutoTV"
+  ],
+  "CSPAN.us": [
+   "UCb--64Gl51jIEVE-GLDAVTg"
   ],
   "CSat.us CSatTV.us": [
    "user/copticsat"
@@ -20812,12 +21164,18 @@
    "@CTNOnline",
    "@CTNonline"
   ],
+  "CTS.tw": [
+   "UC56wjbQvOLl6FKoCXv04tfQ"
+  ],
   "CTSport.cz": [
    "@CTsportCZ"
   ],
   "CTTV.us": [
    "UCLzohJmEgvfJOEd4YJNIHbg",
    "user/CityofTampa"
+  ],
+  "CTV.tw": [
+   "UC0mQThvR6AogBSdGPDcP5kg"
   ],
   "CTV2.ca": [
    "@CraveCanada"
@@ -20848,6 +21206,9 @@
   ],
   "CTart.cz": [
    "UCi7DbnGg6Ybp6_cFbhvq_aQ"
+  ],
+  "CTiNews.tw": [
+   "UCpu3bemTQwAU8PqM4kJdoEQ"
   ],
   "CV10HDMercedes.uy": [
    "UCTvVK8bsc6TFKaHTSCnBJxw"
@@ -20912,6 +21273,9 @@
   ],
   "CamareroTelevision.pr": [
    "@Hip%C3%B3dromoCamarero-w9j"
+  ],
+  "CamnetTV.zm": [
+   "UCAV-N7jdkmYdbp7Gc7LwtTg"
   ],
   "CamoesTV.ca": [
    "@camoestv"
@@ -20980,6 +21344,9 @@
   "Canal12Web.ar": [
    "user/canal12noticias"
   ],
+  "Canal13.ar": [
+   "UC0DM_mHV2u6dj8ig51GkQwg"
+  ],
   "Canal13Jujuy.ar": [
    "user/JUJUYTVcanal11"
   ],
@@ -21013,6 +21380,9 @@
   ],
   "Canal21.uy": [
    "user/playmontecable"
+  ],
+  "Canal21Ebre.es": [
+   "UCfHGRQkUqKnhsCwdbT_XI9Q"
   ],
   "Canal21Tachira.ve": [
    "c/Canal21Tachira"
@@ -21051,6 +21421,9 @@
   "Canal2DeanFunes.ar": [
    "UC3bsL78u3y7RjR7ghXj4sCw"
   ],
+  "Canal2International.cm": [
+   "UCli7mxfNrS0BBtlo5DwCt8Q"
+  ],
   "Canal2Lascano.uy": [
    "user/Anteldetodos"
   ],
@@ -21083,6 +21456,9 @@
   "Canal2deTVFuego.ar Canal3deTVFuego.ar": [
    "UCNXAjH0xbPtkK4JDAzDnAFA"
   ],
+  "Canal3.bf": [
+   "UCeivyuBrBCy928L3mDav-1g"
+  ],
   "Canal30Loncomilla.cl": [
    "UC_q4Xzg7hiKluUfLqV9H3TQ"
   ],
@@ -21104,6 +21480,12 @@
   "Canal3Formosa.ar": [
    "c/Comunicaci%C3%B3nSocialFormosa",
    "@c3noticiasfsa749"
+  ],
+  "Canal3LaPampa.ar": [
+   "UCP5ZhULKeQ6vLcCgyOqOR4Q"
+  ],
+  "Canal3Niger.ne": [
+   "UCnSiqXphYHHmqhiSh5t5XGQ"
   ],
   "Canal3Pinamar.ar": [
    "@canal3pinamar"
@@ -21256,6 +21638,9 @@
   "Canal9.ch": [
    "user/canal9valais"
   ],
+  "Canal9.ni": [
+   "UCh4vq960WEp0J95PiWK5DzA"
+  ],
   "Canal99Miramar.ar": [
    "@radiocardinalmiramar"
   ],
@@ -21296,6 +21681,9 @@
   ],
   "CanalB.pe": [
    "UCFrOdZIiGOGFP5kk4xZgH6Q"
+  ],
+  "CanalBlau.es": [
+   "UC2ywZdbGu-7B1a4f_GJhb7w"
   ],
   "CanalC.ar": [
    "user/CanalCCordoba"
@@ -21362,6 +21750,9 @@
   "CanalIglesiaLuzyVerdad.gt": [
    "UCuK8ixmFHdBlitpg7ORRKIg"
   ],
+  "CanalJ.fr": [
+   "UC4iFDFajIpyiphD2LY6-2sQ"
+  ],
   "CanalLocalCardona.uy": [
    "@nuevaeradigitaltv"
   ],
@@ -21402,6 +21793,9 @@
   "CanalPlusCaraibes.fr": [
    "user/canalplusfrance"
   ],
+  "CanalPlusDomo.pl": [
+   "UC9G0X9ZleBt7V-pqzW7rqmA"
+  ],
   "CanalPlusFoot.fr CanalPlusSport360.fr CanalPlusSport6.fr": [
    "user/canalplusfrance"
   ],
@@ -21435,6 +21829,9 @@
   "CanalQ.pt": [
    "@CanalQOriginais"
   ],
+  "CanalRed.es": [
+   "UC3PhLH0Rj2e_-0hNvwTLxGA"
+  ],
   "CanalRegional.md": [
    "@canalregionalmd"
   ],
@@ -21443,6 +21840,9 @@
   ],
   "CanalSanRoque.es": [
    "user/CANALSANROQUE"
+  ],
+  "CanalSaude.br": [
+   "UC0Q3GfF9amdyyjTA9DpTnyw"
   ],
   "CanalSchilick.fr": [
    "UCg_MXKBDEnaZApbUTN4dUfA"
@@ -21516,6 +21916,9 @@
   "CanalVie.ca": [
    "@CraveCanada"
   ],
+  "CanalViva.br": [
+   "UCXUf_NoRtZcarN82SXbJAdQ"
+  ],
   "CanalZona6TV.co": [
    "UC2HMilwBEHleJg09ZdDKZAg"
   ],
@@ -21544,6 +21947,9 @@
   ],
   "CanaldelaFe.us": [
    "c/IglesiaUniversalUSA1"
+  ],
+  "CanaldoBoi.br": [
+   "UCumKvcgpO2MCQ45pi-fXf_g"
   ],
   "CanaldoCriador.br": [
    "UCr0atb7BzSRSPVdI-oB8KEQ"
@@ -21596,6 +22002,9 @@
    "@CapitalOTBny",
    "c/CapitalOTBny"
   ],
+  "CapuchinTV.ke": [
+   "UCHPJTU2lq20S3kQoDONYHgQ"
+  ],
   "CarChase.us": [
    "@PlutoTV"
   ],
@@ -21630,6 +22039,9 @@
   ],
   "CarolineintheCity.se": [
    "@PlutoTV"
+  ],
+  "Carousel.ru": [
+   "UCUGg09RMCdfYG6Ei5M-HVoQ"
   ],
   "CarrieTV.kr": [
    "@CarrieAndFriends"
@@ -21760,6 +22172,11 @@
   "ChacraTV.ar": [
    "@ChacraTV"
   ],
+  "ChadaTV.ma": [
+   "@chadatv",
+   "@ChadaRadio",
+   "UCYRU2z5qgD5GLKD-NkH3myA"
+  ],
   "ChallaTV.cl": [
    "@challatvarica"
   ],
@@ -21796,10 +22213,16 @@
    "UCOyYs3ZtsGMmt3L5eaywsXA",
    "user/reshettv"
   ],
+  "Channel16.il": [
+   "UCUcFbtePM7kExCfzYhJVisg"
+  ],
   "Channel24.bd": [
    "UCHLqIOMPk20w-6cFgkA90jw",
    "@channel24ctg",
    "@channel24khulna"
+  ],
+  "Channel24.il": [
+   "UC5KbmHkBV59FzJ-Dr5wfrKg"
   ],
   "Channel24.ua": [
    "user/news24"
@@ -21810,6 +22233,12 @@
   "Channel4.ru": [
    "user/Channel4EKB",
    "UCV9dHNXv0n8Rt_kHd-HkxsA"
+  ],
+  "Channel5.ru": [
+   "UC-qQJ-PiW3wfNhfxL0tQD9Q"
+  ],
+  "Channel7.au": [
+   "UCQaV8DtwoNuGM5jJ_vVtuFA"
   ],
   "Channel7.kg": [
    "UCuiid3l_uyf5XiH7XI6DXOQ"
@@ -21835,6 +22264,9 @@
   "Channel8.iq": [
    "@channel8corp"
   ],
+  "Channel8.th": [
+   "UCtBu8Wb2BUoduUXJS9Uss7Q"
+  ],
   "Channel82.bm": [
    "@Channel82Bermuda"
   ],
@@ -21845,8 +22277,20 @@
   "Channel8Novosibirsk.ru": [
    "UCsx2aaRSVAm2c1VuuVC_W0Q"
   ],
+  "Channel9.au": [
+   "UC7HZ5uBTih75iwtesU0aDew"
+  ],
+  "Channel9.il": [
+   "UCixtbfonx_QIjS1DB96zcFg"
+  ],
+  "ChannelA.kr": [
+   "UCfq4V1DAuaojnr2ryvWNysw"
+  ],
   "ChannelC.lk": [
    "@channelconline"
+  ],
+  "ChannelDinraat.in": [
+   "UCILYNzZvWNUPaALmDJBIMAw"
   ],
   "ChannelDivya.in": [
    "UC-UiVcn1UVE0hfdf1-nipAQ"
@@ -21861,6 +22305,9 @@
    "@Channeli_Entertainment",
    "@channelionline"
   ],
+  "ChannelK.mm": [
+   "UC53AioztsxX4--l0xny297w"
+  ],
   "ChannelOneEurasia.kz": [
    "@novostikazahstana"
   ],
@@ -21873,6 +22320,12 @@
   "ChannelY.ca": [
    "UCdqXZT1TAMazdv_BhVB1KZw",
    "UCCgGlmeoHkSm4jlJtyqFjGw"
+  ],
+  "ChannelYemaswati.sz": [
+   "UCqrHl75s7fcw6lcDFZigQVg"
+  ],
+  "ChannelsTV.ng": [
+   "UCEXGDNclvmg6RW0vipJYsTQ"
   ],
   "ChappellesShow.se": [
    "@PlutoTV"
@@ -21899,6 +22352,9 @@
   "Chassy.us": [
    "@PlutoTV"
   ],
+  "Che.ru": [
+   "UC20n6cvq4SwlFtSpwzPa4XQ"
+  ],
   "CheersPlusFrasier.us": [
    "@PlutoTV"
   ],
@@ -21917,11 +22373,17 @@
    "UCrVjtNBJV-CbrIwzu28qEIQ",
    "c/chengteTV"
   ],
+  "CheriflaTV.ml": [
+   "UCgjxTdb6FX7DbpqkAXagboQ"
+  ],
   "ChicagoSportsNetwork.us": [
    "UCzcPvF3u_xgLn5za3TL2Ybw"
   ],
   "ChileInforma.cl": [
    "@chileinformaplus"
+  ],
+  "ChileVision.cl": [
+   "UC8EdTmyUaFIfZvVttJ9lgIA"
   ],
   "ChinchaTV.pe": [
    "@ChinchaTV"
@@ -22010,6 +22472,9 @@
   ],
   "CitizenExtra.ke": [
    "@citizentvkenya"
+  ],
+  "CitizenTV.ke": [
+   "UChBQgieUidXV1CmDxSdRm3g"
   ],
   "CitraBioskop.id": [
    "UC8fNiybQtjGq0H2ON5Dal5A"
@@ -22140,6 +22605,9 @@
   "ClixTV.us": [
    "user/plextvapp"
   ],
+  "CloudsTV.tz": [
+   "UC6rj98Znu_n_42hRgaObFGA"
+  ],
   "ClubTV.it": [
    "@clubtv-official",
    "@clubtv-tv"
@@ -22238,6 +22706,9 @@
   "ComercioTV.us": [
    "UC4ha7sScpn5_WS2v1Pg3pzQ"
   ],
+  "Comet.us": [
+   "UClU98cSZ8uDNM5fRHwD6WYg"
+  ],
   "ComfyTV.us": [
    "user/maybackstv"
   ],
@@ -22290,6 +22761,9 @@
   ],
   "Conectictv.co": [
    "UCj_o91dzatRGQx0jIqp6NvA"
+  ],
+  "Congo26TV.cd": [
+   "UCOOspsQZpsPBJC5fVU5pw3g"
   ],
   "CongresoTV.pe": [
    "user/congresoperu",
@@ -22348,6 +22822,9 @@
   "CountryTV.nz": [
    "user/CountryTelevision"
   ],
+  "CourtTV.us": [
+   "UCo5E9pEhK_9kWG7-5HHcyRg"
+  ],
   "CoyhaiqueTV.cl": [
    "@Coyhaique-TV"
   ],
@@ -22387,6 +22864,9 @@
   "CrimePlusInvestigationPolsat.pl": [
    "UClfRkTSTSVnrl_XvDnqY1DA"
   ],
+  "Crimea24.ru": [
+   "UCrvpLTGyRHL0dNvfLTWBa7A"
+  ],
   "CrimenesImperfectos.us": [
    "@PlutoTV"
   ],
@@ -22399,6 +22879,9 @@
   "CronicaTV.ar": [
    "UCT7KFGv6s2a-rh2Jq8ZdM1g",
    "@UCT7KFGv6s2a-rh2Jq8ZdM1g"
+  ],
+  "CrownTV.tz": [
+   "UCWHlCJN-WTamGWp4E6ZrhsA"
   ],
   "CrownTV.zm": [
    "@CROWNTVZAMBIA"
@@ -22429,6 +22912,9 @@
   ],
   "CuriquingueTV.ec": [
    "@oscarmartinezvaca-i2o6l"
+  ],
+  "CurrentTimeTV.cz": [
+   "UCBG57608Hukev3d0d-gvLhQ"
   ],
   "Curta.br": [
    "user/canalcurta",
@@ -22516,6 +23002,9 @@
    "user/ddnewsofficial",
    "c/DDIndia"
   ],
+  "DDSports.in": [
+   "UCX2eNtU1ZG3x4OpdP2UIlJA"
+  ],
   "DDish4K.mn DDishKaraoke.mn DDishLive.mn DDishSocial.mn DDishSport.mn KhuuhdiinTsuvral.mn KhyatadTsuvral.mn MongolTsuvral.mn OrosTsuvral.mn SolongosTsuvral.mn TopTsuvral.mn": [
    "UC7hSKZ9qCAfKACyPt3O_eNw"
   ],
@@ -22524,6 +23013,9 @@
   ],
   "DHA.tr": [
    "c/DHA"
+  ],
+  "DIM.ua": [
+   "UC1RFIiqw8xaYyVXq3zc6hPw"
   ],
   "DKISS.es": [
    "UCYyaquuf8GnQupjx2FW_n3Q"
@@ -22534,6 +23026,18 @@
   "DMAGovernmentAccess.us": [
    "@dakotamediaaccess"
   ],
+  "DMAX.de": [
+   "UCnytvQ-VexQ43pYx6KX-DPw"
+  ],
+  "DMAX.it": [
+   "UCf_u9tMRzOhdEvzOZjbicVg"
+  ],
+  "DMAX.tr": [
+   "UCuEgo07zsZr_FTcNTETRS5Q"
+  ],
+  "DMC.eg": [
+   "UCEeFa7t5I0fqpcLGF-36TEw"
+  ],
   "DMNews.uk": [
    "@driver-matty"
   ],
@@ -22542,6 +23046,12 @@
   ],
   "DNTV.ci": [
    "@diasponewtv"
+  ],
+  "DOXATV.ke": [
+   "UCsjOTZT2jPf7o3bDU-rQ1jg"
+  ],
+  "DRRamasjang.dk": [
+   "UCHhb-6cExmNezU5EeTjhUuw"
   ],
   "DSTV.hu": [
    "@dstvanyagok"
@@ -22585,12 +23095,18 @@
   "DZRHNewsTV.ph": [
    "@dzrhdigital"
   ],
+  "DaVinci.de": [
+   "UCcdFPuVBCyFzuAds1cJ3Q5g"
+  ],
   "Dagestan.ru": [
    "user/RGVKDagestan"
   ],
   "DaijiworldTV.in": [
    "UC66WtcGSVl0mWsZHMQOUoxg",
    "c/DaijiworldTelevision"
+  ],
+  "DakarActuTV.sn": [
+   "UCG0t6XiAHui-ziz7SwFTN0g"
   ],
   "Dalavision.se": [
    "user/dalavisionse"
@@ -22610,6 +23126,9 @@
   "Daria.us": [
    "@PlutoTV"
   ],
+  "DasErste.de": [
+   "UCqmQ1b96-PNH4coqgHTuTlA"
+  ],
   "DashTVNews.cm DashTVSportsEntertainment.cm": [
    "@dashmediatv283"
   ],
@@ -22618,6 +23137,12 @@
   ],
   "DatingDisasters.us": [
    "@PlutoTV"
+  ],
+  "DaystarHD.us": [
+   "UCMJ4wAQ3-NcmPADJ7_GURpw"
+  ],
+  "DaystarTV.us": [
+   "UCMJ4wAQ3-NcmPADJ7_GURpw"
   ],
   "DbikeChannel.us": [
    "@dbiketvchannel5504"
@@ -22732,6 +23257,9 @@
   "DhaulagiriTelevision.np": [
    "UCLza3IgHp5MU8ckdkX9OQjQ"
   ],
+  "DiamondTV.zm": [
+   "UCQbCnOIxLOSNV1ZFdQnPWxg"
+  ],
   "DianaKabelTV.bg": [
    "@%D0%A2%D0%92%D0%94%D0%B8%D0%B0%D0%BD%D0%B0%D0%AF%D0%BC%D0%B1"
   ],
@@ -22778,6 +23306,9 @@
    "@DimTVAlanya",
    "UCdXor1d4EuPfikm9uZBJaEA"
   ],
+  "DionTV.gr": [
+   "UClylbjmRWLdDwWjXLiOaslg"
+  ],
   "DiosTeVe.hn DiosTeVeKids.hn": [
    "UCh1rNYo__BExCopufCwKFPg"
   ],
@@ -22811,6 +23342,9 @@
   ],
   "DiscoveryChannel.uk DiscoveryScienceEurope.uk DiscoveryTurbo.uk": [
    "UC9cGX5x0_EXkdfmWlvPbu3g"
+  ],
+  "DiscoveryChannel.us": [
+   "UCcP6Vtkc2DtQ0IV9r_x6pCQ"
   ],
   "DiscoveryChannelMiddleEastAfrica.us": [
    "UC9cGX5x0_EXkdfmWlvPbu3g"
@@ -22854,6 +23388,9 @@
    "UCefcr2GL6WaVr-RWAGt5giQ",
    "@BabyTV"
   ],
+  "DisneyJr.tr": [
+   "UCNcdbMyA59zE-Vk668bKWOg"
+  ],
   "DisneyJunior.cz": [
    "user/DisneyCeskaRepublika",
    "@BabyTV"
@@ -22866,10 +23403,16 @@
   "DisneyJunior.jp": [
    "user/disneyjp"
   ],
+  "DisneyJunior.us": [
+   "UCNcdbMyA59zE-Vk668bKWOg"
+  ],
   "DisneyXD.pl": [
    "user/DisneyChannelPL",
    "user/DisneyXDpl",
    "user/disneyjuniorpl"
+  ],
+  "DistritoComedia.mx": [
+   "UCms2rIXwmMvIpDUU69X0PoQ"
   ],
   "DittyTV.us": [
    "@MusicRoadtripAPP"
@@ -22919,6 +23462,9 @@
   "DocuBayTV.in": [
    "UC9Luu8UOg1lbrOnLWoizdAQ"
   ],
+  "DodomaTV.tz": [
+   "UCcwPMiX4-cF--HcIA98gSOQ"
+  ],
   "DogTV.kr": [
    "user/dogtvkorea"
   ],
@@ -22955,6 +23501,9 @@
   "DoveChannel.us": [
    "@DoveChannelOfficial"
   ],
+  "DoveTV.ng": [
+   "UCbgM7xAXYYB6eX_CipYlTQw"
+  ],
   "DraftKingsNetwork.us": [
    "@DraftKings"
   ],
@@ -22976,6 +23525,12 @@
   "DrochiaTV.md": [
    "UCmKaOeCGYtYXqsYADVgihrw",
    "user/RomanBulgaru"
+  ],
+  "DubaiOne.ae": [
+   "UCSxgAuvlTk5Ts2_Co4tmoyQ"
+  ],
+  "DubaiRacing.ae": [
+   "UCmJr9VRnC8Q1TCIrf2G8bcg"
   ],
   "DubaiTV.ae DubaiTVInternational.ae": [
    "user/dubaimediainctube"
@@ -23010,6 +23565,9 @@
   "DurangaldekoTelebista.es": [
    "UCNIO0ae8QhDAiBaNEMxj_Pg"
   ],
+  "DurontoTV.bd": [
+   "UCFpAtv5HG8zFVTblY4liS5g"
+  ],
   "DutaTV.id": [
    "@dutatvofficial"
   ],
@@ -23019,8 +23577,17 @@
   "E.fr E.il E.pl E.ro E.us EAfrica.us EEurope.nl": [
    "user/enews"
   ],
+  "E4.uk": [
+   "UC7YJqQIW_NACsE8wGZslsLw"
+  ],
   "E40.py": [
    "UCOgxZJibY_99vC-_Labb9sg"
+  ],
+  "EATV5.tz": [
+   "UCyYzMKBalg6jMVNuC-JRMog"
+  ],
+  "EBC.et": [
+   "UCOhrz3uRCOHmK6ueUstw7_Q"
   ],
   "EBCAMChannel6.us": [
    "c/EBCAM"
@@ -23030,6 +23597,15 @@
   ],
   "EBCAMChannel98.us": [
    "c/EBCAM"
+  ],
+  "EBCAsia.tw": [
+   "UCRhS_N4GAAtxz4lJ6kB12iw"
+  ],
+  "EBCFinancialNews.tw": [
+   "UCuzqko_GKcj9922M1gUo__w"
+  ],
+  "EBCNews.tw": [
+   "UCR3asjvr_WAaxwJYEDV_Bfw"
   ],
   "EBCNewsAsia.tw": [
    "UCRhS_N4GAAtxz4lJ6kB12iw",
@@ -23046,13 +23622,27 @@
    "user/newsking57",
    "user/ettvtaiwan1001"
   ],
+  "EBCYOYO.tw": [
+   "UCiWRSesvSYmY7YOyz0tv_zQ"
+  ],
   "EBNTV.ke": [
    "@EcclesiaBroadcastingNetwork"
+  ],
+  "EBS.kr": [
+   "UC-swf20n5xdKW0waeLpXPFQ"
+  ],
+  "EBS.us": [
+   "UCVcc_sbg3AcXLV9vVufJrGg"
   ],
   "EBSLearningSecondarySchool1.kr EBSLearningSecondarySchool2.kr": [
    "@ebs6255",
    "UC-B17kqPiZgzeLq86X9RjTw",
    "UC-AxolLaAR9cDHT0xL18yyg"
+  ],
+  "EBSMusika.us": [
+   "@ebstvWorldwide",
+   "c/ebstvWorldwide",
+   "UCVcc_sbg3AcXLV9vVufJrGg"
   ],
   "EBSPlus1.kr": [
    "user/EBSsuneung"
@@ -23088,6 +23678,9 @@
   "EMiddleEast.us": [
    "user/enews"
   ],
+  "ENAChannel.gr": [
+   "UC_E3ROtebnZXH708dOeBgDQ"
+  ],
   "ENATV.gr": [
    "UCmi_wJgwV8hn9SYOgxkcSnA"
   ],
@@ -23112,11 +23705,20 @@
   "ERIMedia.ge": [
    "UCvhEHLMqv8oof6fMYHIaEBQ"
   ],
+  "ERT1.gr": [
+   "UC0jVU-mK53vDQZcSZB5mVHg"
+  ],
+  "ERT3.gr": [
+   "UCqrgAOkMe5fpHqeebbWI-3w"
+  ],
   "ERTNews.gr ERTNews2.gr": [
    "c/ert"
   ],
   "ERTNews2.gr": [
    "c/ert"
+  ],
+  "ERTSports.gr": [
+   "UC0jVU-mK53vDQZcSZB5mVHg"
   ],
   "ESAETV.bj": [
    "UCA-RNC5q2tVJfU2bUOPpGcg"
@@ -23135,6 +23737,9 @@
   ],
   "ESPN.au ESPN2.au": [
    "@ESPNAusNZ"
+  ],
+  "ESPNDeportes.us": [
+   "UCca0vbaYjyan1ZiQjYxtPFA"
   ],
   "ESPNU.us": [
    "UCiWLfSweyRNmLpgEHekhoAg"
@@ -23248,6 +23853,12 @@
   "EbS.be EbSPlus.be": [
    "user/eutube"
   ],
+  "EbruTV.ke": [
+   "UCdYjYt4YGhEbCGMv1fbv0pg"
+  ],
+  "EchoroukNews.dz": [
+   "UCg4fKdYdbkKHOflXxg-8m5Q"
+  ],
   "EclatDivinTV.bj": [
    "@EEADBENINTV"
   ],
@@ -23278,6 +23889,9 @@
   ],
   "EdmondLifeTV.us": [
    "user/CityofEdmondOK"
+  ],
+  "EduChannel.ke": [
+   "UCByj0XrDmb0UDUui63EOnhA"
   ],
   "Education1095.us PEGTVEducationChannel.us": [
    "UCGPjUo0o6YcAw3gBcmgbCVw"
@@ -23373,6 +23987,9 @@
   "ElDestape.ar": [
    "UC5wAqJ9NF0fpGH9dVf3h6HA"
   ],
+  "ElDjazairN1.dz": [
+   "UCw1FgB-4HzFxKcX3GMx6x5w"
+  ],
   "ElFinancieroBloombergTV.mx": [
    "user/FinancieroMexico"
   ],
@@ -23384,12 +24001,18 @@
   "ElGourmet.ar": [
    "@elgourmet"
   ],
+  "ElHayatTV.dz": [
+   "UCfOU7pvD66X5yVTNIbOhILw"
+  ],
   "ElHeddafTV.dz": [
    "UCCSXaXIpICcZfyO2Z4iu4UQ"
   ],
   "ElMedinaTV.mr": [
    "UCTJ-4JPX3OYJvd_dnc0PtsA",
    "UCWGTgb89CZizWBc_QnLT5TQ"
+  ],
+  "ElMehwarChannel.eg": [
+   "UCYoo3rvwB24q9_kRCgR897Q"
   ],
   "ElMundodelCampo.co": [
    "UC8ylWQm8E-vcHX29a2JCqkw",
@@ -23428,6 +24051,21 @@
   "ElTipografo.cl": [
    "@diarioeltipografo"
   ],
+  "ElToroTV.es": [
+   "UC2T6NU6-JLWzAzaGdqvNyzA"
+  ],
+  "ElTrece.ar": [
+   "UC0DM_mHV2u6dj8ig51GkQwg"
+  ],
+  "ElTreceInternacionalEurope.ar": [
+   "UC0DM_mHV2u6dj8ig51GkQwg"
+  ],
+  "ElTreceInternacionalLatinAmerica.ar": [
+   "UC0DM_mHV2u6dj8ig51GkQwg"
+  ],
+  "ElTreceSatelital.ar": [
+   "UC0DM_mHV2u6dj8ig51GkQwg"
+  ],
   "ElWatania1.tn": [
    "UCdvWVsmQBROkgcGzVep73oA"
   ],
@@ -23448,6 +24086,9 @@
    "@ekidzonline",
    "c/ElevationChurchOnline"
   ],
+  "ElhiwarEttounsiTV.tn": [
+   "UCXzmMkXaHxMVlutDBD8goHA"
+  ],
   "ElitaTV.md": [
    "c/ElitaTVmd",
    "user/tvelitamoldova"
@@ -23461,8 +24102,14 @@
    "user/plus",
    "user/movistar"
   ],
+  "ElnasTV.eg": [
+   "UC_7rmGviqlPKHV0hdGOpiOQ"
+  ],
   "ElohimGlobalTV.ng": [
    "UCKCww2g44WZIMZXYyNScWYA"
+  ],
+  "ElwataniaTV.dz": [
+   "UCrlNcuh-u3CLh_0xIVLz90A"
   ],
   "ElyssaTV.tn": [
    "@elyssatunisia",
@@ -23495,8 +24142,17 @@
   "EnerGeek.cl EnerGeekFAN.cl EnerGeekRadio.cl": [
    "@EnerGeekTeam"
   ],
+  "EngelosTV.ke": [
+   "UC7Smq-998UhI9ByS3xME5BA"
+  ],
+  "EnglishClubTV.uk": [
+   "UCSwuNujaXrVEP81-bNX-m6g"
+  ],
   "EnlaceTelevision.co": [
    "@enlacetelevision"
+  ],
+  "EnnaharTV.dz": [
+   "UCISILw7UC9gYmVtlyQOS9aw"
   ],
   "EnnstalTV.at": [
    "@ennstalTV"
@@ -23506,6 +24162,9 @@
   ],
   "EntermeiTele.jp": [
    "@meitelenext"
+  ],
+  "Enterr10Bangla.in": [
+   "UC4_ot3DUs7i0tCj2uwZrG6A"
   ],
   "EntertainmentNews.hk": [
    "c/mytvsuper_official",
@@ -23528,6 +24187,9 @@
   "EpilogesTV.gr": [
    "UCJmgSX50r0Q0kFXFcKHp4Kg"
   ],
+  "EpirusTV1.gr": [
+   "UCiAJQPb2PaLzoiU8xhlTsRw"
+  ],
   "EplusTV.jm": [
    "@eplus.television"
   ],
@@ -23536,6 +24198,9 @@
   ],
   "Equidia.fr EquidiaPro1.fr EquidiaPro2.fr": [
    "user/Equidia"
+  ],
+  "EquinoxeTV.cm": [
+   "UCXriNfPc0bkHIp0G9YTwYEw"
   ],
   "ErTVChannel180.us": [
    "user/CityOfElkRiver"
@@ -23580,6 +24245,9 @@
    "UCz9O99v4EJ4ALnierx0OFIw",
    "UCCoB5HFUQ-jEx1BttF2dSiQ"
   ],
+  "EspresoTV.ua": [
+   "UCMEiyV8N2J93GdPNltPYM6w"
+  ],
   "EstacionLimacheTV.cl": [
    "@limache_tv"
   ],
@@ -23614,6 +24282,9 @@
    "UC2GlDlrxZdrOVEGtr3YOabQ",
    "@thefamilygrave"
   ],
+  "EuroStar.tr": [
+   "UCic774P_z2d2PFaIGvkFuGw"
+  ],
   "Euronews.pl": [
    "@euronewspl"
   ],
@@ -23630,6 +24301,9 @@
   "EuronewsMontenegro.me": [
    "UCVgGKbKc_XSjBNXIa_CDr8Q"
   ],
+  "EuronewsRussian.fr": [
+   "UCFzJjgVicCtFxJ5B0P_ei8A"
+  ],
   "EuronewsSerbia.rs": [
    "UCVgGKbKc_XSjBNXIa_CDr8Q"
   ],
@@ -23645,6 +24319,12 @@
   "EuropeanLeagueofFootballTV.us": [
    "@PlutoTV"
   ],
+  "Eurosport.fr": [
+   "UClhp9g6TPiqCTOlcw0ROfNg"
+  ],
+  "Eurosport4K.fr": [
+   "UClhp9g6TPiqCTOlcw0ROfNg"
+  ],
   "EurovisionSport.uk": [
    "@EurovisionSport"
   ],
@@ -23653,6 +24333,9 @@
   ],
   "EvandisGospelTV.fr": [
    "UCbH13kH6uCkaXff30diPU5A"
+  ],
+  "EvasionTV.gn": [
+   "UC3_DQBk-aIt1F2taGRfWM5A"
   ],
   "EventosTV.uy": [
    "user/Anteldetodos"
@@ -23711,6 +24394,12 @@
   "ExprezionTV.cl": [
    "@ChemistWarehouseTV"
   ],
+  "ExtraLive.eg": [
+   "UClBJd_3NSum7hbgavUvsvIw"
+  ],
+  "ExtraNews.eg": [
+   "UCGyS7uRX_tmdfAgf-4tsUlg"
+  ],
   "ExtraTV.hr": [
    "UClLZBHYC-gaKClV5_VeCsdQ"
   ],
@@ -23729,6 +24418,9 @@
   "ExtremeSportsChannel.ru": [
    "@ExtremeChannelOfficialYT",
    "UCf3K9NqWvkTyuAifQUtelMw"
+  ],
+  "EyeAfricaTV.gm": [
+   "UCLYggzo8r31yYj3mjZDrSrA"
   ],
   "F10HD.bo": [
    "@f10hdbolivia"
@@ -23777,6 +24469,9 @@
   "FGTV.us": [
    "user/FultonGovernmentTV"
   ],
+  "FIGHTINGTVSamurai.jp": [
+   "UCH-L0L7S0Zo3_Vco-ZPKVWw"
+  ],
   "FIXTV.hu": [
    "UChWW3l29h24tKUxc2rY1XJg",
    "@fixhdtv"
@@ -23808,6 +24503,9 @@
   "FMTV.it": [
    "user/Mediapromoagency"
   ],
+  "FNX.us": [
+   "UCqoSe2jgnQeiA5sIRunLHXA"
+  ],
   "FONMusic.ru": [
    "@FON.MUSICRU"
   ],
@@ -23829,6 +24527,9 @@
   ],
   "FTV.uz UzReportTV.uz UzReportWorld.uz": [
    "@uzreport"
+  ],
+  "FTVNews.tw": [
+   "UC2VmWn8dAqkzlQqvy02E1PA"
   ],
   "FUFATV.ug": [
    "@FUFAMedia"
@@ -23921,9 +24622,15 @@
    "user/tvgnetwork%5C%22%5Cn%20%20%20%7D%5Cn%7D%3C",
    "user/tvgnetwork%5C%22%20target"
   ],
+  "FanaTV.et": [
+   "UCZtXd8pSeqURf5MT2fqE51g"
+  ],
   "FaribaultCommunityTelevision.us": [
    "UClmGPzyabKrgCRQgGO8Rvgw",
    "UCe3G-VvizZaU0FkbEuDww_g"
+  ],
+  "FarinWata.ng": [
+   "UCm6XLjzqlQyA95wQiRlNinA"
   ],
   "FarmersBranchTV.us": [
    "user/FBTV16"
@@ -23952,6 +24659,15 @@
   "FashionTVCzechSlovak.fr": [
    "UCo4_k7esnYb2ZGJMtYj-7Dw"
   ],
+  "FashionTVEurope.fr": [
+   "UCqzju-_WMKsgNx8R3QwupQQ"
+  ],
+  "FashionTVHD.fr": [
+   "UCqzju-_WMKsgNx8R3QwupQQ"
+  ],
+  "FashionTVUHD.fr": [
+   "UCqzju-_WMKsgNx8R3QwupQQ"
+  ],
   "FastwayNews.in": [
    "c/FastwayOfficial"
   ],
@@ -23972,6 +24688,9 @@
   ],
   "FenFolkTV.bg": [
    "user/fenfolktv"
+  ],
+  "FenTV.bg": [
+   "UCxeMrViqXdLty51nKv3x-bQ"
   ],
   "FicomChannel.id": [
    "@vnewsclicktpi"
@@ -23994,6 +24713,9 @@
   ],
   "FightSports.us": [
    "UCQ3Toz66Sx2idwpYH7IYk_Q"
+  ],
+  "FijiOne.fj": [
+   "UCVTeoj32Acm0PdM5k69P6YQ"
   ],
   "FilinfoTV.bf": [
    "UChetLIDEyCmvUgdw_2f_wKA"
@@ -24031,6 +24753,12 @@
   "FlashTV.gr": [
    "user/flashkozanitv"
   ],
+  "FlashTV.rw": [
+   "UCmSoIKucpc_LxwgulqROZXg"
+  ],
+  "FlashTV.tr": [
+   "UCNcjCb2RnA3eMMhTZSxZu3A"
+  ],
   "FlavourNetwork.ca": [
    "@FlavourNetworkCa"
   ],
@@ -24050,10 +24778,16 @@
   "FolxSlovenija.si": [
    "user/folxmusictelevision"
   ],
+  "FonteTV.br": [
+   "UCwdG9Y6OIXQE-P059Fa5nLw"
+  ],
   "FoodFood.in": [
    "user/FoodFoodindia",
    "UCmoX4QULJ9MB00xW4coMiOw",
    "@chefpranavjoshi9830"
+  ],
+  "FoodNetwork.it": [
+   "UCKzaxarMbfMwyFRafHcrXVA"
   ],
   "FoodNetwork.tw": [
    "user/MrJackHsiao"
@@ -24099,14 +24833,23 @@
    "UCrBo6aXRkztMMycibxAXqPg",
    "@Foursquarenigr"
   ],
+  "Fox.fi": [
+   "UCHnBNb7NfeD63QyJNuIQwaw"
+  ],
   "Fox.us": [
    "@FOXOne"
   ],
   "FoxDeportes.us": [
    "user/FOXDeportesUS"
   ],
+  "FoxLeague.au": [
+   "UC4uG6XoaVfbDgv6eKq4kkfg"
+  ],
   "FoxSoul.us": [
    "@foxsoul"
+  ],
+  "FoxSports.ar": [
+   "UCA5DCzl1x1oGcgZXwqgn7Dg"
   ],
   "FoxWeather.us": [
    "c/FoxWeather",
@@ -24114,6 +24857,15 @@
   ],
   "France24.fr": [
    "UCQfwfsi5VrQ8yKZ-UWmAEFg"
+  ],
+  "France3.fr": [
+   "UCRUzYNNHZktEHuqbBz-2wgQ"
+  ],
+  "France4.fr": [
+   "UCm-2W1oCsPc2a9tQ3D7I_Gg"
+  ],
+  "Franceinfo.fr": [
+   "UCO6K_kkdP-lnSCiO3tPx7WA"
   ],
   "FranchsTV.gt": [
    "@FranchsProduccionesOficial"
@@ -24136,6 +24888,9 @@
   "FrecuenciaFTV.co": [
    "@TuFrecuenciaF"
   ],
+  "FreeIndeedTV.ng": [
+   "UC3B2aXH0nSkXE6ET_8UIqpQ"
+  ],
   "FreeSpeechTV.us": [
    "user/freespeechtv"
   ],
@@ -24146,12 +24901,21 @@
    "@freedomtvkannadadigital",
    "UCZbv414BvWWuAklH7k3QKag"
   ],
+  "Freeform.us": [
+   "UCQ8RapbM0DvGham-zDZEeFA"
+  ],
   "Freenews.am": [
    "UC6VGQAulthbhJmQEW5blDGg"
   ],
   "Friday.ru FridayInternational.ru": [
    "user/FridayTVChanel",
    "UCsk9ntn2afzIqInnx2jB8gw"
+  ],
+  "FriesischerRundfunkFriedeburg.de": [
+   "UCVwFnSaCfUD_UbkmWuZZ7FA"
+  ],
+  "Frisbee.it": [
+   "UCKN1mNa2_y9P2BhR1RlcqQA"
   ],
   "FriscoTelevisionNetwork.us": [
    "user/cityoffriscotx"
@@ -24184,6 +24948,9 @@
   ],
   "Futbol.tj": [
    "UCPRqhkMlMtIcZMCeZV500fQ"
+  ],
+  "FutbolTV.uz": [
+   "UC-CkenEoqKwseuozPjjJR3A"
   ],
   "G10TV.us": [
    "user/g10tv"
@@ -24292,6 +25059,9 @@
   "GRT.md": [
    "UCpCTqP19uRb7wqx6WBn0owA"
   ],
+  "GRTSTV.gm": [
+   "UCYwjVaOlm2D8SeQMokIAjhw"
+  ],
   "GSN7.us": [
    "UCckzZJBq9SKuA-PwKWLN2ng",
    "@GSN7TVV"
@@ -24302,6 +25072,12 @@
   ],
   "GTNTV.ke": [
    "@GTNDigitalTV"
+  ],
+  "GTV.gh": [
+   "UCm8MfVSyDrrB34TZhU3YVBA"
+  ],
+  "GTV.id": [
+   "UCHc8PjWfjZUFVmPQeLcFT2g"
   ],
   "GTV.ph": [
    "user/gmanews",
@@ -24317,6 +25093,14 @@
   "GUCTV.eg": [
    "@GUCnews"
   ],
+  "GaanBangla.bd": [
+   "UCQE1lrNtxcz0Na4F0afHrPw"
+  ],
+  "Gabon1ere.ga": [
+   "@GABON1%C3%A8re",
+   "@pulscast",
+   "UCaquwJdQ-Ud6f7upWUQjDPQ"
+  ],
   "Gabon24.ga": [
    "@tvgabon24"
   ],
@@ -24325,6 +25109,9 @@
   ],
   "GalacticaTV.pe": [
    "@galacticatv-b7p"
+  ],
+  "GalaxyTVLagos.ng": [
+   "UCEXjRWW0shCg0MHj8kI7oEQ"
   ],
   "GaliciaTVAmerica.es GaliciaTVEuropa.es": [
    "user/TVG"
@@ -24437,6 +25224,9 @@
   "GeniosTV.pe": [
    "@Geniostelevision"
   ],
+  "GeoKahani.pk": [
+   "UCqwpV8sprCEp67wNPP7wRZQ"
+  ],
   "GeoNews.pk GeoNewsInternational.pk": [
    "user/geonews"
   ],
@@ -24471,6 +25261,9 @@
   "GiTelevision.do": [
    "c/GITelevisi%C3%B3n"
   ],
+  "Giallo.it": [
+   "UCXlIEhspebBXiQjdK6FrwGA"
+  ],
   "GibraltarFATV.gi": [
    "UC-WcLKibqKABNMgvkbSMEkg"
   ],
@@ -24503,6 +25296,9 @@
    "UCKiDNfOQUf8U5Lda4wR5zVg",
    "@CanalGlobalTelevision",
    "@EnContextoySinFiltros"
+  ],
+  "GloboplayNovelas.br": [
+   "UCXUf_NoRtZcarN82SXbJAdQ"
   ],
   "Globovision.ve": [
    "UC0nGYg5JpX7tIeQw_-DQTLw",
@@ -24546,6 +25342,9 @@
   "GoldTV.it": [
    "@GruppoSciscione"
   ],
+  "GoldenEagleCartoon.cn": [
+   "UCo2sOTJ2HuPfXSSzvhRPCJQ"
+  ],
   "GoldenEagleDocumentary.cn": [
    "UC1pHFqCMAIHP8gr4lYGtNLA"
   ],
@@ -24583,6 +25382,9 @@
   "GoodTV.kr": [
    "user/c3tvgoodtv",
    "UCi2T8xh5CFTRPkgDe4LMzUA"
+  ],
+  "GoodTV.tw": [
+   "UCpHgvLfY23_S6jvT8BuZ3kQ"
   ],
   "GoodnessTV.in": [
    "c/GOODNESSTELEVISION"
@@ -24672,6 +25474,9 @@
    "UCE1CQmHM-oeCQoaW3JTxHcw",
    "user/HellenicTV1"
   ],
+  "GreenChannel.jp": [
+   "UCbJibiRNKxH9pTuXfZJnVqA"
+  ],
   "GreenGoldTV.in": [
    "@GreenGoldTV"
   ],
@@ -24723,6 +25528,9 @@
   "GujaratFirst.in": [
    "UCBrfwlpkq7Bn5lEeWrmF8qw"
   ],
+  "GulliGirl.ru": [
+   "UC8Ms_oQiwriY9md7XPHWspA"
+  ],
   "GuneydoguTV.tr": [
    "UC9riCRGSrF8gPp3mwOpUVmA"
   ],
@@ -24753,6 +25561,9 @@
   ],
   "HGTV.be": [
    "@telenet"
+  ],
+  "HGTV.ca": [
+   "UCDjtkt_yysmuteEpT27wxmA"
   ],
   "HGTV.tw": [
    "user/MrJackHsiao"
@@ -24821,6 +25632,9 @@
    "@kbcmusic2022",
    "@kbc543"
   ],
+  "HLDRDTV.kr": [
+   "UCNaTUVRdXYsPlZwxic63icw"
+  ],
   "HLKBDTV.kr": [
    "UCu3UdBgjSn-RrdKnfJx6ycQ",
    "UCX7vHlZgw3q8eQBuT5O_TvQ",
@@ -24845,6 +25659,15 @@
    "@KBS%EC%B6%98%EC%B2%9C",
    "user/chuncheonkbs"
   ],
+  "HLKUDTV.kr": [
+   "UCg-qGip7EZ1ALNVElht5HXw"
+  ],
+  "HLN.us": [
+   "UCyAN55vvo8odHHg7QY1pf5w"
+  ],
+  "HLQSDTV.kr": [
+   "UCKRzvNMudg0lZQ41lafuahg"
+  ],
   "HLSBDTV.kr": [
    "@mbcnewswonju",
    "@wjmbcprogram"
@@ -24868,6 +25691,9 @@
   ],
   "HOMTV.us": [
    "user/21HOMTV"
+  ],
+  "HOT8.il": [
+   "UCox5OAXbuivHAI9j8NH4Pyw"
   ],
   "HOT917FM.bs": [
    "@hot91.7fm"
@@ -24928,8 +25754,14 @@
   "HabacucTV.ci": [
    "UCzdw3pRT4J9uY2uJUDZLaqQ"
   ],
+  "HaberGlobal.tr": [
+   "UCtc-a9ZUIg0_5HpsPxEO7Qg"
+  ],
   "HaberturkTV.tr": [
    "@haberturktv"
+  ],
+  "Habitat.tr": [
+   "UCqlYZD6jtK1sm2ZqlQJA3xg"
   ],
   "HadiTV7.iq": [
    "UCpInQb_N_sHAqGPhztWRjJg"
@@ -24943,6 +25775,9 @@
   "HaitiNewsChannel.ht HaitiNewsChannel.us": [
    "user/356552"
   ],
+  "HakkaTV.tw": [
+   "UCyGUGDvCeXapYlu8FYZHFag"
+  ],
   "Hala.jo HalaControlStudio.jo": [
    "c/HalaAkhbar"
   ],
@@ -24951,6 +25786,9 @@
   ],
   "HalalTV.th": [
    "@Halal-TV2025"
+  ],
+  "HalkTV.tr": [
+   "UCf_ResXZzE-o18zACUEmyvQ"
   ],
   "HallaBolKidsTV.ca": [
    "UCqWV1XikGqK6gCT6y_cW-7w"
@@ -24961,6 +25799,9 @@
   "HandsUpChannel.hk": [
    "c/mytvsuper_official",
    "user/voiceentgp"
+  ],
+  "HangMeasHDTV.kh": [
+   "UCm1syRy-B1uAkeecQS_2I3w"
   ],
   "HappyKids.us": [
    "user/HappyKidsOfficial"
@@ -24982,11 +25823,17 @@
   "HawacomTV.lb": [
    "@hawacomtv"
   ],
+  "Hayat.ba": [
+   "UC8LsYbBwRBkPyvGfWYpcCkw"
+  ],
   "HealthTV.de": [
    "UChgxVNNWRXK7QvepLpT7oNA"
   ],
   "Heartland.us KZGNLD211.us WIVXLD136.us WPVNCD242.us": [
    "@watchheartland"
+  ],
+  "HeavenBoundTV.ke": [
+   "UCC_FIazcTrwBv1Egcc1sgkA"
   ],
   "HegyvidekTV.hu": [
    "UCIJCgLIMvtJi79dPqZLK5Tg"
@@ -25104,6 +25951,9 @@
   "History.de": [
    "UCtm1XUdMLZFWfmgg-ogZW4g"
   ],
+  "History.it": [
+   "UCg-6-wXgkreL12ahB5pjDcw"
+  ],
   "History.kr": [
    "c/historykorea",
    "c/dalla"
@@ -25183,6 +26033,9 @@
   "HopeChannelJapan.jp": [
    "UC0Z22bUcc2XMpgPpXSs2QOA"
   ],
+  "HopeChannelKenya.ke": [
+   "UC-ugP6AcvKwiO8gs5BnEXkA"
+  ],
   "HopeChannelKorea.kr": [
    "@HopeChannel_korea",
    "@user-un2pl3rh1h",
@@ -25200,12 +26053,18 @@
   "HopeChannelRussia.ru": [
    "@nadezhdaTV"
   ],
+  "HopeChannelTanzania.tz": [
+   "UCd-Q13Ld2cuutzCcQk7OD8w"
+  ],
   "HopeChannelTonga.to": [
    "@hopechanneltonga2888"
   ],
   "HopeChannelVanuatu.vu": [
    "@Uscreen",
    "@pjtaei552"
+  ],
+  "HopeChannelZambia.zm": [
+   "UCGGkwTEcSFv_k7eF7-Lnl1Q"
   ],
   "HopeMediaItalia.it": [
    "@hopemediaitalia",
@@ -25231,6 +26090,9 @@
    "@TV5NewsPH",
    "@OneNewsPH",
    "@OneSportsPHL"
+  ],
+  "HorseTV.it": [
+   "UCE1F_TU5Bmh89sMbfuy9jiQ"
   ],
   "HosannaTV.in": [
    "@hemaarockiaraj-hosannatvhd8161"
@@ -25272,6 +26134,9 @@
   ],
   "HugjilTV.mn": [
    "@DevelopmentTVhugjil"
+  ],
+  "HunanTV.cn": [
+   "UC1pHFqCMAIHP8gr4lYGtNLA"
   ],
   "HungYenTV.vn": [
    "c/hungyentvvngo"
@@ -25335,6 +26200,9 @@
   ],
   "ICS.cn": [
    "UCaxIsKnhxr6bfaJFQc67-rg"
+  ],
+  "ICTV2.ua": [
+   "UChJ5W743nHEUCcM1xCFf-5g"
   ],
   "IDEATV.ng": [
    "@ideatelevision"
@@ -25404,6 +26272,9 @@
   "IONPlus.us IONTV.us KUPXTV161.us": [
    "@ion.television"
   ],
+  "IRIBMostanad.ir": [
+   "UC6m7kHAMbPhx6XtxZd9HM_g"
+  ],
   "IRRTV.fi": [
    "@alfakanava",
    "user/irrtvnews"
@@ -25426,6 +26297,9 @@
   ],
   "ITV.tz": [
    "UCRmReUqNqc-GSZeD48QKjhQ"
+  ],
+  "ITV1.uk": [
+   "UCoEqHpK5VNVEBRvwL0EW8Gw"
   ],
   "ITVBrazil.br": [
    "user/fundacaointegracao",
@@ -25452,6 +26326,9 @@
   ],
   "IctimaiTV.az": [
    "UCCYhaH52lUEmfUjX-_OBAHg"
+  ],
+  "IdealTV.br": [
+   "UC2Z9ziwLtRDKIDGmURsXhVQ"
   ],
   "IdentidadTV.pe": [
    "c/IDENTIDADTV"
@@ -25516,6 +26393,9 @@
   "ImanTV.us": [
    "UC9LdHZVxGqSPC7_3Y8uRkuw"
   ],
+  "ImayamTV.in": [
+   "UCh9s5G_gtvtGuEPfOODy2Wg"
+  ],
   "ImediTV.ge": [
    "user/teleimedi2012"
   ],
@@ -25524,6 +26404,9 @@
   ],
   "ImpactTV.bf": [
    "UCZmGvIj9wy01flFwDOxeqpQ"
+  ],
+  "ImparjaTV.au": [
+   "UCOp5ZpRBLr_zNZDysqgQf1w"
   ],
   "InTouchPlus.us": [
    "user/InTouchMinistries",
@@ -25591,6 +26474,9 @@
   "InkMaster.us": [
    "@PlutoTV"
   ],
+  "InooroTV.ke": [
+   "UCZlNMLTVNxzwB0axilK-rDw"
+  ],
   "InsajderTVkanal.rs": [
    "c/insajdervideo"
   ],
@@ -25601,6 +26487,9 @@
   ],
   "Insync.in": [
    "@insyncdigitalmusic"
+  ],
+  "Inter.ua": [
+   "UCu4JDSNiATbH7Rkv0YWvMPg"
   ],
   "InterTV.it": [
    "user/INTER"
@@ -25673,6 +26562,9 @@
   "IslandTV.us IslandTVPlus.us": [
    "@IslandTVNetwork"
   ],
+  "Islandia.ua": [
+   "UCFsMTNtpoT5hvyNK1IUxqAQ"
+  ],
   "Islatel.es": [
    "@CABLEUNION1",
    "@AvatelTelecom"
@@ -25697,6 +26589,9 @@
   ],
   "IthacaCollegeTV.us": [
    "@ICTV607"
+  ],
+  "IthagaTV.ke": [
+   "UCbYyl35BfHMcokwZuVHREag"
   ],
   "ItsSupernaturalNetwork.us": [
    "@ISN-on-Demand",
@@ -25765,6 +26660,9 @@
   "JKDTV.ng": [
    "@jkdmedia__"
   ],
+  "JKN18.th": [
+   "UC95SaPHGP1Py_V96Fkj_4tQ"
+  ],
   "JLC.jp JLC680.jp JLC681.jp JLC682.jp JLC683.jp JLC684.jp": [
    "UC35TRecEk9N5FAj2a--PAkg"
   ],
@@ -25786,8 +26684,14 @@
    "UCfcI6LlUyOsorx_Nb9vlKFA",
    "@jspo_volleyball"
   ],
+  "JTBC.kr": [
+   "UCF3UEVPt5zZTlBVJwDG317g"
+  ],
   "JTV.id": [
    "c/JTVrekofficial"
+  ],
+  "JTV.us": [
+   "UC9depPiZijkug50cDGvIGow"
   ],
   "JTVChannel77.us": [
    "UC7WKXR4aX6EbqnfCOY5ijsQ",
@@ -25819,6 +26723,9 @@
   "Jambyl.kz": [
    "@jambyltv"
   ],
+  "JamunaTV.bd": [
+   "UCN6sm8iHiPd0cnoUardDAnw"
+  ],
   "JanTV.in JanTVPlus.in": [
    "UCjmnq35TvJ1J8JZS49OPg-Q"
   ],
@@ -25841,6 +26748,9 @@
   "JawaPosTV.id": [
    "@jawapostelevisi",
    "@jawaposofficial"
+  ],
+  "JeemTV.qa": [
+   "UCSquc8Ruq68uIX8xPCVQJxw"
   ],
   "JeepneyTV.ph": [
    "@abscbnnews"
@@ -25947,6 +26857,12 @@
   "JovemPanPlutoTV.us": [
    "@PlutoTV"
   ],
+  "JoyNews.gh": [
+   "UChd1DEecCRlxaa0-hvPACCw"
+  ],
+  "JoyPrime.gh": [
+   "UC9hyY_wWSJnkUKPfrfOP4dQ"
+  ],
   "JoyTV.in": [
    "UCw7CLpGxcw-IX9IfW5wcvlQ"
   ],
@@ -25985,11 +26901,23 @@
   "K1.rs": [
    "c/K1Televizija"
   ],
+  "K2.it": [
+   "UCxiQkPuUQVc2FRiE87pfyMQ"
+  ],
+  "K2.ua": [
+   "UCqx4yvx6j8q0qKDQ5ASr8Lw"
+  ],
   "K21News.pk": [
    "@K21NewsOfficial"
   ],
+  "K24.ke": [
+   "UCt3SE-Mvs3WwP7UW-PiFdqQ"
+  ],
   "KAFTANTV.ng KAFTANTVHausa.ng KAFTANTVYoruba.ng": [
    "@KAFTANTVmedia"
+  ],
+  "KALB.us": [
+   "UC98l6wEfamthnaMB_-EuXPw"
   ],
   "KBCChannel1.ke": [
    "UCypNjM5hP1qcUqQZe57jNfg",
@@ -26084,6 +27012,9 @@
   "KITTV.at": [
    "@kit-tv"
   ],
+  "KJLA5714.us": [
+   "UCuU78tG4gdaEP-VrVuzjM8Q"
+  ],
   "KJNKLD251.us": [
    "@TelemundoMinnesota"
   ],
@@ -26119,6 +27050,9 @@
   "KPAS.us": [
    "@PasadenaMediaTV"
   ],
+  "KRT.tr": [
+   "UCVKWwHoLwUMMa80cu_1uapA"
+  ],
   "KSCE383.us": [
    "user/KSCEChristianTV"
   ],
@@ -26146,8 +27080,15 @@
   "KTK.kz": [
    "UC2V6FWPzlusFQSXbAVUi3iQ"
   ],
+  "KTN.ke": [
+   "UCf6g7vpP47W-frkGkHIgZ7g"
+  ],
+  "KTNHome.ke": [
+   "UCkWr5PLM8hp8M4WNIkjpKsQ"
+  ],
   "KTNNews.ke": [
-   "UCKVsdeoHExltrWMuK0hOWmg"
+   "UCKVsdeoHExltrWMuK0hOWmg",
+   "UCf6g7vpP47W-frkGkHIgZ7g"
   ],
   "KTNNews.pk": [
    "@ktnnewschannel"
@@ -26198,6 +27139,9 @@
   "KVTHDT261.us KVTNDT251.us": [
    "UCEBgtb0nxaoUAqUZRBLz5hA"
   ],
+  "KWSMLD324.us": [
+   "UC9depPiZijkug50cDGvIGow"
+  ],
   "KWTVDT92.us": [
    "@OklahomasOwn",
    "user/NEWS9OklahomaCity"
@@ -26221,11 +27165,20 @@
   "KamemeTV.ke": [
    "@KamemeTVKenya"
   ],
+  "Kan11.il": [
+   "UCKqFqiCe1dCUxRe0_YNZ6gg"
+  ],
   "KanEducational.il": [
    "@KANKIDS"
   ],
+  "KanaTV.et": [
+   "UCvgODwKEq2GS7zxacxvYa6Q"
+  ],
   "KanakNews.in": [
    "c/KanakNewsOdisha"
+  ],
+  "Kanal10.xk": [
+   "UCw72VwqUWpNDlO9caRyLGNQ"
   ],
   "Kanal12.tr": [
    "@kanalonikitv"
@@ -26251,6 +27204,12 @@
   "Kanal33.tr": [
    "UCdTDkqGlMgO_rUvYyD0tpOw"
   ],
+  "Kanal5.mk": [
+   "UCqyOkS9_lPZHB13yfM8b0Zw"
+  ],
+  "Kanal5.se": [
+   "UCla1P6TzCetvMHJ6ZHyXxgA"
+  ],
   "Kanal5.tr": [
    "UCkakUKBbeyISyAdksF8W49Q",
    "UCVebw64Db0yhrPkVk-D8F6w"
@@ -26260,6 +27219,9 @@
   ],
   "Kanal6.ba": [
    "UCbdEi6OeBA-xNz8mufpIrIQ"
+  ],
+  "Kanal7.tr": [
+   "UC0eqqV7viCLfcT39SphmHBQ"
   ],
   "Kanal8.mk": [
    "@TVKanal8"
@@ -26323,6 +27285,12 @@
   "KannurVision.in": [
    "@KannurVisionOnlinenews"
   ],
+  "KansaiTV.jp": [
+   "UCQdqyXhOtKYUFPehQT8rvLA"
+  ],
+  "KantankaTV.gh": [
+   "UCM3D_wKHtySC4Ij8Or3GQtQ"
+  ],
   "KantipurTV.np": [
    "c/KantipurTVHD"
   ],
@@ -26333,14 +27301,23 @@
   "KapamilyaChannel.ph": [
    "@abscbnnews"
   ],
+  "KapatidTV5.ph": [
+   "UCiFx0kZFjR29u0uJxTSq5MQ"
+  ],
   "KapitalTV.ro": [
    "UCwbUcYjxOgDcU1matejjtnQ"
+  ],
+  "Karameesh.jo": [
+   "UCZ7V5FSAdPkRjPf64pPx9-Q"
   ],
   "KarariTV.sd": [
    "@KarariAlsomod"
   ],
   "KaravanaTV.cl": [
    "@karavanatv"
+  ],
+  "KarbalaTV.iq": [
+   "UCI4gZRGRdfnfPajdxs8QtPQ"
   ],
   "KarcagTV.hu": [
    "@karcagtv"
@@ -26393,6 +27370,12 @@
   "KernCountyTV.us": [
    "c/officialkerncounty"
   ],
+  "Keshet12.il": [
+   "UC5KbmHkBV59FzJ-Dr5wfrKg"
+  ],
+  "Ketnet.be": [
+   "UCD8Sq94-0EXyb59S_GFppuQ"
+  ],
   "KevinHartsLOLNetwork.us": [
    "@PlutoTV"
   ],
@@ -26442,6 +27425,9 @@
   "KiskorosTV.hu": [
    "UCsfTAXs1XZ43AP3RmJaEvEg"
   ],
+  "KissTV.ke": [
+   "UCLGrhz3UascsRUPCiCZYPAw"
+  ],
   "KissTV.ro": [
    "UCzS4LfHcIHa0Xwxulq2gr7Q"
   ],
@@ -26450,6 +27436,9 @@
   ],
   "KitzTV.at": [
    "UCNfTocaD4i_gQjp-FnwmAMA"
+  ],
+  "KlanKosova.xk": [
+   "UC_SXHVF21a9FqvEbtsyNcPg"
   ],
   "KlanNews.al": [
    "user/televizioniKLAN"
@@ -26466,6 +27455,9 @@
   ],
   "Knal4Quiche.gt": [
    "@karlostoledo"
+  ],
+  "KnessetChannel.il": [
+   "UCpjNXONNE-JUz7QACB1Cgcw"
   ],
   "KnowledgeTV.lk": [
    "UCOtYyt7W5PmPnwQjWWF_Z-Q",
@@ -26486,6 +27478,9 @@
   "KolalnasTV.ps": [
    "c/KolalnasTvPro"
   ],
+  "KolkataTV.in": [
+   "UCNvCQpcafnbW4KQ8X7oQ9kg"
+  ],
   "KoloTV.mg": [
    "UCWbhyz-p3enI2UJjD1yyePg"
   ],
@@ -26499,6 +27494,9 @@
   ],
   "KomaromiTelevizio.hu": [
    "UCSlbAYykVzQ0mLFLrgBJdRg"
+  ],
+  "KompasTV.id": [
+   "UC5BMIWZe9isJXLZZWPWvBlg"
   ],
   "KonTV.tr": [
    "user/KONTV"
@@ -26523,6 +27521,9 @@
    "UC7cF2ZYvGm_zgrX-xCV88mA",
    "@hkwowtv",
    "@hkwownet"
+  ],
+  "KoreanCentralTelevision.kp": [
+   "UCF5Vd3t4LWovaZNj57tsexA"
   ],
   "KosiceDnes.sk": [
    "@KOSICEDNES"
@@ -26555,6 +27556,9 @@
   "KurierTV.at": [
    "@KURIERTV_AT"
   ],
+  "KusKus.ua": [
+   "UCe8xXzvl4OTeZNs3rCZWuHQ"
+  ],
   "KuvoTV.ba": [
    "UCyDKmlh-31O0gRIQ1OGghqw"
   ],
@@ -26564,6 +27568,9 @@
   ],
   "KweliTV.us": [
    "@kweliTVLIVE"
+  ],
+  "Kyiv.ua": [
+   "UCcjer2fP4gm72s__h8nqYIQ"
   ],
   "KyogaTV.ug": [
    "@KyogaTV"
@@ -26596,6 +27603,9 @@
   "LCAT.us": [
    "UC5KMqsj0dEBGqqZBA7b0bdg"
   ],
+  "LCI.fr": [
+   "UCewhc0fvja891XkpIPGRMxQ"
+  ],
   "LCP.fr LCPAN.fr": [
    "UCHGFbA0KWBgf6gMbyUCZeCQ"
   ],
@@ -26616,6 +27626,9 @@
   ],
   "LETV.us LPTV.us": [
    "c/LexMediaTV"
+  ],
+  "LEquipe.fr": [
+   "UCyIV8rkza5Uk_sJIhqilBvQ"
   ],
   "LEspritSorcierTV.fr": [
    "c/LEspritSorcierOfficiel"
@@ -26657,6 +27670,9 @@
   ],
   "LRTPlus.lv": [
    "user/LatgalesRegionalaTV"
+  ],
+  "LRTTV.lt": [
+   "UC4KnMZaxcv1KZDAJsgHXcOA"
   ],
   "LT1.at": [
    "UCAglkR7oINxS_EHBU__PzlA"
@@ -26813,6 +27829,12 @@
   "LaRedondaTV.ec": [
    "UCG_S--F4wcdre2-8PG9YlhA"
   ],
+  "LaSeptima.es": [
+   "UCOCGPFW1UqPP9zdol7vEK1A"
+  ],
+  "LaSexta.es": [
+   "UCh1OgMIWOlDBhFEYL3DHWjQ"
+  ],
   "LaTeleTuya.ve": [
    "c/LaTeleTuya"
   ],
@@ -26828,8 +27850,14 @@
   "LaX.pr": [
    "user/laxpr"
   ],
+  "LaayouneTV.ma": [
+   "UCS4O_gIPPvkPAjZiEAKI99g"
+  ],
   "LabTV.it": [
    "@labtv7534"
+  ],
+  "LahoreNews.pk": [
+   "UC0CbUVRC1d1RvunYbp3w2qQ"
   ],
   "LahoreRang.pk": [
    "UCOk8Fks45kU3yhuwqxm1uvA"
@@ -26847,6 +27875,9 @@
   "LakeHavasuCity4.us": [
    "user/LHCAZGOV",
    "@LhcazGov"
+  ],
+  "LakeSumterTV.us": [
+   "UCH47U3R3EZ8yVH96m2wbIfw"
   ],
   "LakevilleGovernmentTelevision.us": [
    "user/CityofLakeville"
@@ -26866,6 +27897,9 @@
   "LamDongTV.vn": [
    "@B%C3%A1ov%C3%A0PTTHL%C3%A2m%C4%90%E1%BB%93ng1",
    "@LamDongTV"
+  ],
+  "LandleTV.at": [
+   "UCxNQjQYuqfTyi2ElKqrfx6w"
   ],
   "LandtagBW.de": [
    "user/BWLandtag"
@@ -26922,6 +27956,9 @@
    "@laureltvofficial",
    "@LaurelTVOfficial"
   ],
+  "LausitzTV.de": [
+   "UChSVp_Vx476wAYiqnZV6uXA"
+  ],
   "Lausitzwelle.de": [
    "@LAUSITZWELLE"
   ],
@@ -26943,6 +27980,9 @@
   ],
   "LegislativeAssemblyofElSalvador.sv": [
    "user/asambleaelsalvador"
+  ],
+  "LemarTV.af": [
+   "UC4TjjoiklE7zMJPN7jEqJGw"
   ],
   "LenTV24.ru": [
    "user/lenobltv"
@@ -26975,8 +28015,18 @@
   "LibyaAlWataniya.ly": [
    "@alwataniyaaly"
   ],
+  "LibyaAlhadathTV.ly": [
+   "UCm0dWiQIYWpWu13Q2qrQQzw"
+  ],
+  "LibyaAlrasmiaChannel.ly": [
+   "@alwataniyaaly",
+   "UCbVnQk4x5h9tePpB6d4EN3A"
+  ],
   "LibyaMostakbal.ly": [
    "@LibyaMostakbal"
+  ],
+  "LibyaPanoramaChannel.ly": [
+   "UCT1gmE0rCwcSlYKzpOQ6mdA"
   ],
   "LibyasChannel.us": [
    "c/libyaschannelhd"
@@ -26991,11 +28041,17 @@
   "Life120Channel.it": [
    "@Life-120"
   ],
+  "LifeTV.ci": [
+   "UCjV4LsFRnOsM_qzDk15bB5Q"
+  ],
   "LifeTV.hu": [
    "@lifetvhungary"
   ],
   "LifeTV.in": [
    "UCRYyXm0feUUCtxBaQyqVeGw"
+  ],
+  "LifeTV.tw": [
+   "UCmF1GHk6FVg9WdiMJaf05Hg"
   ],
   "LifeTv.sk": [
    "UCsQECAkm2QQ3D04l21qo3_Q",
@@ -27044,6 +28100,9 @@
   "LintelligentTV.fr": [
    "UC23vhsEy8dqmxPV1bC6r7uQ"
   ],
+  "LittleSaigonTV.us": [
+   "UCH47U3R3EZ8yVH96m2wbIfw"
+  ],
   "LittleStarsUniverse.us": [
    "@PlutoTV"
   ],
@@ -27090,6 +28149,9 @@
   "LocoTV.nl": [
    "@locomediagroep"
   ],
+  "Logo.us": [
+   "UCuiK2XdDcyAd7TS9ioMqx6A"
+  ],
   "LogoPlutoTV.us": [
    "@PlutoTV"
   ],
@@ -27104,6 +28166,9 @@
   ],
   "LokshahiNews.in": [
    "@LokshahiMarathi"
+  ],
+  "LolweTV.ke": [
+   "UCv59gwDoN_VKXJcH4rxYkOA"
   ],
   "LombardiaTV.it": [
    "user/GruppoLombardiaTV"
@@ -27194,6 +28259,9 @@
   "LunaTVCanal53.do": [
    "@LunaTVCanal25"
   ],
+  "LunthaTelevision.mw": [
+   "UCQwGM6J9ikXhdsMTOxKZGkg"
+  ],
   "Lupinthe3rd.us": [
    "@PlutoTV"
   ],
@@ -27234,8 +28302,14 @@
   "M2.ua": [
    "c/m2ukraine"
   ],
+  "M24TV.ma": [
+   "UCxzxd8IK9u5WieWqRS7ULjw"
+  ],
   "M4Sport.hu M4SportPlus.hu": [
    "UC3PLCyEg6eElkWF-aLDL5Rw"
+  ],
+  "M6.fr": [
+   "UCoJs009FeAVHzLZv6WyBf9g"
   ],
   "M95TelevisionMarbella.es": [
    "@m95televisionmarbellanotic99"
@@ -27249,11 +28323,23 @@
   "MAtv.ca": [
    "user/MATVca"
   ],
+  "MBC.mw": [
+   "@malawibroadcastingcorporat4568"
+  ],
   "MBC.mw MBC2.mw": [
    "@malawibroadcastingcorporat4568"
   ],
   "MBC.us": [
    "user/plextvapp"
+  ],
+  "MBC1.ae": [
+   "UCPvObfhnwu_QNi6mc4z5UPQ"
+  ],
+  "MBC4.ae": [
+   "UCLnQlfpGY1OSJ8HUlYRnvqw"
+  ],
+  "MBCAction.ae": [
+   "UCNYIXeDQovRVy0TlmSta2Ow"
   ],
   "MBCAmerica.us": [
    "UCLNrdUoW2HhoN__dpRd585w",
@@ -27272,15 +28358,27 @@
    "UCGbkN-3JpOct4KuEv59NF0Q",
    "@MBCGN_RADIO"
   ],
+  "MBCITV.ke": [
+   "UCtnEZfBxtAiH0_W1pleUxBg"
+  ],
+  "MBCMasr.eg": [
+   "UCnFKsbAof9fRv614I4wJX_w"
+  ],
   "MBCNet.kr": [
    "UCTa6etGOgD0KXh4eBvrkjTA",
    "c/MBCNET16"
+  ],
+  "MBCPersia.ae": [
+   "UCzH_7hfL6Jd1H0WpNO_eryQ"
   ],
   "MBCPlusEtisalat.ae": [
    "UClTDlkKVmMDOaQ7YTyAlruw"
   ],
   "MBCPlusPower.ae MBCPlusVariety.ae": [
    "UCy2CIDKYZqqbeJ0NHNcJ9sQ"
+  ],
+  "MBCTV.kr": [
+   "UChY4PXxJI0aJYsGT1X6INWA"
   ],
   "MBCTV.lc": [
    "@mbcstlucia"
@@ -27332,14 +28430,23 @@
    "c/cbcbarbados",
    "@cbcbarbados246"
   ],
+  "MDF1.de": [
+   "UC578250bRc3smkQXn9SrKjw"
+  ],
   "MECTV.bj": [
    "@elitepourchrist"
+  ],
+  "MEGOGOSport.ua": [
+   "UCCKMcQ8NpxeEN0h8LLe-y6Q"
   ],
   "MHOneShraddha.in": [
    "@MHONESHRADDHA"
   ],
   "MHZ.ca": [
    "user/mhzmystery"
+  ],
+  "MITV.ng": [
+   "UCwshB3pFGce9MXx5fNctfIw"
   ],
   "MITVCanal20.co": [
    "UCGShKoqGTGnpzZKIfpemn-Q"
@@ -27418,6 +28525,9 @@
   "MOBTV.us": [
    "user/plextvapp"
   ],
+  "MOMENTS.de": [
+   "UCB1vyFse0YbdAhBMDGYqVhg"
+  ],
   "MONO29Plus.th": [
    "UCMOAZtTJ-y685oHwDs1Aiqg",
    "user/Mono29TV"
@@ -27443,6 +28553,9 @@
   "MSEventos.uy MSSports.uy MSSports2.uy": [
    "UCoQaY0rFngLtnIIgvbIJaUg"
   ],
+  "MSG.us": [
+   "UChU3XsRYdEqexby9F8dk2eg"
+  ],
   "MSports.pk": [
    "UC53XNUdhObQTOYLWkf4Tvxw"
   ],
@@ -27451,6 +28564,9 @@
   ],
   "MTA1World.uk MTA2Europe.uk MTA4Africa.uk MTA5Africa.uk MTA6Asia.uk MTA7Asia.uk MTA8America.uk": [
    "user/mtaOnline1"
+  ],
+  "MTAGambia.gm": [
+   "UCUmjHhyERlrSZ84Fo8Po8Xg"
   ],
   "MTATV.id": [
    "@OfficialMTATV",
@@ -27478,6 +28594,9 @@
   ],
   "MTV.it MTVMusic.it": [
    "UCtIM4UVDtJT4BaE4aujBWOw"
+  ],
+  "MTV.jp": [
+   "UCbjDRsncYazJ6U2QrcOcV3A"
   ],
   "MTV.pl": [
    "user/MTVPOLSKA"
@@ -27631,6 +28750,9 @@
    "UCI4Xqk2lTUX2_CxtPXMZK1w",
    "user/SenderMV1"
   ],
+  "MVLaoTV.la": [
+   "UCaXc059AUwYllJjhFEN07Xw"
+  ],
   "MVMNoticias.mx": [
    "c/MVMNoticias"
   ],
@@ -27694,6 +28816,9 @@
   "MadhuraTV.lk": [
    "UCEGLyjwpu5iH0fIHJobGuSA"
   ],
+  "MadiTV.cd": [
+   "UCrdYamNfPUmBfX2F9LpXLdg"
+  ],
   "MadininaTV.mq": [
    "user/MrMASSENYA"
   ],
@@ -27711,6 +28836,9 @@
   ],
   "MagellanTVNow.us": [
    "user/plextvapp"
+  ],
+  "MagentaSport.de": [
+   "UChr7ZXDFiPOEl543HM4Aj8g"
   ],
   "MaghrebTV.be": [
    "UCx5ZJpXMmUdzpbq15N-J1Vw"
@@ -27760,8 +28888,14 @@
   "MajestadTV.us": [
    "UCjgTjZu2kGUvGRcF9W1V9Qg"
   ],
+  "Makan33.il": [
+   "UC0_B_wGJuCn9YktQ0mEuHAQ"
+  ],
   "MakaoTV.do": [
    "UCxlarrMhbz6-I2mza53fj-A"
+  ],
+  "MakedoniaTV.gr": [
+   "UCP29yMK4wim2fc7wFeDBL-Q"
   ],
   "Makeful.ca": [
    "UCJ8YOC6Ttt18QykEKXJe3Kg"
@@ -27775,12 +28909,18 @@
   "MalatyaVuslatTV.tr": [
    "@malatyavuslat"
   ],
+  "MalchinTV.mn": [
+   "UCmdrKKNLbpKdLKm7DQ-kGBg"
+  ],
   "MamaTV.ug": [
    "UC070IJ1dMKmupbhw8F90iYA",
    "@MamaUgandaTv"
   ],
   "MamerTV.lu": [
    "UC-2DvwH-0lS5BASbTT6anxg"
+  ],
+  "MamlakaTV.ke": [
+   "UCLYXfLiMpt1E2SsVnhyY_xA"
   ],
   "Manavision.ec": [
    "UCtQEch8tPGwgQboLVzdFCMA",
@@ -27792,8 +28932,14 @@
   "MandirTV.in": [
    "@Mandir-TV"
   ],
+  "Mangas.fr": [
+   "UCRWUqJwTan9QFDoVJLFIwJw"
+  ],
   "Mangystay.kz": [
    "@kazakhstanaktaumangystautvkz"
+  ],
+  "ManjariTV.in": [
+   "UCVrQivfE36parKjbyEQdeJQ"
   ],
   "MantavyaNews.in": [
    "UCTvTJrGXzde0ByxjtaQrxsg"
@@ -27874,6 +29020,9 @@
   "Masadrenalina.us": [
    "@PlutoTV"
   ],
+  "MasharikiTV.bi": [
+   "UCLXwY3fNPbTSK7b2y-2JhpA"
+  ],
   "MashayelOso.cy": [
    "@MashaBearEN"
   ],
@@ -27882,6 +29031,9 @@
   ],
   "MasonCableNetwork.us": [
    "user/MasonCableNetwork"
+  ],
+  "MasperoZaman.eg": [
+   "UColf1L4k9OVGwzuwNkzEOLg"
   ],
   "MasterChefDanmarksstorstemadtalenter.se": [
    "@PlutoTV"
@@ -27905,6 +29057,9 @@
   ],
   "MataroTelevisio.es": [
    "UCtipfQxsZQK_t1ph2A-tVrg"
+  ],
+  "Match.ru": [
+   "UCtetJiD_llxdGL4Uh5-Oe2w"
   ],
   "MathrubhumiNews.in": [
    "UCwXrBBZnIh2ER4lal6WbAHw"
@@ -27936,6 +29091,12 @@
   "MbourTV.sn": [
    "user/UCfSm_SusvH_6sPNIzHqEOCA"
   ],
+  "MeTVToons.us": [
+   "UCPvuxauS3dvihblzr8IRYAw"
+  ],
+  "MeTele.jp": [
+   "UCi0G7DKWKF84acD3jKDCquQ"
+  ],
   "MedMuzik.tr": [
    "UCWxUBi6aVBKJ9s_z6sJELyw"
   ],
@@ -27944,6 +29105,9 @@
   ],
   "MedeniyyetTV.az": [
    "UCMe0z0ZssfH8XWae5OmmvOQ"
+  ],
+  "Medi1TVMaghreb.ma": [
+   "UCfXlL8avQjg74WbRyksr9bQ"
   ],
   "MediTV.es": [
    "@meditvmediterraneo"
@@ -27973,8 +29137,17 @@
   "Mega.cl": [
    "@megaoficial"
   ],
+  "Mega.ua": [
+   "UCm4FaCulLF6JlPzdIbGYepA"
+  ],
   "Mega2.cl": [
    "@megaoficial"
+  ],
+  "MegaChannel.gr": [
+   "UCpWa_Y5O7U2oQLAz-FRllwg"
+  ],
+  "MegaNews.gr": [
+   "UCfzaleROwmEIf6rsGeb2tGA"
   ],
   "MegaTV.np": [
    "@megatelevisionhd"
@@ -28075,6 +29248,9 @@
   "MetroChannel.ph": [
    "@metrodotstyle"
   ],
+  "MetroTV.gh": [
+   "UCxIRHsgOnO7-bLaIfvSr8Mw"
+  ],
   "MetroTV.id": [
    "user/metrotvnews",
    "c/MetrotvnewsOfficial"
@@ -28151,6 +29327,9 @@
   ],
   "MillenniumTVUSA.us": [
    "@OfficialMillenniumTV"
+  ],
+  "Milliy.uz": [
+   "UC3HJv6JriejmABDHWi9OCjA"
   ],
   "MiltonEducationChannel.us": [
    "@miltonaccesstv"
@@ -28238,6 +29417,15 @@
    "@GlueckAufTV-MEF",
    "UC2ap9dIslNRf0Rw-FX2SjhA"
   ],
+  "MixOne.eg": [
+   "UCB7UTuUwdjrUEpnmnGK3O-A"
+  ],
+  "MizpahTV.ke": [
+   "UCF9yr4UH50kxkxf6R8CkA8A"
+  ],
+  "Mnet.kr": [
+   "UCepUWUpH45hRTi-QePdq1Bg"
+  ],
   "MnetJapan.jp": [
    "user/MNETJAPAN"
   ],
@@ -28249,6 +29437,9 @@
   ],
   "MohabatTV.ir MohabatTV.us": [
    "c/MohabatTVNetwork"
+  ],
+  "MohonaTV.bd": [
+   "UC9b_MnX3HN9ABYT89QqYMTw"
   ],
   "MolinaTV.cl": [
    "UCYTqCW-PzSukUbMjWeDpkoA"
@@ -28351,6 +29542,9 @@
   "MpumaKapaTV.za": [
    "@MPKTV260"
   ],
+  "MrezaTV.hr": [
+   "UCm8PEuUbDmr2d6XuOSPKlIw"
+  ],
   "MtBluePublicTV.us": [
    "UC16QPwkBkUk5RQK9Oj5wo9w"
   ],
@@ -28369,6 +29563,9 @@
   "MuldentalTV.de": [
    "UCuOoz3vvSATPK_z569BL11Q"
   ],
+  "Mult.ru": [
+   "UCM3vklq_KgWZDmbfg_0Yg_A"
+  ],
   "MulticanalTelevision.co": [
    "user/MULTICANALVALLE"
   ],
@@ -28386,6 +29583,12 @@
   ],
   "MultimediosSaltillo.mx": [
    "@multimedios"
+  ],
+  "Multishow.br": [
+   "UCIzAIM-zatIDHErC0Z23hbQ"
+  ],
+  "MunchenTV.de": [
+   "UCE1qoGwuxVCkIMRZOL6MIKA"
   ],
   "MundoGeek.us": [
    "@PlutoTV"
@@ -28414,6 +29617,9 @@
   ],
   "MusicBoxGold.ru": [
    "UC8sU_oJpuxbFl_MYyH8V8iw"
+  ],
+  "MusicBoxPolska.pl": [
+   "UCKLPPaABw5nmIKaa8dJmwNw"
   ],
   "MusicChannel.ro": [
    "UCxEnaUkSZSr1WkGPoxHjDTw"
@@ -28445,8 +29651,14 @@
   "MuzSoyuz.ru": [
    "user/tvsoyuz"
   ],
+  "MuzTV.ru": [
+   "UC2eH4vw5JuVpzLDrCkxW2pQ"
+  ],
   "MuzzOne.kz": [
    "UCh0k3JlUGI0UBFQOUPaaImQ"
+  ],
+  "MwangazaTV.ke": [
+   "UCTX5MKA5RgKPyYmGWEXX6cQ"
   ],
   "MyChannelAfrica.ao": [
    "@MyChannelAfrica"
@@ -28511,6 +29723,9 @@
    "@OneNewsPH",
    "@OneSportsPHL"
   ],
+  "NBC.us": [
+   "UCccjdJEay2hpb5scz61zY6Q"
+  ],
   "NBCEthiopia.et": [
    "@NBCETHIOPIA"
   ],
@@ -28526,8 +29741,14 @@
   "NBCSportsBoston.us": [
    "@nbcsboston"
   ],
+  "NBCSportsNOW.us": [
+   "UCqZQlzSHbVJrwrn5XvzrzcA"
+  ],
   "NBCSportsPhiladelphia.us NBCSportsPhiladelphiaPlus.us": [
    "@NBCSPhilly"
+  ],
+  "NBN.lb": [
+   "UCBWLHGMK10ebd2jndWUnHdw"
   ],
   "NBNTV.kr": [
    "UC9pIt2-Mt3wFnbVHhigNMVQ"
@@ -28556,6 +29777,9 @@
   ],
   "NCTV.us": [
    "user/NorfolkCable"
+  ],
+  "NDTV.in": [
+   "UCZFMm1mMw0F81Z37aaEzTUA"
   ],
   "NDTV24x7.in": [
    "user/ndtv"
@@ -28616,6 +29840,9 @@
    "UC8AsrV0PugJRmx58nNxPFBQ",
    "UCc3qqhF2LHJVamPlidyaD0g"
   ],
+  "NHKWorldJapan.jp": [
+   "UCSPEjw8F2nQDtmUKPFNF7_A"
+  ],
   "NHLAntenaPlay.ro": [
    "user/AntenaPlayRO"
   ],
@@ -28635,6 +29862,9 @@
   "NLMTV.fr": [
    "c/NLMLive"
   ],
+  "NLOTV.ua": [
+   "UC5EifS230kRgstQx9nK4YlA"
+  ],
   "NMBTV.us": [
    "@citynmbtv"
   ],
@@ -28642,6 +29872,9 @@
    "@nnpstelecom",
    "@NNPSTV",
    "user/nnpstelecomnetwork"
+  ],
+  "NNTV.ru": [
+   "UCSQ7_7Wd7tRN1FBx_SQWFUQ"
   ],
   "NONN1TV.at": [
    "UCknonV10oh0u5gOXKYDHIDw"
@@ -28678,6 +29911,9 @@
    "@NRGRadioUG",
    "@dj_robinkist"
   ],
+  "NRKSuper.no": [
+   "UCDVn8wLFP-zeFVWfWIFb14A"
+  ],
   "NRTMexicoInternacional.mx NRTMexicoRegionCarbonifera.mx NRTMexicoRegionCentro.mx NRTMexicoRegionSureste.mx": [
    "@NRTmexico-6"
   ],
@@ -28686,6 +29922,9 @@
   ],
   "NSK49.ru": [
    "UCI4MCiJgYaonC-q4m7w1mMQ"
+  ],
+  "NST.ru": [
+   "UCxtxmZYy_LVvFk7jS4OlK-w"
   ],
   "NSports.br": [
    "UCf9WJPpsh5BHDY-OeISgIqA",
@@ -28698,6 +29937,9 @@
    "c/NtaLvivUa"
   ],
   "NTA2.ng NTAEntertainment.ng NTAHausa.ng NTAIgbo.ng NTAInternational.ng NTANews24.ng NTAParliament.ng NTAYoruba.ng": [
+   "@NTANetworks"
+  ],
+  "NTAInternational.ng": [
    "@NTANetworks"
   ],
   "NTDTVAsiaPacific.us": [
@@ -28726,6 +29968,9 @@
    "UCaVaCaiG6qRzDiJDuEGKOhQ",
    "@tvn_chile"
   ],
+  "NTV.mn": [
+   "UCdbE4vgcN3vVWzriJKTJ2Kg"
+  ],
   "NTV.rs VTV.rs": [
    "user/novosadskatelevizija"
   ],
@@ -28752,9 +29997,16 @@
   "NTVTelugu.in": [
    "UCumtYpCY26F6Jr3satUgMvA"
   ],
+  "NTVUganda.ug": [
+   "user/ntvuganda",
+   "UCwga1dPCqBddbtq5KYRii2g"
+  ],
   "NUSTV.ws": [
    "UCli-c54G63m8_2y02AeNPAg",
    "c/NationalUniversityofSamoa"
+  ],
+  "NVKSakha.ru": [
+   "UC4OJlQpAmrfVAnAAb62C1zw"
   ],
   "NVTV.uk": [
    "@nvtv_belfast"
@@ -28828,6 +30080,9 @@
    "UCpVm7bg6pXKo1Pr6k5kxG9A",
    "@NatGeoAnimals"
   ],
+  "NationalGeographicAbuDhabi.ae": [
+   "UCLiTe0aOHShx7hXGyqZ9UIw"
+  ],
   "NationalGeographicWild.in": [
    "UCpVm7bg6pXKo1Pr6k5kxG9A",
    "@NatGeoAnimals"
@@ -28841,6 +30096,9 @@
   "NationalIranianCongressTV.us": [
    "c/NationalIranianCongress"
   ],
+  "NationalTV.mn": [
+   "UCdbE4vgcN3vVWzriJKTJ2Kg"
+  ],
   "NationalTV.ro": [
    "user/nationaltvro"
   ],
@@ -28852,6 +30110,12 @@
   ],
   "NaturaTVInternacional.ni": [
    "UCNNihY5TAxQz53pMAvP1LGw"
+  ],
+  "NatyfTV.ca": [
+   "UCbKNqGl0uFpxcp21xRpt91Q"
+  ],
+  "NavahangTV.fi": [
+   "UC81vAItTYZStA1KvHB-jKhA"
   ],
   "Navo.uz": [
    "@uzbekistan24tv"
@@ -28889,6 +30153,9 @@
   ],
   "NesihaTV.et": [
    "UCX2E30J71sKpnLQuGr7kt6w"
+  ],
+  "NessmaElJadida.tn": [
+   "UC-48PCT3flS86JkLzxlTA9g"
   ],
   "NestingTV.es": [
    "UCSuxLTDc9DJT5SFFj2C2XfA"
@@ -28993,8 +30260,14 @@
   "News9Live.in": [
    "c/NEWS9LIVE"
   ],
+  "NewsCentral.ng": [
+   "UCPLKy4Ypb4mfblbjJI8Aljw"
+  ],
   "NewsDaily24.in": [
    "@nd24assam"
+  ],
+  "NewsIndiaTV.in": [
+   "UCO5JA54S9TNAZ5yG3pFKCVg"
   ],
   "NewsJ.in": [
    "UCsfh2Zb7-m4qzT8jLhK_Fzw",
@@ -29016,6 +30289,9 @@
   "NewsNow.pt": [
    "@now_canal_oficial"
   ],
+  "NewsTVIndia.in": [
+   "UCO5JA54S9TNAZ5yG3pFKCVg"
+  ],
   "NewsTamil24x7.in": [
    "@NewsTamil24X7TV"
   ],
@@ -29036,6 +30312,9 @@
   "NewsoftheWorld.us": [
    "c/newsoftheworldtv"
   ],
+  "NewzroomAfrika.za": [
+   "UCQMML3hAsx-Mz9j9ZN0tThQ"
+  ],
   "NexTVCanal21.pa": [
    "@NexPanama",
    "@presidenciapma"
@@ -29050,8 +30329,17 @@
   "NicaSportsTV.ni": [
    "@NicaSportsTV"
   ],
+  "NiceTVKenya.ke": [
+   "UCbXFnE916MO7LHpim_9COBw"
+  ],
   "NickClassico.us": [
    "@PlutoTV"
+  ],
+  "NickComedyCentralPlus1.de": [
+   "UCQU3PO2g_rmqbmr8VJWvrsA"
+  ],
+  "NickJr.us": [
+   "UCUe6ZpY6TJ0no8jI4l2iLxw"
   ],
   "NickJrClub.au": [
    "@PlutoTV"
@@ -29088,6 +30376,12 @@
   ],
   "NickToons90s.au": [
    "@PlutoTV"
+  ],
+  "Nickelodeon.de": [
+   "UCQU3PO2g_rmqbmr8VJWvrsA"
+  ],
+  "Nickelodeon.us": [
+   "UC5M_h2S8Ldoc9M6f7B-_m6A"
   ],
   "NickelodeonClasico.us": [
    "@PlutoTV"
@@ -29129,6 +30423,12 @@
   "NileNews.eg": [
    "@NileNewsTVChannel"
   ],
+  "NileSport.eg": [
+   "UCF_UQxhVcUJDQge-vri1KBg"
+  ],
+  "NileTVInternational.eg": [
+   "UCGcjfO36K9s7bKGRUdMyvDg"
+  ],
   "NineNorthSportsChannel.us": [
    "user/CTVnorthsuburbs"
   ],
@@ -29137,6 +30437,9 @@
   ],
   "NinosporBBCKids.us": [
    "@PlutoTV"
+  ],
+  "NipponTV.jp": [
+   "UCkLqBWFde2ZJZfqojgpDqyA"
   ],
   "NisvilleTV.rs": [
    "@nisvillejazzfest",
@@ -29154,6 +30457,9 @@
   ],
   "Njam.be": [
    "user/NJAMhetKOOKKANAAL"
+  ],
+  "NjataTV.ke": [
+   "UCYj0xUdcIp-pi0unrROeAGQ"
   ],
   "NoNameTV.mx": [
    "UCvGy-c0gfAcMLxjaNVdgGWA"
@@ -29253,6 +30559,9 @@
    "UCloa3CgQMtGSeqjLkpQlEFg",
    "@nova_rs"
   ],
+  "NovaEraTV.br": [
+   "UCDdVR3jblQkEy-66-j9QHKQ"
+  ],
   "NovaNews.bg": [
    "@novinitenanova_official"
   ],
@@ -29284,6 +30593,9 @@
   "NovasportsExtra1.gr NovasportsExtra2.gr NovasportsExtra3.gr NovasportsExtra4.gr NovasportsNews.gr NovasportsPrime.gr NovasportsStart.gr": [
    "UCEIbXco8hU9oDHXGo1kwIlA"
   ],
+  "Nove.it": [
+   "UCUbQUzFjyDtRw-311tyvyzw"
+  ],
   "Novocomedy.fr": [
    "UChI_gieDNEwk1ojj1OoKTaQ"
   ],
@@ -29292,6 +30604,9 @@
   ],
   "NovosadskaTV.rs NTV.rs VTV.rs": [
    "user/novosadskatelevizija"
+  ],
+  "NovyiChannel.ua": [
+   "UCAptZHV2-xkB4GJGgSKRsHQ"
   ],
   "Now70s.uk Now80s.uk Now90s00s.uk NOWRock.uk": [
    "UCpYuBdl8CoElMFVyGrwCDnQ"
@@ -29333,16 +30648,25 @@
   "OBN.ba": [
    "@obntelevizija6042"
   ],
+  "OBN.et": [
+   "UC-sZOi65unPqSK0Shl3Snyg"
+  ],
   "OCaminhoAntigo.br TVVerdade.br": [
    "user/OCaminhoAntigoHD",
    "user/elcaminoantiguo",
    "user/ocaminhoantigohd"
+  ],
+  "OCtele.fr": [
+   "UCG0_qtapyqFKtBcGqchh5Aw"
   ],
   "OESCTV.br": [
    "@canaloesctv5735"
   ],
   "OEncantadordeCaes.us": [
    "@PlutoTV"
+  ],
+  "OGN.kr": [
+   "UCKDkGnyeib7mcU7LdD3x0jQ"
   ],
   "OIKTV.cz": [
    "UCK_mVY1pWBBsUCD8QGSK7sA"
@@ -29404,6 +30728,9 @@
    "@opm_doctorjesus",
    "UCY2jw8ks3O7SwivlnAyXd8g"
   ],
+  "ORTBTV.bj": [
+   "@srtbenin"
+  ],
   "ORTCTV.km": [
    "@ortcofficiel"
   ],
@@ -29423,17 +30750,27 @@
   "OSNtviQIYI.ae": [
    "UCyXHFI-oMNEBF5QxTdLHYaQ"
   ],
+  "OTR.ru": [
+   "UCLEDtswMcvr0JQ8Bx_pAkfA"
+  ],
   "OTV.lb": [
    "user/OtvLebanon"
   ],
   "OTV.pw": [
    "user/OceaniaTVnet"
   ],
+  "OTV.ru": [
+   "UC98dclLj-kHjPVUwXSRMbeQ"
+  ],
   "OUN.kr": [
    "c/knouchannel"
   ],
   "OasisTV.co": [
    "@apgustavopaez"
+  ],
+  "ObonuTV.gh": [
+   "@gbcghanatube",
+   "@thegbcghana"
   ],
   "ObozrevatelTV.ua": [
    "UC97O_ce8Rm7rE0hjE82joaA",
@@ -29494,6 +30831,9 @@
   ],
   "OlympiaTV.fr": [
    "user/canalplusfrance"
+  ],
+  "OmanSportsTV.om": [
+   "UClz2SvkY_nUDfnIMAmTPTgw"
   ],
   "OmegaTVUK.uk": [
    "@omegatvuk"
@@ -29569,6 +30909,9 @@
   "OnTheCase.us": [
    "@PlutoTV"
   ],
+  "OnTimeSports.eg": [
+   "UCo2TvjBHS1BtyIkeGGTMe6w"
+  ],
   "OnceNinasyNinos.mx": [
    "@OnceNinasyNinos",
    "c/OnceNi%C3%B1asyNi%C3%B1os"
@@ -29590,10 +30933,16 @@
   "OneAdria.de": [
    "user/folxmusictelevision"
   ],
+  "OneAfricaTV.na": [
+   "UCpEz1isDX2co1Tmw0jTC6mA"
+  ],
   "OneAlbuquerqueMedia.us": [
    "UCdpRwD5FA0g3ynJWxGk7BVQ",
    "c/CityofAlbuquerqueGOVTV",
    "c/GOVTVBoardsCommissionMeetings"
+  ],
+  "OneAmericaNewsNetwork.us": [
+   "UCNbIDJNNgaRrXOD7VllIMRQ"
   ],
   "OneCaribbeanTelevision.us": [
    "UCWxaSgE0RKIa-7l0mjROkDA"
@@ -29608,6 +30957,9 @@
   "OneMusicTelevision.de": [
    "user/folxmusictelevision"
   ],
+  "OneNews.ph": [
+   "UCzEAC4xGrhpShopTYgBhGJA"
+  ],
   "OnePH.ph": [
    "@TV5NewsPH",
    "@OneNewsPH",
@@ -29618,6 +30970,9 @@
   ],
   "OneSoccer.ca": [
    "UCC8KlJfNKi_e6TC6RH8GDlA"
+  ],
+  "OneSports.ph": [
+   "UCXDG9ue-emCN8Ad3h7lERqQ"
   ],
   "OneSportsPlus.ph": [
    "@TV5NewsPH",
@@ -29632,6 +30987,9 @@
   "OneZed.za": [
    "user/DStvOnline",
    "user/dstvonline"
+  ],
+  "OnuaTV.gh": [
+   "UCTHR7PQdogwvExbFDuKH3kg"
   ],
   "OorahTV.us TorahTVNetwork.us": [
    "UCImGfKrlVOxX9GOxrWfzJ7Q",
@@ -29686,6 +31044,9 @@
   "OurMusic.ng": [
    "UCeK2lcvEwCjzhWWx0e7qt1g"
   ],
+  "OurRootTV.ng": [
+   "UCpb65LD3U5-FWaoAMUyzQJg"
+  ],
   "OurTV.bs": [
    "@OURNEWSBahamas",
    "user/nb12news"
@@ -29705,6 +31066,9 @@
   "OutsideTV.us": [
    "@OutsideWatch"
   ],
+  "Ovation.us": [
+   "UC4uisRHAq21NDX46gC2VsNw"
+  ],
   "OvercomersTV.us": [
    "UCgwTmJ_N4Wf7V9yc7Tay4Zw",
    "user/HorizonMediaStudios"
@@ -29720,6 +31084,9 @@
   ],
   "Oye909FM.ve": [
    "@Oye90.9tv"
+  ],
+  "OyeTV.pa": [
+   "UCZivnkUQz_UabCmDoH8KkQQ"
   ],
   "Ozbekiston.uz": [
    "@uzbekistan24tv"
@@ -29760,6 +31127,9 @@
   ],
   "PBRRidePass.us": [
    "@PlutoTV"
+  ],
+  "PBSKids.us": [
+   "UCrNnk0wFBnCS1awGjq_ijGQ"
   ],
   "PBSNorthCarolina.us": [
    "c/MyPBSNC",
@@ -29864,8 +31234,14 @@
   "PTSNews24.tw": [
    "UCexpzYDEnfmAvPSfG4xbcjA"
   ],
+  "PTSTaigi.tw": [
+   "UCX6SRupi5lTDbIFJEOpReCQ"
+  ],
   "PTV.ua": [
    "UCD0JemMW6hgpNfLW3v0ArVA"
+  ],
+  "PTVNews.pk": [
+   "UC5RvV_LtR1dxPCVFGw6dxXA"
   ],
   "PUNKTumFernsehen.de": [
    "UCZGzEHfXGGwTB2_ZBAXjM0w"
@@ -29993,6 +31369,15 @@
   "ParliamentTV.mn": [
    "@ParliamentofMongolia"
   ],
+  "ParliamentTV.za": [
+   "UC-JR9Voq8LwxPCxKwqieRpQ"
+  ],
+  "ParliamentaryTV.tw": [
+   "UCBVkoTHzszNtJsG7fWaHbsg"
+  ],
+  "ParliamentofKenya.ke": [
+   "UCXuseB7juWB7DIgTJcwtHFQ"
+  ],
   "PartenopeTV.it": [
    "UC1WO_0siHUqBdug_4jigm7w"
   ],
@@ -30103,6 +31488,12 @@
    "c/perlavisiontv",
    "@PerlavisionTV"
   ],
+  "Pershyi.ua": [
+   "UCKwyN6Zgf3foTk1FWaEE-ZA"
+  ],
+  "PervyyRespublikanskiy.ru": [
+   "UCV9Jp6V91WNmbYBE3lJvBZQ"
+  ],
   "PervyygorodskoyKrivoyRog.ua": [
    "UCEI-r5HjcCadRihgW9AL1Yw"
   ],
@@ -30120,6 +31511,9 @@
   ],
   "PhillyCAM.us": [
    "UCHrro57kEHOCo7XAxYKD6-A"
+  ],
+  "PhoenixTV.cn": [
+   "UCd9dPMYgV9-IQaZG491TaRw"
   ],
   "PhuThoTV.vn": [
    "UCUM19WaXWSHEZdbG9okH6og",
@@ -30163,6 +31557,9 @@
   ],
   "PistasdeBlue.us": [
    "@PlutoTV"
+  ],
+  "PlanetTV.si": [
+   "UCyc5eenf2rbFY7OiJq1_n8A"
   ],
   "Planeta4K.bg PlanetaTV.bg": [
    "UCGhmgKOCc-jH-VFXdZSEmhQ",
@@ -30231,6 +31628,9 @@
   ],
   "PlusTV.tz": [
    "UCOjTuUseYDNwUtKO1KE8VhA"
+  ],
+  "PlusTVAfrica.ng": [
+   "UCkY5L8JYwx7BT0cOXYZX_dw"
   ],
   "PlutoTVANIMEGO.de": [
    "@PlutoTV"
@@ -30769,6 +32169,9 @@
   "PlzenTV.cz": [
    "UCRVEhQIQxOVv7a2ftNj7nhg"
   ],
+  "Pobeda.ru": [
+   "UCXWtrfT2EHyHdo7bsdTt2kQ"
+  ],
   "PoconoTelevisionNetwork.us": [
    "user/PoconoTourism"
   ],
@@ -30788,6 +32191,9 @@
    "@PolimerNews",
    "UC8Z-VjXBtDJTvq6aqkIskPg"
   ],
+  "PolimerTV.in": [
+   "UCkWOEJUCEDWJCA6YAluDCNg"
+  ],
   "Polsat.pl PolsatDoku.pl PolsatReality.pl PolsatRodzina.pl PolsatX.pl": [
    "user/Polsat"
   ],
@@ -30800,6 +32206,9 @@
   ],
   "Polynesie1ere.pf": [
    "user/polynesie1ere"
+  ],
+  "Pop.us": [
+   "UC9y8ogkmgluI6fGsnrQn05A"
   ],
   "PopularTVCantabria.es": [
    "@ptvcantabria"
@@ -30863,6 +32272,12 @@
    "UCJJyqpkCQmJsnkMEn0T4LTA",
    "@prathamkhabar24x7"
   ],
+  "PravdaTUT.ua": [
+   "UCMkYUvyYTcsu5-1UJOYtjPA"
+  ],
+  "PrayerCaveTV.ke": [
+   "UCFO_MIpACaOgJ5j2_J-_xWw"
+  ],
   "PreludioTV.cl": [
    "@preludioradiofm8588"
   ],
@@ -30925,6 +32340,9 @@
   ],
   "PrimaTV.ro PrimaTVMoldova.md": [
    "user/PrimaTVoficial"
+  ],
+  "Prime.sy": [
+   "UCDKcuB5VBIVwx1RJfKkSjtg"
   ],
   "Prime9News.in": [
    "@Prime9News"
@@ -31115,8 +32533,17 @@
   "QTVGambia.gm": [
    "UCgxFuxIi9EwZlPL4iZ-g0Ww"
   ],
+  "QatarTelevision.qa": [
+   "UC2EJXBsWR_5BTCy6R4kIO3A"
+  ],
   "QausainTV.ng": [
    "@qausaintv2352"
+  ],
+  "QazSport.kz": [
+   "UC5H6wThXeNmhScP-eJgyDQA"
+  ],
+  "Qazaqstan.kz": [
+   "UCg7YNHS1ld_LBCupWa1I_AQ"
   ],
   "QelloConcertsbyStingray.ca": [
    "UCNY0LM2R8OlugWhK8OymKTw"
@@ -31152,12 +32579,18 @@
   "QuilicuraTV.cl QuilicuraTVKids.cl": [
    "@quilicuratelevision1"
   ],
+  "RANSEntertainment.id": [
+   "UCvA9_f5Lwk-poMynabtrZPg"
+  ],
   "RAVEspanol.us": [
    "UCMGZ8pfQHgZ6Yj0-92PMENg"
   ],
   "RBDRadioMultimedia.ar": [
    "UCYTIqV4EZUGU2AeLiWihpgA",
    "UCdIjRh7-lPVHqTTKpaf8PLA"
+  ],
+  "RBKTV.ru": [
+   "UCWAK-dRtTEjnQnD96L6UMsQ"
   ],
   "RBRTV.mq": [
    "UCguDlERbfTUq5cZw6SuIeqw"
@@ -31174,6 +32607,9 @@
   ],
   "RCR.pe": [
    "UCZ8GR57ztF540dCKyZf_nmQ"
+  ],
+  "RCTI.id": [
+   "UCE9-bV_MCGgLnH7v4HSApDg"
   ],
   "RCTV.id": [
    "UCWQ_YLvpfYf7qa5gNFQc7Cg"
@@ -31198,6 +32634,9 @@
   ],
   "RDSInfo.ca": [
    "user/rdsca"
+  ],
+  "RENTV.ru": [
+   "UCsxd-Drk7iYG50Ly-LVNWaw"
   ],
   "RFDTV.us": [
    "@RFD-TV"
@@ -31225,8 +32664,17 @@
   "RICH.us": [
    "@PlutoTV"
   ],
+  "RIK1.cy": [
+   "UCkvm5aDEB3eVufw9Qnk6qow"
+  ],
   "RKBNEWS24.jp": [
    "UCk0ErOa1N6CXes8l81lrTUg"
+  ],
+  "RMCDecouverte.fr": [
+   "UCrLRbgaZX3LIH3q-kTkPZsQ"
+  ],
+  "RMCLife.fr": [
+   "UCB-9qUQAl00ShvXZCZQ8G1w"
   ],
   "RMCSport1.fr RMCSportAccess1.fr": [
    "UCR5V8BTvlkyYtw6T_9swNEw"
@@ -31283,6 +32731,9 @@
    "@rtapashto",
    "@RTADari"
   ],
+  "RTB.bf": [
+   "@rtburkina"
+  ],
   "RTB.bf RTB2HautsBasins.bf RTB3.bf": [
    "@rtburkina"
   ],
@@ -31305,6 +32756,9 @@
   "RTFrance.fr": [
    "user/rtenfrancais",
    "user/rtrussian"
+  ],
+  "RTGTV.ru": [
+   "UC4u1NSFxhHpPTBFTRoIYChg"
   ],
   "RTHKTV31.hk RTHKTV32.hk RTHKTV33.hk RTHKTV34.hk": [
    "user/RTHK"
@@ -31356,6 +32810,12 @@
   ],
   "RTMWorld.my": [
    "c/RadioTelevisyenMalaysia"
+  ],
+  "RTN.us": [
+   "UCO9uzKiNiz3DJYgNWGTinZQ"
+  ],
+  "RTNC.cd": [
+   "UCip2DNtZUPC82a_xLLTFcgA"
   ],
   "RTNChicago.us": [
    "UCltEFlSVorj_EyI7P0CXlbg"
@@ -31570,8 +33030,14 @@
    "@ruraccansiuna",
    "@ruraccansiunahttps"
   ],
+  "RUTV.ru": [
+   "UC4iOjUOUU6HKdCXawYPRCsA"
+  ],
   "RabakoziTelevizio.hu": [
    "@rabakozimedia2024"
+  ],
+  "RacerNetwork.us": [
+   "UCZEmfyqxOHjXihr6ioQ7Zuw"
   ],
   "Racingcom.au": [
    "@racingcom"
@@ -31864,10 +33330,16 @@
   "RadioyTelevisionBudokan.mx": [
    "@radioytelevisionbudokanveracru"
   ],
+  "RadioyTelevisionMarti.us": [
+   "UCT6G68lD2FQvHwIJ5FEZgcg"
+  ],
   "RadioyTelevisionUASLP.mx": [
    "user/UASLPTV",
    "c/PlayalaHistoria",
    "c/UASLPENVIVO"
+  ],
+  "Rai4K.it": [
+   "UCKUzdt2sELyxd6mz-bAx3bA"
   ],
   "RainbowSquad.us": [
    "@PlutoTV"
@@ -31890,6 +33362,9 @@
   ],
   "Ramdhenu.in": [
    "UCkrrcSXiliQCtRy_h7KQNwA"
+  ],
+  "RamogiTV.ke": [
+   "UCmKXJ4C59JjVVJ-axXfpJcg"
   ],
   "Rang.in": [
    "UCKUq0fgjo6fzBk0xSI4Um7w"
@@ -31921,12 +33396,18 @@
   "RealLifeonVerizon.us": [
    "@PlutoTV"
   ],
+  "RealTime.it": [
+   "UCcXFDuIN-uw6aXbn3rywjfQ"
+  ],
   "RealitateaPlus.ro": [
    "@TuDecizi-s3g",
    "@realitatea_pe_net"
   ],
   "RealitateaTV.md": [
    "@RealitateaMoldova"
+  ],
+  "Really.uk": [
+   "UCm_dwtCx0j9M2_W47Ch4pnQ"
   ],
   "Rebel.cz": [
    "UCp5v1Vyadsf1N-Nsemz3NrQ"
@@ -31972,6 +33453,9 @@
    "@Recorddnos",
    "@RECORDCABOVERDE"
   ],
+  "RecordTVGoias.br": [
+   "UCsdIGtyuyiW--cidQQ6KUsw"
+  ],
   "RecordTVInteriorSP.br": [
    "@PortalR7",
    "@RecordInteriorSP",
@@ -31989,6 +33473,9 @@
   ],
   "RecordTVPaulista.br": [
    "UCdd1PhFKkX96UUr8KmK1DhA"
+  ],
+  "RecordTVRio.br": [
+   "UC-5q6GpZ1my8fV7VGT6LsWg"
   ],
   "RecreoTV.pa SerTV.pa SerTVDeportes.pa": [
    "UCIDGxZUVJQUJsrbKV-lzhTw"
@@ -32014,6 +33501,12 @@
   "RedUno.bo": [
    "user/RedUnotv"
   ],
+  "RedeFamilia.br": [
+   "UC9n34_IrC-Bgt3DIlfdC8pQ"
+  ],
+  "RedeGlobo.br": [
+   "UCEPRQVF6hxGGM9gi1ELaWHg"
+  ],
   "RedeGospel.br": [
    "@bispasoniahernandesoficial",
    "UC9_P8UgE6lExmkrzH4g2L8A"
@@ -32026,6 +33519,9 @@
   ],
   "RedeMais.br": [
    "UCaPqH0GDCZnKlFSB910V5OQ"
+  ],
+  "RedeMassa.br": [
+   "UC_ivzezGBY7YLdVp3_bd5nw"
   ],
   "RedeMetropole.br": [
    "@rede.metropole"
@@ -32076,6 +33572,9 @@
   "Relax.cz": [
    "@TelevizeRELAXvidea"
   ],
+  "RelevantTV.il": [
+   "UCjjNM-Qa46J-uZwFO2Cx4ng"
+  ],
   "RemontyTV.pl": [
    "@remonty_tv"
   ],
@@ -32118,6 +33617,9 @@
    "@YTReteChiara",
    "@retechiara188"
   ],
+  "ReteOro.it": [
+   "UCdg4tipjYa4h5PpJGW_rdOA"
+  ],
   "ReteSette.it": [
    "UCf2tIdMAIuRKDM2HjHD1cIg"
   ],
@@ -32134,6 +33636,9 @@
   ],
   "Reyali.co": [
    "UCoWTXQ-1MKbxNo6MJiAgx3Q"
+  ],
+  "RheinMainTV.de": [
+   "UC7OnMNrr-w3JV_hrigA1ONw"
   ],
   "RhoneTV.ch": [
    "@RhoneTV_"
@@ -32176,6 +33681,9 @@
   ],
   "RingwoodTV.us": [
    "user/passaiccountynj"
+  ],
+  "RioTVCamara.br": [
+   "UCmkgkpuRbUGzwLSpnV2nevQ"
   ],
   "RioUruguayTV.uy": [
    "@RioUruguayTelevision"
@@ -32231,6 +33739,9 @@
   "RomanceTV.pl": [
    "@romancetvpolska6781"
   ],
+  "RomaniaTV.ro": [
+   "UC5Bb0itu0pB46xykW32ck0g"
+  ],
   "RomanticaTV.cl": [
    "c/romanticafm1041"
   ],
@@ -32243,8 +33754,17 @@
   "RotanaFMKSA.sa": [
    "@RotanaFMKSA"
   ],
+  "RotanaKhalijia.sa": [
+   "UCsVQJ4sjopcYEQHxWnS2Spg"
+  ],
   "RowlettTelevisionNetwork.us": [
    "user/RowlettTexasVideo"
+  ],
+  "RoyaNews.jo": [
+   "UCmI6Qe9EiMTyJeFdmf2sgvA"
+  ],
+  "RoyaTV.jo": [
+   "UC_0F7pdI2lfiEGF0Lpa269Q"
   ],
   "RozeNews.pk": [
    "@rozenewsreal"
@@ -32268,6 +33788,9 @@
   "Rupavahini.lk": [
    "@TVRupavahini"
   ],
+  "RussiaK.ru": [
+   "UCik7MxUtSXXfT-f_78cQRfQ"
+  ],
   "RussianMusicBox.ru": [
    "user/RUSSIANMUSiCBOXTV"
   ],
@@ -32290,11 +33813,20 @@
    "@s1notizie_calabria",
    "c/s1notizie"
   ],
+  "SABC2.za": [
+   "UCAVmHjQH2rGQ58MGEPlLSWA"
+  ],
   "SABC3.za": [
    "user/sabc3"
   ],
   "SABCEducation.za": [
    "c/SABCEducationShows"
+  ],
+  "SABCNews.za": [
+   "UC8yH-uI81UUtEMDsowQyx1g"
+  ],
+  "SABCSport.za": [
+   "UCfqRpFJSVSUKMO-LwrvPUOw"
   ],
   "SABTV.pk": [
    "@sabtvpakistan"
@@ -32334,6 +33866,16 @@
    "UCfG0mfIwxrZn1MjsA994oAg",
    "UCV01ajGl6nt09h40iDoHDNg"
   ],
+  "SBC1.sc": [
+   "user/SBCSeychelles",
+   "UCLvNYrmd889CSKCRTJ6upmw"
+  ],
+  "SBC2.sc SBC3.sc": [
+   "user/SBCSeychelles"
+  ],
+  "SBCTV.so": [
+   "UC08whKX37ZuiGe8kjCImSmQ"
+  ],
   "SBMNews.kh": [
    "UCpS7NVPgWNbslGnwkux-HPg"
   ],
@@ -32369,6 +33911,9 @@
    "c/SBSPlusNow",
    "UCU27k-Lw3t0Tag-GH0i4f7w"
   ],
+  "SBTInterior.br": [
+   "UCfgLINec5p8KFyWVnogp1BA"
+  ],
   "SBTInternacionalAmerica.br SBTNacional.br SBTPara.br": [
    "user/SBTPSS",
    "@sbt",
@@ -32380,6 +33925,12 @@
   ],
   "SBTNews.br": [
    "@SBTNews"
+  ],
+  "SBTRio.br": [
+   "UCsRfBAspa72ExrsN347W2xg"
+  ],
+  "SBTSinop.br": [
+   "UC-lgd682nAX962k_DxllU1g"
   ],
   "SBTV.hr": [
    "@slavonskobrodskatv"
@@ -32420,6 +33971,12 @@
    "user/chSENTV",
    "@SeoulEconomyTV"
   ],
+  "SESCTV.br": [
+   "UCVfUt709AYXDv_ylpkXu8kg"
+  ],
+  "SETNews.tw": [
+   "UC2TuODJhC03pLgd6MpWP0iw"
+  ],
   "SFCommons29.us SFCommons76.us": [
    "@bavcmedia"
   ],
@@ -32455,6 +34012,12 @@
   ],
   "SNNTV.ir": [
    "@snntv_fa"
+  ],
+  "SNTV2.so": [
+   "UCi5fZhV7tPitSjnhEHJirGA"
+  ],
+  "SNTVDaljir.so": [
+   "UChK4kLkOrt4NjMF8YluPJOA"
   ],
   "SONGTVArmenia.am": [
    "UC7t5kPcQRIvO3Nzzmse0D_g"
@@ -32508,11 +34071,23 @@
    "UCuVqEvJ0OCKinqw1e9rCVew",
    "@STBJSD"
   ],
+  "STB.ua": [
+   "UCrb7XNZEwPheovXjgbkH5vg"
+  ],
   "STLTV.tl": [
    "@STLTimorLeste"
   ],
   "STNChannel2.us": [
    "@STN2"
+  ],
+  "STS.ru": [
+   "UCdmauIL-k-djcct-yMrf82A"
+  ],
+  "STSLove.ru": [
+   "UCpJ75-WA0P3EsEgGfhzkZrQ"
+  ],
+  "STSkids.ru": [
+   "UCiR_DVo6Zf7Pye92bPLTOCQ"
   ],
   "STV.hr": [
    "UC0pbbvOrpIl6dgYlraxxpqg"
@@ -32525,6 +34100,9 @@
   ],
   "STVNewsHokkaido.jp": [
    "UCOZv-6MiXqJdLpmYtR431Ow"
+  ],
+  "STVNoticias.mz": [
+   "UCP-jzGnBEonfeizxP9It6EA"
   ],
   "STVS81.sr": [
    "user/STVSJournaal"
@@ -32559,6 +34137,12 @@
   ],
   "SVBC4.in": [
    "user/svbcttd"
+  ],
+  "SVTBarn.se": [
+   "UCG4t_7XwB_DXdrpvf4U1pgg"
+  ],
+  "SYFY.de": [
+   "UCCtRe5sokPJY54Uavw7jwww"
   ],
   "SaabTV.so": [
    "@SAABTV"
@@ -32681,6 +34265,12 @@
   "SamaDubai.ae": [
    "user/dubaimediainctube"
   ],
+  "SamaTV.sy": [
+   "UCJekW1Vj5fCVEGdye_mBN6Q"
+  ],
+  "SamaaTV.pk": [
+   "UCJekW1Vj5fCVEGdye_mBN6Q"
+  ],
   "SamarraTV.iq": [
    "@samarranews",
    "@samarraplus",
@@ -32710,6 +34300,9 @@
   "SangatTV.uk": [
    "@sangattelevisionofficial"
   ],
+  "SangeetBangla.in": [
+   "UCj1-lHnvanjWSmgNayNCp2A"
+  ],
   "SanjhaTV.in": [
    "@Sanjhatvchannel"
   ],
@@ -32720,14 +34313,23 @@
   "SanktPeterburg.ru": [
    "UCCMSZYlmteqxjfRZqHfI4Eg"
   ],
+  "SansadTV2.in": [
+   "UCISgnSNwqQ2i8lhCun3KtQg"
+  ],
   "SanskarTV.in SanskarUK.in SanskarUSA.in SanskarWebTV.in SatsangTV.in SatsangWebTV.in ShubhTV.in TotalBhakti.in": [
    "@sanskargroupinofficial"
   ],
   "SantelTV.co": [
    "@SantelTV"
   ],
+  "SanyukaTV.ug": [
+   "UCFGT4NnhoWYCB8pb-XPTQkA"
+  ],
   "SapteTV.ro": [
    "@sapte7tv"
+  ],
+  "Sardegna1.it": [
+   "UCq1n7QzihQ_BwMTE00QYPbg"
   ],
   "SarvDharmSangam.in": [
    "@dharamsangamtv",
@@ -32741,6 +34343,12 @@
    "@SAT7Network",
    "user/SAT7Network"
   ],
+  "Sat7Kids.cy": [
+   "UCamhL0P40DSU7AIsjD7fg8A"
+  ],
+  "Sat7Pars.cy": [
+   "UCVIbJHX_wx4cnIm1_90x_mw"
+  ],
   "SatelCanal4.co": [
    "@asotvcable9917",
    "@SatelSamaniego"
@@ -32750,6 +34358,9 @@
   ],
   "SavageTV.us": [
    "@cityofsavagemn7962"
+  ],
+  "SavaneTV.bf": [
+   "UClILPqHfnJV9ZzEcJ5XJeDA"
   ],
   "SavannahGovernmentTV.us": [
    "user/cityofsavannah"
@@ -32803,6 +34414,10 @@
   "SemillitasTV.us": [
    "user/SemillitasTV"
   ],
+  "SenTV.sn": [
+   "UCcQsa9n7nbtg8DMgHtNflDA",
+   "UC2VK0RIpDWHoWDJVQCJ6COA"
+  ],
   "SenalPositivaTV.ec": [
    "UCVC2U-Z2tefkgeSuoi0V_eQ"
   ],
@@ -32817,6 +34432,9 @@
   ],
   "SenatoTV.it": [
    "user/SenatoItaliano"
+  ],
+  "SenewebTV.sn": [
+   "UCUotxi5bHZo2hVxyn6Ss6RQ"
   ],
   "SensTV.ro": [
    "@SensTVro"
@@ -32847,6 +34465,9 @@
   ],
   "SetantaSportsPlusUkraine.ua": [
    "c/SetantaSports"
+  ],
+  "SetantaSportsUkraine.ua": [
+   "UC-M4dS7_cd-k5ZGr-8rHi0g"
   ],
   "SetarehTV.uk": [
    "@setarehtv"
@@ -32885,6 +34506,9 @@
   "ShamshadTV.af": [
    "user/shamshadTvLive"
   ],
+  "ShansonTV.ru": [
+   "UCV_cCcwMWRxDuqrjHmqKQtQ"
+  ],
   "ShantTV.am": [
    "@XFactorKidsArmenia"
   ],
@@ -32896,6 +34520,9 @@
   ],
   "ShauntheSheepFriends.uk": [
    "user/aardman"
+  ],
+  "ShayanTV.ru": [
+   "UCHrGaXSt9CBrcZIQ_qWSxww"
   ],
   "SheffieldLiveTV.uk": [
    "user/Sheffieldlive"
@@ -32943,6 +34570,9 @@
   "SienaTV.it": [
    "user/sienatv"
   ],
+  "SigmaTV.cy": [
+   "UCIv8T6uoU9IuzkjB8yJDXCg"
+  ],
   "SignsTV.ke": [
    "@signstvkenya"
   ],
@@ -32952,8 +34582,14 @@
   "SilkWay.kz": [
    "@SilkWayTV"
   ],
+  "SilverbirdTV.ng": [
+   "UC0bTlGrpIUxteb59mnxBpEw"
+  ],
   "SimandouTV.gn": [
    "@sv3888vegas"
+  ],
+  "SimayeAzadi.uk": [
+   "UCx2i_FRpFjES0WwyI64brSQ"
   ],
   "SiminnSport.is SiminnSport2.is": [
    "user/SiminnIsland"
@@ -32966,6 +34602,9 @@
   ],
   "SinPoTV.id": [
    "@sinpotv"
+  ],
+  "SindhTVNews.pk": [
+   "UCcZP1mxc96qY2KvU87XGg7w"
   ],
   "SinemaKomedi.tr": [
    "user/SinemaTVde"
@@ -33039,8 +34678,14 @@
   "SkyNewsArabia.ae SkyNewsArabiaVertical.ae": [
    "user/skynewsarabia"
   ],
+  "SkySport4K.it": [
+   "UCAvNr5DMVncoJnJAotXOjOQ"
+  ],
   "SkySportAustria1.at SkySportAustria2.at SkySportAustria3.at SkySportAustria4.at SkySportAustria5.at SkySportAustria6.at SkySportAustria7.at": [
    "user/skysportaustria"
+  ],
+  "SkySportF1.de": [
+   "UCmaItsxNPLEQ-NIjv5gPScg"
   ],
   "SkySportNews.de SkySportTennis.de SkySportTopEvent.de": [
    "user/SkySportHD"
@@ -33138,11 +34783,20 @@
    "UCYR35uIROPm_n-sfv-hreew",
    "@SolvisionGuantanamoCubaTV"
   ],
+  "SomaliCableTV.uk": [
+   "UCl57S9V8ErqQb7-kVE3xIQw"
+  ],
+  "SomaliNationalTV.so": [
+   "UCi5fZhV7tPitSjnhEHJirGA"
+  ],
   "SomosEntreRios.ar": [
    "UCHEiKF7JliR32cPEzstN0ag"
   ],
   "SomosUnoTV.ar": [
    "@SomosUnoChaco"
+  ],
+  "Sonce.ua": [
+   "UCdQWkgHqwBYZSlgZfCETDrA"
   ],
   "SongdewTV.in": [
    "user/songdewnetwork"
@@ -33156,11 +34810,29 @@
   "SonusFM.de": [
    "c/sonusfm"
   ],
+  "SonyBBCEarth.in": [
+   "UCcIPw0eP8KQPUXh5rK4wp3A"
+  ],
   "SonyCanalComedias.us": [
    "@PlutoTV"
   ],
   "SonyCanalEscapePerfecto.us": [
    "@PlutoTV"
+  ],
+  "SonyEntertainmentTelevision.in": [
+   "UCpEhnqL0y41EpW2TvWAHD7Q"
+  ],
+  "SonyEntertainmentTelevisionAsia.in": [
+   "UCpEhnqL0y41EpW2TvWAHD7Q"
+  ],
+  "SonyMarathi.in": [
+   "UC1VShXGomrvEyn60Klc2i7Q"
+  ],
+  "SonyPal.in": [
+   "UCw7xjxzbMwgBSmbeYwqYRMg"
+  ],
+  "SonySAB.in": [
+   "UC6-F5tO8uklgE9Zy8IvbdFw"
   ],
   "SooriyanTV.ca": [
    "UCZqvuwlnPoeAOtr5awaYD7w",
@@ -33252,6 +34924,9 @@
   "SouthwestMediaNetwork.et": [
    "@southwestmedianetwork"
   ],
+  "Soyuz.ru": [
+   "UCmT_7bJwaBtmKqhBpwV6hmA"
+  ],
   "SozcuTV.tr": [
    "UCOulx_rep5O4i9y6AyDqVvw",
    "@Sozcutelevizyonu"
@@ -33262,8 +34937,14 @@
   "SpaceScienceNow.us": [
    "user/plextvapp"
   ],
+  "SpaceShowerTV.jp": [
+   "UCfAtGIKIpprVAAj-kydSatg"
+  ],
   "SpacetoonTurkey.tr": [
    "@SpacetoonTurkiye"
+  ],
+  "SparkTV.ug": [
+   "user/ntvuganda"
   ],
   "SparkTVLightLove.us": [
    "user/plextvapp"
@@ -33299,6 +34980,9 @@
    "user/SperantaTVOficial",
    "@HopediscoveryRomania",
    "@DubluSensPodcast"
+  ],
+  "SpiegelTV.de": [
+   "UC1w6pNGiiLdZgyNpXUnA4Zw"
   ],
   "SpikeOutdoors.us": [
    "@PlutoTV"
@@ -33395,6 +35079,9 @@
   "SportyTV.cz": [
    "@sportytvcz"
   ],
+  "Sporza.be": [
+   "UCDTPBrTd_E9t0beseSGP_Pw"
+  ],
   "SpringsTV.us": [
    "c/SpringsTV"
   ],
@@ -33432,11 +35119,17 @@
   "StarChannel.gr StarChannelInternational.gr": [
    "user/startvgr"
   ],
+  "StarChineseChannel.hk": [
+   "UCjgmByGLima4jhbNau43fBg"
+  ],
   "StarComedy.pt": [
    "UC6QPzVlBKqC97OukvdSQ2nA"
   ],
   "StarCrime.pt": [
    "UC6QPzVlBKqC97OukvdSQ2nA"
+  ],
+  "StarJalsha.in": [
+   "UCvMd32ON30vh2bd-_A5KA1A"
   ],
   "StarLife.pt": [
    "UC6QPzVlBKqC97OukvdSQ2nA"
@@ -33447,11 +35140,17 @@
   "StarPlus.al": [
    "c/StarPlusTvShkod%C3%ABr"
   ],
+  "StarTV.mn": [
+   "UC2MUfoj2Y3UnjHLNxnX-6qQ"
+  ],
   "StarTV.sr": [
    "@starnieuwssuriname5812"
   ],
   "StarTV.tr": [
    "user/STARTVSTAR"
+  ],
+  "StarTV.tz": [
+   "UCd-cvo8No73ihRVucTzCR8Q"
   ],
   "Start.ru": [
    "c/TVSTARTLIVE"
@@ -33550,6 +35249,9 @@
   "SuMundoTV.do": [
    "UCOdYNqlcUDpDD2uosZe6Ecg"
   ],
+  "Subbota.ru": [
+   "UCeu5lcMzcUQJ6zmrjxESDFg"
+  ],
   "Subela.cl": [
    "UC2XAmdUgYy23fkg5nC6Spag"
   ],
@@ -33566,6 +35268,15 @@
    "@SudRadioOfficiel",
    "c/SudRadioyoutube"
   ],
+  "SudanBukra.sd": [
+   "UCLtIKXAxY3uzOcAeiE2r0IA"
+  ],
+  "SudanTV.sd": [
+   "UCy1yCwgjunlgCQOT4kEcLgA"
+  ],
+  "Sudania24TV.sd": [
+   "UCrH0R6bG_X2FCB9Qt8JWxRg"
+  ],
   "SudarshanNews.in": [
    "UCNBEfg_PfpSjk8DqiafJJhg"
   ],
@@ -33574,6 +35285,9 @@
   ],
   "SukanPlus.my": [
    "c/RadioTelevisyenMalaysia"
+  ],
+  "SuldTV.mn": [
+   "UCOJ4Eaiw_SWr2p8y66ggXvg"
   ],
   "SunChannel.ve": [
    "UCVfJaFcHdC1VrIO7uYz39Ng"
@@ -33587,6 +35301,9 @@
   "SunRTV.tr": [
    "UCmS0D9t5wCX-TlHbusjNVnw"
   ],
+  "SunTV.jp": [
+   "UCoslznRuvXIAriI5z51-DPg"
+  ],
   "SunTVNews.jp": [
    "user/suntv3"
   ],
@@ -33595,6 +35312,9 @@
   ],
   "Sundskanalen.se": [
    "@sundskanalenhelsingborg4192"
+  ],
+  "SunnaTV.sa": [
+   "UCROKYPep-UuODNwyipe6JMw"
   ],
   "Sunugal24.sn": [
    "UCAUXyESHY44j2QOLUsm5fAg",
@@ -33665,6 +35385,12 @@
   "SuryoyoSat.se": [
    "@suryoyosat"
   ],
+  "SuspilneKultura.ua": [
+   "UCpzZB5rRJ0W7KzjVvfbMxew"
+  ],
+  "SuspilneNovyny.ua": [
+   "UCPY6gj8G7dqwPxg9KwHrj5Q"
+  ],
   "SuspilneSport.ua": [
    "c/SuspilneSport"
   ],
@@ -33703,11 +35429,17 @@
   "Swiss1.ch": [
    "@swiss1tv"
   ],
+  "SwitchTV.ke": [
+   "UCUhrpGr_luwUzVaxiW5Jkhw"
+  ],
   "Syfy.es": [
    "UCw8o4zPp70vmHnRNK_Y81Iw"
   ],
   "Syfy.pt": [
    "user/syfyuniversalpt"
+  ],
+  "Syri.al": [
+   "UCrhOdWxeea0IF_H7jV4y7tQ"
   ],
   "SyriTV.ch": [
    "c/RTVSyriBluehd"
@@ -33715,6 +35447,9 @@
   "SyriaTV.sy": [
    "UCJsZ22yL1IW0R2u0jnnyYog",
    "c/SyriaTelevision"
+  ],
+  "SyrianNewsChannel.sy": [
+   "UClm30t2F4FHzzkN9Irtr-8A"
   ],
   "SyunikTV.am": [
    "UC_2KoSgVtQgq7wWNsctAlCA"
@@ -33729,6 +35464,9 @@
    "UCmZ7AwN4drrSus5Gj02ex5Q",
    "@t1televizija"
   ],
+  "T24.ru": [
+   "UCMmUdoY22K4vmDY54FM-srQ"
+  ],
   "T2Info.si": [
    "user/tedvanet"
   ],
@@ -33739,6 +35477,9 @@
    "UCWJe7loIldFtmfaVHYaQw0g",
    "c/T7videos"
   ],
+  "TABIChannel.jp": [
+   "UCAxLy5jKqs8_fAI9INnb9aw"
+  ],
   "TACMChannel191.us": [
    "UCBXmoK6igIWXZ1FeF9aV5hA",
    "user/UpNorthTV97"
@@ -33746,11 +35487,26 @@
   "TACTV.gh": [
    "@theapostolicheritage"
   ],
+  "TADAA.my": [
+   "UCn8edV4_FKw1G5-aXn50lLg"
+  ],
   "TAFUTV.ge": [
    "@tafuedu6798"
   ],
+  "TAYTV.tr": [
+   "UCjkRA7KEdp7PDKDUs396XHg"
+  ],
+  "TBC1.tz": [
+   "UCEz71zXmApKBYiH1fReemeA"
+  ],
   "TBMMTV.tr": [
    "c/tbmm"
+  ],
+  "TBN.ru": [
+   "UC0gSz3UqXWiQm_9B0VJTJOA"
+  ],
+  "TBN.us": [
+   "UCq1BLq3MpYj0-77WKQPu5Cg"
   ],
   "TBNAfrica.za": [
    "UCpcdAUDIWcBtG5ym_w3oeLg"
@@ -33809,6 +35565,9 @@
   "TCTelevision.ec": [
    "UCMDsWeFwRQ5BRzNLFzpc-ew"
   ],
+  "TCV.cv": [
+   "c/RTCCaboVerde"
+  ],
   "TCV.cv TCVInternacional.cv": [
    "c/RTCCaboVerde"
   ],
@@ -33844,11 +35603,17 @@
   "TET.ua": [
    "UCzBdhZzaL63vQ6FdGFRvtcA"
   ],
+  "TFM.sn": [
+   "UC5NQ49FVRIAuWE1el6L2gkg"
+  ],
   "TFO.ca": [
    "c/plustfo"
   ],
   "TFX.fr TFXSwitzerland.ch": [
    "UCqxKPoV4Oa8K-AmFrVFPZZg"
+  ],
+  "TG4.ie": [
+   "UC_xS76ZZEkVk1Lx-H23J01w"
   ],
   "TGRT.tr": [
    "UCzgrZ-CndOoylh2_e72nSBQ"
@@ -33870,8 +35635,14 @@
    "UCDukUbJJvxpvLnHxH6WPCcQ",
    "@TIVER24"
   ],
+  "TLC.fr": [
+   "UCKMxkqXSDXUeF91aSvl_roA"
+  ],
   "TLC.tw": [
    "user/MrJackHsiao"
+  ],
+  "TLC.uk": [
+   "UC2vlpX8sNDBmPcY_1_QSGJg"
   ],
   "TLN.ca": [
    "user/TelelatinoNetwork",
@@ -33889,11 +35660,23 @@
   "TMB.tr": [
    "@tmbtv9658"
   ],
+  "TMC.fr": [
+   "UCj_cy8dscJ9gfBSvvxvm3HA"
+  ],
+  "TMTV.mn": [
+   "UCLoAJnhU1dMD4_rv4qVlpjw"
+  ],
   "TN23.gt": [
    "c/TN23TODONOTICIAS"
   ],
+  "TN8.ni": [
+   "UCvYKEdThn5Ui7m5xntkukHQ"
+  ],
   "TNC10.bz TNCSports.bz": [
    "@TheNationalChannelStudio"
+  ],
+  "TNH.ht": [
+   "UCsrshxT_qpz5TAiBLZwyUOw"
   ],
   "TNPNews.in": [
    "UCyf-H1kLYFMZqviXFoYIYvw"
@@ -33907,8 +35690,14 @@
   "TOKTV.ba": [
    "@toktv_ba"
   ],
+  "TOLOnews.af": [
+   "UCknKEREcKsqhB9DFvT61LZQ"
+  ],
   "TPA.es TPA7.es TPA8.es TPA9HD.es": [
    "@RTPAoficial"
+  ],
+  "TPA1.ao": [
+   "UCpf7-LhTbmKk11p4nqw5LYA"
   ],
   "TPA7.es TPA8.es TPA9HD.es": [
    "@RTPAoficial"
@@ -33943,6 +35732,15 @@
   "TRSport.it": [
    "user/Pubblisole"
   ],
+  "TRT1.tr": [
+   "UCvFudBDDILdDljN4VIZ4Msw"
+  ],
+  "TRT2.tr": [
+   "UC2r8FIjCvkYbcbxVe5koa_g"
+  ],
+  "TRT3.tr": [
+   "UCfYNqluOf8EbQkL44otydMw"
+  ],
   "TRTAvaz.tr": [
    "user/trtavaz"
   ],
@@ -33969,6 +35767,9 @@
    "@trtkurdi",
    "c/trtkurdi",
    "user/trtses6"
+  ],
+  "TRTSpor.tr": [
+   "UCfYNqluOf8EbQkL44otydMw"
   ],
   "TRTTurk.tr TRTTurkPlus8.tr": [
    "user/trtturktv"
@@ -34004,6 +35805,9 @@
    "@TSATHealth",
    "@TSATCulture"
   ],
+  "TSports.bd": [
+   "UC2t9imwIR7xlDfma3CmRKJQ"
+  ],
   "TTT.tt": [
    "UCf58CbplZsDbH9wPMYoOTFw",
    "@TTTLiveOnline"
@@ -34032,8 +35836,14 @@
   "TV1.ro": [
    "@tv1satumare999"
   ],
+  "TV1.rw": [
+   "UCweH7GISNi4dkJLXtO1tqDQ"
+  ],
   "TV1.tr": [
    "@tv1kayseri"
+  ],
+  "TV1.tz": [
+   "UCWE7dGSujOiHhiyRvm9CMaQ"
   ],
   "TV10.es": [
    "UCcPjsJk9dy4XgUoJOpR4qOw"
@@ -34072,6 +35882,9 @@
   "TV2Charlie.dk": [
    "user/TV2Danmark"
   ],
+  "TV2Direkte.no": [
+   "UCTQJ4_K6Y-CE3XttBXyvGbA"
+  ],
   "TV2Fri.dk": [
    "user/TV2Danmark"
   ],
@@ -34099,6 +35912,18 @@
   "TV2Zulu.dk": [
    "user/TV2Danmark"
   ],
+  "TV3.es": [
+   "UCSfMEzJX9i4-3Xl6KFv3DAA"
+  ],
+  "TV3.gh": [
+   "UC9VSDs4ZXo3sjOoPkmW2iRQ"
+  ],
+  "TV3.ru": [
+   "UCEaMapukJHDX1qYHCpH3StQ"
+  ],
+  "TV3.si": [
+   "UCjT3_VxRGx0o1wHcWtdcXOQ"
+  ],
   "TV3.tz": [
    "@TV3TANZANIA"
   ],
@@ -34112,17 +35937,32 @@
   "TV4.ge": [
    "user/TVKvemokartliofficia"
   ],
+  "TV4.se": [
+   "UCyRDvl5au7MCMmu6iFUHAPw"
+  ],
   "TV4.tr": [
    "UCOzXjWSTQEP3lIfSKrthP7Q"
   ],
   "TV45.ni": [
    "@TV45-NICARAGUA"
   ],
+  "TV47Kenya.ke": [
+   "UC_zA9UIWE1fB-jfFk_DBSYw"
+  ],
   "TV4LaVall.es": [
    "@tv4lavall203"
   ],
+  "TV5.mn": [
+   "UCBfiursQXfU5rd6opLUuL5w"
+  ],
+  "TV5.ph": [
+   "UCiFx0kZFjR29u0uJxTSq5MQ"
+  ],
   "TV5.tr": [
    "@TV5televizyon"
+  ],
+  "TV5.ua": [
+   "UCjkrkGAZTkQBch9U6tFq1ig"
   ],
   "TV52.tr": [
    "UC8NPEgILEUV4ijqWQ8BPIMg"
@@ -34142,8 +35982,17 @@
   "TV5MondeFranceBelgiumSwitzerlandMonaco.fr": [
    "UCP1OVgKt4Lu80rNdHMhikDA"
   ],
+  "TV5MondeLatinAmerica.fr": [
+   "UCpkvOBzH9vEwuMGqvZF250Q"
+  ],
   "TV5Uzice.rs": [
    "UCC-Pdap68S96WIgs-1Wi5Vw"
+  ],
+  "TV6.md": [
+   "UCsVNMCH7Jj0VhwFeVk-we-g"
+  ],
+  "TV6.se": [
+   "UCILusiDNRukDlra4TwS0NnA"
   ],
   "TV7.sk": [
    "@televiziaTV7"
@@ -34163,6 +36012,9 @@
   "TV8.md": [
    "UCREEwAZUeexzfEW8lh8dmbA",
    "@TV8Moldova"
+  ],
+  "TV8.mn": [
+   "UCQ-ZPXXBoiGtsHQnVaQWyTA"
   ],
   "TV8.tr": [
    "@tv8",
@@ -34201,6 +36053,9 @@
   "TV9Bharatvarsh.in": [
    "@TV9Bharatvarsh"
   ],
+  "TV9Gujarati.in": [
+   "UCeJWZgSMlzqYEDytDnvzHnw"
+  ],
   "TV9Kannada.in": [
    "user/tv9kannadanews"
   ],
@@ -34214,6 +36069,9 @@
   ],
   "TV9Telugu.in": [
    "user/tv9telugulive"
+  ],
+  "TVA.de": [
+   "UCewOKosqlmfY8AvksH8Psiw"
   ],
   "TVA.es": [
    "user/ArteQuatre"
@@ -34260,6 +36118,9 @@
   "TVAlterosaCentroOeste.br TVAlterosaInterior.br TVAlterosaLeste.br TVAlterosaZonadaMata.br": [
    "UCw_YrfE5O4SelLGak8WGonA"
   ],
+  "TVAlvorada.br": [
+   "UCklJae6sLRuX_VL77IXLRTQ"
+  ],
   "TVAparecida.br": [
    "UCuSeVCzI21lPeKnIzZehFPQ",
    "UCfYrK5JU5EznsnK3wQE7iIg",
@@ -34268,8 +36129,14 @@
   "TVArad.ro": [
    "@TVAradPlus"
   ],
+  "TVAratu.br": [
+   "UCX_Nxpcz-9EXhRIlaoo2c-w"
+  ],
   "TVArquidiocesana.gt": [
    "UCaX9JrFxj84pLq3lbApsA-g"
+  ],
+  "TVAsahi.jp": [
+   "UCrEU0b3lpZyrFh7VImwWkxA"
   ],
   "TVAsiaComedyPoweredbyShemaroo.us": [
    "user/plextvapp"
@@ -34340,6 +36207,9 @@
   "TVBozsikeHamburgHD.de": [
    "@radiobozsike"
   ],
+  "TVBrasil.br": [
+   "UCSv9d0kQegylHWpP83jWSQg"
+  ],
   "TVBrasilCentral.br": [
    "@governogoiasoficial"
   ],
@@ -34373,6 +36243,9 @@
   "TVCG3.me": [
    "UC-wb2t0TEiMtfmdiB169MPw"
   ],
+  "TVCNews.ng": [
+   "UCgp4A6I8LCWrhUzn-5SbKvA"
+  ],
   "TVCOMMaceio.br": [
    "user/tvcommaceio"
   ],
@@ -34381,6 +36254,9 @@
   ],
   "TVCajuiPiaui.br": [
    "@cajuimidiatvradio"
+  ],
+  "TVCamara.br": [
+   "UCWPcRRK2QWv3p7QokIINQKA"
   ],
   "TVCamaraSalvador.br": [
    "user/camaradesalvador",
@@ -34433,8 +36309,14 @@
   "TVCidadeOeste.br": [
    "@TVCidadeOeste"
   ],
+  "TVCidadeVerde.br": [
+   "UCvJ1AGdJwRhGWM5n6D-SX9w"
+  ],
   "TVCink.rs": [
    "UCKhxOf1YE9bqSa-wBQ_sNww"
+  ],
+  "TVClube.br": [
+   "UCOFMoDHG-vKXs-f5vcG7JaQ"
   ],
   "TVColorCanal36.ec": [
    "UC8kRbUdJl2byyU3djDyi01A"
@@ -34496,17 +36378,29 @@
    "@tvdidulabuddhist",
    "@didularadio"
   ],
+  "TVDifusoraLeste.br": [
+   "UCjXm2qsTIFUiWMP4SWdLamg"
+  ],
+  "TVDifusoraSul.br": [
+   "UCklJae6sLRuX_VL77IXLRTQ"
+  ],
   "TVDoktor.sk": [
    "@TVDoktorsk"
   ],
   "TVDom.ua": [
    "UCuzE9sd0uIq_cX-819URxqA"
   ],
+  "TVEBahia.br": [
+   "UC3croy4Mmkr_CpssQihMytw"
+  ],
   "TVEInternacionalAmerica.es TVEInternacionalAsiaOceania.es TVEInternacionalEurope.es": [
    "UCqlsTzBv49Uiu8Z3IseVgQQ"
   ],
   "TVERS.br": [
    "UCibGg_isg69dOUFNedG7UnA"
+  ],
+  "TVEast.ug": [
+   "UCyHWXn7NWvo4RM4pBLd-VRw"
   ],
   "TVEducacaoMA.br": [
    "user/GovernoMA"
@@ -34579,6 +36473,9 @@
    "@TVGuanajuatoOrgullosamenteTuyo",
    "UCP4r6Q0R5nZzrxrGkOPZ4fw"
   ],
+  "TVGuanandi.br": [
+   "UC4sC4NukVpXo9RfItHGk6Ow"
+  ],
   "TVGuarapari.br": [
    "UC4k4lBrSI9fDA4tpNdOM7cw"
   ],
@@ -34602,6 +36499,9 @@
   ],
   "TVHuarmey.pe": [
    "UC78-1lq0TIqxU--Kd_TCMOw"
+  ],
+  "TVI.pt": [
+   "UC5lg8zKcnJ1rnxR6lPgD1ug"
   ],
   "TVIDEA.si": [
    "UCV9NgZESQ8QHeBpLwp6F-zA"
@@ -34656,6 +36556,9 @@
   ],
   "TVKU.id": [
    "@tvku_udinus"
+  ],
+  "TVKanagawa.jp": [
+   "UCtDEkfJlNHq_ONjQnsX5YeA"
   ],
   "TVKanalM.rs": [
    "UCOWJltRVsHrm-dmFK0CjCsA"
@@ -34734,6 +36637,9 @@
    "UC-103K6wwfPv1fdsVxJN-7A",
    "user/LeTv016",
    "@LeskovacTV"
+  ],
+  "TVLiberdade.br": [
+   "UCsSwS2qrfc11f-m3WxsWsKQ"
   ],
   "TVLibertes.fr": [
    "@OPENBOXTVfr",
@@ -34893,6 +36799,9 @@
   "TVNBulgaria.bg": [
    "user/TVNBulgaria"
   ],
+  "TVNET.tr": [
+   "UC8rh34IlJTN0lDZlTwzWzjg"
+  ],
   "TVNZ1.nz": [
    "user/TVNewZealand"
   ],
@@ -34964,6 +36873,9 @@
    "UCeOpyFGyYfhqZDqZeZmAu0A",
    "UCd6GEK664CTEWRZda7Fu7Lg"
   ],
+  "TVP3Bydgoszcz.pl": [
+   "UC2lk1lNOxeYBLnZpjE4TQvQ"
+  ],
   "TVP3Warszawa.pl": [
    "@TVP",
    "@tvp3warszawa",
@@ -35026,6 +36938,9 @@
   "TVPajucara.br": [
    "@TVPajucara"
   ],
+  "TVPalmaplus.rs": [
+   "UCm_O_PdRSOTNxHfBDUlS2Cg"
+  ],
   "TVPampa.br TVPampaNorte.br": [
    "c/TVPampa",
    "UCoNJf7XvA75_i1gDLlq8qZQ"
@@ -35085,6 +37000,9 @@
   "TVPlusM.ao": [
    "UCU7X37c4d77jdCQ7HZTQraw"
   ],
+  "TVPlusMadagascar.mg": [
+   "UCEGz7uOqsNyHZZTlPtzMBmw"
+  ],
   "TVPlusPet.br": [
    "@tvmaispet"
   ],
@@ -35119,6 +37037,15 @@
    "c/TVRcanaluloficial",
    "@TVRcanaluloficial"
   ],
+  "TVRI.id": [
+   "UCyIMsCzDRm8_y_6wM26_PWQ"
+  ],
+  "TVRISport.id": [
+   "UCkBne1KzqJjhYs46xkHpbZQ"
+  ],
+  "TVRIWorld.id": [
+   "UCR2p5aYh29pVfgh2xvtq8Nw"
+  ],
   "TVRInternational.ro": [
    "c/TVRcanaluloficial",
    "@TVRcanaluloficial"
@@ -35138,6 +37065,9 @@
   ],
   "TVRaj.sk": [
    "UCs8gSyfvBQgj4AXZuUVL9DQ"
+  ],
+  "TVRepublika.pl": [
+   "UCc282c_TN8xIba_Z6GaDnQw"
   ],
   "TVReus.es": [
    "UC8xV5fGZpX6ZqKjCXgLDkbQ"
@@ -35201,6 +37131,9 @@
   "TVSafina.tj": [
    "@tv_safina"
   ],
+  "TVSaitama.jp": [
+   "UCePu9zCrsJ7fRx1b2l07nMA"
+  ],
   "TVSalud.cl": [
    "@TvSaludChileTV"
   ],
@@ -35236,6 +37169,9 @@
   ],
   "TVSensacion.pe": [
    "@tvsensacionperu2545"
+  ],
+  "TVSerraDourada.br": [
+   "UCuODGS_c39psNvI8f3bYN_g"
   ],
   "TVSeverka.sk": [
    "user/TvSeverka"
@@ -35293,8 +37229,17 @@
   "TVT.sk": [
    "UCj2keuw-ycSBvAqdo7MBhmw"
   ],
+  "TVT.tg": [
+   "UCHRTO7BRAb3GGwQEUxpOUfg"
+  ],
   "TVTacoma.us": [
    "user/CityofTacoma"
+  ],
+  "TVTarobaCascavel.br": [
+   "UCpMk4QnCk9uzGjbM9FcmreQ"
+  ],
+  "TVTarobaLondrina.br": [
+   "UCpMk4QnCk9uzGjbM9FcmreQ"
   ],
   "TVTemis.ca": [
    "UCdppqXtvbns2vdI-eWlbQpw"
@@ -35304,6 +37249,9 @@
   ],
   "TVTeuta.me": [
    "@TVTEUTA"
+  ],
+  "TVThathi.br": [
+   "UC9n34_IrC-Bgt3DIlfdC8pQ"
   ],
   "TVToday.pk": [
    "@tvtodaynewshd"
@@ -35343,6 +37291,9 @@
   "TVUG.mx": [
    "user/televisionug",
    "UCoUQ-zFpkGpLo4Yqj1PLFDA"
+  ],
+  "TVUNAM.mx": [
+   "UCrnbT_nd9Dvg87PXefx7pQA"
   ],
   "TVUNEFM.ve": [
    "UC06shgrgeXhaehMf3i5Y-9A"
@@ -35391,6 +37342,9 @@
   "TVVisjonNorway.no": [
    "@tvvisjon"
   ],
+  "TVVitoria.br": [
+   "UCZH2128cKzWPAOmgTldKn7Q"
+  ],
   "TVVlaanderen.be": [
    "user/tvvlaanderendigitaal"
   ],
@@ -35416,6 +37370,9 @@
   ],
   "TVWest.br": [
    "@RedeBahiaOficial"
+  ],
+  "TVWest.ug": [
+   "UCL8O1K8TK81uv75Fd6i6sJw"
   ],
   "TVWielkopolska.pl": [
    "@telewizjawielkopolska"
@@ -35499,6 +37456,12 @@
   "TanjugTV.rs": [
    "UCuh6v4vPlGH0UIVbNPsGbIw"
   ],
+  "TanzaniaSafariChannel.tz": [
+   "UC8N49A4Slwyu5CnArB5cVKQ"
+  ],
+  "TarihTV.tr": [
+   "UCCqdeUhe7kv8gzZlfgQ4Iqw"
+  ],
   "TarimaTV.do": [
    "user/tvtarima"
   ],
@@ -35554,12 +37517,21 @@
    "@TayNinhTV1",
    "UCLXwTlUcQi4LGH5sq_fyMAg"
   ],
+  "TaybaTV.sd": [
+   "UCXzqL0tyxeTd01QgLOtdekA"
+  ],
   "TaynyGalaktiki.ru": [
    "@galaxytvru",
    "UCa_J-dhfLLZa-gEUUvvPYmA"
   ],
   "Tchad24TV.td": [
    "@tchad24tv20"
+  ],
+  "TchadInfosTV.td": [
+   "UCk4XIvicudloWCSrknPHLBQ"
+  ],
+  "TeN.eg": [
+   "UCIt3SC3X_6DPGsBa-9_KffA"
   ],
   "TeReo.nz": [
    "@maoriplus"
@@ -35622,6 +37594,9 @@
   ],
   "TeleCienega.mx": [
    "@telecienega"
+  ],
+  "TeleCongo.cg": [
+   "UCyavCS_0nMefzngu9AN3C8w"
   ],
   "TeleCostaSmeralda.it": [
    "@telecostasmeralda"
@@ -35710,6 +37685,9 @@
   "TeleRenaissance.bi": [
    "UCJgFqNlr8v0Hhvv-fnygAlw"
   ],
+  "TeleSahel.ne": [
+   "@RTN-Niger"
+  ],
   "TeleSanDomenico.it": [
    "@Telesandomenico"
   ],
@@ -35718,6 +37696,9 @@
   ],
   "TeleTatama.co": [
    "UCboJSNBY7fVCQbIKXobjFSA"
+  ],
+  "TeleTchad.td": [
+   "UCkBbxR5jbO6qXHkswmdKKJg"
   ],
   "TeleToledo.es": [
    "UCY6VOH2vfr9gQ-cAWZeBmCQ"
@@ -35737,6 +37718,9 @@
    "user/TelevidaTVcolombia",
    "UCLlfTtqGf-gn0954s5adU0A",
    "UC-gsswqFc142fhgatBXus8w"
+  ],
+  "TeleXitos.us": [
+   "UCAlyXtx70pJBebnBYltRFcQ"
   ],
   "Teleaguadas.co": [
    "UC4sO2Is3L2gsKNi352NJzuA",
@@ -35828,11 +37812,17 @@
   "TelediarioTV.ar": [
    "UCFUIc_CN42u8uMrUMAIGWag"
   ],
+  "Telefe.ar": [
+   "UCHc3el42hXKKhjs_1vzWk9A"
+  ],
   "TelefeBahiaBlanca.ar": [
    "user/telefenoticias"
   ],
   "TelefeNoticias.us": [
    "@PlutoTV"
+  ],
+  "TelefeRosario.ar": [
+   "UCPr0HEFKN8wtDIfcPsVB10Q"
   ],
   "TelefeSalta.ar": [
    "user/telefenoticias"
@@ -35858,6 +37848,12 @@
   ],
   "Telelima.pe": [
    "@TELELIMA_TV"
+  ],
+  "Telemadrid.es": [
+   "UCv2BcgqxHSrl2QQfIkjR5Eg"
+  ],
+  "Telemantova.it": [
+   "UCuumhdK0iWmvJsiFfp2UemQ"
   ],
   "TelemediosCanal8.do": [
    "UCeX08MbkSrsyabtxLoC5Cpg"
@@ -35988,6 +37984,9 @@
   "TelevisionMetropolis191.hn TelevisionMetropolis192.hn": [
    "c/mobirise"
   ],
+  "TelevisionMurciana.es": [
+   "UCdcVjtfRbyMvpBDjBj44xyA"
+  ],
   "TelevisionUNAL.co": [
    "UCnE6Zj2llVxcvL5I38B0Ceg",
    "c/UniversidadNacionaldeColombiaUNTelevision"
@@ -36096,6 +38095,9 @@
   "TeveGlobo.gt": [
    "@TeveGlobo"
   ],
+  "Tevecat.es": [
+   "UClzlFYcx5AbYsn-R5jka43w"
+  ],
   "Tevex.cl": [
    "UC_ikcfLiZgPmw5P8Zre8YWg"
   ],
@@ -36145,11 +38147,17 @@
    "@TheBuddhistTV",
    "c/TheBuddhistMediaNetwork"
   ],
+  "TheCW.us": [
+   "UCPWQWav6BpPvtanCtloXkiw"
+  ],
   "TheCabbinFM.ar": [
    "@thecabinnradio6117"
   ],
   "TheColonyGovernmentAccess.us": [
    "user/CityofTheColonyTX"
+  ],
+  "TheCountryNetwork.us": [
+   "UCP7MrR1zOD4OjwoxI2QPTcw"
   ],
   "TheCowboyChannelCanada.ca": [
    "user/fwssandr",
@@ -36183,6 +38191,9 @@
   ],
   "TheHillsLagunaBeach.us": [
    "@PlutoTV"
+  ],
+  "TheIsraeliNetwork.il": [
+   "UCPO-PwgjVvhLw5tQpcPI2kA"
   ],
   "TheMapReportTV.it": [
    "UC9Q4EGm965q1gfPH6pl2siQ"
@@ -36257,6 +38268,15 @@
    "@thrakinet",
    "UCEjtWvc9Tj_HXn7_t6Q8LzA"
   ],
+  "TiJi.fr": [
+   "UCHUPhHa9v3Qz6eP753QfdLg"
+  ],
+  "TiJi.ru": [
+   "UCHUPhHa9v3Qz6eP753QfdLg"
+  ],
+  "TigraiTV.et": [
+   "UCW0FmkMO7KkYdIiNKXpY9Ng"
+  ],
   "TikTokRadioBrasil.br": [
    "@PlutoTV"
   ],
@@ -36269,11 +38289,20 @@
   "TimeTelevision.us": [
    "c/timetvusa"
   ],
+  "TimesBrasil.br": [
+   "UCY-FPXguTtLHSTK5YpQ-sgQ"
+  ],
   "TimesNow.in TimesNowNavbharat.in TimesNowWorld.in": [
    "@girishduttshukla"
   ],
+  "TimesTV.mw": [
+   "UCaGzZVnp299iLv127j0pSeQ"
+  ],
   "TinTV.us": [
    "@mikemir2138"
+  ],
+  "TinkerTV.ke": [
+   "UCEklb--gRrWjI68BEroTGNw"
   ],
   "TipTV.al TringHistory.al TringInternational.al TringPlanet.al TringSport1.al TringSport2.al TringSport3.al TringSport4.al TringSport5.al TringSport7.al TringSportNews.al TringTring.al TringWorld.al": [
    "@TringDigitalTV"
@@ -36316,11 +38345,17 @@
   "Tolk.ru": [
    "UCgQUguW1BpTgXAYn_bXkGAw"
   ],
+  "ToloTV.af": [
+   "UCqhY2i3JiRK0mZIUXP0CoQw"
+  ],
   "TomatoTV.kr": [
    "UCgJ5pT6S2NuTVP-6-AlLZew"
   ],
   "ToonGoggles.us": [
    "user/ToonGogglesTube"
+  ],
+  "Tooniverse.kr": [
+   "UCMIclL_bqlsiy2eP6tNfORw"
   ],
   "TooshehTV.us": [
    "UC_BSZQLxXp-eN2OOa7vlUOg"
@@ -36478,6 +38513,12 @@
   "TrusoTV.pl": [
    "user/TelewizjaElblaska"
   ],
+  "TrustTV.ng": [
+   "UCTlqstA2Wrt4fimd_VWKr8g"
+  ],
+  "TsargradTV.ru": [
+   "UCoXqmHLTVFUy2rlMeL-1h2g"
+  ],
   "Tsayg.am": [
    "c/TvTsayg"
   ],
@@ -36498,6 +38539,9 @@
   ],
   "Tuning.us": [
    "@PlutoTV"
+  ],
+  "TunisnaTV.tn": [
+   "UCE3V4l5-_4cTYhGtfcxdxdA"
   ],
   "Turbo.de": [
    "@PlutoTV"
@@ -36531,6 +38575,9 @@
   "TvMasEncuentros.ec": [
    "@tvmasencuentrosec"
   ],
+  "TyCSports.ar": [
+   "UC72ZaBKI-Bo5fjmWEYonhJw"
+  ],
   "U.ru": [
    "@mamav16"
   ],
@@ -36541,6 +38588,10 @@
   ],
   "UAFashionTV.ua": [
    "@fashiontv_ua"
+  ],
+  "UBCTV.ug": [
+   "@ubctvuganda",
+   "UCvTflPL_YBQdrHcKFI5xdYg"
   ],
   "UBETV.ec": [
    "@ube_ec"
@@ -36644,6 +38695,9 @@
   "UTRK.kg": [
    "UCOD3MESjXSvqYZcWWnZkdMQ"
   ],
+  "UTV.cl": [
+   "UC8EdTmyUaFIfZvVttJ9lgIA"
+  ],
   "UTV.mt": [
    "@UTVVoD"
   ],
@@ -36679,6 +38733,9 @@
   "UjbudaTV.hu": [
    "user/ujbuda"
   ],
+  "UlkeTV.tr": [
+   "UCi65FGbYYj-OzJm2luB_fNQ"
+  ],
   "UltraCasanareTV.co": [
    "@UltraCasanareTV"
   ],
@@ -36690,6 +38747,9 @@
   ],
   "UltrapulsTV.rs": [
    "@TelevizijaINFOPULS"
+  ],
+  "UlusalKanal.tr": [
+   "UC6T0L26KS1NHMPbTwI1L4Eg"
   ],
   "Ulytau.kz": [
    "@ulytauaqparat"
@@ -36769,6 +38829,9 @@
   "UniversalLivingFaithNetwork.us": [
    "UCRcQaTBknnbNDBYDW4oUsHA"
   ],
+  "UniversalSomaliTV.uk": [
+   "UCGJNaKasc4UC1Ao_NTppymA"
+  ],
   "UniversitarioTV.pe": [
    "@UniversitarioTVU"
   ],
@@ -36811,6 +38874,9 @@
   "UrbanoRadioTV965.py": [
    "UCQh_cv6MurjxwiVChfr8zkA"
   ],
+  "Urdu1.pk": [
+   "UC_LdgZiGPqhvkOlSQR1H1cA"
+  ],
   "UruguayNaturalTV.uy": [
    "@uruguaysorprende"
   ],
@@ -36842,6 +38908,9 @@
   "VBTC.vu": [
    "@vbtcnews3482",
    "UC_vbZMXxht-JlfypSW6vBsQ"
+  ],
+  "VCALTV.us": [
+   "UCZPerBrbvGQZ0VlYv9aHv1A"
   ],
   "VCAT.us": [
    "user/VCATinVallejo"
@@ -36901,11 +38970,23 @@
   "VOXTV.cz": [
    "c/VOXTVCZ"
   ],
+  "VPItv.ve": [
+   "UCVFiIRuxJ2GmJLUkHmlmj4w"
+  ],
+  "VRT1.be": [
+   "UCB0gz41oH3LOmGIX1EODvCA"
+  ],
+  "VRTCanvas.be": [
+   "UClxySOx5Vjkh-Qk11Xt7OjA"
+  ],
   "VRTChannel.br": [
    "@VRTCHANNELBR"
   ],
   "VSHNews.pk": [
    "@VshNews_Tv"
+  ],
+  "VTM.be": [
+   "UCAuPxvCTxQLY4NvMsya9K2w"
   ],
   "VTV.ar": [
    "@QuieroVerTV-MultimedioStraffel"
@@ -36927,6 +39008,9 @@
    "@vtvtimes",
    "c/VTV8TINN%C3%93NGMI%E1%BB%80NTRUNG",
    "@vtv8"
+  ],
+  "VTV4.vn": [
+   "UCQ4JPrrur8XOuxNugXmc39g"
   ],
   "VTVTelevizija.hr": [
    "@vtv_televizija"
@@ -37027,6 +39111,9 @@
   "VerbumTV.lk": [
    "UCdgRI4RBQoM47shlBoEc-RA"
   ],
+  "VerginaTV.gr": [
+   "UCPfQ2aQuJf6npyzjEVQp52A"
+  ],
   "Veritas846.ph": [
    "UCAzUdEY3ZqtcC_s4ZdDKm7Q",
    "@veritasphdotnet"
@@ -37040,6 +39127,9 @@
   "VeryLocal.us": [
    "UCZ8noqpuT2-xhQS4LbG6Kkg",
    "c/verylocal"
+  ],
+  "VeryTV.th": [
+   "UC0y6jwVrLmM5Y5eqfLnTNGw"
   ],
   "VesterbroLokalTV.dk": [
    "user/Vesterbrolokaltv"
@@ -37253,6 +39343,9 @@
   "Vlending.kr": [
    "@vlending"
   ],
+  "VoiceTV.th": [
+   "UCpHTAE2EOwWkWGnW2HY8gRw"
+  ],
   "VoiceofLebanon.lb": [
    "@sawtlebnan",
    "@VoiceOfLebanon100.5"
@@ -37300,6 +39393,12 @@
   "W14DKD141.us W14DKD142.us": [
    "@tvdelmarva7713"
   ],
+  "W24.at": [
+   "UCvn9oxVDBa-p7VJb-4Lhz7g"
+  ],
+  "W9.fr": [
+   "UCmqlx32boEckOm1P-Paqj-g"
+  ],
   "WACX551.us": [
    "user/SuperChannelOrlando"
   ],
@@ -37324,6 +39423,9 @@
   "WBMATV.us": [
    "user/WBMATV"
   ],
+  "WBNA2111.us": [
+   "UCXhAHm2n8LSAtyf6ATnoC2g"
+  ],
   "WCCB181.us": [
    "user/wccbcharlotte"
   ],
@@ -37346,8 +39448,14 @@
   "WDWL361.pr": [
    "@teleadoracion"
   ],
+  "WEAO492.us": [
+   "UCd2QBrKT_GzjlsMOX4lLHOQ"
+  ],
   "WEEFFTV.nl": [
    "@streekomroepwestfriesland"
+  ],
+  "WELT.de": [
+   "UCZMsvbAhhRblVGXmEXW8TSA"
   ],
   "WESN.tt": [
    "@wesncc8199"
@@ -37363,6 +39471,9 @@
   ],
   "WGGNTV521.us": [
    "@cbm9131"
+  ],
+  "WGGSTV161.us": [
+   "UCkKNCGd1Ebv_8DjGZjv6fvg"
   ],
   "WGODTV.vi": [
    "@wgodradio4261"
@@ -37407,6 +39518,12 @@
    "@MarlboroughMeetings",
    "@wmctsports"
   ],
+  "WMYOCD245.us": [
+   "UCndjy5X-3kFGtzS5HlBdHxw"
+  ],
+  "WNEO452.us": [
+   "UCd2QBrKT_GzjlsMOX4lLHOQ"
+  ],
   "WNJXTV41.pr WNJXTV42.pr": [
    "@wapatv"
   ],
@@ -37448,6 +39565,9 @@
   ],
   "WPXINow.us": [
    "user/WPXI11News"
+  ],
+  "WPolscePL.pl": [
+   "UCPiu4CZlknkTworskK79CPg"
   ],
   "WRCT16.us WRCT18.us": [
    "c/WhiteRoseCommunityTV"
@@ -37524,6 +39644,9 @@
    "user/YorkCountyVirginiaUS",
    "@YorkCountyVirginiaUS"
   ],
+  "WYESTV321.us": [
+   "UC1U1A6yM6CNrk47pOVDrB9g"
+  ],
   "WYPLTV18.us": [
    "@MemphisPublicLibraries"
   ],
@@ -37535,6 +39658,9 @@
   "WZZM132.us": [
    "c/13ONYOURSIDE",
    "@13ONYOURSIDE"
+  ],
+  "WaarTV.iq": [
+   "UC-pSUvJv-A0gtPHiUC4fyOA"
   ],
   "WachauerFernsehen.at": [
    "UCS0lGXc-6-C2o-9-HQdvt8w"
@@ -37563,6 +39689,9 @@
   ],
   "WasafiTV.tz": [
    "@Wasafi_Media"
+  ],
+  "WasatTV.ly": [
+   "UCTjGk6smzE1z4P_nI8dUqJw"
   ],
   "WatchmenChristianTV.us": [
    "user/WatchmenBroadcasting"
@@ -37631,6 +39760,9 @@
    "c/WesalTVKeluargaOfficial",
    "@WesalTVKeluarga"
   ],
+  "WestChannel.gr": [
+   "UCH8bDk7-E55FrsxuF5M5IOg"
+  ],
   "WesternArmeniaTV.am": [
    "c/WesternArmeniaTV"
   ],
@@ -37645,6 +39777,9 @@
   ],
   "WhistleTV.us": [
    "user/plextvapp"
+  ],
+  "WhitewaterEducationTelevision.us": [
+   "UC3jNbP_Gsm-ZdpoKGRV3GSg"
   ],
   "WhitmanHansonEducationalAccess.us": [
    "user/WHCA9TV"
@@ -37694,6 +39829,9 @@
   "WomensSportsNetwork.us": [
    "user/plextvapp"
   ],
+  "WontumiTV.gh": [
+   "UCn7CnwFDT3wXBE3xqQm5riQ"
+  ],
   "WoodbridgeTV.us": [
    "user/WoodbridgeTv"
   ],
@@ -37721,6 +39859,9 @@
   "WorshipTV.ug": [
    "@PastorJamesKawalyaSOULIBERTY"
   ],
+  "Wow.uk": [
+   "UCnwaU7j34C92ywMHXJahHRA"
+  ],
   "WuanPlus.ec": [
    "c/WuanPlus",
    "c/WuanPlusAds",
@@ -37742,6 +39883,9 @@
   "XON.nl": [
    "@xonnieuws"
   ],
+  "XSport.ua": [
+   "UC5fsOsxBas1aq9_dWwY8Hpg"
+  ],
   "XTVChachapoyas.pe": [
    "@CANALXTVPERU"
   ],
@@ -37755,6 +39899,9 @@
   "XamaTV.ar": [
    "UCCm8HrzziAQqROk_ZMFgerQ"
   ],
+  "XezerTV.az": [
+   "UCPjXjVUiLart4XFstZgPYtA"
+  ],
   "XezerXeber.az": [
    "c/KhazarNews"
   ],
@@ -37766,6 +39913,9 @@
   ],
   "XtremoChannel.do": [
    "c/XtremoChannelTv"
+  ],
+  "Y254.ke": [
+   "UCyN7zreAYtk9mRmuCw4ZzHA"
   ],
   "YGTV.us": [
    "user/plextvapp"
@@ -37791,9 +39941,21 @@
   "Yaquelaveritequicompte.us": [
    "@PlutoTV"
   ],
+  "YarmoukTV.jo": [
+   "UC7C_CcwPgrg_nBo-jcqiZ8A"
+  ],
+  "YemenTV.ye": [
+   "UCmdgAcBW7sMCOFUoRDpclmQ"
+  ],
+  "YemenTodayTV.ye": [
+   "UC5mpSx_20_N324TStGjJ-wg"
+  ],
   "YerkirMedia.am": [
    "UCLqMTOyTNRVzavjJwZlFSvQ",
    "UCzcoHjOzAcTRbHAgzT7QXMw"
+  ],
+  "YesIsraeli.il": [
+   "UCx3RaaIbBtXzjP5K4LDg80w"
   ],
   "YleX.fi": [
    "c/yleareena"
@@ -37902,6 +40064,9 @@
   "ZalaegerszegiTV.hu": [
    "user/TVZeg"
   ],
+  "ZamalekTV.eg": [
+   "UCeFU0ebL1MK2KlBFniRs6Iw"
+  ],
   "ZanTV.af": [
    "@zantv9774"
   ],
@@ -37910,6 +40075,9 @@
   ],
   "ZarinTV.us": [
    "@zarintelevision"
+  ],
+  "ZarokTV.tr": [
+   "UCVziQcxiRGoWpjpT9Lv16Qw"
   ],
   "ZdorovoeTV.ru": [
    "UCUgd-niXaGmfS05vN92vEcg"
@@ -37960,6 +40128,9 @@
   "ZeePunjabHaryanaHimachal.in": [
    "@ZEEPunjabHaryanaHimachal"
   ],
+  "ZeeTV.in": [
+   "UCppHT7SZKKvar4Oc9J4oljQ"
+  ],
   "ZeeTVAfrica.za": [
    "UCUewD96qrlV4NlDcN3ldENw"
   ],
@@ -37971,6 +40142,15 @@
   ],
   "ZeeTeluguNews.in": [
    "@ZeeTeluguNews"
+  ],
+  "ZeeWorld.za": [
+   "UCdxk_T-82-s_J4ChPpw2sdg"
+  ],
+  "ZeeYuva.in": [
+   "UCIazsInC4K2jtAEZVnnNKHA"
+  ],
+  "ZeeZest.in": [
+   "UCtMVgKecqimjQIaC9E9kFFQ"
   ],
   "ZemgalesTV.lv": [
    "@zemgalesregionalatelevizij6263"
@@ -37989,6 +40169,9 @@
   ],
   "Zhivayapriroda.ru": [
    "user/wildnaturehd"
+  ],
+  "ZhwandoonTV.af": [
+   "UCc_xDC7v7L4OfGGxwDvwcPA"
   ],
   "Zindagi.in": [
    "UCXOgAl4w-FQero1ERbGHpXQ"
@@ -38048,14 +40231,23 @@
   "beINIZ.tr": [
    "UCeuR82YwmOzWEBFoiIgXtag"
   ],
+  "beINSports.qa": [
+   "UCJUCcJUeh0Cz2xyKwkw5Q1w"
+  ],
   "bwfuturetv.de": [
    "UCK56nBXz5O-IW_9AJgYoEqw"
   ],
   "dk4.dk": [
    "user/dk4television"
   ],
+  "donauKanalTV.at": [
+   "UCTPRiePuqI1NBBLq6Ko-sqw"
+  ],
   "eExtra.za ePlesier.za eReality.za eRewind.za eSeries.za eToonz.za etv.za etvAfrica.za": [
    "user/ETV"
+  ],
+  "eNewsChannelAfrica.za": [
+   "UCI3RT5PGmdi1KVp9FG_CneA"
   ],
   "ePosavjeTV.si": [
    "@ePosavjeTV"
@@ -38139,6 +40331,9 @@
   ],
   "meWATCHLIVE5.sg": [
    "user/ToggleMediacorp"
+  ],
+  "mnews.tw": [
+   "UC4LjkybVKXCDlneVXlKAbmw"
   ],
   "myTVSUPER18.hk": [
    "c/mytvsuper_official",
@@ -38230,6 +40425,9 @@
   "ntv.at ntv.de ntvEvent.de": [
    "@sprachverliebt"
   ],
+  "o2tv.ru": [
+   "UCELNaq7QEJ7Dn6kslU5FtSg"
+  ],
   "oe24TV.at": [
    "c/oe24TV"
   ],
@@ -38241,6 +40439,9 @@
   ],
   "omaneoTV.de": [
    "@omaneo.espresso"
+  ],
+  "phoenix.de": [
+   "UCwyiPnNlT8UABRmGmU0T9jg"
   ],
   "pocketwatch.us": [
    "UCElkh4b877xBOLlRX_6o2ag"
@@ -38260,6 +40461,9 @@
   "telKE.sk": [
    "UCIVK10E4yPTKLSC_sbzx_XA"
   ],
+  "teltOwkanal.de": [
+   "UCNGTCU7OvpRnGRkELshDZAg"
+  ],
   "theDoveTV.us": [
    "c/theDoveTV"
   ],
@@ -38272,6 +40476,12 @@
   "tv9Telemaremma.it": [
    "user/tv9telemaremma"
   ],
+  "tvNShow.kr": [
+   "UCiRtotv7cVOYWF2_WIrJvPw"
+  ],
+  "tvNStory.kr": [
+   "UCBHNpZdf3he6kvzyescOBAQ"
+  ],
   "tvOne.id": [
    "c/tvOneNews",
    "@tvOneNews"
@@ -38281,2157 +40491,6 @@
   ],
   "zenith.fr": [
    "@zenith-t"
-  ],
-  "1TV.ge": [
-   "UCNFAwk1As-qyvbbm2almNpQ"
-  ],
-  "218TV.ly": [
-   "UCJaQYZQ8X3wOWtNDT6Wn3Rg"
-  ],
-  "365daysTV.ru": [
-   "UCtcZd-fiwT4nc0m89pnbiyQ"
-  ],
-  "366TV.ua": [
-   "UCgTtc85imXRRKZ-e2Huxe7A"
-  ],
-  "3HD.th": [
-   "UC48h7Dst_hX82HxOf3xJw_w"
-  ],
-  "78.ru": [
-   "UCtE_tb6_EBJMSMW8TS49ZAw"
-  ],
-  "7Gold.it": [
-   "UCBhPrOyiOcbRQZSJDfJomxA"
-  ],
-  "AB1.fr": [
-   "UCRfb80dks15Cfx6HKaJfQPw"
-  ],
-  "ABEMANews.jp": [
-   "UCk5a240pQsTVT9CWPnTyIJw"
-  ],
-  "AHaber.tr": [
-   "UCKQhfw-lzz0uKnE1fY1PsAA"
-  ],
-  "AhlebaitTV.uk": [
-   "UCAPHc46G6sf7l7iVnSfuWLA"
-  ],
-  "AL24News.dz": [
-   "UC2TJu-b6OCHIxW-TvoF5NSQ"
-  ],
-  "AlahadTV.iq": [
-   "UCo5_TwnMKtCD__YaaKS2kCA"
-  ],
-  "Alarabiya.ae": [
-   "UCahpxixMCwoANAftn6IxkTg"
-  ],
-  "AlFallujahTV.iq": [
-   "UCICTBvthtTxttlNPWU1wl6A"
-  ],
-  "AlGhadTV.eg": [
-   "UCH4UNKBHSNwstan99YDoCVg"
-  ],
-  "AlHadath.sa": [
-   "UCrj5BGAhtWxDfqbza9T9hqA"
-  ],
-  "AlHiwarTV.uk": [
-   "UC_fNP2ettM5ius4BZ6G7MOg"
-  ],
-  "AlikhbariaSyria.sy": [
-   "UClm30t2F4FHzzkN9Irtr-8A"
-  ],
-  "AlInsenTV.tn": [
-   "UCHGo-gQ_H6dnFJ9XwUxgTsA"
-  ],
-  "AlJadeed.lb": [
-   "UC5f_fxJa5G9AR9L3J5Z2I4A"
-  ],
-  "AlJazeera.qa": [
-   "UCfiwzLy-8yKzIbsmZTzxDgw"
-  ],
-  "AlJazeeraDocumentary.qa": [
-   "UC0LSnqrwqtMwl2YwfUpO66g"
-  ],
-  "AllgauTV.de": [
-   "UCewOKosqlmfY8AvksH8Psiw"
-  ],
-  "AlMamlakaTV.jo": [
-   "UC0jiFAzTgl17k7awGbuoYew"
-  ],
-  "AlMashhad.ae": [
-   "UCWnBTuzUUDpKhJPGuDQMynA"
-  ],
-  "AlNahar.eg": [
-   "UCtpL6HyBK-z16GbJguHf3JQ"
-  ],
-  "AlraiTV.kw": [
-   "UCTny7s_VPsTS_TtnWIlJF6w"
-  ],
-  "AlSaudiya.sa": [
-   "UC2mWeEHv9IY6i74okFMkGPw"
-  ],
-  "AlSharqiya.iq": [
-   "UC4wI0bNpRBauwbKgRaQyTVQ"
-  ],
-  "AlSouriyaTV.sy": [
-   "UCUoKu7F5tdWfSLyfiiySKYg"
-  ],
-  "AlWathaeqya.eg": [
-   "UCs1XyCCdk9q15Lec94zd5JQ"
-  ],
-  "AmericanCountryNetwork.us": [
-   "UC9depPiZijkug50cDGvIGow"
-  ],
-  "AmmanTV.jo": [
-   "UCSuFrGdFpUSrBHp6sR-uR6w"
-  ],
-  "ANT1.gr": [
-   "UC0smvAbfczoN75dP0Hw4Pzw"
-  ],
-  "AnVienTV.vn": [
-   "UCFxtalGxcbPg9d9Yg2SfKcg"
-  ],
-  "ARB.az": [
-   "UCe54DqT48ciGag8kQWSQBbA"
-  ],
-  "ArmeniaTV.am": [
-   "UCLE2DRceHB_EZJA0esMjU4g"
-  ],
-  "ArutzHaYeladim.il": [
-   "UCOFp2_GttW3ljCuOc7r4l7g"
-  ],
-  "AryenTV.se": [
-   "UCW3xG7VPo8px1qyQtKN2Qdw"
-  ],
-  "ARYNews.pk": [
-   "UCMmpLL2ucRHAXbNHiCPyIyg"
-  ],
-  "AsianFoodNetwork.sg": [
-   "UCFkimS8-ErM7JoEkxVB5Bwg"
-  ],
-  "AsongaTV.gq": [
-   "UCGJsQXEMNI4MklAHwDI3N7A"
-  ],
-  "ASpor.tr": [
-   "UCJElRTCNEmLemgirqvsW63Q"
-  ],
-  "ASports.pk": [
-   "UCCLdGxMC4fwkaQ4AIcL7Z8w"
-  ],
-  "ATV.tr": [
-   "UCUVZ7T_kwkxDOGFcDlFI-hg"
-  ],
-  "AugsburgTV.de": [
-   "UCewOKosqlmfY8AvksH8Psiw"
-  ],
-  "AvaEntertainment.iq": [
-   "UCl2vffa9EyOQg_9jBXklIQw"
-  ],
-  "BandAmazonas.br": [
-   "UCi0ftpk_k9UhC2oNrnxatNA"
-  ],
-  "BandBahia.br": [
-   "UClXz2Nus3ASfscB60dC5gxQ"
-  ],
-  "BandCuritiba.br": [
-   "UCsO2cCvQPPDl7MC_nsfnnwg"
-  ],
-  "BandMais.br": [
-   "UCgIkaEvC4jBudVhxoZx9pGA"
-  ],
-  "BandRioInterior.br": [
-   "UCSeKP4wWZKjcI8my3baRqzw"
-  ],
-  "BandRS.br": [
-   "UC8PdrO-xSiQm7L_PJpDqbrA"
-  ],
-  "BandTriangulo.br": [
-   "UC2v6ld0iLyzDJBlyh3HC-Bw"
-  ],
-  "BBCEarth.uk": [
-   "UCwmZiChSryoWQCZMIQezgTg"
-  ],
-  "beINSports.qa": [
-   "UCJUCcJUeh0Cz2xyKwkw5Q1w"
-  ],
-  "Belarus2.by": [
-   "UCWssHvvokPN6Cwj6m6XIUVA"
-  ],
-  "Belarus24.by": [
-   "UCaCnE0gvL1FJ0Vf8hR-Z8cg"
-  ],
-  "Belarus3.by": [
-   "UCyLsvwRuXDmGS_l8uF_oCbw"
-  ],
-  "Belarus5.by": [
-   "UCWXMSLt1_6xoqt2bokXQEZA"
-  ],
-  "BeritaSatu.id": [
-   "UCqLsfkQSM0yfyGvONAGWd3Q"
-  ],
-  "BeyazTV.tr": [
-   "UCephDYPmoVrQhEaZb0gS0Iw"
-  ],
-  "BigTenNetwork.us": [
-   "UC4LeRw7pIZ_kseS4Krn_DQA"
-  ],
-  "Blaze.it": [
-   "UC3V-AZMXhBSJlq2-fEY260A"
-  ],
-  "BloombergTVMalaysia.my": [
-   "UCjDIs8Kr8z_rxAdqOc0ih8g"
-  ],
-  "BoingPlus.it": [
-   "UCOwErxm6tWS7OQs45nHGzAA"
-  ],
-  "BRTVNewsChannel.cn": [
-   "UCRS8o9ksGZLWMA6R_EOmi2Q"
-  ],
-  "BrytTV.gh": [
-   "UC53lVOR_C1Cp4ZRed06Huyg"
-  ],
-  "BSNipponTV4K.jp": [
-   "UC9wH9xklRekMi6oOS_spMWA"
-  ],
-  "BST.ru": [
-   "UCcxCmlJG2E6jYndjlCSl10Q"
-  ],
-  "BSTBS4K.jp": [
-   "UChoziCRbOWoPlliSL8h6QTA"
-  ],
-  "BTV.id": [
-   "UCqLsfkQSM0yfyGvONAGWd3Q"
-  ],
-  "BTVChattogram.bd": [
-   "UCNZkfDaHICAcbhyDa6CR04g"
-  ],
-  "BTVChittagong.bd": [
-   "UCNZkfDaHICAcbhyDa6CR04g"
-  ],
-  "BursaTV.tr": [
-   "UCSe1AE8e84G6859VHeryhbg"
-  ],
-  "C5N.ar": [
-   "UCFgk2Q2mVO1BklRQhSv6p0w"
-  ],
-  "Canal13.ar": [
-   "UC0DM_mHV2u6dj8ig51GkQwg"
-  ],
-  "Canal21Ebre.es": [
-   "UCfHGRQkUqKnhsCwdbT_XI9Q"
-  ],
-  "Canal2International.cm": [
-   "UCli7mxfNrS0BBtlo5DwCt8Q"
-  ],
-  "Canal3.bf": [
-   "UCeivyuBrBCy928L3mDav-1g"
-  ],
-  "Canal3LaPampa.ar": [
-   "UCP5ZhULKeQ6vLcCgyOqOR4Q"
-  ],
-  "Canal3Niger.ne": [
-   "UCnSiqXphYHHmqhiSh5t5XGQ"
-  ],
-  "Canal9.ni": [
-   "UCh4vq960WEp0J95PiWK5DzA"
-  ],
-  "CanalBlau.es": [
-   "UC2ywZdbGu-7B1a4f_GJhb7w"
-  ],
-  "CanaldoBoi.br": [
-   "UCumKvcgpO2MCQ45pi-fXf_g"
-  ],
-  "CanalJ.fr": [
-   "UC4iFDFajIpyiphD2LY6-2sQ"
-  ],
-  "CanalPlusDomo.pl": [
-   "UC9G0X9ZleBt7V-pqzW7rqmA"
-  ],
-  "CanalRed.es": [
-   "UC3PhLH0Rj2e_-0hNvwTLxGA"
-  ],
-  "CanalSaude.br": [
-   "UC0Q3GfF9amdyyjTA9DpTnyw"
-  ],
-  "CanalViva.br": [
-   "UCXUf_NoRtZcarN82SXbJAdQ"
-  ],
-  "Carousel.ru": [
-   "UCUGg09RMCdfYG6Ei5M-HVoQ"
-  ],
-  "CBCSport.az": [
-   "UCYxk3XRMeFF0HBTrKZhedxw"
-  ],
-  "CCTV14.cn": [
-   "UCu0S0RcDd_zAavMtsuv2qyw"
-  ],
-  "CCTV17.cn": [
-   "UC7BxcGj6oGEMdjxR6Ld4YLw"
-  ],
-  "CCTV3.cn": [
-   "UCbPGTXpszh94pJYVfJ8lHbQ"
-  ],
-  "CCTV4K.cn": [
-   "UCcLK3j-XWdGBnt5bR9NJHaQ"
-  ],
-  "CGTN.cn": [
-   "UCgrNz-aDmcr2uuto8_DL2jg"
-  ],
-  "Channel16.il": [
-   "UCUcFbtePM7kExCfzYhJVisg"
-  ],
-  "Channel24.il": [
-   "UC5KbmHkBV59FzJ-Dr5wfrKg"
-  ],
-  "Channel5.ru": [
-   "UC-qQJ-PiW3wfNhfxL0tQD9Q"
-  ],
-  "Channel7.au": [
-   "UCQaV8DtwoNuGM5jJ_vVtuFA"
-  ],
-  "Channel8.th": [
-   "UCtBu8Wb2BUoduUXJS9Uss7Q"
-  ],
-  "Channel9.au": [
-   "UC7HZ5uBTih75iwtesU0aDew"
-  ],
-  "Channel9.il": [
-   "UCixtbfonx_QIjS1DB96zcFg"
-  ],
-  "ChannelA.kr": [
-   "UCfq4V1DAuaojnr2ryvWNysw"
-  ],
-  "ChannelDinraat.in": [
-   "UCILYNzZvWNUPaALmDJBIMAw"
-  ],
-  "ChannelK.mm": [
-   "UC53AioztsxX4--l0xny297w"
-  ],
-  "Che.ru": [
-   "UC20n6cvq4SwlFtSpwzPa4XQ"
-  ],
-  "ChileVision.cl": [
-   "UC8EdTmyUaFIfZvVttJ9lgIA"
-  ],
-  "CMMTV.es": [
-   "UCVSbd6GI-De_XiycLB0BXRA"
-  ],
-  "CNews.fr": [
-   "UCXKJrYczY2_fJEZgFPGY0HQ"
-  ],
-  "CNNBrasil.br": [
-   "UCvdwhh_fDyWccR42-rReZLw"
-  ],
-  "Comet.us": [
-   "UClU98cSZ8uDNM5fRHwD6WYg"
-  ],
-  "CourtTV.us": [
-   "UCo5E9pEhK_9kWG7-5HHcyRg"
-  ],
-  "Crimea24.ru": [
-   "UCrvpLTGyRHL0dNvfLTWBa7A"
-  ],
-  "CSPAN.us": [
-   "UCb--64Gl51jIEVE-GLDAVTg"
-  ],
-  "CTiNews.tw": [
-   "UCpu3bemTQwAU8PqM4kJdoEQ"
-  ],
-  "CTS.tw": [
-   "UC56wjbQvOLl6FKoCXv04tfQ"
-  ],
-  "CTV.tw": [
-   "UC0mQThvR6AogBSdGPDcP5kg"
-  ],
-  "CurrentTimeTV.cz": [
-   "UCBG57608Hukev3d0d-gvLhQ"
-  ],
-  "DasErste.de": [
-   "UCqmQ1b96-PNH4coqgHTuTlA"
-  ],
-  "DaVinci.de": [
-   "UCcdFPuVBCyFzuAds1cJ3Q5g"
-  ],
-  "DaystarHD.us": [
-   "UCMJ4wAQ3-NcmPADJ7_GURpw"
-  ],
-  "DaystarTV.us": [
-   "UCMJ4wAQ3-NcmPADJ7_GURpw"
-  ],
-  "DDSports.in": [
-   "UCX2eNtU1ZG3x4OpdP2UIlJA"
-  ],
-  "DIM.ua": [
-   "UC1RFIiqw8xaYyVXq3zc6hPw"
-  ],
-  "DionTV.gr": [
-   "UClylbjmRWLdDwWjXLiOaslg"
-  ],
-  "DiscoveryChannel.us": [
-   "UCcP6Vtkc2DtQ0IV9r_x6pCQ"
-  ],
-  "DisneyJr.tr": [
-   "UCNcdbMyA59zE-Vk668bKWOg"
-  ],
-  "DisneyJunior.us": [
-   "UCNcdbMyA59zE-Vk668bKWOg"
-  ],
-  "DistritoComedia.mx": [
-   "UCms2rIXwmMvIpDUU69X0PoQ"
-  ],
-  "DMAX.de": [
-   "UCnytvQ-VexQ43pYx6KX-DPw"
-  ],
-  "DMAX.it": [
-   "UCf_u9tMRzOhdEvzOZjbicVg"
-  ],
-  "DMAX.tr": [
-   "UCuEgo07zsZr_FTcNTETRS5Q"
-  ],
-  "donauKanalTV.at": [
-   "UCTPRiePuqI1NBBLq6Ko-sqw"
-  ],
-  "DoveTV.ng": [
-   "UCbgM7xAXYYB6eX_CipYlTQw"
-  ],
-  "DRRamasjang.dk": [
-   "UCHhb-6cExmNezU5EeTjhUuw"
-  ],
-  "DubaiOne.ae": [
-   "UCSxgAuvlTk5Ts2_Co4tmoyQ"
-  ],
-  "DubaiRacing.ae": [
-   "UCmJr9VRnC8Q1TCIrf2G8bcg"
-  ],
-  "DurontoTV.bd": [
-   "UCFpAtv5HG8zFVTblY4liS5g"
-  ],
-  "E4.uk": [
-   "UC7YJqQIW_NACsE8wGZslsLw"
-  ],
-  "EBCAsia.tw": [
-   "UCRhS_N4GAAtxz4lJ6kB12iw"
-  ],
-  "EBCFinancialNews.tw": [
-   "UCuzqko_GKcj9922M1gUo__w"
-  ],
-  "EBCNews.tw": [
-   "UCR3asjvr_WAaxwJYEDV_Bfw"
-  ],
-  "EBCYOYO.tw": [
-   "UCiWRSesvSYmY7YOyz0tv_zQ"
-  ],
-  "EBS.kr": [
-   "UC-swf20n5xdKW0waeLpXPFQ"
-  ],
-  "ElHayatTV.dz": [
-   "UCfOU7pvD66X5yVTNIbOhILw"
-  ],
-  "ElhiwarEttounsiTV.tn": [
-   "UCXzmMkXaHxMVlutDBD8goHA"
-  ],
-  "ElMehwarChannel.eg": [
-   "UCYoo3rvwB24q9_kRCgR897Q"
-  ],
-  "ElnasTV.eg": [
-   "UC_7rmGviqlPKHV0hdGOpiOQ"
-  ],
-  "ElToroTV.es": [
-   "UC2T6NU6-JLWzAzaGdqvNyzA"
-  ],
-  "ElTrece.ar": [
-   "UC0DM_mHV2u6dj8ig51GkQwg"
-  ],
-  "ElTreceInternacionalEurope.ar": [
-   "UC0DM_mHV2u6dj8ig51GkQwg"
-  ],
-  "ElTreceInternacionalLatinAmerica.ar": [
-   "UC0DM_mHV2u6dj8ig51GkQwg"
-  ],
-  "ElTreceSatelital.ar": [
-   "UC0DM_mHV2u6dj8ig51GkQwg"
-  ],
-  "ENAChannel.gr": [
-   "UC_E3ROtebnZXH708dOeBgDQ"
-  ],
-  "EnglishClubTV.uk": [
-   "UCSwuNujaXrVEP81-bNX-m6g"
-  ],
-  "EnnaharTV.dz": [
-   "UCISILw7UC9gYmVtlyQOS9aw"
-  ],
-  "Enterr10Bangla.in": [
-   "UC4_ot3DUs7i0tCj2uwZrG6A"
-  ],
-  "EpirusTV1.gr": [
-   "UCiAJQPb2PaLzoiU8xhlTsRw"
-  ],
-  "ERT1.gr": [
-   "UC0jVU-mK53vDQZcSZB5mVHg"
-  ],
-  "ERT3.gr": [
-   "UCqrgAOkMe5fpHqeebbWI-3w"
-  ],
-  "ERTSports.gr": [
-   "UC0jVU-mK53vDQZcSZB5mVHg"
-  ],
-  "ESPNDeportes.us": [
-   "UCca0vbaYjyan1ZiQjYxtPFA"
-  ],
-  "EspresoTV.ua": [
-   "UCMEiyV8N2J93GdPNltPYM6w"
-  ],
-  "EuronewsRussian.fr": [
-   "UCFzJjgVicCtFxJ5B0P_ei8A"
-  ],
-  "Eurosport.fr": [
-   "UClhp9g6TPiqCTOlcw0ROfNg"
-  ],
-  "Eurosport4K.fr": [
-   "UClhp9g6TPiqCTOlcw0ROfNg"
-  ],
-  "EuroStar.tr": [
-   "UCic774P_z2d2PFaIGvkFuGw"
-  ],
-  "ExtraLive.eg": [
-   "UClBJd_3NSum7hbgavUvsvIw"
-  ],
-  "ExtraNews.eg": [
-   "UCGyS7uRX_tmdfAgf-4tsUlg"
-  ],
-  "FashionTVEurope.fr": [
-   "UCqzju-_WMKsgNx8R3QwupQQ"
-  ],
-  "FashionTVHD.fr": [
-   "UCqzju-_WMKsgNx8R3QwupQQ"
-  ],
-  "FashionTVUHD.fr": [
-   "UCqzju-_WMKsgNx8R3QwupQQ"
-  ],
-  "FenTV.bg": [
-   "UCxeMrViqXdLty51nKv3x-bQ"
-  ],
-  "FIGHTINGTVSamurai.jp": [
-   "UCH-L0L7S0Zo3_Vco-ZPKVWw"
-  ],
-  "FijiOne.fj": [
-   "UCVTeoj32Acm0PdM5k69P6YQ"
-  ],
-  "FlashTV.tr": [
-   "UCNcjCb2RnA3eMMhTZSxZu3A"
-  ],
-  "FNX.us": [
-   "UCqoSe2jgnQeiA5sIRunLHXA"
-  ],
-  "FonteTV.br": [
-   "UCwdG9Y6OIXQE-P059Fa5nLw"
-  ],
-  "FoodNetwork.it": [
-   "UCKzaxarMbfMwyFRafHcrXVA"
-  ],
-  "Fox.fi": [
-   "UCHnBNb7NfeD63QyJNuIQwaw"
-  ],
-  "FoxLeague.au": [
-   "UC4uG6XoaVfbDgv6eKq4kkfg"
-  ],
-  "FoxSports.ar": [
-   "UCA5DCzl1x1oGcgZXwqgn7Dg"
-  ],
-  "France3.fr": [
-   "UCRUzYNNHZktEHuqbBz-2wgQ"
-  ],
-  "France4.fr": [
-   "UCm-2W1oCsPc2a9tQ3D7I_Gg"
-  ],
-  "Franceinfo.fr": [
-   "UCO6K_kkdP-lnSCiO3tPx7WA"
-  ],
-  "Freeform.us": [
-   "UCQ8RapbM0DvGham-zDZEeFA"
-  ],
-  "FreeIndeedTV.ng": [
-   "UC3B2aXH0nSkXE6ET_8UIqpQ"
-  ],
-  "FriesischerRundfunkFriedeburg.de": [
-   "UCVwFnSaCfUD_UbkmWuZZ7FA"
-  ],
-  "Frisbee.it": [
-   "UCKN1mNa2_y9P2BhR1RlcqQA"
-  ],
-  "FTVNews.tw": [
-   "UC2VmWn8dAqkzlQqvy02E1PA"
-  ],
-  "FutbolTV.uz": [
-   "UC-CkenEoqKwseuozPjjJR3A"
-  ],
-  "GaanBangla.bd": [
-   "UCQE1lrNtxcz0Na4F0afHrPw"
-  ],
-  "GeoKahani.pk": [
-   "UCqwpV8sprCEp67wNPP7wRZQ"
-  ],
-  "Giallo.it": [
-   "UCXlIEhspebBXiQjdK6FrwGA"
-  ],
-  "GloboplayNovelas.br": [
-   "UCXUf_NoRtZcarN82SXbJAdQ"
-  ],
-  "GoldenEagleCartoon.cn": [
-   "UCo2sOTJ2HuPfXSSzvhRPCJQ"
-  ],
-  "GoodTV.tw": [
-   "UCpHgvLfY23_S6jvT8BuZ3kQ"
-  ],
-  "GreenChannel.jp": [
-   "UCbJibiRNKxH9pTuXfZJnVqA"
-  ],
-  "GTV.id": [
-   "UCHc8PjWfjZUFVmPQeLcFT2g"
-  ],
-  "GulliGirl.ru": [
-   "UC8Ms_oQiwriY9md7XPHWspA"
-  ],
-  "HaberGlobal.tr": [
-   "UCtc-a9ZUIg0_5HpsPxEO7Qg"
-  ],
-  "Habitat.tr": [
-   "UCqlYZD6jtK1sm2ZqlQJA3xg"
-  ],
-  "HakkaTV.tw": [
-   "UCyGUGDvCeXapYlu8FYZHFag"
-  ],
-  "HalkTV.tr": [
-   "UCf_ResXZzE-o18zACUEmyvQ"
-  ],
-  "HangMeasHDTV.kh": [
-   "UCm1syRy-B1uAkeecQS_2I3w"
-  ],
-  "Hayat.ba": [
-   "UC8LsYbBwRBkPyvGfWYpcCkw"
-  ],
-  "HGTV.ca": [
-   "UCDjtkt_yysmuteEpT27wxmA"
-  ],
-  "History.it": [
-   "UCg-6-wXgkreL12ahB5pjDcw"
-  ],
-  "HLDRDTV.kr": [
-   "UCNaTUVRdXYsPlZwxic63icw"
-  ],
-  "HLKUDTV.kr": [
-   "UCg-qGip7EZ1ALNVElht5HXw"
-  ],
-  "HLN.us": [
-   "UCyAN55vvo8odHHg7QY1pf5w"
-  ],
-  "HLQSDTV.kr": [
-   "UCKRzvNMudg0lZQ41lafuahg"
-  ],
-  "HopeChannelTanzania.tz": [
-   "UCd-Q13Ld2cuutzCcQk7OD8w"
-  ],
-  "HorseTV.it": [
-   "UCE1F_TU5Bmh89sMbfuy9jiQ"
-  ],
-  "HOT8.il": [
-   "UCox5OAXbuivHAI9j8NH4Pyw"
-  ],
-  "HunanTV.cn": [
-   "UC1pHFqCMAIHP8gr4lYGtNLA"
-  ],
-  "ICTV2.ua": [
-   "UChJ5W743nHEUCcM1xCFf-5g"
-  ],
-  "IdealTV.br": [
-   "UC2Z9ziwLtRDKIDGmURsXhVQ"
-  ],
-  "ImayamTV.in": [
-   "UCh9s5G_gtvtGuEPfOODy2Wg"
-  ],
-  "ImparjaTV.au": [
-   "UCOp5ZpRBLr_zNZDysqgQf1w"
-  ],
-  "Inter.ua": [
-   "UCu4JDSNiATbH7Rkv0YWvMPg"
-  ],
-  "IRIBMostanad.ir": [
-   "UC6m7kHAMbPhx6XtxZd9HM_g"
-  ],
-  "Islandia.ua": [
-   "UCFsMTNtpoT5hvyNK1IUxqAQ"
-  ],
-  "ITV1.uk": [
-   "UCoEqHpK5VNVEBRvwL0EW8Gw"
-  ],
-  "JamunaTV.bd": [
-   "UCN6sm8iHiPd0cnoUardDAnw"
-  ],
-  "JeemTV.qa": [
-   "UCSquc8Ruq68uIX8xPCVQJxw"
-  ],
-  "JKN18.th": [
-   "UC95SaPHGP1Py_V96Fkj_4tQ"
-  ],
-  "JTBC.kr": [
-   "UCF3UEVPt5zZTlBVJwDG317g"
-  ],
-  "JTV.us": [
-   "UC9depPiZijkug50cDGvIGow"
-  ],
-  "K2.it": [
-   "UCxiQkPuUQVc2FRiE87pfyMQ"
-  ],
-  "K2.ua": [
-   "UCqx4yvx6j8q0qKDQ5ASr8Lw"
-  ],
-  "KALB.us": [
-   "UC98l6wEfamthnaMB_-EuXPw"
-  ],
-  "Kan11.il": [
-   "UCKqFqiCe1dCUxRe0_YNZ6gg"
-  ],
-  "Kanal10.xk": [
-   "UCw72VwqUWpNDlO9caRyLGNQ"
-  ],
-  "Kanal5.mk": [
-   "UCqyOkS9_lPZHB13yfM8b0Zw"
-  ],
-  "Kanal5.se": [
-   "UCla1P6TzCetvMHJ6ZHyXxgA"
-  ],
-  "Kanal7.tr": [
-   "UC0eqqV7viCLfcT39SphmHBQ"
-  ],
-  "KansaiTV.jp": [
-   "UCQdqyXhOtKYUFPehQT8rvLA"
-  ],
-  "KapatidTV5.ph": [
-   "UCiFx0kZFjR29u0uJxTSq5MQ"
-  ],
-  "Karameesh.jo": [
-   "UCZ7V5FSAdPkRjPf64pPx9-Q"
-  ],
-  "KarbalaTV.iq": [
-   "UCI4gZRGRdfnfPajdxs8QtPQ"
-  ],
-  "Keshet12.il": [
-   "UC5KbmHkBV59FzJ-Dr5wfrKg"
-  ],
-  "Ketnet.be": [
-   "UCD8Sq94-0EXyb59S_GFppuQ"
-  ],
-  "KJLA5714.us": [
-   "UCuU78tG4gdaEP-VrVuzjM8Q"
-  ],
-  "KlanKosova.xk": [
-   "UC_SXHVF21a9FqvEbtsyNcPg"
-  ],
-  "KnessetChannel.il": [
-   "UCpjNXONNE-JUz7QACB1Cgcw"
-  ],
-  "KolkataTV.in": [
-   "UCNvCQpcafnbW4KQ8X7oQ9kg"
-  ],
-  "KompasTV.id": [
-   "UC5BMIWZe9isJXLZZWPWvBlg"
-  ],
-  "KoreanCentralTelevision.kp": [
-   "UCF5Vd3t4LWovaZNj57tsexA"
-  ],
-  "KRT.tr": [
-   "UCVKWwHoLwUMMa80cu_1uapA"
-  ],
-  "KusKus.ua": [
-   "UCe8xXzvl4OTeZNs3rCZWuHQ"
-  ],
-  "KWSMLD324.us": [
-   "UC9depPiZijkug50cDGvIGow"
-  ],
-  "Kyiv.ua": [
-   "UCcjer2fP4gm72s__h8nqYIQ"
-  ],
-  "LaayouneTV.ma": [
-   "UCS4O_gIPPvkPAjZiEAKI99g"
-  ],
-  "LahoreNews.pk": [
-   "UC0CbUVRC1d1RvunYbp3w2qQ"
-  ],
-  "LakeSumterTV.us": [
-   "UCH47U3R3EZ8yVH96m2wbIfw"
-  ],
-  "LandleTV.at": [
-   "UCxNQjQYuqfTyi2ElKqrfx6w"
-  ],
-  "LaSeptima.es": [
-   "UCOCGPFW1UqPP9zdol7vEK1A"
-  ],
-  "LaSexta.es": [
-   "UCh1OgMIWOlDBhFEYL3DHWjQ"
-  ],
-  "LausitzTV.de": [
-   "UChSVp_Vx476wAYiqnZV6uXA"
-  ],
-  "LCI.fr": [
-   "UCewhc0fvja891XkpIPGRMxQ"
-  ],
-  "LemarTV.af": [
-   "UC4TjjoiklE7zMJPN7jEqJGw"
-  ],
-  "LEquipe.fr": [
-   "UCyIV8rkza5Uk_sJIhqilBvQ"
-  ],
-  "LibyaAlrasmiaChannel.ly": [
-   "UCbVnQk4x5h9tePpB6d4EN3A"
-  ],
-  "LibyaPanoramaChannel.ly": [
-   "UCT1gmE0rCwcSlYKzpOQ6mdA"
-  ],
-  "LifeTV.tw": [
-   "UCmF1GHk6FVg9WdiMJaf05Hg"
-  ],
-  "LittleSaigonTV.us": [
-   "UCH47U3R3EZ8yVH96m2wbIfw"
-  ],
-  "Logo.us": [
-   "UCuiK2XdDcyAd7TS9ioMqx6A"
-  ],
-  "LRTTV.lt": [
-   "UC4KnMZaxcv1KZDAJsgHXcOA"
-  ],
-  "M6.fr": [
-   "UCoJs009FeAVHzLZv6WyBf9g"
-  ],
-  "MadiTV.cd": [
-   "UCrdYamNfPUmBfX2F9LpXLdg"
-  ],
-  "MagentaSport.de": [
-   "UChr7ZXDFiPOEl543HM4Aj8g"
-  ],
-  "Makan33.il": [
-   "UC0_B_wGJuCn9YktQ0mEuHAQ"
-  ],
-  "MakedoniaTV.gr": [
-   "UCP29yMK4wim2fc7wFeDBL-Q"
-  ],
-  "MalchinTV.mn": [
-   "UCmdrKKNLbpKdLKm7DQ-kGBg"
-  ],
-  "Mangas.fr": [
-   "UCRWUqJwTan9QFDoVJLFIwJw"
-  ],
-  "ManjariTV.in": [
-   "UCVrQivfE36parKjbyEQdeJQ"
-  ],
-  "MasperoZaman.eg": [
-   "UColf1L4k9OVGwzuwNkzEOLg"
-  ],
-  "Match.ru": [
-   "UCtetJiD_llxdGL4Uh5-Oe2w"
-  ],
-  "MBC1.ae": [
-   "UCPvObfhnwu_QNi6mc4z5UPQ"
-  ],
-  "MBC4.ae": [
-   "UCLnQlfpGY1OSJ8HUlYRnvqw"
-  ],
-  "MBCAction.ae": [
-   "UCNYIXeDQovRVy0TlmSta2Ow"
-  ],
-  "MBCMasr.eg": [
-   "UCnFKsbAof9fRv614I4wJX_w"
-  ],
-  "MBCPersia.ae": [
-   "UCzH_7hfL6Jd1H0WpNO_eryQ"
-  ],
-  "MBCTV.kr": [
-   "UChY4PXxJI0aJYsGT1X6INWA"
-  ],
-  "MDF1.de": [
-   "UC578250bRc3smkQXn9SrKjw"
-  ],
-  "Mega.ua": [
-   "UCm4FaCulLF6JlPzdIbGYepA"
-  ],
-  "MegaChannel.gr": [
-   "UCpWa_Y5O7U2oQLAz-FRllwg"
-  ],
-  "MegaNews.gr": [
-   "UCfzaleROwmEIf6rsGeb2tGA"
-  ],
-  "MEGOGOSport.ua": [
-   "UCCKMcQ8NpxeEN0h8LLe-y6Q"
-  ],
-  "MeTele.jp": [
-   "UCi0G7DKWKF84acD3jKDCquQ"
-  ],
-  "MeTVToons.us": [
-   "UCPvuxauS3dvihblzr8IRYAw"
-  ],
-  "Milliy.uz": [
-   "UC3HJv6JriejmABDHWi9OCjA"
-  ],
-  "MITV.ng": [
-   "UCwshB3pFGce9MXx5fNctfIw"
-  ],
-  "MixOne.eg": [
-   "UCB7UTuUwdjrUEpnmnGK3O-A"
-  ],
-  "Mnet.kr": [
-   "UCepUWUpH45hRTi-QePdq1Bg"
-  ],
-  "mnews.tw": [
-   "UC4LjkybVKXCDlneVXlKAbmw"
-  ],
-  "MohonaTV.bd": [
-   "UC9b_MnX3HN9ABYT89QqYMTw"
-  ],
-  "MOMENTS.de": [
-   "UCB1vyFse0YbdAhBMDGYqVhg"
-  ],
-  "MrezaTV.hr": [
-   "UCm8PEuUbDmr2d6XuOSPKlIw"
-  ],
-  "MSG.us": [
-   "UChU3XsRYdEqexby9F8dk2eg"
-  ],
-  "MTAGambia.gm": [
-   "UCUmjHhyERlrSZ84Fo8Po8Xg"
-  ],
-  "MTV.jp": [
-   "UCbjDRsncYazJ6U2QrcOcV3A"
-  ],
-  "Mult.ru": [
-   "UCM3vklq_KgWZDmbfg_0Yg_A"
-  ],
-  "Multishow.br": [
-   "UCIzAIM-zatIDHErC0Z23hbQ"
-  ],
-  "MunchenTV.de": [
-   "UCE1qoGwuxVCkIMRZOL6MIKA"
-  ],
-  "MusicBoxPolska.pl": [
-   "UCKLPPaABw5nmIKaa8dJmwNw"
-  ],
-  "MuzTV.ru": [
-   "UC2eH4vw5JuVpzLDrCkxW2pQ"
-  ],
-  "MVLaoTV.la": [
-   "UCaXc059AUwYllJjhFEN07Xw"
-  ],
-  "NationalGeographicAbuDhabi.ae": [
-   "UCLiTe0aOHShx7hXGyqZ9UIw"
-  ],
-  "NationalTV.mn": [
-   "UCdbE4vgcN3vVWzriJKTJ2Kg"
-  ],
-  "NatyfTV.ca": [
-   "UCbKNqGl0uFpxcp21xRpt91Q"
-  ],
-  "NavahangTV.fi": [
-   "UC81vAItTYZStA1KvHB-jKhA"
-  ],
-  "NBC.us": [
-   "UCccjdJEay2hpb5scz61zY6Q"
-  ],
-  "NBCSportsNOW.us": [
-   "UCqZQlzSHbVJrwrn5XvzrzcA"
-  ],
-  "NBN.lb": [
-   "UCBWLHGMK10ebd2jndWUnHdw"
-  ],
-  "NDTV.in": [
-   "UCZFMm1mMw0F81Z37aaEzTUA"
-  ],
-  "NewsIndiaTV.in": [
-   "UCO5JA54S9TNAZ5yG3pFKCVg"
-  ],
-  "NewsTVIndia.in": [
-   "UCO5JA54S9TNAZ5yG3pFKCVg"
-  ],
-  "NHKWorldJapan.jp": [
-   "UCSPEjw8F2nQDtmUKPFNF7_A"
-  ],
-  "NickComedyCentralPlus1.de": [
-   "UCQU3PO2g_rmqbmr8VJWvrsA"
-  ],
-  "Nickelodeon.de": [
-   "UCQU3PO2g_rmqbmr8VJWvrsA"
-  ],
-  "Nickelodeon.us": [
-   "UC5M_h2S8Ldoc9M6f7B-_m6A"
-  ],
-  "NickJr.us": [
-   "UCUe6ZpY6TJ0no8jI4l2iLxw"
-  ],
-  "NileSport.eg": [
-   "UCF_UQxhVcUJDQge-vri1KBg"
-  ],
-  "NileTVInternational.eg": [
-   "UCGcjfO36K9s7bKGRUdMyvDg"
-  ],
-  "NipponTV.jp": [
-   "UCkLqBWFde2ZJZfqojgpDqyA"
-  ],
-  "NLOTV.ua": [
-   "UC5EifS230kRgstQx9nK4YlA"
-  ],
-  "NNTV.ru": [
-   "UCSQ7_7Wd7tRN1FBx_SQWFUQ"
-  ],
-  "NovaEraTV.br": [
-   "UCDdVR3jblQkEy-66-j9QHKQ"
-  ],
-  "Nove.it": [
-   "UCUbQUzFjyDtRw-311tyvyzw"
-  ],
-  "NovyiChannel.ua": [
-   "UCAptZHV2-xkB4GJGgSKRsHQ"
-  ],
-  "NRKSuper.no": [
-   "UCDVn8wLFP-zeFVWfWIFb14A"
-  ],
-  "NST.ru": [
-   "UCxtxmZYy_LVvFk7jS4OlK-w"
-  ],
-  "NTV.mn": [
-   "UCdbE4vgcN3vVWzriJKTJ2Kg"
-  ],
-  "NVKSakha.ru": [
-   "UC4OJlQpAmrfVAnAAb62C1zw"
-  ],
-  "o2tv.ru": [
-   "UCELNaq7QEJ7Dn6kslU5FtSg"
-  ],
-  "OCtele.fr": [
-   "UCG0_qtapyqFKtBcGqchh5Aw"
-  ],
-  "OGN.kr": [
-   "UCKDkGnyeib7mcU7LdD3x0jQ"
-  ],
-  "OmanSportsTV.om": [
-   "UClz2SvkY_nUDfnIMAmTPTgw"
-  ],
-  "OneAmericaNewsNetwork.us": [
-   "UCNbIDJNNgaRrXOD7VllIMRQ"
-  ],
-  "OneNews.ph": [
-   "UCzEAC4xGrhpShopTYgBhGJA"
-  ],
-  "OneSports.ph": [
-   "UCXDG9ue-emCN8Ad3h7lERqQ"
-  ],
-  "OnTimeSports.eg": [
-   "UCo2TvjBHS1BtyIkeGGTMe6w"
-  ],
-  "OTR.ru": [
-   "UCLEDtswMcvr0JQ8Bx_pAkfA"
-  ],
-  "OTV.ru": [
-   "UC98dclLj-kHjPVUwXSRMbeQ"
-  ],
-  "OurRootTV.ng": [
-   "UCpb65LD3U5-FWaoAMUyzQJg"
-  ],
-  "Ovation.us": [
-   "UC4uisRHAq21NDX46gC2VsNw"
-  ],
-  "OyeTV.pa": [
-   "UCZivnkUQz_UabCmDoH8KkQQ"
-  ],
-  "ParliamentaryTV.tw": [
-   "UCBVkoTHzszNtJsG7fWaHbsg"
-  ],
-  "PBSKids.us": [
-   "UCrNnk0wFBnCS1awGjq_ijGQ"
-  ],
-  "Pershyi.ua": [
-   "UCKwyN6Zgf3foTk1FWaEE-ZA"
-  ],
-  "PervyyRespublikanskiy.ru": [
-   "UCV9Jp6V91WNmbYBE3lJvBZQ"
-  ],
-  "phoenix.de": [
-   "UCwyiPnNlT8UABRmGmU0T9jg"
-  ],
-  "PhoenixTV.cn": [
-   "UCd9dPMYgV9-IQaZG491TaRw"
-  ],
-  "PlanetTV.si": [
-   "UCyc5eenf2rbFY7OiJq1_n8A"
-  ],
-  "Pobeda.ru": [
-   "UCXWtrfT2EHyHdo7bsdTt2kQ"
-  ],
-  "PolimerTV.in": [
-   "UCkWOEJUCEDWJCA6YAluDCNg"
-  ],
-  "Pop.us": [
-   "UC9y8ogkmgluI6fGsnrQn05A"
-  ],
-  "PravdaTUT.ua": [
-   "UCMkYUvyYTcsu5-1UJOYtjPA"
-  ],
-  "Prime.sy": [
-   "UCDKcuB5VBIVwx1RJfKkSjtg"
-  ],
-  "PTSTaigi.tw": [
-   "UCX6SRupi5lTDbIFJEOpReCQ"
-  ],
-  "PTVNews.pk": [
-   "UC5RvV_LtR1dxPCVFGw6dxXA"
-  ],
-  "QatarTelevision.qa": [
-   "UC2EJXBsWR_5BTCy6R4kIO3A"
-  ],
-  "Qazaqstan.kz": [
-   "UCg7YNHS1ld_LBCupWa1I_AQ"
-  ],
-  "QazSport.kz": [
-   "UC5H6wThXeNmhScP-eJgyDQA"
-  ],
-  "RacerNetwork.us": [
-   "UCZEmfyqxOHjXihr6ioQ7Zuw"
-  ],
-  "RadioyTelevisionMarti.us": [
-   "UCT6G68lD2FQvHwIJ5FEZgcg"
-  ],
-  "Rai4K.it": [
-   "UCKUzdt2sELyxd6mz-bAx3bA"
-  ],
-  "RANSEntertainment.id": [
-   "UCvA9_f5Lwk-poMynabtrZPg"
-  ],
-  "RBKTV.ru": [
-   "UCWAK-dRtTEjnQnD96L6UMsQ"
-  ],
-  "RCTI.id": [
-   "UCE9-bV_MCGgLnH7v4HSApDg"
-  ],
-  "Really.uk": [
-   "UCm_dwtCx0j9M2_W47Ch4pnQ"
-  ],
-  "RealTime.it": [
-   "UCcXFDuIN-uw6aXbn3rywjfQ"
-  ],
-  "RecordTVGoias.br": [
-   "UCsdIGtyuyiW--cidQQ6KUsw"
-  ],
-  "RecordTVRio.br": [
-   "UC-5q6GpZ1my8fV7VGT6LsWg"
-  ],
-  "RedeFamilia.br": [
-   "UC9n34_IrC-Bgt3DIlfdC8pQ"
-  ],
-  "RedeGlobo.br": [
-   "UCEPRQVF6hxGGM9gi1ELaWHg"
-  ],
-  "RedeMassa.br": [
-   "UC_ivzezGBY7YLdVp3_bd5nw"
-  ],
-  "RelevantTV.il": [
-   "UCjjNM-Qa46J-uZwFO2Cx4ng"
-  ],
-  "RENTV.ru": [
-   "UCsxd-Drk7iYG50Ly-LVNWaw"
-  ],
-  "ReteOro.it": [
-   "UCdg4tipjYa4h5PpJGW_rdOA"
-  ],
-  "RheinMainTV.de": [
-   "UC7OnMNrr-w3JV_hrigA1ONw"
-  ],
-  "RIK1.cy": [
-   "UCkvm5aDEB3eVufw9Qnk6qow"
-  ],
-  "RioTVCamara.br": [
-   "UCmkgkpuRbUGzwLSpnV2nevQ"
-  ],
-  "RMCDecouverte.fr": [
-   "UCrLRbgaZX3LIH3q-kTkPZsQ"
-  ],
-  "RMCLife.fr": [
-   "UCB-9qUQAl00ShvXZCZQ8G1w"
-  ],
-  "RomaniaTV.ro": [
-   "UC5Bb0itu0pB46xykW32ck0g"
-  ],
-  "RotanaKhalijia.sa": [
-   "UCsVQJ4sjopcYEQHxWnS2Spg"
-  ],
-  "RoyaNews.jo": [
-   "UCmI6Qe9EiMTyJeFdmf2sgvA"
-  ],
-  "RoyaTV.jo": [
-   "UC_0F7pdI2lfiEGF0Lpa269Q"
-  ],
-  "RTGTV.ru": [
-   "UC4u1NSFxhHpPTBFTRoIYChg"
-  ],
-  "RTN.us": [
-   "UCO9uzKiNiz3DJYgNWGTinZQ"
-  ],
-  "RussiaK.ru": [
-   "UCik7MxUtSXXfT-f_78cQRfQ"
-  ],
-  "RUTV.ru": [
-   "UC4iOjUOUU6HKdCXawYPRCsA"
-  ],
-  "SABCSport.za": [
-   "UCfqRpFJSVSUKMO-LwrvPUOw"
-  ],
-  "SamaaTV.pk": [
-   "UCJekW1Vj5fCVEGdye_mBN6Q"
-  ],
-  "SamaTV.sy": [
-   "UCJekW1Vj5fCVEGdye_mBN6Q"
-  ],
-  "SangeetBangla.in": [
-   "UCj1-lHnvanjWSmgNayNCp2A"
-  ],
-  "SansadTV2.in": [
-   "UCISgnSNwqQ2i8lhCun3KtQg"
-  ],
-  "Sardegna1.it": [
-   "UCq1n7QzihQ_BwMTE00QYPbg"
-  ],
-  "Sat7Kids.cy": [
-   "UCamhL0P40DSU7AIsjD7fg8A"
-  ],
-  "Sat7Pars.cy": [
-   "UCVIbJHX_wx4cnIm1_90x_mw"
-  ],
-  "SBTInterior.br": [
-   "UCfgLINec5p8KFyWVnogp1BA"
-  ],
-  "SBTRio.br": [
-   "UCsRfBAspa72ExrsN347W2xg"
-  ],
-  "SBTSinop.br": [
-   "UC-lgd682nAX962k_DxllU1g"
-  ],
-  "SESCTV.br": [
-   "UCVfUt709AYXDv_ylpkXu8kg"
-  ],
-  "SetantaSportsUkraine.ua": [
-   "UC-M4dS7_cd-k5ZGr-8rHi0g"
-  ],
-  "SETNews.tw": [
-   "UC2TuODJhC03pLgd6MpWP0iw"
-  ],
-  "ShansonTV.ru": [
-   "UCV_cCcwMWRxDuqrjHmqKQtQ"
-  ],
-  "ShayanTV.ru": [
-   "UCHrGaXSt9CBrcZIQ_qWSxww"
-  ],
-  "SigmaTV.cy": [
-   "UCIv8T6uoU9IuzkjB8yJDXCg"
-  ],
-  "SilverbirdTV.ng": [
-   "UC0bTlGrpIUxteb59mnxBpEw"
-  ],
-  "SimayeAzadi.uk": [
-   "UCx2i_FRpFjES0WwyI64brSQ"
-  ],
-  "SindhTVNews.pk": [
-   "UCcZP1mxc96qY2KvU87XGg7w"
-  ],
-  "SkySport4K.it": [
-   "UCAvNr5DMVncoJnJAotXOjOQ"
-  ],
-  "SkySportF1.de": [
-   "UCmaItsxNPLEQ-NIjv5gPScg"
-  ],
-  "Sonce.ua": [
-   "UCdQWkgHqwBYZSlgZfCETDrA"
-  ],
-  "SonyBBCEarth.in": [
-   "UCcIPw0eP8KQPUXh5rK4wp3A"
-  ],
-  "SonyEntertainmentTelevision.in": [
-   "UCpEhnqL0y41EpW2TvWAHD7Q"
-  ],
-  "SonyEntertainmentTelevisionAsia.in": [
-   "UCpEhnqL0y41EpW2TvWAHD7Q"
-  ],
-  "SonyMarathi.in": [
-   "UC1VShXGomrvEyn60Klc2i7Q"
-  ],
-  "SonyPal.in": [
-   "UCw7xjxzbMwgBSmbeYwqYRMg"
-  ],
-  "SonySAB.in": [
-   "UC6-F5tO8uklgE9Zy8IvbdFw"
-  ],
-  "Soyuz.ru": [
-   "UCmT_7bJwaBtmKqhBpwV6hmA"
-  ],
-  "SpaceShowerTV.jp": [
-   "UCfAtGIKIpprVAAj-kydSatg"
-  ],
-  "SpiegelTV.de": [
-   "UC1w6pNGiiLdZgyNpXUnA4Zw"
-  ],
-  "Sporza.be": [
-   "UCDTPBrTd_E9t0beseSGP_Pw"
-  ],
-  "StarChineseChannel.hk": [
-   "UCjgmByGLima4jhbNau43fBg"
-  ],
-  "StarJalsha.in": [
-   "UCvMd32ON30vh2bd-_A5KA1A"
-  ],
-  "StarTV.mn": [
-   "UC2MUfoj2Y3UnjHLNxnX-6qQ"
-  ],
-  "StarTV.tz": [
-   "UCd-cvo8No73ihRVucTzCR8Q"
-  ],
-  "STB.ua": [
-   "UCrb7XNZEwPheovXjgbkH5vg"
-  ],
-  "STS.ru": [
-   "UCdmauIL-k-djcct-yMrf82A"
-  ],
-  "STSkids.ru": [
-   "UCiR_DVo6Zf7Pye92bPLTOCQ"
-  ],
-  "STSLove.ru": [
-   "UCpJ75-WA0P3EsEgGfhzkZrQ"
-  ],
-  "Subbota.ru": [
-   "UCeu5lcMzcUQJ6zmrjxESDFg"
-  ],
-  "SudanTV.sd": [
-   "UCy1yCwgjunlgCQOT4kEcLgA"
-  ],
-  "SuldTV.mn": [
-   "UCOJ4Eaiw_SWr2p8y66ggXvg"
-  ],
-  "SunnaTV.sa": [
-   "UCROKYPep-UuODNwyipe6JMw"
-  ],
-  "SunTV.jp": [
-   "UCoslznRuvXIAriI5z51-DPg"
-  ],
-  "SuspilneKultura.ua": [
-   "UCpzZB5rRJ0W7KzjVvfbMxew"
-  ],
-  "SuspilneNovyny.ua": [
-   "UCPY6gj8G7dqwPxg9KwHrj5Q"
-  ],
-  "SVTBarn.se": [
-   "UCG4t_7XwB_DXdrpvf4U1pgg"
-  ],
-  "SYFY.de": [
-   "UCCtRe5sokPJY54Uavw7jwww"
-  ],
-  "Syri.al": [
-   "UCrhOdWxeea0IF_H7jV4y7tQ"
-  ],
-  "SyrianNewsChannel.sy": [
-   "UClm30t2F4FHzzkN9Irtr-8A"
-  ],
-  "T24.ru": [
-   "UCMmUdoY22K4vmDY54FM-srQ"
-  ],
-  "TABIChannel.jp": [
-   "UCAxLy5jKqs8_fAI9INnb9aw"
-  ],
-  "TADAA.my": [
-   "UCn8edV4_FKw1G5-aXn50lLg"
-  ],
-  "TanzaniaSafariChannel.tz": [
-   "UC8N49A4Slwyu5CnArB5cVKQ"
-  ],
-  "TarihTV.tr": [
-   "UCCqdeUhe7kv8gzZlfgQ4Iqw"
-  ],
-  "TaybaTV.sd": [
-   "UCXzqL0tyxeTd01QgLOtdekA"
-  ],
-  "TAYTV.tr": [
-   "UCjkRA7KEdp7PDKDUs396XHg"
-  ],
-  "TBN.ru": [
-   "UC0gSz3UqXWiQm_9B0VJTJOA"
-  ],
-  "TBN.us": [
-   "UCq1BLq3MpYj0-77WKQPu5Cg"
-  ],
-  "Telefe.ar": [
-   "UCHc3el42hXKKhjs_1vzWk9A"
-  ],
-  "TelefeRosario.ar": [
-   "UCPr0HEFKN8wtDIfcPsVB10Q"
-  ],
-  "Telemadrid.es": [
-   "UCv2BcgqxHSrl2QQfIkjR5Eg"
-  ],
-  "Telemantova.it": [
-   "UCuumhdK0iWmvJsiFfp2UemQ"
-  ],
-  "TelevisionMurciana.es": [
-   "UCdcVjtfRbyMvpBDjBj44xyA"
-  ],
-  "TeleXitos.us": [
-   "UCAlyXtx70pJBebnBYltRFcQ"
-  ],
-  "teltOwkanal.de": [
-   "UCNGTCU7OvpRnGRkELshDZAg"
-  ],
-  "TeN.eg": [
-   "UCIt3SC3X_6DPGsBa-9_KffA"
-  ],
-  "Tevecat.es": [
-   "UClzlFYcx5AbYsn-R5jka43w"
-  ],
-  "TFM.sn": [
-   "UC5NQ49FVRIAuWE1el6L2gkg"
-  ],
-  "TG4.ie": [
-   "UC_xS76ZZEkVk1Lx-H23J01w"
-  ],
-  "TheCountryNetwork.us": [
-   "UCP7MrR1zOD4OjwoxI2QPTcw"
-  ],
-  "TheCW.us": [
-   "UCPWQWav6BpPvtanCtloXkiw"
-  ],
-  "TheIsraeliNetwork.il": [
-   "UCPO-PwgjVvhLw5tQpcPI2kA"
-  ],
-  "TiJi.fr": [
-   "UCHUPhHa9v3Qz6eP753QfdLg"
-  ],
-  "TiJi.ru": [
-   "UCHUPhHa9v3Qz6eP753QfdLg"
-  ],
-  "TimesBrasil.br": [
-   "UCY-FPXguTtLHSTK5YpQ-sgQ"
-  ],
-  "TLC.fr": [
-   "UCKMxkqXSDXUeF91aSvl_roA"
-  ],
-  "TLC.uk": [
-   "UC2vlpX8sNDBmPcY_1_QSGJg"
-  ],
-  "TMC.fr": [
-   "UCj_cy8dscJ9gfBSvvxvm3HA"
-  ],
-  "TMTV.mn": [
-   "UCLoAJnhU1dMD4_rv4qVlpjw"
-  ],
-  "TN8.ni": [
-   "UCvYKEdThn5Ui7m5xntkukHQ"
-  ],
-  "TNH.ht": [
-   "UCsrshxT_qpz5TAiBLZwyUOw"
-  ],
-  "TOLOnews.af": [
-   "UCknKEREcKsqhB9DFvT61LZQ"
-  ],
-  "ToloTV.af": [
-   "UCqhY2i3JiRK0mZIUXP0CoQw"
-  ],
-  "Tooniverse.kr": [
-   "UCMIclL_bqlsiy2eP6tNfORw"
-  ],
-  "TPA1.ao": [
-   "UCpf7-LhTbmKk11p4nqw5LYA"
-  ],
-  "TRT1.tr": [
-   "UCvFudBDDILdDljN4VIZ4Msw"
-  ],
-  "TRT2.tr": [
-   "UC2r8FIjCvkYbcbxVe5koa_g"
-  ],
-  "TRT3.tr": [
-   "UCfYNqluOf8EbQkL44otydMw"
-  ],
-  "TRTSpor.tr": [
-   "UCfYNqluOf8EbQkL44otydMw"
-  ],
-  "TsargradTV.ru": [
-   "UCoXqmHLTVFUy2rlMeL-1h2g"
-  ],
-  "TSports.bd": [
-   "UC2t9imwIR7xlDfma3CmRKJQ"
-  ],
-  "TunisnaTV.tn": [
-   "UCE3V4l5-_4cTYhGtfcxdxdA"
-  ],
-  "TV1.tz": [
-   "UCWE7dGSujOiHhiyRvm9CMaQ"
-  ],
-  "TV2Direkte.no": [
-   "UCTQJ4_K6Y-CE3XttBXyvGbA"
-  ],
-  "TV3.es": [
-   "UCSfMEzJX9i4-3Xl6KFv3DAA"
-  ],
-  "TV3.ru": [
-   "UCEaMapukJHDX1qYHCpH3StQ"
-  ],
-  "TV3.si": [
-   "UCjT3_VxRGx0o1wHcWtdcXOQ"
-  ],
-  "TV4.se": [
-   "UCyRDvl5au7MCMmu6iFUHAPw"
-  ],
-  "TV5.mn": [
-   "UCBfiursQXfU5rd6opLUuL5w"
-  ],
-  "TV5.ph": [
-   "UCiFx0kZFjR29u0uJxTSq5MQ"
-  ],
-  "TV5.ua": [
-   "UCjkrkGAZTkQBch9U6tFq1ig"
-  ],
-  "TV5MondeLatinAmerica.fr": [
-   "UCpkvOBzH9vEwuMGqvZF250Q"
-  ],
-  "TV6.md": [
-   "UCsVNMCH7Jj0VhwFeVk-we-g"
-  ],
-  "TV6.se": [
-   "UCILusiDNRukDlra4TwS0NnA"
-  ],
-  "TV8.mn": [
-   "UCQ-ZPXXBoiGtsHQnVaQWyTA"
-  ],
-  "TV9Gujarati.in": [
-   "UCeJWZgSMlzqYEDytDnvzHnw"
-  ],
-  "TVA.de": [
-   "UCewOKosqlmfY8AvksH8Psiw"
-  ],
-  "TVAlvorada.br": [
-   "UCklJae6sLRuX_VL77IXLRTQ"
-  ],
-  "TVAratu.br": [
-   "UCX_Nxpcz-9EXhRIlaoo2c-w"
-  ],
-  "TVAsahi.jp": [
-   "UCrEU0b3lpZyrFh7VImwWkxA"
-  ],
-  "TVBrasil.br": [
-   "UCSv9d0kQegylHWpP83jWSQg"
-  ],
-  "TVCamara.br": [
-   "UCWPcRRK2QWv3p7QokIINQKA"
-  ],
-  "TVCidadeVerde.br": [
-   "UCvJ1AGdJwRhGWM5n6D-SX9w"
-  ],
-  "TVClube.br": [
-   "UCOFMoDHG-vKXs-f5vcG7JaQ"
-  ],
-  "TVDifusoraLeste.br": [
-   "UCjXm2qsTIFUiWMP4SWdLamg"
-  ],
-  "TVDifusoraSul.br": [
-   "UCklJae6sLRuX_VL77IXLRTQ"
-  ],
-  "TVEBahia.br": [
-   "UC3croy4Mmkr_CpssQihMytw"
-  ],
-  "TVGuanandi.br": [
-   "UC4sC4NukVpXo9RfItHGk6Ow"
-  ],
-  "TVI.pt": [
-   "UC5lg8zKcnJ1rnxR6lPgD1ug"
-  ],
-  "TVKanagawa.jp": [
-   "UCtDEkfJlNHq_ONjQnsX5YeA"
-  ],
-  "TVLiberdade.br": [
-   "UCsSwS2qrfc11f-m3WxsWsKQ"
-  ],
-  "TVNET.tr": [
-   "UC8rh34IlJTN0lDZlTwzWzjg"
-  ],
-  "tvNShow.kr": [
-   "UCiRtotv7cVOYWF2_WIrJvPw"
-  ],
-  "tvNStory.kr": [
-   "UCBHNpZdf3he6kvzyescOBAQ"
-  ],
-  "TVP3Bydgoszcz.pl": [
-   "UC2lk1lNOxeYBLnZpjE4TQvQ"
-  ],
-  "TVPalmaplus.rs": [
-   "UCm_O_PdRSOTNxHfBDUlS2Cg"
-  ],
-  "TVRepublika.pl": [
-   "UCc282c_TN8xIba_Z6GaDnQw"
-  ],
-  "TVRI.id": [
-   "UCyIMsCzDRm8_y_6wM26_PWQ"
-  ],
-  "TVRISport.id": [
-   "UCkBne1KzqJjhYs46xkHpbZQ"
-  ],
-  "TVRIWorld.id": [
-   "UCR2p5aYh29pVfgh2xvtq8Nw"
-  ],
-  "TVSaitama.jp": [
-   "UCePu9zCrsJ7fRx1b2l07nMA"
-  ],
-  "TVSerraDourada.br": [
-   "UCuODGS_c39psNvI8f3bYN_g"
-  ],
-  "TVTarobaCascavel.br": [
-   "UCpMk4QnCk9uzGjbM9FcmreQ"
-  ],
-  "TVTarobaLondrina.br": [
-   "UCpMk4QnCk9uzGjbM9FcmreQ"
-  ],
-  "TVThathi.br": [
-   "UC9n34_IrC-Bgt3DIlfdC8pQ"
-  ],
-  "TVUNAM.mx": [
-   "UCrnbT_nd9Dvg87PXefx7pQA"
-  ],
-  "TVVitoria.br": [
-   "UCZH2128cKzWPAOmgTldKn7Q"
-  ],
-  "TyCSports.ar": [
-   "UC72ZaBKI-Bo5fjmWEYonhJw"
-  ],
-  "UlkeTV.tr": [
-   "UCi65FGbYYj-OzJm2luB_fNQ"
-  ],
-  "UlusalKanal.tr": [
-   "UC6T0L26KS1NHMPbTwI1L4Eg"
-  ],
-  "Urdu1.pk": [
-   "UC_LdgZiGPqhvkOlSQR1H1cA"
-  ],
-  "UTV.cl": [
-   "UC8EdTmyUaFIfZvVttJ9lgIA"
-  ],
-  "VCALTV.us": [
-   "UCZPerBrbvGQZ0VlYv9aHv1A"
-  ],
-  "VerginaTV.gr": [
-   "UCPfQ2aQuJf6npyzjEVQp52A"
-  ],
-  "VeryTV.th": [
-   "UC0y6jwVrLmM5Y5eqfLnTNGw"
-  ],
-  "VoiceTV.th": [
-   "UCpHTAE2EOwWkWGnW2HY8gRw"
-  ],
-  "VPItv.ve": [
-   "UCVFiIRuxJ2GmJLUkHmlmj4w"
-  ],
-  "VRT1.be": [
-   "UCB0gz41oH3LOmGIX1EODvCA"
-  ],
-  "VRTCanvas.be": [
-   "UClxySOx5Vjkh-Qk11Xt7OjA"
-  ],
-  "VTM.be": [
-   "UCAuPxvCTxQLY4NvMsya9K2w"
-  ],
-  "VTV4.vn": [
-   "UCQ4JPrrur8XOuxNugXmc39g"
-  ],
-  "W24.at": [
-   "UCvn9oxVDBa-p7VJb-4Lhz7g"
-  ],
-  "W9.fr": [
-   "UCmqlx32boEckOm1P-Paqj-g"
-  ],
-  "WaarTV.iq": [
-   "UC-pSUvJv-A0gtPHiUC4fyOA"
-  ],
-  "WasatTV.ly": [
-   "UCTjGk6smzE1z4P_nI8dUqJw"
-  ],
-  "WBNA2111.us": [
-   "UCXhAHm2n8LSAtyf6ATnoC2g"
-  ],
-  "WEAO492.us": [
-   "UCd2QBrKT_GzjlsMOX4lLHOQ"
-  ],
-  "WELT.de": [
-   "UCZMsvbAhhRblVGXmEXW8TSA"
-  ],
-  "WestChannel.gr": [
-   "UCH8bDk7-E55FrsxuF5M5IOg"
-  ],
-  "WGGSTV161.us": [
-   "UCkKNCGd1Ebv_8DjGZjv6fvg"
-  ],
-  "WhitewaterEducationTelevision.us": [
-   "UC3jNbP_Gsm-ZdpoKGRV3GSg"
-  ],
-  "WMYOCD245.us": [
-   "UCndjy5X-3kFGtzS5HlBdHxw"
-  ],
-  "WNEO452.us": [
-   "UCd2QBrKT_GzjlsMOX4lLHOQ"
-  ],
-  "Wow.uk": [
-   "UCnwaU7j34C92ywMHXJahHRA"
-  ],
-  "WPolscePL.pl": [
-   "UCPiu4CZlknkTworskK79CPg"
-  ],
-  "WYESTV321.us": [
-   "UC1U1A6yM6CNrk47pOVDrB9g"
-  ],
-  "XezerTV.az": [
-   "UCPjXjVUiLart4XFstZgPYtA"
-  ],
-  "XSport.ua": [
-   "UC5fsOsxBas1aq9_dWwY8Hpg"
-  ],
-  "YarmoukTV.jo": [
-   "UC7C_CcwPgrg_nBo-jcqiZ8A"
-  ],
-  "YemenTodayTV.ye": [
-   "UC5mpSx_20_N324TStGjJ-wg"
-  ],
-  "YemenTV.ye": [
-   "UCmdgAcBW7sMCOFUoRDpclmQ"
-  ],
-  "YesIsraeli.il": [
-   "UCx3RaaIbBtXzjP5K4LDg80w"
-  ],
-  "ZamalekTV.eg": [
-   "UCeFU0ebL1MK2KlBFniRs6Iw"
-  ],
-  "ZarokTV.tr": [
-   "UCVziQcxiRGoWpjpT9Lv16Qw"
-  ],
-  "ZeeTV.in": [
-   "UCppHT7SZKKvar4Oc9J4oljQ"
-  ],
-  "ZeeWorld.za": [
-   "UCdxk_T-82-s_J4ChPpw2sdg"
-  ],
-  "ZeeYuva.in": [
-   "UCIazsInC4K2jtAEZVnnNKHA"
-  ],
-  "ZeeZest.in": [
-   "UCtMVgKecqimjQIaC9E9kFFQ"
-  ],
-  "ZhwandoonTV.af": [
-   "UCc_xDC7v7L4OfGGxwDvwcPA"
-  ],
-  "2M.ma": [
-   "UClozwh5URilIQpDFeXch8qw"
-  ],
-  "2STV.sn": [
-   "UCeLEGbj240J6JhpP7ba8GwA"
-  ],
-  "ARTSTV.et": [
-   "UCSnwxtpNr-2QupM0qi11Y6Q"
-  ],
-  "AfricableTV.ml": [
-   "UClcGoJsvU36E7GOJZ5Og49Q"
-  ],
-  "AlAnisTV.dz": [
-   "UClhc_0qfdQHMmiHRii5TOPA"
-  ],
-  "AlhayatTV.eg": [
-   "UCWuj6cpZL_T1U508Y082u3g"
-  ],
-  "AmharaTV.et": [
-   "UCx8pCDzeiIQaKuVsj46G3Dg"
-  ],
-  "Arewa24.ng": [
-   "UCJyFkDxxIgPVz-x_0UZPqfg"
-  ],
-  "AriseNews.uk": [
-   "UCyEJX-kSj0kOOCS7Qlq2G7g"
-  ],
-  "BETV.bi": [
-   "UCVUc3kOEQYPyyNO8t65PuNg"
-  ],
-  "BabaTV.ug": [
-   "UCilQ77_bUV7m9fFAmyfB9hQ"
-  ],
-  "BalageruTV.et": [
-   "UCScCjYbR_WiJkQcxBvmvwtA"
-  ],
-  "BlueNileChannel2.sd": [
-   "@hitclubvnmexcom"
-  ],
-  "BlueNileChannel.sd": [
-   "UC3xHkSn2j4YqfZRKGskS6eA"
-  ],
-  "BukeddeTV2.ug": [
-   "@bukeddeonline"
-  ],
-  "BukeddeTV1.ug": [
-   "UCbL0amMi8Ggvtzrmq5W_xTQ"
-  ],
-  "BustopTV.zw": [
-   "UCGXpCeZNe7kzeHqMlg96Ebg"
-  ],
-  "CBC.eg": [
-   "UCB6sc84dcg6VQGB_d89sx2g"
-  ],
-  "ChadaTV.ma": [
-   "UCYRU2z5qgD5GLKD-NkH3myA"
-  ],
-  "ChannelYemaswati.sz": [
-   "UCqrHl75s7fcw6lcDFZigQVg"
-  ],
-  "ChannelsTV.ng": [
-   "UCEXGDNclvmg6RW0vipJYsTQ"
-  ],
-  "CheriflaTV.ml": [
-   "UCgjxTdb6FX7DbpqkAXagboQ"
-  ],
-  "CitizenTV.ke": [
-   "UChBQgieUidXV1CmDxSdRm3g"
-  ],
-  "Congo26TV.cd": [
-   "UCOOspsQZpsPBJC5fVU5pw3g"
-  ],
-  "CrownTV.tz": [
-   "UCWHlCJN-WTamGWp4E6ZrhsA"
-  ],
-  "DMC.eg": [
-   "UCEeFa7t5I0fqpcLGF-36TEw"
-  ],
-  "DakarActuTV.sn": [
-   "UCG0t6XiAHui-ziz7SwFTN0g"
-  ],
-  "DiamondTV.zm": [
-   "UCQbCnOIxLOSNV1ZFdQnPWxg"
-  ],
-  "DodomaTV.tz": [
-   "UCcwPMiX4-cF--HcIA98gSOQ"
-  ],
-  "EATV5.tz": [
-   "UCyYzMKBalg6jMVNuC-JRMog"
-  ],
-  "EBC.et": [
-   "UCOhrz3uRCOHmK6ueUstw7_Q"
-  ],
-  "EBSMusika.us": [
-   "@ebstvWorldwide",
-   "c/ebstvWorldwide",
-   "UCVcc_sbg3AcXLV9vVufJrGg"
-  ],
-  "EBS.us": [
-   "UCVcc_sbg3AcXLV9vVufJrGg"
-  ],
-  "EbruTV.ke": [
-   "UCdYjYt4YGhEbCGMv1fbv0pg"
-  ],
-  "EchoroukNews.dz": [
-   "UCg4fKdYdbkKHOflXxg-8m5Q"
-  ],
-  "ElDjazairN1.dz": [
-   "UCw1FgB-4HzFxKcX3GMx6x5w"
-  ],
-  "ElwataniaTV.dz": [
-   "UCrlNcuh-u3CLh_0xIVLz90A"
-  ],
-  "EquinoxeTV.cm": [
-   "UCXriNfPc0bkHIp0G9YTwYEw"
-  ],
-  "EvasionTV.gn": [
-   "UC3_DQBk-aIt1F2taGRfWM5A"
-  ],
-  "EyeAfricaTV.gm": [
-   "UCLYggzo8r31yYj3mjZDrSrA"
-  ],
-  "FarinWata.ng": [
-   "UCm6XLjzqlQyA95wQiRlNinA"
-  ],
-  "FlashTV.rw": [
-   "UCmSoIKucpc_LxwgulqROZXg"
-  ],
-  "GRTSTV.gm": [
-   "UCYwjVaOlm2D8SeQMokIAjhw"
-  ],
-  "ObonuTV.gh": [
-   "@gbcghanatube",
-   "@thegbcghana"
-  ],
-  "GTV.gh": [
-   "UCm8MfVSyDrrB34TZhU3YVBA"
-  ],
-  "Gabon1ere.ga": [
-   "UCaquwJdQ-Ud6f7upWUQjDPQ"
-  ],
-  "GalaxyTVLagos.ng": [
-   "UCEXjRWW0shCg0MHj8kI7oEQ"
-  ],
-  "HopeChannelKenya.ke": [
-   "UC-ugP6AcvKwiO8gs5BnEXkA"
-  ],
-  "JoyNews.gh": [
-   "UChd1DEecCRlxaa0-hvPACCw"
-  ],
-  "JoyPrime.gh": [
-   "UC9hyY_wWSJnkUKPfrfOP4dQ"
-  ],
-  "K24.ke": [
-   "UCt3SE-Mvs3WwP7UW-PiFdqQ"
-  ],
-  "KTN.ke": [
-   "UCf6g7vpP47W-frkGkHIgZ7g"
-  ],
-  "KTNHome.ke": [
-   "UCkWr5PLM8hp8M4WNIkjpKsQ"
-  ],
-  "KanaTV.et": [
-   "UCvgODwKEq2GS7zxacxvYa6Q"
-  ],
-  "KantankaTV.gh": [
-   "UCM3D_wKHtySC4Ij8Or3GQtQ"
-  ],
-  "LibyaAlhadathTV.ly": [
-   "UCm0dWiQIYWpWu13Q2qrQQzw"
-  ],
-  "LifeTV.ci": [
-   "UCjV4LsFRnOsM_qzDk15bB5Q"
-  ],
-  "LolweTV.ke": [
-   "UCv59gwDoN_VKXJcH4rxYkOA"
-  ],
-  "LunthaTelevision.mw": [
-   "UCQwGM6J9ikXhdsMTOxKZGkg"
-  ],
-  "M24TV.ma": [
-   "UCxzxd8IK9u5WieWqRS7ULjw"
-  ],
-  "MamlakaTV.ke": [
-   "UCLYXfLiMpt1E2SsVnhyY_xA"
-  ],
-  "MasharikiTV.bi": [
-   "UCLXwY3fNPbTSK7b2y-2JhpA"
-  ],
-  "Medi1TVMaghreb.ma": [
-   "UCfXlL8avQjg74WbRyksr9bQ"
-  ],
-  "MetroTV.gh": [
-   "UCxIRHsgOnO7-bLaIfvSr8Mw"
-  ],
-  "SparkTV.ug": [
-   "user/ntvuganda"
-  ],
-  "NTVUganda.ug": [
-   "UCwga1dPCqBddbtq5KYRii2g"
-  ],
-  "NessmaElJadida.tn": [
-   "UC-48PCT3flS86JkLzxlTA9g"
-  ],
-  "NewsCentral.ng": [
-   "UCPLKy4Ypb4mfblbjJI8Aljw"
-  ],
-  "NjataTV.ke": [
-   "UCYj0xUdcIp-pi0unrROeAGQ"
-  ],
-  "OBN.et": [
-   "UC-sZOi65unPqSK0Shl3Snyg"
-  ],
-  "OneAfricaTV.na": [
-   "UCpEz1isDX2co1Tmw0jTC6mA"
-  ],
-  "OnuaTV.gh": [
-   "UCTHR7PQdogwvExbFDuKH3kg"
-  ],
-  "ParliamentTV.za": [
-   "UC-JR9Voq8LwxPCxKwqieRpQ"
-  ],
-  "PlusTVAfrica.ng": [
-   "UCkY5L8JYwx7BT0cOXYZX_dw"
-  ],
-  "RTNC.cd": [
-   "UCip2DNtZUPC82a_xLLTFcgA"
-  ],
-  "RamogiTV.ke": [
-   "UCmKXJ4C59JjVVJ-axXfpJcg"
-  ],
-  "SABC2.za": [
-   "UCAVmHjQH2rGQ58MGEPlLSWA"
-  ],
-  "SBCTV.so": [
-   "UC08whKX37ZuiGe8kjCImSmQ"
-  ],
-  "STVNoticias.mz": [
-   "UCP-jzGnBEonfeizxP9It6EA"
-  ],
-  "SanyukaTV.ug": [
-   "UCFGT4NnhoWYCB8pb-XPTQkA"
-  ],
-  "SavaneTV.bf": [
-   "UClILPqHfnJV9ZzEcJ5XJeDA"
-  ],
-  "SenTV.sn": [
-   "UC2VK0RIpDWHoWDJVQCJ6COA"
-  ],
-  "SenewebTV.sn": [
-   "UCUotxi5bHZo2hVxyn6Ss6RQ"
-  ],
-  "SomaliCableTV.uk": [
-   "UCl57S9V8ErqQb7-kVE3xIQw"
-  ],
-  "SudanBukra.sd": [
-   "UCLtIKXAxY3uzOcAeiE2r0IA"
-  ],
-  "Sudania24TV.sd": [
-   "UCrH0R6bG_X2FCB9Qt8JWxRg"
-  ],
-  "SwitchTV.ke": [
-   "UCUhrpGr_luwUzVaxiW5Jkhw"
-  ],
-  "TV1.rw": [
-   "UCweH7GISNi4dkJLXtO1tqDQ"
-  ],
-  "TV3.gh": [
-   "UC9VSDs4ZXo3sjOoPkmW2iRQ"
-  ],
-  "TV47Kenya.ke": [
-   "UC_zA9UIWE1fB-jfFk_DBSYw"
-  ],
-  "TVCNews.ng": [
-   "UCgp4A6I8LCWrhUzn-5SbKvA"
-  ],
-  "TVEast.ug": [
-   "UCyHWXn7NWvo4RM4pBLd-VRw"
-  ],
-  "TVPlusMadagascar.mg": [
-   "UCEGz7uOqsNyHZZTlPtzMBmw"
-  ],
-  "TVT.tg": [
-   "UCHRTO7BRAb3GGwQEUxpOUfg"
-  ],
-  "TVWest.ug": [
-   "UCL8O1K8TK81uv75Fd6i6sJw"
-  ],
-  "TeleCongo.cg": [
-   "UCyavCS_0nMefzngu9AN3C8w"
-  ],
-  "TeleTchad.td": [
-   "UCkBbxR5jbO6qXHkswmdKKJg"
-  ],
-  "TigraiTV.et": [
-   "UCW0FmkMO7KkYdIiNKXpY9Ng"
-  ],
-  "TimesTV.mw": [
-   "UCaGzZVnp299iLv127j0pSeQ"
-  ],
-  "TrustTV.ng": [
-   "UCTlqstA2Wrt4fimd_VWKr8g"
-  ],
-  "UBCTV.ug": [
-   "UCvTflPL_YBQdrHcKFI5xdYg"
-  ],
-  "UniversalSomaliTV.uk": [
-   "UCGJNaKasc4UC1Ao_NTppymA"
-  ],
-  "WontumiTV.gh": [
-   "UCn7CnwFDT3wXBE3xqQm5riQ"
-  ],
-  "Y254.ke": [
-   "UCyN7zreAYtk9mRmuCw4ZzHA"
-  ],
-  "AlHudaTV.ke": [
-   "UCdTAsRrQEp-IVoMzKoRG4ZQ"
-  ],
-  "BaiteTV.ke": [
-   "UCKk2VU9VEXwpHTX0G1YELZw"
-  ],
-  "CamnetTV.zm": [
-   "UCAV-N7jdkmYdbp7Gc7LwtTg"
-  ],
-  "CapuchinTV.ke": [
-   "UCHPJTU2lq20S3kQoDONYHgQ"
-  ],
-  "CloudsTV.tz": [
-   "UC6rj98Znu_n_42hRgaObFGA"
-  ],
-  "DOXATV.ke": [
-   "UCsjOTZT2jPf7o3bDU-rQ1jg"
-  ],
-  "EduChannel.ke": [
-   "UCByj0XrDmb0UDUui63EOnhA"
-  ],
-  "EngelosTV.ke": [
-   "UC7Smq-998UhI9ByS3xME5BA"
-  ],
-  "FanaTV.et": [
-   "UCZtXd8pSeqURf5MT2fqE51g"
-  ],
-  "HeavenBoundTV.ke": [
-   "UCC_FIazcTrwBv1Egcc1sgkA"
-  ],
-  "HopeChannelZambia.zm": [
-   "UCGGkwTEcSFv_k7eF7-Lnl1Q"
-  ],
-  "InooroTV.ke": [
-   "UCZlNMLTVNxzwB0axilK-rDw"
-  ],
-  "IthagaTV.ke": [
-   "UCbYyl35BfHMcokwZuVHREag"
-  ],
-  "KissTV.ke": [
-   "UCLGrhz3UascsRUPCiCZYPAw"
-  ],
-  "MBCITV.ke": [
-   "UCtnEZfBxtAiH0_W1pleUxBg"
-  ],
-  "MizpahTV.ke": [
-   "UCF9yr4UH50kxkxf6R8CkA8A"
-  ],
-  "MwangazaTV.ke": [
-   "UCTX5MKA5RgKPyYmGWEXX6cQ"
-  ],
-  "NewzroomAfrika.za": [
-   "UCQMML3hAsx-Mz9j9ZN0tThQ"
-  ],
-  "NiceTVKenya.ke": [
-   "UCbXFnE916MO7LHpim_9COBw"
-  ],
-  "ParliamentofKenya.ke": [
-   "UCXuseB7juWB7DIgTJcwtHFQ"
-  ],
-  "PrayerCaveTV.ke": [
-   "UCFO_MIpACaOgJ5j2_J-_xWw"
-  ],
-  "SABCNews.za": [
-   "UC8yH-uI81UUtEMDsowQyx1g"
-  ],
-  "SBC2.sc SBC3.sc": [
-   "user/SBCSeychelles"
-  ],
-  "SBC1.sc": [
-   "UCLvNYrmd889CSKCRTJ6upmw"
-  ],
-  "SNTVDaljir.so": [
-   "UChK4kLkOrt4NjMF8YluPJOA"
-  ],
-  "SNTV2.so": [
-   "UCi5fZhV7tPitSjnhEHJirGA"
-  ],
-  "SomaliNationalTV.so": [
-   "UCi5fZhV7tPitSjnhEHJirGA"
-  ],
-  "TBC1.tz": [
-   "UCEz71zXmApKBYiH1fReemeA"
-  ],
-  "TchadInfosTV.td": [
-   "UCk4XIvicudloWCSrknPHLBQ"
-  ],
-  "TinkerTV.ke": [
-   "UCEklb--gRrWjI68BEroTGNw"
-  ],
-  "eNewsChannelAfrica.za": [
-   "UCI3RT5PGmdi1KVp9FG_CneA"
-  ],
-  "TeleSahel.ne": [
-   "@RTN-Niger"
   ]
  },
  "twitch": {

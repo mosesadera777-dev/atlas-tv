@@ -9,7 +9,7 @@ import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { SITE_ORIGIN, SITE_URL } from "../src/config/site.ts";
 import { fromRow, isListable, isOthers, isOwnStream, type Channel } from "../src/lib/channel-rules.ts";
 import { firstVariant } from "../src/lib/playlist.ts";
-import { isLasting } from "../src/lib/proof.ts";
+import { isForOneVisit, isLasting, tidy } from "../src/lib/proof.ts";
 import { COUNTRIES, REGIONS } from "../src/data/countries.ts";
 import { sameChannel } from "../src/lib/same-channel.ts";
 import { PER_CALL, type OnAir } from "../src/lib/on-air.ts";
@@ -34,7 +34,9 @@ const before = (await json<{ channels: Channel[] }>("src/data/channels.json")).c
 const { rows, blocked, languages, known, entries } = await readDirectory();
 
 const options = new Map<string, { url: string; part?: true }[]>();
-const add = (id: string, url: string, part?: true) => {
+const add = (id: string, address: string, part?: true) => {
+  if (isForOneVisit(address)) return;
+  const url = tidy(address);
   const list = options.get(id) ?? [];
   if (!list.some((o) => o.url === url)) list.push({ url, ...(part && { part }) });
   options.set(id, list);
