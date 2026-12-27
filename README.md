@@ -58,7 +58,7 @@ Two kinds of streams never go on the list. Addresses made for one visit, with an
 
 `src/content/main-stations.json` names the stations that people look for first, in that order. They come first in their country. What plays at home only comes last, except for a visitor who is there.
 
-A third workflow, **Watch channels** (every Wednesday, or by hand) opens every stream in a real Chrome with the player of the site, and waits until the picture moves. The command above adds the newest result by itself; `node scripts/take-channels.mts --watched` adds only that. One without a picture is marked “often off the air” the first time and leaves the second. The test runs in the United States, so what is closed there counts as open at home only.
+A third workflow, **Watch channels** (every Wednesday, or by hand) opens every stream in a real Chrome with the player of the site, and waits until the picture moves. The command above adds the newest result by itself; `node scripts/take-channels.mts --watched` adds only that. One without a picture is marked “often off the air” the first time and leaves the second. A new channel only comes on the site once it was seen playing here. One on the site keeps its address through one bad day, because another address on the same website can be a sister station’s. The test runs in the United States, so what is closed there counts as open at home only.
 
 ## Films and trailers
 

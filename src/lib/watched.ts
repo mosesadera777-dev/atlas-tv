@@ -23,12 +23,16 @@ export const order = (c: Channel) => (c.home ? 3 : c.doubt ? 2 : c.video || c.tw
 
 const standing = byStanding();
 
-/** Applies a test to the list. A channel without a picture is marked the first time, and leaves the second. A new one is not even added. */
+/** Applies a test to the list. A channel without a picture is marked the first time, and leaves the second. A new one is not even added, nor one that was not watched yet. */
 export function applyWatched<C extends Channel>(channels: C[], watched: Record<string, Watched>, isNew: (c: C) => boolean = () => false): { channels: C[]; gone: { c: C; why: string }[] } {
   const gone: { c: C; why: string }[] = [];
   const kept = channels.flatMap((c): C[] => {
     const seen = watched[c.id];
-    if (!seen || c.video) return c.twitch && !seen && isNew(c) ? [] : [c];
+    if (c.video) return [c];
+    if (!seen) {
+      if (isNew(c)) gone.push({ c, why: "not watched yet" });
+      return isNew(c) ? [] : [c];
+    }
     const { doubt, home, native, ...bare } = c;
     if (seen.ok && seen.lines) return [{ ...bare, ...(seen.native && { native: true }) } as C];
     const rest = { ...bare, ...(native && { native }) };

@@ -97,6 +97,9 @@ describe("what a real browser saw", () => {
   it("does not add a new channel without a picture", () => {
     const seen = { a: { ok: false, why: "manifestLoadError 404" }, b: { ok: false, why: "manifestLoadError 403" }, c: { ok: true, lines: 480, native: true as const } };
     expect(applyWatched([c("a"), c("b"), c("c")], seen, () => true).channels).toEqual([c("c", { native: true }), c("b", { home: true })]);
+    // Nor one that nobody has looked at yet, while one on the site stays without a new test.
+    expect(applyWatched([c("a"), c("d", { video: "x" })], {}, () => true).channels).toEqual([c("d", { video: "x" })]);
+    expect(applyWatched([c("a")], {}, () => false).channels).toEqual([c("a")]);
   });
   it("lists the stations people know first in every country, then what plays, then the doubtful, then what plays at home only", () => {
     const standing = byStanding();

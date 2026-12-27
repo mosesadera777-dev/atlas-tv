@@ -19,8 +19,10 @@ execFileSync("git", ["fetch", "-q", "origin", "watched"]);
 const test = JSON.parse(execFileSync("git", ["show", "FETCH_HEAD:watched.json"], { encoding: "utf8", maxBuffer: 1e8 })) as { syncedAt: string; channels: Record<string, Watched> };
 const fresh = test.syncedAt !== usedAt;
 function seen<C extends Channel>(list: C[], isNew?: (c: C) => boolean): C[] {
-  if (!fresh) console.log("The newest test in a browser is on the list already.");
-  const { channels, gone } = applyWatched(list, fresh ? test.channels : {}, isNew);
+  if (!fresh) console.log("The newest test in a browser is on the list already. It only decides about new channels.");
+  // Marks count tests, so the same test never counts twice for a channel on the site.
+  const results = fresh ? test.channels : Object.fromEntries(list.flatMap((c) => (isNew?.(c) && test.channels[c.id] ? [[c.id, test.channels[c.id]]] : [])));
+  const { channels, gone } = applyWatched(list, results, isNew);
   console.log(`NO PICTURE ${gone.length}: ${gone.map(({ c, why }) => `${c.id} (${why})`).join(", ")}`);
   console.log(`${channels.filter((c) => c.doubt).length} are in doubt, ${channels.filter((c) => c.home).length} play at home only`);
   return channels;
@@ -36,22 +38,30 @@ if (process.argv.includes("--watched")) {
 let input = "";
 for await (const chunk of process.stdin) input += String(chunk);
 const { syncedAt, channels: all, asked = {}, others = {}, failed = {} } = JSON.parse(input) as { syncedAt: string; channels: (Channel & { says?: string })[]; asked?: Record<string, string>; others?: Record<string, string>; failed?: Record<string, string> };
-const checked = all.filter((c) => !isForOneVisit(c.url)).map((c) => ({ ...c, url: tidy(c.url) }));
 const leftOut = new Set((await read("content/left-out.json")) as string[]);
 const old = ((await read("data/channels.json")) as { channels: Channel[] }).channels;
 const featured = (await read("content/featured.json")) as string[];
 const official = new URL("../data/official.json", import.meta.url);
 const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<string, string>; missed?: Record<string, string>; silent?: Record<string, string> };
+const wrong = (await read("content/wrong-streams.json")) as string[];
+const before = new Map(old.map((c) => [c.id, c]));
+/** Another address can be a sister station's, so a channel only gets it when its own does not play on two days in a row. */
+const moved = all.flatMap((c) => {
+  const was = before.get(c.id);
+  const stays = was?.url && !was.home && !was.doubt && tidy(was.url) !== tidy(c.url) && !isForOneVisit(was.url) && !wrong.some((w) => was.url.includes(w)) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt);
+  return stays ? [was] : [];
+});
+const stay = new Map(moved.map((c) => [c.id, c]));
+const checked: (Channel & { says?: string })[] = all.map((c) => stay.get(c.id) ?? c).filter((c) => !isForOneVisit(c.url)).map((c) => ({ ...c, url: tidy(c.url) }));
 /** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play on two days in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
 const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
 const onSite = new Set(old.map((c) => c.id));
 /** What earlier tests in a browser found out about the same stream still holds. */
-const marks = new Map(old.map((c) => [c.id, c]));
 const marked = <C extends Channel>(c: C): C => {
-  const before = marks.get(c.id);
-  if (!before || before.url !== c.url || before.video) return c;
-  return { ...c, ...(before.doubt && { doubt: true as const }), ...(before.home && { home: true as const }), ...(before.native && { native: true as const }) };
+  const was = before.get(c.id);
+  if (!was || was.url !== c.url || was.video) return c;
+  return { ...c, ...(was.doubt && { doubt: true as const }), ...(was.home && { home: true as const }), ...(was.native && { native: true as const }) };
 };
 const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map(marked), (c) => !onSite.has(c.id));
 const ids = new Set(next.map((c) => c.id));
@@ -62,6 +72,7 @@ for (const [ids, says] of Object.entries(others)) console.log(`OTHER NAME ${ids}
 const gone = old.filter((c) => !ids.has(c.id));
 console.log(`GONE ${gone.length}: ${gone.map((c) => c.id).join(", ")}`);
 console.log(`SECOND CHANCE ${again.length}: ${again.map((c) => c.id).join(", ")}`);
+console.log(`KEPT ITS ADDRESS ${moved.length}: ${moved.map((c) => c.id).join(", ")}`);
 console.log("FEATURED BUT GONE:", featured.filter((id) => !ids.has(id)).join(", ") || "none");
 console.log(`${old.length} channels before, ${next.length} now, from ${new Set(next.map((c) => c.country)).size} countries`);
 if (next.length < old.length * 0.8 && !process.argv.includes("--anyway")) throw new Error("A fifth of the channels would go. Nothing was changed.");
@@ -74,5 +85,5 @@ for (const c of checked) if (c.url && test.channels[c.id]) {
   if (ids.has(c.id)) delete silent[c.id];
   else silent[c.id] = syncedAt;
 }
-const missed = Object.fromEntries(again.map((c) => [c.id, syncedAt]));
+const missed = Object.fromEntries([...again, ...moved].map((c) => [c.id, syncedAt]));
 await writeFile(official, JSON.stringify({ ...known, asked: { ...known.asked, ...asked }, missed, silent }, null, 1) + "\n");
