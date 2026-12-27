@@ -165,15 +165,21 @@ export async function matches(part: number, env: Env, ctx: ExecutionContext, cou
   return answer({ checked: list.checked, videos: [...open.filter((v) => v.live || v.starts).slice(0, 80), ...over] });
 }
 
+/** The newest of each channel first, then the second newest of each. Most broadcasters are closed in most countries, and one that posts a lot must not push out the one that is open. */
+export function inTurns(lists: Video[][], limit: number): Video[] {
+  const most = Math.max(0, ...lists.map((l) => l.length));
+  return Array.from({ length: most }, (_, i) => lists.flatMap((l) => l[i] ?? [])).flat().slice(0, limit);
+}
+
 export async function videos(slug: string, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
   const league = getLeague(slug);
   if (!league) return Response.json({ error: "not_found" }, { status: 404 });
-  const list = await cached<Checked>(`videos-4/${league.slug}`, seconds(env), ctx, async () => {
+  const list = await cached<Checked>(`videos-5/${league.slug}`, seconds(env), ctx, async () => {
     // Those that never broadcast matches have nothing in their list of broadcasts.
     const both = (l: League) => l.quiet && l.covers ? [feed(l, "videos", 15)] : [l.busy ? schedule(l, env.YOUTUBE_API_KEY) : feed(l, "live", 15), feed(l, "videos", 15)];
-    const own = both(league);
-    const others = broadcastersOf(league.slug).flatMap(both).map(async (part) => (await part).filter((v) => v.league === league.slug));
-    return check(merge(...(await Promise.all([...own, ...others]))).slice(0, 2 * IDS_PER_CALL), env, league.slug);
+    const own = merge(...(await Promise.all(both(league))));
+    const others = await Promise.all(broadcastersOf(league.slug).map(async (b) => merge(...(await Promise.all(both(b)))).filter((v) => v.league === league.slug)));
+    return check(merge(own, inTurns(others, 4 * IDS_PER_CALL - own.length)), env, league.slug);
   });
   return list ? answer({ checked: list.checked, videos: forCountry(list.videos, country) }) : unavailable();
 }

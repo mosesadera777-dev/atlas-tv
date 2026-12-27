@@ -5,6 +5,7 @@ import { getCountry } from "@/lib/countries";
 import { MATCHES } from "@/lib/live";
 import { playStation, stop, usePlayer } from "@/store/player";
 import worker from "../worker/index";
+import { inTurns } from "../worker/videos";
 
 const entry = (id: string, title: string, at: string) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${at}</published></entry>`;
 const LIVEMODE = "rYhacSar0c5Oq_Qdl3SH-g";
@@ -220,5 +221,13 @@ describe("stations", () => {
     playStation(STATIONS[0]);
     expect(usePlayer.getState()).toMatchObject({ status: "loading", current: { kind: "channel", url: STATIONS[0].url } });
     stop();
+  });
+});
+
+describe("the share of each channel", () => {
+  it("lets no busy channel push out a quiet one", () => {
+    const list = (by: string, n: number) => Array.from({ length: n }, (_, i) => ({ id: `${by}${i}`, title: "", at: "", league: "x", by, match: false }));
+    expect(inTurns([list("a", 9), list("b", 1), [], list("c", 2)], 5).map((v) => v.id)).toEqual(["a0", "b0", "c0", "a1", "c1"]);
+    expect(inTurns([], 5)).toEqual([]);
   });
 });
