@@ -1,6 +1,12 @@
+/**
+ * Dailymotion shows a video on another site only through a player that the site's owner made in Dailymotion Studio.
+ * Its ID goes here. As long as there is none, the series from Dailymotion are not on the site.
+ */
+export const DAILYMOTION_PLAYER: string = "";
+
 /** YouTube's IDs have eleven characters, Dailymotion's are shorter. */
 export const onDailymotion = (id: string) => id.length < 11;
-export const playerUrl = (id: string) => `https://geo.dailymotion.com/player.html?video=${id}`;
+export const playerUrl = (id: string) => `https://geo.dailymotion.com/player/${DAILYMOTION_PLAYER}.html?video=${id}`;
 export const pictureOf = (id: string, small = false) =>
   onDailymotion(id) ? `https://www.dailymotion.com/thumbnail/video/${id}` : `https://i.ytimg.com/vi/${id}/${small ? "default" : "mqdefault"}.jpg`;
 

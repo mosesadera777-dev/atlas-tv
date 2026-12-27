@@ -5,6 +5,7 @@ import leftOut from "@/content/left-out-series.json";
 import { getSeriesMaker } from "@/content/series-makers";
 import demand from "@/data/demand.json";
 import type { Demand } from "./demand";
+import { DAILYMOTION_PLAYER } from "./dailymotion";
 import type { Guide } from "./new-episodes";
 import type { Series } from "./series";
 import { toCard } from "./series-cards";
@@ -12,7 +13,7 @@ import { toCard } from "./series-cards";
 /** For pages while they are built. */
 export const SERIES_AT = data.syncedAt;
 const taken = new Set((data.series as Series[]).map((s) => s.slug));
-export const SERIES = [...(data.series as Series[]), ...(dailymotion.series as Series[]).filter((s) => !taken.has(s.slug))].filter(
+export const SERIES = [...(data.series as Series[]), ...(DAILYMOTION_PLAYER ? (dailymotion.series as Series[]).filter((s) => !taken.has(s.slug)) : [])].filter(
   (s) => getSeriesMaker(s.by) && !(leftOut as string[]).includes(s.slug)
 );
 export const GUIDE = guide as Guide;

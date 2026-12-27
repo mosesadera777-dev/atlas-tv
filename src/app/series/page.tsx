@@ -28,8 +28,8 @@ export default function SeriesPage() {
       <header className="mb-10 mt-6 max-w-3xl">
         <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Free series</h1>
         <p className="mt-5 text-lg leading-relaxed">
-          {formatNumber(EPISODES)} whole episodes of {CARDS.length} series, from the broadcasters and producers who own them. On YouTube the next
-          episode starts by itself, on Dailymotion with the button.
+          {formatNumber(EPISODES)} whole episodes of {CARDS.length} series, from the broadcasters and producers who own them. When one episode
+          ends, the next one starts.
         </p>
       </header>
       <SeriesList initial={CARDS.slice(0, 12)} total={CARDS.length} />
