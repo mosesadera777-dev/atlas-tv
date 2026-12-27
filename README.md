@@ -47,7 +47,7 @@ That prints every new channel. Look through them by eye before they go on: an ad
 
 More ways to find channels, each about once a month:
 
-- **Official in a browser** opens the broadcasters' websites in a real Chrome and notes which stream their player asks for, also from Twitch. Take it over with `git fetch origin playing`, then `node scripts/take-official.mts playing`. With `only` set to `pages` it opens just the pages in `data/live-pages.json`: those where a station says it is live, for stations whose website the lists lack or that hide the page.
+- **Official in a browser** opens the broadcasters' websites in a real Chrome and notes which stream their player asks for, also from Twitch. Take it over with `git fetch origin playing`, then `node scripts/take-official.mts playing`. With `only` set to `pages` it opens just the pages in `data/live-pages.json`: those where a station says it is live, for stations whose website the lists lack or that hide the page. Countries after it narrow the search down: `pages ls mu` for the pages of Lesotho and Mauritius, `all ke` for every website in Kenya.
 - `scripts/more-lists.mts` reads five open lists besides iptv-org (their licences are named there). Their streams count only if the address belongs to the broadcaster. The workflow Channels uses it by itself.
 - `node scripts/find-youtube.mts` adds the YouTube channels that Wikidata (CC0) names.
 - **YouTube names** looks up the likely names in `data/youtube-guesses.json`. Take it over with `git fetch origin names`, then `git show FETCH_HEAD:names.json | node scripts/take-youtube.mts`, and read through what it prints. A name alone proves nothing: put strangers on `src/content/not-theirs.json`.
