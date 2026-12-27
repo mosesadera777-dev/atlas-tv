@@ -57,6 +57,9 @@
  "BukeddeTV1.ug": [
   "https://www.bukedde.co.ug/live"
  ],
+ "CLARTV.lr": [
+  "https://kingsradioliberia.com"
+ ],
  "CRTV.cm": [
   "https://www.crtv.cm",
   "https://www.crtv.cm/live"
@@ -91,6 +94,9 @@
  "EBC.et": [
   "https://www.ebc.et",
   "https://www.ebc.et/live"
+ ],
+ "EBCTV.ss": [
+  "https://ebcservice.wordpress.com"
  ],
  "ERiTV1.er": [
   "https://www.eritv.net",
@@ -148,6 +154,12 @@
  "GhOneTV.gh": [
   "https://ghonetv.com"
  ],
+ "GlobalTVAfrica.cf": [
+  "https://globaltvafrica.tv"
+ ],
+ "HUBTV.bw": [
+  "https://app.hubtv.co.bw"
+ ],
  "HannibalTV.tn": [
   "https://www.hannibaltv.com.tn"
  ],
@@ -157,9 +169,18 @@
  "InooroTV.ke": [
   "https://www.inoorotv.co.ke"
  ],
+ "IntelSportsTV.lr": [
+  "https://intelsports.tv/ott/"
+ ],
  "JoyNews.gh": [
   "https://www.myjoyonline.com/live",
   "https://www.myjoyonline.com/joynews-live"
+ ],
+ "JubaEchoTV.ss": [
+  "https://jubaechotv.com.ss"
+ ],
+ "JubaTV.ss": [
+  "https://jubatvssd.com"
  ],
  "K24.ke": [
   "https://www.k24.digital",
@@ -172,12 +193,23 @@
  "KBN.zm": [
   "https://kbntelevision.com"
  ],
+ "KMTVNews.lr": [
+  "https://mykmtvnews.com"
+ ],
  "KTNHome.ke": [
   "https://www.standardmedia.co.ke/ktnhome/live",
   "https://www.standardmedia.co.ke/ktnhome"
  ],
  "KTNNews.ke": [
   "https://www.standardmedia.co.ke/ktnnews/live"
+ ],
+ "LNTV.lr": [
+  "https://elbcradio.com/lntv/",
+  "https://elbcnews.com"
+ ],
+ "LTV.ls": [
+  "https://lnbs.gov.ls/tv-lesotho",
+  "https://lnbs.gov.ls"
  ],
  "LagosTelevision.ng": [
   "https://www.ltv.ng"
@@ -194,6 +226,11 @@
  "MBC.mw": [
   "https://www.mbc.mw",
   "https://www.mbc.mw/live"
+ ],
+ "MBC1.mu": [
+  "https://mbc.mu",
+  "https://mbcradio.tv/live",
+  "https://mbcradio.tv"
  ],
  "MERUTV.ke": [
   "https://merutv.co.ke"
@@ -218,6 +255,9 @@
   "https://nbs.ug/live",
   "https://nbs.ug"
  ],
+ "NOWTV.bw": [
+  "https://nowtv.gov.bw"
+ ],
  "NTAInternational.ng": [
   "https://www.nta.ng/live",
   "https://www.nta.ng"
@@ -238,6 +278,10 @@
   "https://www.ortb.bj",
   "https://www.srtb.bj"
  ],
+ "ORTCTV.km": [
+  "https://ortc.km",
+  "https://www.ortc.fr"
+ ],
  "ORTM1.ml": [
   "https://www.ortm.ml",
   "https://ortm.ml/direct"
@@ -245,11 +289,20 @@
  "OneAfricaTV.na": [
   "https://www.oneafrica.tv"
  ],
+ "OxygenHD.ss": [
+  "https://oxygentvss.com"
+ ],
+ "ParliamentTV.mu": [
+  "https://mauritiusassembly.govmu.org/mauritiusassembly/"
+ ],
  "ParliamentofKenya.ke": [
   "https://www.parliament.go.ke/live-stream"
  ],
  "PrimeTV.zm": [
   "https://primetvzambia.com"
+ ],
+ "RCRTV.lr": [
+  "https://ramahchristianradiotv.org"
  ],
  "RTA.mg": [
   "https://www.rta.mg"
@@ -277,6 +330,9 @@
  "RTS1.sn": [
   "https://www.rts.sn",
   "https://www.rts.sn/direct"
+ ],
+ "RadioTVBantaba.gw": [
+  "https://www.radiobantaba.com"
  ],
  "RamogiTV.ke": [
   "https://www.ramogitv.co.ke",
@@ -317,6 +373,9 @@
  "SparkTV.ug": [
   "https://www.sparktv.ug"
  ],
+ "SpoonTV.lr": [
+  "https://www.spoonfmradio.com"
+ ],
  "SudanTV.sd": [
   "https://sudantv.tv"
  ],
@@ -335,6 +394,9 @@
  ],
  "TFM.sn": [
   "https://www.tfm.sn"
+ ],
+ "TGB.gw": [
+  "http://www.tgb.gw"
  ],
  "TPA1.ao": [
   "https://tpaonline.ao",
@@ -365,6 +427,9 @@
  "TVMiramar.mz": [
   "https://miramar.co.mz"
  ],
+ "TVS.st": [
+  "https://www.tvs.st"
+ ],
  "TVT.tg": [
   "https://www.tvt.tg"
  ],
@@ -382,6 +447,9 @@
  ],
  "TeleCongo.cg": [
   "https://www.telecongo.cg"
+ ],
+ "TelePlus.mu": [
+  "https://defimedia.info/categorie/teleplus"
  ],
  "TeleSahel.ne": [
   "https://www.rtn.ne",

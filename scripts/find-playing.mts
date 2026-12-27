@@ -46,8 +46,10 @@ const pages: Site[] = Object.entries(live).flatMap(([id, urls]) => {
 });
 const have = Map.groupBy(channels, (c) => c.country);
 const few = (s: Site) => have.get(fromRow(rows.get(s.missing[0].id)!).country)?.length ?? 0;
-const list = [...pages, ...(process.env.ONLY === "pages" ? [] : sites.values())]
-  .filter((s) => s.missing.length > 0)
+/** "pages" for live-pages.json alone, and countries after it for theirs alone: "pages ls mu". */
+const [only, ...countries] = (process.env.ONLY ?? "").split(" ");
+const list = [...pages, ...(only === "pages" ? [] : sites.values())]
+  .filter((s) => s.missing.length > 0 && (countries.length === 0 || countries.includes(s.missing[0].id.split(".").at(-1)!)))
   .sort((a, b) => Number(pages.includes(b)) - Number(pages.includes(a)) || Number(b.streams.length > 0) - Number(a.streams.length > 0) || few(a) - few(b))
   .filter((_, i) => i % parts === part)
   .slice(0, LIMIT);

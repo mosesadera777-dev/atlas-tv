@@ -11,7 +11,7 @@ on:
         description: How long each part may look
         default: "50"
       only:
-        description: '"pages" for data/live-pages.json alone'
+        description: '"pages" for data/live-pages.json alone, "pages ls mu" for those of Lesotho and Mauritius'
         default: ""
 permissions:
   contents: write
