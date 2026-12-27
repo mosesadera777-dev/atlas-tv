@@ -1,6 +1,7 @@
 /**
  * Collects films and trailers from the channels in src/content/film-makers.ts. Runs on GitHub (workflow "Films"),
- * because our Worker holds the YouTube key: node scripts/films.mts OUTPUT
+ * because our Worker holds the YouTube key: node scripts/films.mts OUTPUT films|trailers
+ * "trailers" also says which film owners are on the air around the clock.
  * Costs 2 of YouTube's 10,000 free units a day for each 50 videos it looks at.
  */
 import { writeFile } from "node:fs/promises";
@@ -10,12 +11,14 @@ import type { Listed } from "../src/lib/library-types.ts";
 import { PER_CALL, type OnAir } from "../src/lib/on-air.ts";
 import { ask } from "./ask-worker.mts";
 
+const what = process.argv[3] === "trailers" ? "trailers" : "films";
 const films: Film[] = [];
 const failed: string[] = [];
 let looked = 0;
-const queue = [...MAKERS];
-/** Open to the whole world, or nearly: a page that is the same for everybody cannot leave films out by country. */
-const everywhere = (v: Listed) => !v.allowed && (v.blocked?.length ?? 0) <= 3;
+const makers = MAKERS.filter((m) => (m.shows === "trailers") === (what === "trailers"));
+const queue = [...makers];
+/** Open to the whole world. In a cinema room everybody sees the same film, so nobody may be shut out of it. */
+const everywhere = (v: Listed) => !v.allowed && !v.blocked?.length;
 await Promise.all(
   Array.from({ length: 3 }, async () => {
     for (let m = queue.shift(); m; m = queue.shift()) {
@@ -43,8 +46,8 @@ await Promise.all(
 /** Film owners that broadcast around the clock. */
 const live: OnAir[] = [];
 const owners = MAKERS.filter((m) => m.shows !== "trailers").map((m) => m.channel);
-for (let i = 0; i < owners.length; i += PER_CALL) live.push(...(await ask<OnAir[]>("on-air", owners.slice(i, i + PER_CALL)).catch((e) => (console.log(String(e)), []))));
-for (const l of live) console.log(`ON THE AIR ${l.name}: ${l.title} ${l.allowed ? "only some countries" : ""}`);
+if (what === "trailers") for (let i = 0; i < owners.length; i += PER_CALL) live.push(...(await ask<OnAir[]>("on-air", owners.slice(i, i + PER_CALL)).catch((e) => (console.log(String(e)), []))));
+for (const l of live) console.log(`ON THE AIR ${l.name}: ${l.title}`);
 console.log(`${films.length} films, shorts and trailers out of ${looked} videos. Failed: ${failed.join(", ") || "none"}`);
-if (failed.length > MAKERS.length / 3) throw new Error("Too many channels failed");
-await writeFile(process.argv[2], JSON.stringify({ syncedAt: new Date().toISOString().slice(0, 10), failed, films, live: live.filter((l) => !l.allowed && (l.blocked?.length ?? 0) <= 3) }, null, 1) + "\n");
+if (failed.length > makers.length / 3) throw new Error("Too many channels failed");
+await writeFile(process.argv[2], JSON.stringify({ syncedAt: new Date().toISOString().slice(0, 10), failed, films, ...(what === "trailers" && { live: live.filter((l) => !l.allowed && !l.blocked?.length).map((l) => ({ id: l.video, title: l.title, by: MAKERS.find((m) => m.channel === l.channel || m.channel === l.asked)!.slug })) }) }, null, 1) + "\n");

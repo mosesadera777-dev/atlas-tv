@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { PAUSE, isTrailer, mixed, programme, runs, type Film } from "@/lib/cinema";
+import { MAKERS, ROOMS } from "@/content/film-makers";
+import { PAUSE, isFilm, isTrailer, mixed, programme, runs, shortTitle, type Film } from "@/lib/cinema";
 
 const film = (id: string, seconds: number, by = "x"): Film => ({ id, title: id, by, seconds, at: "2026-01-01" });
 const films = [film("a", 90), film("b", 50), film("c", 190)];
@@ -31,4 +32,31 @@ it("says how long a film runs", () => expect([runs(30), runs(3540), runs(3600), 
 it("knows a trailer", () => {
   for (const t of ["Dune: Part Three | Official Trailer", "Superman - Teaser Trailer", "Le Film - Bande-annonce", "Yeni Film Fragman"]) expect(isTrailer(t), t).toBe(true);
   for (const t of ["Trailer Reaction!", "Behind the Scenes", "Official Clip", "Trailer Launch Event", "Official Gameplay Trailer"]) expect(isTrailer(t), t).toBe(false);
+});
+it("finds the name of a film in its title", () => {
+  const names: [string, string][] = [
+    ["GOLMAAL RETURNS | Full Movie (HD) | Ajay Devgn, Kareena Kapoor", "GOLMAAL RETURNS"],
+    ["Romantic Family Drama Movie | Dil Hai Tumhaara | Full Movie (HD)", "Dil Hai Tumhaara"],
+    ["EVERY SINGLE LIFETIME - Nigerian Movies 2026 Latest Full Movies", "EVERY SINGLE LIFETIME"],
+    ["OKOSISI - UCHE MONTANA, YUL EDOCHIE, Latest 2026 Nigerian Full Movie", "OKOSISI - UCHE MONTANA, YUL EDOCHIE"],
+    ["Bulandi Full Hindi Movie 4K | Anil Kapoor", "Bulandi"],
+    ["The Phantom of the Opera", "The Phantom of the Opera"],
+    ["Drive | Full Movie", "Drive"],
+    ["Full Movie", "Full Movie"],
+  ];
+  for (const [title, name] of names) expect(shortTitle(title)).toBe(name);
+});
+it("takes whole films and nothing around them", () => {
+  expect(isFilm("Drive | Full Movie", 5940, "films")).toBe(true);
+  expect(isFilm("Drive | Full Movie", 1200, "films")).toBe(false);
+  for (const t of ["Best of Kishore Kumar Jukebox", "Drama Season 2", "MASTER CLASS on Editing", "Ore Olorun Part 2", "Two films: Double Feature"]) expect(isFilm(t, 6000, "films"), t).toBe(false);
+  expect(isFilm("Packages | Sci-Fi Short Film | DUST", 480, "shorts")).toBe(true);
+});
+it("has no channel twice, and a room for every film owner", () => {
+  expect(new Set(MAKERS.map((m) => m.channel)).size).toBe(MAKERS.length);
+  expect(new Set(MAKERS.map((m) => m.slug)).size).toBe(MAKERS.length);
+  for (const m of MAKERS) {
+    expect(m.channel).toMatch(/^UC[\w-]{22}$/);
+    if (m.shows !== "trailers") expect(ROOMS.map((r) => r.slug)).toContain(m.room);
+  }
 });

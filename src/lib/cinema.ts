@@ -46,6 +46,21 @@ export function mixed(films: Film[]): Film[] {
     .map((x) => x.film);
 }
 
+const NOISE = /\b((latest|new|full|hindi|dubbed|south|nigerian|nollywood|yoruba|official|free|complete|superhit|blockbuster|english|drama|action|romantic|thriller|horror|western|crime|comedy|family|indian|film|movies?|hd|4k|uhd|ultra|utlra|20\d\d)\s*)+$/i;
+const EMPTY = /^(full (hd )?movie|film completo|pel[ií]cula completa|full film|full documentary|hd|4k|new|dust|alter|omeleto)( \(?(hd|4k)\)?)?$/i;
+/** The name of the film without the shouting around it: "GOLMAAL RETURNS | Full Movie (HD) | Ajay Devgn" */
+export function shortTitle(title: string): string {
+  const parts = title
+    .replace(/[([]\s*(4k|hd|full hd|uhd|4k uhd|4k u[lt]+ra hd)\s*[)\]]/gi, " ")
+    .split(/\s*\|+\s*/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter((p) => p && !EMPTY.test(p) && p.replace(NOISE, "").trim() !== "");
+  const first = parts[0] ?? title;
+  // Producers often end with "- Latest 2026 Nigerian Full Movie".
+  const cut = first.replace(/\bfull (hindi |action |crime |western )*(movie|film)\b.*$/i, "").replace(/(\s[-–,]\s*|,\s*)[^-–,]*$/, (tail) => (NOISE.test(tail.replace(/^[\s,–-]+/, "")) && tail.replace(NOISE, "").replace(/[\s,–-]/g, "") === "" ? "" : tail));
+  return cut.replace(/\blatest (yoruba|nigerian) movie\b.*$/i, "").replace(/[\s,–-]+$/, "").trim() || first;
+}
+
 /** "1 h 42 min" */
 export function runs(seconds: number): string {
   const minutes = Math.max(1, Math.round(seconds / 60));
@@ -54,11 +69,18 @@ export function runs(seconds: number): string {
 
 /** What people call a trailer, and not a reaction to one or a film's "making of". */
 export const isTrailer = (title: string) =>
-  /\b(trailer|teaser|tr[aá]iler|bande[- ]annonce|fragman)\b/i.test(title) && !/\b(reaction|review|breakdown|explained|shorts?|behind the scenes|game|gameplay|making of|launch event|press meet|song)\b/i.test(title);
+  /\b(trailer|teaser|tr[aá]iler|bande[- ]annonce|fragman)\b/i.test(title) && !/\b(reaction|review|breakdown|explained|shorts?|behind the scenes|game|gameplay|making of|launch(es)? (event|trailer)|launches|press meet|song|kingdom hearts|fortnite|marvel rivals|galactic racer|announcement trailer|reveal trailer|update trailer|showcase|tomorrow|tga|xbox|playstation|creators react)\b/i.test(title);
 
-const NOT_A_FILM = /\b(trailers?|teasers?|jukebox|songs?|scenes?|compilation|episodes?|ep\.? ?\d+|s\d+ ?e\d+|season|serial|marathon|back to back|collection|podcast|interview|live ?stream|q&a|panel|lecture|making of|behind the scenes|best of|top \d+|recap|full series|web series|concert|soundtrack|double feature|movies? marathon|\d+ (full |hit )?movies|\d+ in 1)\b|\bpart[ -]?(\d|one|two|three)\b|🔴/i;
+const NOT_A_FILM = /\b(trailers?|teasers?|jukebox|songs?|scenes?|compilation|episodes?|ep\.? ?\d+|s\d+ ?e\d+|season|serial|marathon|back to back|collection|podcast|interview|live ?stream|q&a|panel|lecture|making of|behind the scenes|best of|master ?class|conversation|retrospective|concluding|top \d+|recap|full series|web series|concert|soundtrack|double feature|movies? marathon|\d+ (full |hit )?movies|\d+ in 1)\b|\bpart[ -]?(\d|one|two|three)\b|🔴/i;
 /** One whole film: long enough, and not a series, a row of songs or several films in one. */
 export function isFilm(title: string, seconds: number, shows: "films" | "shorts"): boolean {
   if (NOT_A_FILM.test(title)) return false;
   return shows === "films" ? seconds >= 3600 && seconds <= 4 * 3600 : seconds >= 240 && seconds <= 3000;
+}
+
+/** A film owner that broadcasts around the clock. */
+export interface LiveFilm {
+  id: string;
+  title: string;
+  by: string;
 }

@@ -57,19 +57,12 @@ export const MAKERS: Maker[] = [
   trailers("filmone", "FilmOne", "UCtaPTPWV07v_SQ4qcs_aAUw"),
   trailers("ster-kinekor", "Ster-Kinekor", "UCSgqIt8tLciU6l91D3GZgQQ"),
 
-  films("world", "paramount-movies", "Paramount Movies", "UC9YHyj7QSkkSg2pjQ7M8Khg"),
-  films("world", "warner-films", "Warner Bros. Entertainment", "UCgKkNPU2Ib7_TcyAl8M2S-w"),
   films("world", "popcornflix", "Popcornflix", "UCVFYikepF-avelvuIaQ_lHA"),
-  films("world", "movie-central", "Movie Central", "UCGBzBkV-MinlBvHBzZawfLQ"),
   films("world", "filmrise", "FilmRise", "UC8IHAQMuiJdY6ALuhG7iU8Q"),
   films("world", "maverick", "Maverick Movies", "UC2u3R3pjOiPZu4LtTlKkxdw"),
   films("world", "indie-rights", "Indie Rights Movies", "UCJuyiB0GT9-q92gC_M3XLpg"),
   films("world", "shout", "Shout! Studios", "UCpHaAKu74UHvcYCi2g_PvBQ"),
-  films("world", "kino-lorber", "Kino Lorber", "UCtlPYzQ188v4gHQ5VyikNiw"),
   films("world", "film-detective", "The Film Detective", "UCWNH6WeWgwMaWbO_5VfhiTQ"),
-  films("world", "vision-films", "Vision Films", "UCum9i7xS1DBSOC_G13yxlBg"),
-  films("world", "freestyle", "Freestyle Digital Media", "UCNMCL22y5uBb_RGkSdEKHJw"),
-  films("world", "nfb", "National Film Board of Canada", "UCeihXBww7ckKsKDF3JX13gA"),
   films("korea", "korean-film-archive", "Korean Film Archive", "UCvH6u_Qzn5RQdz9W198umDw", 5),
   films("europe", "netzkino", "Netzkino", "UCGkHFrwE8KEuOHPVsIOskAg"),
   films("europe", "minerva", "Film&Clips by Minerva Pictures", "UCNT5YLfnn2cQGIxGw8iOxJQ"),
@@ -79,21 +72,17 @@ export const MAKERS: Maker[] = [
   films("india", "ultra", "Ultra Movie Parlour", "UCYauDsl-rswjQGpA0_-Z9Pw"),
   films("india", "pen", "Pen Movies", "UC3ar28GS6o1p0m_wabfk2zw"),
   films("india", "nh-studioz", "NH Studioz", "UCxtwjNPrymSvS4UD_6HgcxQ"),
-  films("india", "nfdc", "NFDC India", "UC_BcV2Da-TzBvFXWiSxUA1Q"),
-  films("india", "svf", "SVF Movies", "UCXokGzAS1tSy5NJUpAigu_w"),
   films("nollywood", "apata", "APATATV+", "UC83tx3zGcvQ_rXzsZigTnEA"),
   films("nollywood", "ruth-kadiri", "Ruth Kadiri", "UCjcFNZE51DmSrGYBqixs0Ug"),
   films("nollywood", "omoni-oboli", "Omoni Oboli TV", "UCbvdwZvZgdl-pPyomEmaEfg"),
   films("nollywood", "uche-montana", "Uche Montana TV", "UCGRC6hm8mD8WqeY0auwrCrQ"),
   films("nollywood", "maurice-sam", "Maurice Sam TV", "UCThviXLHvH8VwqxQEa4vZaw"),
-  films("nollywood", "nollywood-pictures", "Nollywood Pictures TV", "UCi8vPG6uMxIjoZMhLLX2BkQ"),
   films("nollywood", "sandra-okunzuwa", "Sandra Okunzuwa TV", "UCf6hnTFeMiX6FCwLEGDIjOw"),
   films("nollywood", "yorubahood", "Yorubahood", "UC3BYT_REpOi_DNhluVO2ndw"),
   shorts("omeleto", "Omeleto", "UCTMt7iMWa7jy0fNXIktwyLA"),
   shorts("dust", "DUST", "UC7sDT8jZ76VLV1u__krUutA"),
   shorts("alter", "ALTER", "UCMOB6uDg7e-h8OuCw8dK2_Q"),
   shorts("short-of-the-week", "Short of the Week", "UCyp-EzJrdTOd9uNPvmdst-w"),
-  shorts("blender", "Blender Studio", "UCz75RVbH8q2jdBJ4SnwuZZQ"),
 ];
 const bySlug = new Map(MAKERS.map((m) => [m.slug, m]));
 export const getMaker = (slug: string) => bySlug.get(slug);
@@ -103,10 +92,11 @@ export interface Room {
   name: string;
   lead: string;
 }
+/** Rooms of the cinema. "trailers" has its own page. */
 export const ROOMS: Room[] = [
-  { slug: "world", name: "World Cinema", lead: "Feature films from American and Canadian studios and distributors." },
+  { slug: "world", name: "World Cinema", lead: "American independent films, old Westerns and cult titles from the distributors that sell them." },
   { slug: "nollywood", name: "Nollywood", lead: "Nigerian films from the producers and actors who made them." },
-  { slug: "india", name: "Indian Cinema", lead: "Bollywood, films from the south and Bengal, from the companies that own them." },
+  { slug: "india", name: "Indian Cinema", lead: "Bollywood classics and dubbed films from the south, from the companies that sell them." },
   { slug: "korea", name: "Korean Classics", lead: "Restored films from the Korean Film Archive, most with English subtitles." },
   { slug: "europe", name: "European Cinema", lead: "Films from German and Italian distributors, often in those languages." },
   { slug: "shorts", name: "Short Films", lead: "Award-winning short films: drama, science fiction and horror." },

@@ -95,6 +95,8 @@ export function isOwnStream(url: string, website: string): boolean {
   return customer.replaceAll("-", "").startsWith(name) || words.some((w) => w.startsWith(name));
 }
 
+/** Film channels of known broadcasters, checked by hand. Most others in the directory show films that they do not own. */
+const FILM_CHANNELS = new Set(["AlankarTV.in", "Cine34.it", "TVN3.cl", "Charge.us", "3CatPlatsbruts.es"]);
 /** Channels made of licensed films and series, or of nothing but selling. */
 const LEFT_OUT = new Set(["movies", "series", "shop", "xxx", "classic"]);
 
@@ -115,7 +117,7 @@ export function readEntries(text: string, rows: Map<string, Row>, blocked: Set<s
 /** Film channels need a closer look at who owns the films, so they only pass when asked for. */
 export const isFilm = (row: Row) => /movies|classic/.test(row.categories);
 export const isListable = (row: Row, blocked: Set<string>, films = false) =>
-  row.is_nsfw !== "TRUE" && !row.closed && !blocked.has(row.id) && !row.categories.split(";").some((c) => LEFT_OUT.has(c) && !(films && (c === "movies" || c === "classic" || c === "series")));
+  row.is_nsfw !== "TRUE" && !row.closed && !blocked.has(row.id) && !row.categories.split(";").some((c) => LEFT_OUT.has(c) && !((films || FILM_CHANNELS.has(row.id)) && (c === "movies" || c === "classic" || c === "series")));
 export const fromRow = (row: Row): Omit<Channel, "url" | "home"> => ({
   id: row.id,
   name: row.name,

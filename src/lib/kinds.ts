@@ -16,6 +16,7 @@ export const KINDS: Kind[] = [
   { slug: "music", name: "Music", covers: ["music"], lead: "Videos, concerts and radio studios with a camera in the corner." },
   { slug: "kids", name: "Kids", covers: ["kids", "animation", "family"], lead: "Cartoons and programs for children and families." },
   { slug: "entertainment", name: "Entertainment", covers: ["entertainment", "comedy"], lead: "Shows, comedy and games." },
+  { slug: "movies", name: "Movies", covers: ["movies", "classic"], lead: "Film channels and old favorites from broadcasters that hold the rights. There are few, because most film channels are paid." },
   { slug: "documentary", name: "Documentary and learning", covers: ["documentary", "education", "science", "travel"], lead: "Documentaries, school television and lectures." },
   { slug: "culture", name: "Culture and lifestyle", covers: ["culture", "lifestyle", "cooking", "relax"], lead: "Arts, folk traditions, food and quiet pictures." },
   { slug: "religion", name: "Religion", covers: ["religious"], lead: "Services, prayer and talks from many faiths." },

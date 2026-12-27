@@ -7,6 +7,7 @@ import { onAir } from "./on-air.ts";
 import { stations } from "./stations.ts";
 import { TelegramMemory, telegram } from "./telegram.ts";
 import { table } from "./table.ts";
+import { trailers } from "./trailers.ts";
 
 export { TelegramMemory };
 
@@ -36,6 +37,7 @@ export default {
     if (name === "videos") return videos(slug, env, ctx, country);
     if (name === "stations") return stations(country);
     if (name === "season") return season(slug, env, ctx);
+    if (name === "trailers") return trailers(ctx);
     if (name === "table") return table(slug, env, ctx);
     return Response.json({ error: "not_found" }, { status: 404 });
   },

@@ -1,9 +1,15 @@
 # Collects free films, short films and trailers from their owners' YouTube channels (src/content/film-makers.ts).
-# Changes nothing on the site: the result goes to the branch "films", to be looked through first.
+# Trailers go to the branch "trailers" every day, and the Worker shows them from there. Films go to the branch "films" once
+# a week, to be looked through before they are put on the site.
 name: Films
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        type: choice
+        options: [trailers, films]
   schedule:
+    - cron: "22 9 * * *"
     - cron: "42 8 * * 4"
 permissions:
   contents: write
@@ -12,17 +18,19 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      WHAT: ${{ inputs.what || (github.event.schedule == '42 8 * * 4' && 'films' || 'trailers') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: mkdir result && node scripts/films.mts result/films.json
+      - run: mkdir result && node scripts/films.mts result/$WHAT.json $WHAT
       - env:
           TOKEN: ${{ github.token }}
         run: |
-          cd result && git init -q -b films
+          cd result && git init -q -b $WHAT
           git config user.name mosesadera777-dev
           git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
           git add . && git commit -qm "Films and trailers [skip ci]"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" films
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" $WHAT
