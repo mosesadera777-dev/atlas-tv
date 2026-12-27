@@ -20,6 +20,9 @@ export interface Series {
   only?: string[];
 }
 
+/** Trailers, clips and talk around a series, in the languages of its owners. */
+const AROUND_TOO = /fragman|bande[- ]annonce|선공개|예고|하이라이트|برومو|إعلان|coming up next|starting on|tomorrow/i;
+export const isAround = (title: string) => AROUND.test(title) || AROUND_TOO.test(title);
 const AROUND = /\b(promo|teaser|trailer|ost|song|clip|scenes?|highlights?|recap|best of|moments?|behind the scenes|bts|interview|reaction|shorts?|fragman|avance|resumen|making of|preview|sneak peek|compilation|marathon|mashup|review|live ?stream|last episode discussion)\b|تیزر|ٹیزر/i;
 const NUMBER = /(?:\b(?:episode|episodio|épisode|ep|epi|eps|e|cap[ií]tulo|cap|bölüm)|الحلقة|第|серия|#)\s*[.:#-]?\s*(\d{1,4})\b|\b(\d{1,4})\s*\.?\s*(?:bölüm|серия|화|集|회)/iu;
 export function episodeNumber(title: string): number | undefined {
@@ -33,7 +36,7 @@ const open = (v: Listed) => (v.blocked?.length ?? 0) <= 60 && (!v.allowed || v.a
 /** Whether a playlist is one series with whole episodes; gives them in order. */
 export function toEpisodes(videos: Listed[], loose: boolean): Episode[] | null {
   const shortest = loose ? 240 : 900;
-  const whole = videos.filter((v) => v.seconds >= shortest && v.seconds <= 3 * 3600 && !AROUND.test(v.title));
+  const whole = videos.filter((v) => v.seconds >= shortest && v.seconds <= 3 * 3600 && !isAround(v.title));
   const list = whole.filter(open).map((v): Episode => ({ id: v.id, title: v.title.trim(), n: episodeNumber(v.title), seconds: v.seconds }));
   const numbered = list.filter((e) => e.n !== undefined);
   // Promos between the episodes do no harm if the episodes are numbered.

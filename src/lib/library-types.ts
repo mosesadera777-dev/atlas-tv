@@ -15,6 +15,7 @@ export interface Listed {
   at: string;
   channel: string;
   seconds: number;
+  views: number;
   language?: string;
   allowed?: string[];
   blocked?: string[];

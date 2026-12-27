@@ -10,7 +10,7 @@ export default function NewTrailers({ initial }: { initial: Film[] }) {
   const [list, setList] = useState(initial);
   useEffect(() => {
     let here = true;
-    void roomFilms("trailers").then((films) => here && films.length > 0 && setList(films.slice(0, initial.length)));
+    void roomFilms("trailers").then(({ films }) => here && films.length > 0 && setList(films.slice(0, initial.length)));
     return () => {
       here = false;
     };

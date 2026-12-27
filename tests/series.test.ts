@@ -3,7 +3,7 @@ import { SERIES_FROM, SERIES_MAKERS } from "@/content/series-makers";
 import { closedIn, episodeNumber, fullName, isClosed, seriesName, slugOf, toEpisodes } from "@/lib/series";
 import type { Listed } from "@/lib/library-types";
 
-const video = (id: string, title: string, seconds = 2400, more: Partial<Listed> = {}): Listed => ({ id, title, at: "2026-12-01T00:00:00Z", channel: "c", seconds, ...more });
+const video = (id: string, title: string, seconds = 2400, more: Partial<Listed> = {}): Listed => ({ id, title, at: "2026-12-01T00:00:00Z", channel: "c", seconds, views: 0, ...more });
 
 describe("a series", () => {
   it("knows the number of an episode", () => {

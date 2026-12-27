@@ -1,7 +1,8 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { getMaker, type Room } from "@/content/film-makers";
+import type { Room } from "@/content/film-makers";
+import { ownerName } from "@/content/owners";
 import { runs, shortTitle } from "@/lib/cinema";
 import { hour, useShowing } from "./CinemaRoom";
 import { enter } from "./RoomCard";
@@ -29,7 +30,7 @@ export default function Programme({ room }: { room: Room }) {
                 </span>
                 <span className="text-sm text-muted">
                   {i === 0 && <strong className="font-semibold text-ink">Running now, </strong>}
-                  {getMaker(s.film.by)?.name}, {runs(s.film.seconds)}
+                  {ownerName(s.film.by)}, {runs(s.film.seconds)}
                 </span>
               </span>
             </li>

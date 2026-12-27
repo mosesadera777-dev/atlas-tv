@@ -39,17 +39,18 @@ export async function library(what: string, request: Request, env: Env): Promise
       interface Item {
         id: string;
         snippet: { title: string; publishedAt: string; channelId: string; defaultAudioLanguage?: string; liveBroadcastContent?: string };
+        statistics?: { viewCount?: string };
         status?: { embeddable?: boolean };
         contentDetails: { duration?: string; regionRestriction?: { allowed?: string[]; blocked?: string[] }; contentRating?: { ytRating?: string } };
       }
       const groups = Array.from({ length: Math.ceil((list as string[]).length / 50) }, (_, i) => (list as string[]).slice(i * 50, i * 50 + 50));
-      const fields = "items(id,snippet(title,publishedAt,channelId,defaultAudioLanguage,liveBroadcastContent),status/embeddable,contentDetails(duration,regionRestriction,contentRating/ytRating))";
-      const items = (await Promise.all(groups.map((g) => ask<Item>("videos", { part: "snippet,status,contentDetails", fields, id: g.join() })))).flat();
+      const fields = "items(id,snippet(title,publishedAt,channelId,defaultAudioLanguage,liveBroadcastContent),status/embeddable,statistics/viewCount,contentDetails(duration,regionRestriction,contentRating/ytRating))";
+      const items = (await Promise.all(groups.map((g) => ask<Item>("videos", { part: "snippet,status,statistics,contentDetails", fields, id: g.join() })))).flat();
       return Response.json(
         items
           // Videos for adults and those that may not play on other sites are of no use here.
           .filter((v) => v.status?.embeddable !== false && v.contentDetails.contentRating?.ytRating !== "ytAgeRestricted" && (v.snippet.liveBroadcastContent ?? "none") === "none")
-          .map((v): Listed => ({ id: v.id, title: v.snippet.title, at: v.snippet.publishedAt, channel: v.snippet.channelId, seconds: seconds(v.contentDetails.duration), language: v.snippet.defaultAudioLanguage, ...v.contentDetails.regionRestriction }))
+          .map((v): Listed => ({ id: v.id, title: v.snippet.title, at: v.snippet.publishedAt, channel: v.snippet.channelId, seconds: seconds(v.contentDetails.duration), views: Number(v.statistics?.viewCount ?? 0), language: v.snippet.defaultAudioLanguage, ...v.contentDetails.regionRestriction }))
       );
     }
     // Pages of a channel's videos: ["UC…", "page token" or ""]

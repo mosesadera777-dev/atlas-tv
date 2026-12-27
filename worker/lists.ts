@@ -1,4 +1,5 @@
 import { getMaker } from "../src/content/film-makers.ts";
+import type { Demand } from "../src/lib/demand.ts";
 import type { Guide } from "../src/lib/new-episodes.ts";
 import type { Film, LiveFilm } from "../src/lib/cinema.ts";
 import { cached } from "./cache.ts";
@@ -31,4 +32,14 @@ export async function newEpisodes(ctx: ExecutionContext): Promise<Response> {
   });
   if (!guide) return Response.json({ error: "no_answer" }, { status: 503 });
   return Response.json(guide, { headers: { "Cache-Control": "public, max-age=1800" } });
+}
+
+/** The newest films and episodes that many people watch, collected by the workflow "In demand". */
+export async function demand(ctx: ExecutionContext): Promise<Response> {
+  const list = await cached("demand", 1800, ctx, async () => {
+    const res = await fetch(`${BRANCHES}/demand/demand.json`, { signal: AbortSignal.timeout(10_000) }).catch(() => null);
+    return res?.ok ? res.json<Demand>() : null;
+  });
+  if (!list) return Response.json({ error: "no_answer" }, { status: 503 });
+  return Response.json(list, { headers: { "Cache-Control": "public, max-age=600" } });
 }

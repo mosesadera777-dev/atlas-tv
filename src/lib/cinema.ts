@@ -20,12 +20,12 @@ export const PAUSE = 10;
 
 /**
  * What a cinema room shows, from now on. The films run one after the other, for ever, and the clock alone says how far
- * we are. So everybody who opens the room sees the same scene, without any server keeping count.
+ * we are, counted from `start`. So everybody who opens the room sees the same scene, without any server keeping count.
  */
-export function programme(films: Film[], now: number, length = 6): Showing[] {
+export function programme(films: Film[], now: number, length = 6, start = 0): Showing[] {
   if (films.length === 0) return [];
   const round = films.reduce((n, f) => n + f.seconds + PAUSE, 0) * 1000;
-  let from = Math.floor(now / round) * round;
+  let from = start + Math.floor((now - start) / round) * round;
   let i = 0;
   const last = (f: Film) => (f.seconds + PAUSE) * 1000;
   while (from + last(films[i]) <= now) from += last(films[i++]);

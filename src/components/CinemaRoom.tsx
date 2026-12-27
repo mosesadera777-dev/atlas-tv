@@ -10,7 +10,7 @@ export const hour = (at: number) => new Date(at).toLocaleTimeString("en-GB", { h
 
 /** The film that a room shows, changing by itself when the next one starts. */
 export function useShowing(room: string, length = 2): Showing[] {
-  const [films, setFilms] = useState<Film[]>([]);
+  const [{ films, start }, setFilms] = useState<{ films: Film[]; start: number }>({ films: [], start: 0 });
   const [list, setList] = useState<Showing[]>([]);
   useEffect(() => {
     let here = true;
@@ -22,7 +22,7 @@ export function useShowing(room: string, length = 2): Showing[] {
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const look = () => {
-      const now = programme(films, Date.now(), length);
+      const now = programme(films, Date.now(), length, start);
       setList(now);
       if (now[0]) timer = setTimeout(look, now[0].to - Date.now() + 50);
     };
@@ -38,7 +38,7 @@ export function useShowing(room: string, length = 2): Showing[] {
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [films, length]);
+  }, [films, start, length]);
   return list;
 }
 

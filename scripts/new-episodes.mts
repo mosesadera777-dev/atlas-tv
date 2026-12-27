@@ -6,7 +6,7 @@ import { writeFile } from "node:fs/promises";
 import type { NewEpisode } from "../src/lib/new-episodes.ts";
 
 interface Place { name: string; country: { code: string } | null }
-interface Show { id: number; name: string; type: string; language: string | null; genres: string[]; weight: number; image: { medium: string } | null; network: Place | null; webChannel: Place | null }
+interface Show { id: number; name: string; type: string; language: string | null; genres: string[]; weight: number; officialSite: string | null; image: { medium: string } | null; network: Place | null; webChannel: Place | null }
 interface Entry { season: number | null; number: number | null; airdate: string; show?: Show; _embedded?: { show: Show } }
 
 /** Countries whose television TVmaze covers well. Streaming services are asked for all at once. */
@@ -51,6 +51,7 @@ for (const e of entries) {
   groups.set(key, {
     id: show.id, show: show.name, on: at.name, ...(at.country && { country: at.country.code }), day: e.airdate, ...(e.season && { season: e.season }), ...(e.number && { first: e.number, last: e.number }),
     ...(show.language && { language: show.language }), genres: show.genres.slice(0, 2), ...(show.image && { image: show.image.medium.replace("https://static.tvmaze.com/uploads/images/", "") }), weight: show.weight,
+    ...(show.officialSite?.startsWith("https://") && { site: show.officialSite }),
   });
 }
 const all = [...groups.values()];

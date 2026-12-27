@@ -15,6 +15,8 @@ export interface NewEpisode {
   language?: string;
   genres: string[];
   image?: string;
+  /** The show's own page at the channel or service. */
+  site?: string;
   /** 0 to 100, how much people at TVmaze follow it. */
   weight: number;
 }
