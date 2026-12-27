@@ -10,6 +10,7 @@ import { cannotPlay, doubt, ended, placeOf, play, setSize, step, stop, usePlayer
 import CinemaRoom, { OnScreen } from "./CinemaRoom";
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
+import { showTwitch } from "@/lib/twitch";
 import { STATIONS } from "@/content/stations";
 import { embedUrl, isGone, isRefused, liveUrl, watchForErrors } from "@/lib/youtube";
 
@@ -175,6 +176,23 @@ function YouTubeVideo({ item }: { item: Exclude<Item, { kind: "room" }> }) {
   );
 }
 
+/** Twitch's own player, for broadcasters whose website shows them there. */
+function TwitchVideo({ name, channel }: { name: string; channel: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let gone = false;
+    const say = (status: "playing" | "error") => !gone && usePlayer.setState({ status });
+    showTwitch(el, channel, say).catch(() => say("error"));
+    return () => {
+      gone = true;
+      el.replaceChildren();
+    };
+  }, [channel]);
+  return <div ref={box} role="group" aria-label={name} className="absolute inset-0" />;
+}
+
 /** The own player of the Internet Archive or Dailymotion, inside our page. */
 function OtherVideo({ item }: { item: Extract<Item, { kind: "video" }> }) {
   return <iframe title={item.name} src={onArchive(item.id) ? archiveUrl(item.id) : playerUrl(item.id)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />;
@@ -279,6 +297,8 @@ export default function TvSet() {
           <CinemaRoom key={`${current.id} ${turn}`} room={current.id} />
         ) : current.kind === "video" ? (
           status === "error" ? <NotHere /> : onArchive(current.id) || onDailymotion(current.id) ? <OtherVideo key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
+        ) : current.twitch ? (
+          status === "error" ? <Trouble key={turn} item={current} /> : <TwitchVideo key={turn} name={current.name} channel={current.twitch} />
         ) : current.video ? (
           status === "error" ? <Trouble key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : (

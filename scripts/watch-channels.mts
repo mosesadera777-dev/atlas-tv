@@ -8,6 +8,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { chromium, type Page } from "playwright-core";
 import { SITE_ORIGIN } from "../src/config/site.ts";
 import type { Channel } from "../src/lib/channel-rules.ts";
+import { TWITCH_SCRIPT } from "../src/lib/twitch.ts";
 import type { Watched } from "../src/lib/watched.ts";
 
 const [part, of, output] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
@@ -19,7 +20,7 @@ const { channels } = JSON.parse(await readFile(new URL("../src/data/channels.jso
 const coming = process.argv[5] ? (JSON.parse(await readFile(process.argv[5], "utf8")) as { channels: Channel[] }).channels : [];
 /** By address too: a channel can have another stream on the new list. The new one counts. */
 const both = new Map([...channels, ...coming].map((c) => [c.id, c]));
-const mine = [...both.values()].filter((c) => c.url).filter((_, i) => i % of === part);
+const mine = [...both.values()].filter((c) => c.url || c.twitch).filter((_, i) => i % of === part);
 const hls = await readFile(new URL("../node_modules/hls.js/dist/hls.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
@@ -91,6 +92,38 @@ const watch = (page: Page, { url, native }: Channel): Promise<Watched> =>
     { url, native, patience: PATIENCE }
   );
 
+/** Twitch says itself whether a channel is on the air. */
+const watchTwitch = (page: Page, channel: string): Promise<Watched> =>
+  page.evaluate(
+    async ({ channel, script, patience }) => {
+      const from = performance.now();
+      await new Promise((done, fail) => {
+        if (window.Twitch) return done(0);
+        const tag = document.createElement("script");
+        tag.src = script;
+        tag.onload = done;
+        tag.onerror = () => fail(new Error("Twitch did not load"));
+        document.head.append(tag);
+      });
+      document.querySelectorAll(".twitch").forEach((e) => e.remove());
+      const box = document.createElement("div");
+      box.className = "twitch";
+      document.body.append(box);
+      return new Promise<Watched>((done) => {
+        const { Player } = window.Twitch!;
+        const player = new Player(box, { channel, parent: [location.hostname], width: "640", height: "360", autoplay: true });
+        const end = (result: Watched) => {
+          box.remove();
+          done(result);
+        };
+        player.addEventListener(Player.PLAYING, () => end({ ok: true, after: Math.round((performance.now() - from) / 100) / 10, lines: 1 }));
+        player.addEventListener(Player.OFFLINE, () => end({ ok: false, why: "offline" }));
+        setTimeout(() => end({ ok: false, why: "nothing came" }), patience * 1000);
+      });
+    },
+    { channel, script: TWITCH_SCRIPT, patience: PATIENCE }
+  );
+
 const result: Record<string, Watched> = {};
 async function round(list: Channel[], together: number) {
   let next = 0;
@@ -100,7 +133,7 @@ async function round(list: Channel[], together: number) {
       while (next < list.length) {
         const c = list[next++];
         const limit = new Promise<Watched>((done) => setTimeout(() => done({ ok: false, why: "hangs" }), (PATIENCE + 15) * 1000));
-        result[c.id] = await Promise.race([watch(page, c).catch((e: Error) => ({ ok: false, why: `crash ${e.message.slice(0, 60)}` })), limit]);
+        result[c.id] = await Promise.race([(c.twitch ? watchTwitch(page, c.twitch) : watch(page, c)).catch((e: Error) => ({ ok: false, why: `crash ${e.message.slice(0, 60)}` })), limit]);
         if (result[c.id].why === "hangs" || result[c.id].why?.startsWith("crash")) {
           void page.close().catch(() => {});
           page = await open();
@@ -116,7 +149,7 @@ await round(mine, AT_ONCE);
 await round(mine.filter((c) => !result[c.id].ok), 5);
 const bad = mine.filter((c) => !result[c.id].ok);
 console.log(`${mine.length - bad.length} of ${mine.length} play`);
-for (const c of bad) console.log(`${c.country} | ${c.name} | ${c.home ? "home only" : ""} | ${result[c.id].why} | ${new URL(c.url).hostname}`);
+for (const c of bad) console.log(`${c.country} | ${c.name} | ${c.home ? "home only" : ""} | ${result[c.id].why} | ${c.twitch ? "Twitch" : new URL(c.url).hostname}`);
 await writeFile(output, JSON.stringify(result));
 await browser.close();
 process.exit(0);

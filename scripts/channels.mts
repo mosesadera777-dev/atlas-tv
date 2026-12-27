@@ -23,7 +23,7 @@ const ASK = Number(process.env.ASK ?? 700);
 
 const json = async <T,>(path: string) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8")) as T;
 /** What the broadcasters' websites said. See scripts/find-official.mts. */
-const official = await json<{ proven: Record<string, string[]>; seen: Record<string, string[]>; youtube: Record<string, string[]>; asked: Record<string, string> }>("data/official.json");
+const official = await json<{ proven: Record<string, string[]>; seen: Record<string, string[]>; youtube: Record<string, string[]>; twitch?: Record<string, string>; asked: Record<string, string> }>("data/official.json");
 const before = (await json<{ channels: Channel[] }>("src/data/channels.json")).channels;
 const { rows, blocked, languages, known, entries } = await readDirectory();
 
@@ -107,6 +107,8 @@ await Promise.all(
 const urls = new Set<string>();
 for (const [id, c] of [...chosen].sort(([a], [b]) => Number(listed.has(b)) - Number(listed.has(a)))) if (urls.has(c.url) || !urls.add(c.url)) chosen.delete(id);
 const streams = chosen.size;
+// Whether these are on the air shows the workflow "Watch channels": one without a picture is not added.
+for (const [id, twitch] of Object.entries(official.twitch ?? {})) if (listable(id) && !chosen.has(id)) chosen.set(id, { ...fromRow(rows.get(id)!), url: "", twitch, languages: languages.get(id) ?? [] });
 
 // YouTube, for channels without a stream that plays
 const { ACTIONS_ID_TOKEN_REQUEST_URL: tokenUrl, ACTIONS_ID_TOKEN_REQUEST_TOKEN: tokenKey } = process.env;

@@ -49,7 +49,7 @@ const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter
 const ids = new Set(next.map((c) => c.id));
 const oldIds = new Set(old.map((c) => c.id));
 
-for (const c of next.filter((c) => !oldIds.has(c.id))) console.log(`NEW ${c.country} ${c.id} | ${c.name} | ${c.categories.join()} | ${c.site} | ${c.video ? `YouTube ${c.says}` : new URL(c.url).host}${c.home ? " | home only" : ""}`);
+for (const c of next.filter((c) => !oldIds.has(c.id))) console.log(`NEW ${c.country} ${c.id} | ${c.name} | ${c.categories.join()} | ${c.site} | ${c.twitch ? `Twitch ${c.twitch}` : c.video ? `YouTube ${c.says}` : new URL(c.url).host}${c.home ? " | home only" : ""}`);
 for (const [ids, says] of Object.entries(others)) console.log(`OTHER NAME ${ids} | ${says}`);
 const gone = old.filter((c) => !ids.has(c.id));
 console.log(`GONE ${gone.length}: ${gone.map((c) => c.id).join(", ")}`);

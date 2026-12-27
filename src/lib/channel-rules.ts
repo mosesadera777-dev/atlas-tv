@@ -26,6 +26,8 @@ export interface Channel {
   /** On YouTube: the broadcast, and the channel it belongs to. `url` is empty then. */
   video?: string;
   tube?: string;
+  /** On Twitch, under this name, because its own website shows it there. `url` is empty then. */
+  twitch?: string;
 }
 export interface Row {
   id: string;
@@ -82,11 +84,14 @@ const CONFIRMED: Record<string, string> = {
   "mdrtvsnhls.akamaized.net": "mdr.de",
 };
 
+/** Free platforms that show channels of others, and only in their own player and apps. */
+export const PLATFORMS = /(^|\.)(pluto\.tv|rakuten\.tv|samsungtv\.plus|plex\.tv|roku\.com|tubi\.(tv|video)|xumo\.com)$/;
+
 /** Whether a stream comes from the owner of a website. */
 export function isOwnStream(url: string, website: string): boolean {
   const from = ownDomain(url);
   const site = ownDomain(website);
-  if (!from || !site) return false;
+  if (!from || !site || PLATFORMS.test(from)) return false;
   if (from === site || SAME_OWNER[from] === site) return true;
   const host = new URL(url).hostname.toLowerCase();
   if (CONFIRMED[host] === site) return true;

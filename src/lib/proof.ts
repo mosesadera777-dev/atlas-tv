@@ -2,7 +2,7 @@
  * Finds out from a broadcaster's own web page which stream is its own.
  * A page that plays a stream, or links to a YouTube channel, vouches for it.
  */
-import { ownDomain } from "./channel-rules.ts";
+import { PLATFORMS, ownDomain } from "./channel-rules.ts";
 import { sameChannel } from "./same-channel.ts";
 
 /** Page source with the usual ways of hiding slashes undone. */
@@ -27,7 +27,7 @@ export function vouchesFor(page: string, stream: string): boolean {
 /** Platforms that only allow their own player, and addresses made for one visitor and one hour. */
 const NOT_OURS = /\.(ttvnw\.net|okcdn\.ru|googlevideo\.com|dmcdn\.net|dailymotion\.com|fbcdn\.net|vkuser\.net|vkvideo\.ru|mycdn\.me|vimeocdn\.com|tiktokcdn\.com)$/;
 const FOR_ONE = /[?&/](token|bcdn_token|e|exp|expires?|hash|sig|signature|hdnts|hdnea|wmsAuthSign|nimblesessionid|st|md5|auth|key|policy|spark)=|\/(sig|expires|token)\//i;
-export const isLasting = (url: string) => URL.canParse(url) && !NOT_OURS.test(new URL(url).hostname) && !FOR_ONE.test(url);
+export const isLasting = (url: string) => URL.canParse(url) && !NOT_OURS.test(new URL(url).hostname) && !PLATFORMS.test(new URL(url).hostname) && !FOR_ONE.test(url);
 /** Without the number that some players add against caches. */
 export const tidy = (url: string) => url.replace(/([?&])_=\d+&/, "$1").replace(/[?&]_=\d+$/, "");
 

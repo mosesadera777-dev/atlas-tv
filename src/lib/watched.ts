@@ -17,15 +17,15 @@ export interface Watched {
 const CLOSED = /^(manifest|level|frag|key)LoadError (401|403|451)$/;
 /** A format that no browser knows. Pieces that merely do not load may be open in another country. */
 const NEVER = /Codec/;
-/** Those that showed a picture come first, then those on YouTube, then the doubtful, and last what plays at home only. */
-export const order = (c: Channel) => (c.home ? 3 : c.doubt ? 2 : c.video ? 1 : 0);
+/** Those that showed a picture come first, then those on YouTube and Twitch, then the doubtful, and last what plays at home only. */
+export const order = (c: Channel) => (c.home ? 3 : c.doubt ? 2 : c.video || c.twitch ? 1 : 0);
 
 /** Applies a test to the list. A channel without a picture is marked the first time, and leaves the second. A new one is not even added. */
 export function applyWatched<C extends Channel>(channels: C[], watched: Record<string, Watched>, isNew: (c: C) => boolean = () => false): { channels: C[]; gone: { c: C; why: string }[] } {
   const gone: { c: C; why: string }[] = [];
   const kept = channels.flatMap((c): C[] => {
     const seen = watched[c.id];
-    if (!seen || !c.url) return [c];
+    if (!seen || c.video) return c.twitch && !seen && isNew(c) ? [] : [c];
     const { doubt, home, native, ...bare } = c;
     if (seen.ok && seen.lines) return [{ ...bare, ...(seen.native && { native: true }) } as C];
     const rest = { ...bare, ...(native && { native }) };

@@ -13,7 +13,7 @@ export default function ChannelCard({ channel, list, withCountry }: { channel: C
   const status = usePlayer((s) => (s.current?.id === channel.id ? s.status : null));
   const on = status && status !== "error";
   const kind = kindsOf(channel)[0]?.name;
-  const about = [withCountry && getCountry(channel.country)?.name, kind, channel.home ? "home country only" : channel.doubt ? "often off the air" : channel.part && "some hours", channel.video && "YouTube"].filter(Boolean).join(", ");
+  const about = [withCountry && getCountry(channel.country)?.name, kind, channel.home ? "home country only" : channel.doubt ? "often off the air" : channel.part && "some hours", channel.video && "YouTube", channel.twitch && "Twitch"].filter(Boolean).join(", ");
   return (
     <article className={`panel flex min-w-0 items-center gap-3 p-3 ${status ? "border-needle" : "hover:border-line-strong"}`}>
       <button

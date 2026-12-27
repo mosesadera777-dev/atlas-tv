@@ -1,24 +1,27 @@
-/** Reads the open iptv-org directory. */
+/** Reads the open iptv-org directory, and some smaller lists after it. */
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COUNTRIES } from "../src/data/countries.ts";
+import { MORE_LISTS, readMoreLists } from "./more-lists.mts";
 import { parseCsv, readEntries, type Channel, type Row } from "../src/lib/channel-rules.ts";
 
-/** Both halves of the directory as archives, two requests instead of 250. */
+/** Both halves of the directory as archives, two requests instead of 250, and the other lists. */
 async function download(): Promise<string> {
   const folder = await mkdtemp(join(tmpdir(), "directory-"));
   await Promise.all(
-    ["database", "iptv"].map(async (name) => {
+    [{ repo: "iptv-org/database", branch: "master" }, { repo: "iptv-org/iptv", branch: "master" }, ...MORE_LISTS].map(async ({ repo, branch }) => {
+      const name = repo.replace("/", "_");
       for (let wait = 2_000; ; wait *= 2) {
-        const res = await fetch(`https://codeload.github.com/iptv-org/${name}/tar.gz/refs/heads/master`, { signal: AbortSignal.timeout(90_000) }).catch(() => null);
+        const res = await fetch(`https://codeload.github.com/${repo}/tar.gz/refs/heads/${branch}`, { signal: AbortSignal.timeout(90_000) }).catch(() => null);
         if (res?.ok) {
           await writeFile(join(folder, `${name}.tgz`), Buffer.from(await res.arrayBuffer()));
           execFileSync("tar", ["-xzf", `${name}.tgz`], { cwd: folder });
           return;
         }
-        if (wait > 40_000) throw new Error(`${name}: ${res?.status ?? "no answer"}`);
+        if (wait > 40_000 && repo.startsWith("iptv-org/")) throw new Error(`${repo}: ${res?.status ?? "no answer"}`);
+        if (wait > 40_000 || res?.status === 404) return void console.log(`${repo}: ${res?.status ?? "no answer"}`); // the others are a bonus
         await new Promise((done) => setTimeout(done, wait));
       }
     })
@@ -48,5 +51,7 @@ export async function readDirectory(films = false) {
     // Many servers that the directory knows by an open address answer an encrypted one as well. The check finds out.
     if (text) entries.push(...readEntries(text.replace(/^http:\/\//gm, "https://"), rows, blocked, films).filter((e) => known.has(e.country)));
   }
+  const there = new Set(entries.map((e) => `${e.id} ${e.url}`));
+  if (!films) entries.push(...(await readMoreLists(folder, rows, blocked)).filter((e) => known.has(e.country) && !there.has(`${e.id} ${e.url}`)));
   return { rows, blocked, languages, known, entries };
 }

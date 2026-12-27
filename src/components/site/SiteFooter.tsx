@@ -50,7 +50,7 @@ export default function SiteFooter() {
       </div>
       <div className="shell mt-12">
         <p className="border-t border-line pt-5 text-sm text-muted">
-          Videos come from YouTube, silent classics from the{" "}
+          Live television comes from the broadcasters’ own servers, other videos from YouTube, silent classics from the{" "}
           <a href="https://archive.org" rel="noopener" target="_blank" className="link">
             Internet Archive
           </a>
