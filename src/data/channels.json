@@ -4948,7 +4948,7 @@
     "lifestyle"
    ],
    "site": "https://www.qs24.tv/",
-   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/126101_264_live.m3u8?CMCD=cid%3D126101%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2216398cb0-6fa7-436e-a6f0-2eea65f1d380%22%2Csu",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/126101_264_live.m3u8",
    "languages": [
     "deu"
    ]
@@ -9298,7 +9298,7 @@
     "general"
    ],
    "site": "https://www.sprembergtv.de/",
-   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/132729_264_live.m3u8?CMCD=cid%3D132729%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%223b5155c9-fc1c-4260-b20a-f0304faad042%22%2Csu",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/132729_264_live.m3u8",
    "languages": [
     "deu"
    ]
@@ -9311,7 +9311,7 @@
     "general"
    ],
    "site": "https://www.l-tv.de/",
-   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/130321_264_live.m3u8?CMCD=cid%3D130321%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22b84549c9-375c-49f9-b3d3-396f418d116c%22%2Csu",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/130321_264_live.m3u8",
    "languages": [
     "deu"
    ]
@@ -9442,7 +9442,7 @@
     "general"
    ],
    "site": "https://www.oscar-am-freitag.de/",
-   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/135781_264_live.m3u8?CMCD=cid%3D135781%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2285ad10da-a42f-4250-b55b-ce92d5c85d64%22%2Csu",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/135781_264_live.m3u8",
    "languages": [
     "deu"
    ]
@@ -9475,7 +9475,7 @@
    "country": "DE",
    "categories": [],
    "site": "https://www.rennsteig.tv/",
-   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/132657_264_live.m3u8?CMCD=cid%3D132657%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%227ed8031f-a9df-4ece-88d3-1894488f6220%22%2Csu",
+   "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/132657_264_live.m3u8",
    "languages": [
     "deu"
    ]
@@ -21588,7 +21588,7 @@
     "general"
    ],
    "site": "https://www.labtv.net/",
-   "url": "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/video.m3u8?parentOrigin=https%3A%2F%2Fwww.labtv.net",
+   "url": "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/video.m3u8",
    "languages": [
     "ita"
    ]
@@ -34046,7 +34046,7 @@
    "country": "SA",
    "categories": [],
    "site": "https://www.zad.tv/",
-   "url": "https://593149.gvideo.io/cmaf/593149_2183883/master.m3u8?CMCD=cid%3D%22%2Fcmaf%2F593149_2183883%2Fmaster.m3u8%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22e3ac8cfa-dfb9-424a-a3fb-4bfbb62fb177%22%2Csu",
+   "url": "https://593149.gvideo.io/cmaf/593149_2183883/master.m3u8",
    "languages": [
     "ara"
    ]

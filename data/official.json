@@ -266,6 +266,9 @@
   "AmigosTVChiquimula.gt": [
    "https://antmedia.cablevisionrobles.com:5443/LiveApp/streams/CqwAgRagMvBNYN8c1731608980342.m3u8"
   ],
+  "AmouYazidTV.dz": [
+   "https://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8"
+  ],
   "AmuTV.us": [
    "https://jmc-live.ercdn.net/amutv/amutv.m3u8"
   ],
@@ -1454,6 +1457,9 @@
   "HyderTV.ca": [
    "https://cdn.live247stream.com/hyder/tv/playlist.m3u8"
   ],
+  "IBNTVAfrica.tz": [
+   "https://68.183.41.209:8080/live/5d9a537c64b9c/index.m3u8"
+  ],
   "IERTBCSCanal82.mx": [
    "https://s5.mexside.net:1936/xhbzc82/xhbzc82/playlist.m3u8"
   ],
@@ -1801,6 +1807,9 @@
   ],
   "LogosTV.es": [
    "https://streamer1.streamhost.org/salive/logosH/master.m3u8"
+  ],
+  "LolweTV.ke": [
+   "https://goliveafrica.media:9998/live/62580e144eb43/index.m3u8"
   ],
   "LombardiaTV.it": [
    "https://5db313b643fd8.streamlock.net/lmbiatv/lmbiatv/playlist.m3u8"
@@ -3871,7 +3880,7 @@
    "https://12tvparma.fluid.stream/12TVParma/livestream/playlist.m3u8"
   ],
   "12tvAlicante.es": [
-   "https://stream-us-east-1.getpublica.com/playlist.m3u8?cb=1792001573294&network_id=16905&live=1&avod=1&hls_marker=1&ssai_enabled=1&us_privacy=&ifa_type=&gdpr=&consent=&app_bundle=com.streamingconnect.viva"
+   "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=16905&live=1&avod=1&hls_marker=1&ssai_enabled=1&us_privacy=&ifa_type=&gdpr=&consent=&app_bundle=com.streamingconnect.viva"
   ],
   "151BPB.cl": [
    "https://v2.tustreaming.cl/enlacebpbtv/index.m3u8"
@@ -4044,7 +4053,7 @@
   "7DSGHTV.gh": [
    "https://tv.7dsonline.com/hls/stream.m3u8",
    "https://tv.7dsonline.com/hls/stream.m3u8?cachebust=f730f4",
-   "https://tv.7dsonline.com/hls/0/stream.m3u8?cachebust=fb7b92&CMCD=bl%3D0%2Cmtp%3D10000%2Cot%3Dm%2Csf%3Dh%2Csid%3D%222c002989-2133-49e6-b106-d04cf0038070%22%2Cst%3Dl%2Csu%2Cv%3D2"
+   "https://tv.7dsonline.com/hls/0/stream.m3u8?cachebust=fb7b92"
   ],
   "7Info.ci": [
    "https://stream.7info.net/live/7info/index.m3u8",
@@ -4073,10 +4082,11 @@
    "https://s.emisoras.tv:8081/lajanda/index.m3u8"
   ],
   "947.za": [
-   "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/6s/master.m3u8?fastly_token=NmIzMGQwMWNfMjQ2NmFhM2M5OTQ2M2I4ZjY4ODFkMGMxOTM5ZDA1MzVlNTM3OGFmZjA3ZDRjNzkxMzliNzY2NjI1NmQ4N2VhMQ%3D%3D",
+   "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/6s/master.m3u8?fastly_token=NmIzMGUxNjZfNDFhMjU2ODkyM2UxNGY2NGY2NjkyZTU5ZmMxYjJkZjAwMzg5ZTJhOGIyYTgwOTFkNzM5NGYzZDQxMmUwNDdmMQ%3D%3D",
    "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/f0328e5e-b57a-4808-8f8e-732ac3fba921/6s/rendition.m3u8?fastly_token=NmIzMTI2Y2NfZmIyNDQyMzQ0Y2NiNzQ2NDdlMDdlYTU5YmRiMDk4ZTVjMDc2YTgxYmM4YzBjMmMzODMzOTc1OWVkZWI5YjczMA%3D%3D",
    "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/f35be155-9a7e-420b-a9a0-06d95621679b/6s/rendition.m3u8?fastly_token=NmIzMTI2Y2NfMDZjODQ5MDUzMmJlMjg3NmM5NjE4ODQ3MGIzYjFiOWYxNWMwYTE2ZmUwZDdmZGZmYWZmNmYyY2YzMzZlMDMwOA%3D%3D",
-   "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/89f333ec-3888-4cd7-9f4d-27d99ae5cc5f/6s/rendition.m3u8?fastly_token=NmIzMTI2Y2NfYmQ2Y2NlOTgwMGQ3N2EwYTA0YjFlYzg3NDU3YTgyNjdlYTkxNDdmODVkYmQ2YzlkOWE1MWJiMGNkYzA2YmE4Zg%3D%3D"
+   "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/89f333ec-3888-4cd7-9f4d-27d99ae5cc5f/6s/rendition.m3u8?fastly_token=NmIzMTI2Y2NfYmQ2Y2NlOTgwMGQ3N2EwYTA0YjFlYzg3NDU3YTgyNjdlYTkxNDdmODVkYmQ2YzlkOWE1MWJiMGNkYzA2YmE4Zg%3D%3D",
+   "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/aes128/6415762566001/3ac30da7-3d55-4a5f-a722-43e6dea4e6eb/6s/master.m3u8?fastly_token=NmIzMGQwMWNfMjQ2NmFhM2M5OTQ2M2I4ZjY4ODFkMGMxOTM5ZDA1MzVlNTM3OGFmZjA3ZDRjNzkxMzliNzY2NjI1NmQ4N2VhMQ%3D%3D"
   ],
   "9XJhakaas.in": [
    "https://yuppnimresmum.akamaized.net/28072023/smil:9xjhakaas.smil/playlist.m3u8?dw=60&hdnts=st=1798326958~exp=1798341358~acl=!*/28072023/smil:9xjhakaas.smil/*!/payload/9xm_5_21691719_NA_IN_NA_9xm_1037/*~hmac=967705db25a812f76e95ae2e0de1d8ee24cfb8b14422ae2c75cced26e26be2e1&ud=1037"
@@ -4220,7 +4230,7 @@
    "https://manifest.prod.boltdns.net/manifest/v2/hls/v7/fmp4/clear/6416124822001/31999de6-a2aa-4e70-bfb5-ce7d0e755667/86995f7f-d210-4bd2-a950-020f2b281b1f/6s/rendition.m3u8?fastly_token=NmIzMTAzMjVfNGQyNTEwM2VjZTczNDhjMDU1YmM4ZDcwZTdlODhjZDVmY2RlMTE2MTNmYzA5Yzc4NjE4ZTZjMzMxN2MwNTA4NA%3D%3D"
   ],
   "AOTV.us": [
-   "https://reflect-vod-athol.cablecast.tv/live-1/live/stream-1/live.m3u8?clientId=1798358245910-Gcelh&sessionId=1798358245910-W1nCx&appId=web",
+   "https://reflect-vod-athol.cablecast.tv/live-1/live/stream-1/live.m3u8?appId=web",
    "https://reflect-vod-athol.cablecast.tv/live-1/live/stream-1/live.m3u8",
    "https://reflect-vod-athol.cablecast.tv/store-4/12756-ACC335-Athol-Congregatio-v2/vod.m3u8",
    "https://reflect-vod-athol.cablecast.tv/store-4/12759-IND791-The-Great-Pizza-Tate-Test-at-AOTV-v2/vod.m3u8"
@@ -4323,7 +4333,7 @@
    "https://seo.tv.bo/hls/AbyaYala.m3u8"
   ],
   "Access19.us": [
-   "https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8?clientId=1798357412858-Po9ZG&sessionId=1798357412858-p6k8K&appId=web",
+   "https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8?appId=web",
    "https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8",
    "https://reflect-montgomerycommunitymedia.cablecast.tv/store-4/22094-Heroic-Hearts-EP-7-Aging-and-the-sense-of-smell-v2/vod.m3u8",
    "https://reflect-montgomerycommunitymedia.cablecast.tv/store-4/22092-Heroic-Hearts-ep-5-Aging-and-Vision-1-v2/vod.m3u8"
@@ -4532,6 +4542,7 @@
   ],
   "AkiliKids.ke": [
    "https://m3.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8",
+   "https://m3.livecdn.io/akilikids.co.ke/akilikids.smil/chunklist_w426091734_b2728000_t64SEQ=.m3u8",
    "https://m3.livecdn.io/akilikids.co.ke/akilikids.smil/chunklist_w1880202711_b2728000_t64SEQ=.m3u8"
   ],
   "AlAlam.ir": [
@@ -4595,6 +4606,12 @@
   ],
   "AlRafidainTV.tr": [
    "https://arrafidain.tvplayer.online/arrafidaintv/source2/playlist.m3u8"
+  ],
+  "AlRahma.eg": [
+   "https://rumble.com/hls-vod/MOxmL1MUsfQ/playlist.m3u8?u=b9wzw&b=0",
+   "https://hugh.cdn.rumble.cloud/video/fwe2/ba/s8/2/2/t/a/9/2ta9A.caa.rec.tar?r_file=chunklist.m3u8",
+   "https://rumble.com/hls-vod/MOxmL1MUsfQ/playlist.m3u8",
+   "https://hugh.cdn.rumble.cloud/video/fwe2/ba/s8/2/2/t/a/9/2ta9A.baa.rec.tar?r_file=chunklist.m3u8"
   ],
   "AlRasheedTV.iq": [
    "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8",
@@ -4680,10 +4697,10 @@
    "https://mediaplatform.streamingmediahosting.com/p/14221/sp/1422100/playManifest/entryId/0_8oge7xgt/format/applehttp/protocol/https/a.m3u8"
   ],
   "AllenCityTV.us": [
-   "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/live.m3u8?clientId=1798358119666-pmeOR&sessionId=1798358119666-KHdQn&appId=web",
-   "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/WIFI-2096k-1080p.m3u8?clientId=1798358119666-pmeOR&sessionId=1798358119666-KHdQn&duration=0",
+   "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/live.m3u8?appId=web",
+   "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/WIFI-2096k-1080p.m3u8?duration=0",
    "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/audio.en.english.m3u8",
-   "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/WIFI-1896k-720p.m3u8?clientId=1798358119666-pmeOR&sessionId=1798358119666-KHdQn&duration=0"
+   "https://reflect-actv-city-allen.cablecast.tv/live-8/live/stream-4/WIFI-1896k-720p.m3u8?duration=0"
   ],
   "AllgauTV.de": [
    "https://stream01.welocal.stream/stream/fhd-allgaeutv_25679/ngrp:stream_all/playlist.m3u8",
@@ -4815,7 +4832,7 @@
   ],
   "Antena3Constanta.ro": [
    "https://streaming.eforie.city/memfs/7223115a-4f22-4e2c-86f5-354552acab7f.m3u8",
-   "https://streaming.eforie.city/memfs/7223115a-4f22-4e2c-86f5-354552acab7f_output_0.m3u8?session=jx5zChedHAKZXFDyvgnduT"
+   "https://streaming.eforie.city/memfs/7223115a-4f22-4e2c-86f5-354552acab7f_output_0.m3u8"
   ],
   "AntenaSeisTV.cr": [
    "https://video1.azulstream.com:8081/antenaseistv/index.m3u8",
@@ -5031,8 +5048,7 @@
    "https://avers.pp.ua/hls/efir.m3u8"
   ],
   "AvivamientoTV.co": [
-   "https://s2.abntelevision.com/avivamientoabr/stream/playlist.m3u8?avcb=1798357338171",
-   "https://s2.abntelevision.com:443/avivamientoabr/stream/playlist.m3u8?avcb=1798357338171",
+   "https://s2.abntelevision.com/avivamientoabr/stream/playlist.m3u8",
    "https://s2.abntelevision.com:443/avivamientoabr/stream/playlist.m3u8",
    "https://s1.abntelevision.com/avivamientoabr/stream/playlist.m3u8"
   ],
@@ -5109,7 +5125,7 @@
    "https://vbfast-n.viebit.com/explive/1798586702_d3ba7ae1c283c1c58ffb9f8ef5453fdf133a2cc8/a1374e4f-7eeb-426e-ac9a-02ed6b7e00fc/playlist.m3u8"
   ],
   "BCAT.us": [
-   "https://reflect-bcit.cablecast.tv/live-49/live/stream-1/live.m3u8?clientId=1798358138399-I6Ldn&sessionId=1798358138399-GZKhZ&appId=web",
+   "https://reflect-bcit.cablecast.tv/live-49/live/stream-1/live.m3u8?appId=web",
    "https://reflect-bcit.cablecast.tv/live-49/live/stream-1/live.m3u8",
    "https://reflect-bcit.cablecast.tv/store-8/55432-Girls-Hockey-Hastings-at-Jefferson-12-19-26-v1/vod.m3u8",
    "https://reflect-bcit.cablecast.tv/store-8/55499-Varsity-Boys-Basketball-v1/vod.m3u8"
@@ -5185,7 +5201,7 @@
    "https://5949aa132c8fb.streamlock.net:1963/iptvbhtv/livebhtvtv/chunklist_w805084123.m3u8"
   ],
   "BIGCivicChannel.us": [
-   "https://reflect-brookline-interactive-group.cablecast.tv/live-4/live/stream-1/live.m3u8?clientId=1798358157019-0Bdte&sessionId=1798358157019-USbf2&appId=web",
+   "https://reflect-brookline-interactive-group.cablecast.tv/live-4/live/stream-1/live.m3u8?appId=web",
    "https://reflect-brookline-interactive-group.cablecast.tv/live-4/live/stream-1/live.m3u8",
    "https://reflect-brookline-interactive-group.cablecast.tv/store-3/7649-SPOA-Housing-Policy-Epis-v1/vod.m3u8",
    "https://reflect-brookline-interactive-group.cablecast.tv/store-3/6946-Age-Friendly-Cities-Ep-44-Sam-Mintz-v1/vod.m3u8"
@@ -5194,25 +5210,26 @@
    "https://api.biztv.media/api/v2/live/biz_tv_720_uni8jhub4h8fub4idejswh8dh3j94finbu4nidj39inwsj92in3d/index.m3u8"
   ],
   "BLKRegionalTV.de": [
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8?&ref=www.blkregional.de&seid=424215",
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8?&ref=www.blkregional.de&seid=497233",
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8?ref=www.blkregional.de&seid=424215",
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:BLKonline_high/playlist.m3u8?ref=www.blkregional.de&seid=497233",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:BLKonline_high/chunklist_w2130805645.m3u8?ref=www.blkregional.de&seid=424215",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:BLKonline_high/chunklist_w528494756.m3u8?ref=www.blkregional.de&seid=497233"
   ],
   "BNNCTV.us": [
-   "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/live.m3u8?clientId=1798358252821-jQjy4&sessionId=1798358252821-RP2lz&appId=web",
+   "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/live.m3u8?appId=web",
    "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/live.m3u8",
    "https://reflect-cablecast-bnn.cablecast.tv/store-3/117112-BNN-News-122326-v2/vod.m3u8",
    "https://reflect-cablecast-bnn.cablecast.tv/store-3/117133-Mayor-s-Cup-2026-Game-11-v2/vod.m3u8"
   ],
   "BNNNewsInformation.us": [
-   "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/live.m3u8?clientId=1798358123351-x3boJ&sessionId=1798358123351-ISJWk&appId=web",
-   "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/WIFI-2096k-1080p.m3u8?clientId=1798358123351-x3boJ&sessionId=1798358123351-ISJWk&duration=0",
+   "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/live.m3u8?appId=web",
+   "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/WIFI-2096k-1080p.m3u8?duration=0",
    "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/audio.en.english.m3u8",
    "https://reflect-cablecast-bnn.cablecast.tv/live-9/live/stream-1/live.m3u8"
   ],
   "BRICSAfricaChannel.za": [
-   "https://mblenmain01.telesur.ultrabase.net/mblivev3/hd/playlist.m3u8"
+   "https://mblenmain01.telesur.ultrabase.net/mblivev3/hd/playlist.m3u8",
+   "https://mblenmain01.telesur.ultrabase.net/mblivev3/hd/chunklist_w1627346942.m3u8"
   ],
   "BRICTV.us": [
    "https://cdn-cloudfront.us-east-1.prod.ingest.aws-infra.dacast.com/live/f98ff512c474a8786da0ff22f5082ca4/master.m3u8",
@@ -5222,7 +5239,7 @@
    "https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8"
   ],
   "BRTV.us": [
-   "https://reflect-brctv.cablecast.tv/live-3/live/stream-3/live.m3u8?clientId=1798358298276-3O3yD&sessionId=1798358298276-PSBm5&appId=web",
+   "https://reflect-brctv.cablecast.tv/live-3/live/stream-3/live.m3u8?appId=web",
    "https://reflect-brctv.cablecast.tv/live-3/live/stream-3/live.m3u8"
   ],
   "BSTBS4K.jp": [
@@ -5338,7 +5355,8 @@
    "https://srtblive.streamakaci.tv/ortb/ortb1-multi/playlist.m3u8"
   ],
   "BeninTVJunior.bj": [
-   "https://srtblive.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8"
+   "https://srtblive.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8",
+   "https://srtblive.streamakaci.tv/ortb/ortb1-multi/playlist.m3u8"
   ],
   "BensenvilleTV.us": [
    "https://betv-bensenville.cablecast.tv/live-1/live/stream-1/live.m3u8",
@@ -5731,19 +5749,19 @@
    "https://redirect.jpbgdigital.com/CKNO.m3u8?player_type=web&device_id=@uuid@&member_id=@memberid@"
   ],
   "CMAC1.us": [
-   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/live.m3u8?clientId=1798358134348-NbAnW&sessionId=1798358134349-jundE&appId=web",
-   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/WIFI-2096k-1080p.m3u8?clientId=1798358134348-NbAnW&sessionId=1798358134349-jundE&duration=0",
+   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/live.m3u8?appId=web",
+   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/WIFI-2096k-1080p.m3u8?duration=0",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/audio.en.english.m3u8",
-   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/WIFI-1596k-540p.m3u8?clientId=1798358134348-NbAnW&sessionId=1798358134349-jundE&duration=0"
+   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-1/WIFI-1596k-540p.m3u8?duration=0"
   ],
   "CMAC2.us": [
-   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8?clientId=1798358163973-22cqo&sessionId=1798358163973-VGiov&appId=web",
+   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8?appId=web",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-10/live.m3u8",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-3/live.m3u8"
   ],
   "CMAC3.us": [
-   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-3/live.m3u8?clientId=1798358267266-TsqGt&sessionId=1798358267266-56PUo&appId=web",
+   "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-3/live.m3u8?appId=web",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-3/live.m3u8",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-10/live.m3u8",
    "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8"
@@ -5764,7 +5782,7 @@
    "https://livestream.telvue.com/cmntv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8"
   ],
   "CMRTV.ky": [
-   "https://customer-yobbnr7qemz5xhwi.cloudflarestream.com/12c699b109eb71ad31838692ac13b4ea/manifest/video.m3u8?parentOrigin=https%3A%2F%2Fcmrtv.com"
+   "https://customer-yobbnr7qemz5xhwi.cloudflarestream.com/12c699b109eb71ad31838692ac13b4ea/manifest/video.m3u8"
   ],
   "CNA.dz": [
    "https://live.creacast.com/cna/stream/playlist.m3u8"
@@ -5893,7 +5911,7 @@
    "https://stream.tvconnectitalia.com/live/calabriaunolive/playlist.m3u8"
   ],
   "CaliTV.co": [
-   "https://5ab772334c39c.streamlock.net/live-calitv/_definst_/calitv1/playlist.m3u8?177.238.26.121&wowzatokenendtime=&wowzatokenhash=JDC3gKAF1nm2gM4ePtDf-3ALJRLb7OIGiECrjLqeoY0=&wowzatokenstarttime=&",
+   "https://5ab772334c39c.streamlock.net/live-calitv/_definst_/calitv1/playlist.m3u8?177.238.26.121&wowzatokenendtime=&wowzatokenhash=JDC3gKAF1nm2gM4ePtDf-3ALJRLb7OIGiECrjLqeoY0=&wowzatokenstarttime=",
    "https://5ab772334c39c.streamlock.net/live-calitv/_definst_/calitv1/chunklist_w1749107105_tkd293emF0b2tlbmVuZHRpbWU9Jndvd3phdG9rZW5oYXNoPUpEQzNnS0FGMW5tMmdNNGVQdERmLTNBTEpSTGI3T0lHaUVDcmpMcWVvWTA9Jndvd3phdG9rZW5zdGFydHRpbWU9.m3u8?177.238.26.121"
   ],
   "CalvaryTV.in": [
@@ -6271,7 +6289,7 @@
    "https://video.ejeserver.com/live/mundovisiontv.m3u8"
   ],
   "CanalN.pe": [
-   "https://mdstrm.com/video/6b2b2c698a528dd3af6a0a7a.m3u8?uid=yWoIZa02Wn2WzYYBBfdjRHV136EAq3is&sid=6ICZVzjy32jkkDaOiMYQZcZ0VAa7nwzx&pid=nO0EbNzKR4gbUhU2m2fndAF9LHbhNxGG&pid_dvr=SPlUAyQpkhdxQN4nd6cJtio9ARC9v5dg&an=screen&at=web-app&av=v7.1.31&ref=https%3A%2F%2Fcanaln.pe%2Finternacionales%2Ffallece-iconico-actor-y-director-clint-eastwood-96-anos-n497030&res=592x333&without_cookies=false&listenerid=&dnt=true&CMCD=cid%3D%226b2b2c698a528dd3af6a0a7a%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22nO0EbNzKR4gbUhU2m2fndAF9LHbhNxGG%22%2Csu",
+   "https://mdstrm.com/video/6b2b2c698a528dd3af6a0a7a.m3u8?uid=yWoIZa02Wn2WzYYBBfdjRHV136EAq3is&sid=6ICZVzjy32jkkDaOiMYQZcZ0VAa7nwzx&pid=nO0EbNzKR4gbUhU2m2fndAF9LHbhNxGG&pid_dvr=SPlUAyQpkhdxQN4nd6cJtio9ARC9v5dg&an=screen&at=web-app&av=v7.1.31&ref=https%3A%2F%2Fcanaln.pe%2Finternacionales%2Ffallece-iconico-actor-y-director-clint-eastwood-96-anos-n497030&res=592x333&without_cookies=false&listenerid=&dnt=true",
    "https://mdstrm.com/video/6b2b2c698a528dd3af6a0a7a.m3u8"
   ],
   "CanalNets.co": [
@@ -6306,7 +6324,7 @@
    "https://ohradio.net:2020/hls/canalsiete/canalsiete.m3u8"
   ],
   "CanalSur.ec": [
-   "https://canalsur.streamseguro.com/hls/canalsur-master.m3u8?t=1798357353233",
+   "https://canalsur.streamseguro.com/hls/canalsur-master.m3u8",
    "https://canalsur.streamseguro.com/hls/canalsur-u-360p.m3u8?sid=0e0a1b65af7aa2baa514441fa3d502ab.32836c76a434361d2f33eaabe2652d76"
   ],
   "CanalSurAndalucia.es": [
@@ -6371,22 +6389,22 @@
    "https://stmv4.voxtvhd.com.br/canicatv/canicatv/playlist.m3u8"
   ],
   "CapeTV.na": [
-   "https://hls-1zdhtxpm-livepush.akamaized.net/live_cdn/nsM12Xw0C1xXdJ/emLv_hMcsVCT_Nyt/rewind-3600.m3u8",
-   "https://hls-1zdhtxpm-livepush.akamaized.net/live_cdn/nsM12Xw0C1xXdJ/em9NGKz-VBu-T8/index.m3u8"
+   "https://hls-1zdhtxpm-livepush.akamaized.net/live_cdn/nsM12Xw0C1xXdJ/em9NGKz-VBu-T8/index.m3u8",
+   "https://hls-1zdhtxpm-livepush.akamaized.net/live_cdn/nsM12Xw0C1xXdJ/emLv_hMcsVCT_Nyt/rewind-3600.m3u8"
   ],
   "Capital21.mx": [
    "https://video.cdmx.gob.mx/hls/stream.m3u8"
   ],
   "CapitalCommunityMediaChannel21.us": [
-   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/live.m3u8?clientId=1798358233434-kSKMO&sessionId=1798358233434-bCspm&appId=web",
+   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/live.m3u8?appId=web",
    "https://reflect-watch-capitalcommunitymedia.cablecast.tv/store-5/28290-Salem-Speaks-Up-2026-v2/vod.m3u8"
   ],
   "CapitalCommunityMediaChannel22.us": [
-   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/live.m3u8?clientId=1798358299579-zn4hQ&sessionId=1798358299579-cnLdV&appId=web",
-   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/WIFI-2096k-720p.m3u8?clientId=1798358299579-zn4hQ&sessionId=1798358299579-cnLdV&appId=web&duration=0"
+   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/live.m3u8?appId=web",
+   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/WIFI-2096k-720p.m3u8?appId=web&duration=0"
   ],
   "CapitalCommunityMediaChannel23.us": [
-   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/live.m3u8?clientId=1798358158966-BLlew&sessionId=1798358158966-APA7d&appId=web",
+   "https://reflect-watch-capitalcommunitymedia.cablecast.tv/live-7/live/stream-11/live.m3u8?appId=web",
    "https://reflect-watch-capitalcommunitymedia.cablecast.tv/store-5/28290-Salem-Speaks-Up-2026-v2/vod.m3u8"
   ],
   "CapitalTVHD.np": [
@@ -6482,13 +6500,13 @@
    "https://dsk76kvc9kie6.cloudfront.net/media/87f59c77-03f6-4bad-a648-897e095e7360/mainManifest.m3u8"
   ],
   "Channel15Agawam.us": [
-   "https://reflect-agawamvod.cablecast.tv/live-5/live/stream-2/live.m3u8?clientId=1798358166676-cCgyh&sessionId=1798358166676-DiMLv&appId=web",
+   "https://reflect-agawamvod.cablecast.tv/live-5/live/stream-2/live.m3u8?appId=web",
    "https://reflect-agawamvod.cablecast.tv/live-5/live/stream-2/live.m3u8",
    "https://reflect-agawamvod.cablecast.tv/store-5/3006-Agawam-Winter-Band-Choir-v2/vod.m3u8",
    "https://reflect-agawamvod.cablecast.tv/store-5/3005-Lighthouse-Christian-Church-December-20-2026-v2/vod.m3u8"
   ],
   "Channel18GAC.us": [
-   "https://reflect-channel18vod-springfield-il-us.cablecast.tv/live-16/live/stream-4/live.m3u8?clientId=1798357486927-iuFo7&sessionId=1798357486927-EgRwZ&appId=web",
+   "https://reflect-channel18vod-springfield-il-us.cablecast.tv/live-16/live/stream-4/live.m3u8?appId=web",
    "https://reflect-channel18vod-springfield-il-us.cablecast.tv/live-16/live/stream-4/live.m3u8"
   ],
   "Channel200.nz": [
@@ -6675,7 +6693,7 @@
    "https://edge-f.swagit.com/live/casagrandeaz/live-1-a/playlist.m3u8"
   ],
   "CityofCollegeStationChannel19.us": [
-   "https://cstv.cablecast.tv/live/stream-1/live.m3u8?clientId=1798358261849-EDH78&sessionId=1798358261849-ZISNH&appId=web",
+   "https://cstv.cablecast.tv/live/stream-1/live.m3u8?appId=web",
    "https://cstv.cablecast.tv/live/stream-1/live.m3u8",
    "https://cstv.cablecast.tv/vod/253-WhatUp-51-Special-Edition-v2/vod.m3u8",
    "https://cstv.cablecast.tv/vod/251-CITP-Drone-Show-v2/vod.m3u8"
@@ -6710,7 +6728,7 @@
    "https://andromeda2.cd-latam.com:1936/Monitoreo_ClickTV/clicktv.stream/playlist.m3u8"
   ],
   "ClintonTownshipTelevision.us": [
-   "https://reflect-clinton-twp.cablecast.tv/live/stream-1/live.m3u8?clientId=1798358181516-r2voG&sessionId=1798358181516-8lvvZ&appId=web",
+   "https://reflect-clinton-twp.cablecast.tv/live/stream-1/live.m3u8?appId=web",
    "https://reflect-clinton-twp.cablecast.tv/live/stream-1/live.m3u8",
    "https://reflect-clinton-twp.cablecast.tv/vod/666-Wreaths-Across-America-2026-12-2026-v2/vod.m3u8",
    "https://reflect-clinton-twp.cablecast.tv/vod/665-CLCU-CTPD-Swear-In-Ceremony-12-2026-v2/vod.m3u8"
@@ -6990,13 +7008,13 @@
    "https://cdn-live.dltv.ac.th/dltv01.m3u8"
   ],
   "DMACommunityAccess.us": [
-   "https://dakotamediaaccess.cablecast.tv/live/stream-2/live.m3u8?clientId=1798358232972-GRtHO&sessionId=1798358232973-phEC1&appId=web",
+   "https://dakotamediaaccess.cablecast.tv/live/stream-2/live.m3u8?appId=web",
    "https://dakotamediaaccess.cablecast.tv/live/stream-2/live.m3u8",
    "https://dakotamediaaccess.cablecast.tv/vod/12675-v3/vod.m3u8",
    "https://dakotamediaaccess.cablecast.tv/vod/12669-v2/vod.m3u8"
   ],
   "DMAGovernmentAccess.us": [
-   "https://dakotamediaaccess.cablecast.tv/live/stream-1/live.m3u8?clientId=1798358209919-jGOZA&sessionId=1798358209919-mhqpg&appId=web",
+   "https://dakotamediaaccess.cablecast.tv/live/stream-1/live.m3u8?appId=web",
    "https://dakotamediaaccess.cablecast.tv/live/stream-1/live.m3u8",
    "https://dakotamediaaccess.cablecast.tv/vod/11974-v2/vod.m3u8",
    "https://dakotamediaaccess.cablecast.tv/vod/11880-v2/vod.m3u8"
@@ -7049,7 +7067,7 @@
    "https://dstv.medialivecdn.hu/dstv/5b72522f9d6849c5b94ea26bf75c9a24.sdp/playlist.m3u8"
   ],
   "DSTV.us": [
-   "https://reflect-dekalbschoolsga.cablecast.tv/live-3/live/stream-2/live.m3u8?clientId=1798358252415-YlwOc&sessionId=1798358252415-1Vfo2&appId=web",
+   "https://reflect-dekalbschoolsga.cablecast.tv/live-3/live/stream-2/live.m3u8?appId=web",
    "https://reflect-dekalbschoolsga.cablecast.tv/live-3/live/stream-2/live.m3u8",
    "https://reflect-dekalbschoolsga.cablecast.tv/store-3/1050-Dr-Norman-C-Sauce-III-v2/vod.m3u8",
    "https://reflect-dekalbschoolsga.cablecast.tv/store-3/1071-v2/vod.m3u8"
@@ -7064,13 +7082,13 @@
    "https://watch.davestv8.com/hls/stream.m3u8"
   ],
   "DTVDenBosch.nl": [
-   "https://live.dtvstreams.nl/memfs/bcf94ab4-ea3d-41ad-87a9-e4912e4927c8_output_0.m3u8?session=LLm7RzPpeqpP62RwXTcyfQ"
+   "https://live.dtvstreams.nl/memfs/bcf94ab4-ea3d-41ad-87a9-e4912e4927c8_output_0.m3u8"
   ],
   "DTVMaashorst.nl": [
-   "https://live.dtvstreams.nl/memfs/bcf94ab4-ea3d-41ad-87a9-e4912e4927c8_output_0.m3u8?session=7RUa3D8HnEmA2H83eWWWnJ"
+   "https://live.dtvstreams.nl/memfs/bcf94ab4-ea3d-41ad-87a9-e4912e4927c8_output_0.m3u8"
   ],
   "DTVOssBernheze.nl": [
-   "https://live.dtvstreams.nl/memfs/bcf94ab4-ea3d-41ad-87a9-e4912e4927c8_output_0.m3u8?session=fC5673ic8tDs52oooiK32c"
+   "https://live.dtvstreams.nl/memfs/bcf94ab4-ea3d-41ad-87a9-e4912e4927c8_output_0.m3u8"
   ],
   "DY365.in": [
    "https://cdn.smartstream.video/smartstream-us/dy365/dy365/playlist.m3u8",
@@ -7146,10 +7164,10 @@
    "https://op-flashcon-digdayahd-1.dens.tv/h/h246/index.m3u8?app_type=web&userid=jjj&chname=DensPlay"
   ],
   "DeportesRCN.co": [
-   "https://mdstrm.com/audio/69a9e92dcc2b7cec9dcad2c3/live.m3u8?dnt=true&dual_render=1&player=693aed7bb05306c99ad3e898&uid=mRiPj2NqPIHDw9aCAs7wfXl3CRIlq9kP&sid=OEAWRfzNmOgVDPivY6aU2i9z4BQpEcky&pid=Cc3ogyWvpoOiOHEBp7Gi5ssLxwmAuOTo&an=deportesrcn&at=web-app&av=v1.0.134&sc=0&ref=www.deportesrcn.com&res=1280x720&ext_pb=0&CMCD=cid%3D%2269a9e92dcc2b7cec9dcad2c3%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22Cc3ogyWvpoOiOHEBp7Gi5ssLxwmAuOTo%22%2Csu",
-   "https://mdstrm.com/audio/69a9e92dcc2b7cec9dcad2c3/live.m3u8?dnt=true&dual_render=1&player=693aed7bb05306c99ad3e898&uid=7eRvdSzA8LOqTF7UnHo2OEMZYBVlZRO7&sid=bAH5uM0b1jPadckrzWDtcpyvAfRr6cHU&pid=DIcHUGp9zzFFH5MGmHjComMjTMdjqO4Q&an=deportesrcn&at=web-app&av=v1.0.134&sc=0&ref=www.deportesrcn.com&res=1280x720&ext_pb=0&CMCD=cid%3D%2269a9e92dcc2b7cec9dcad2c3%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22DIcHUGp9zzFFH5MGmHjComMjTMdjqO4Q%22%2Csu",
-   "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/69a9e92dcc2b7cec9dcad2c3/playlist.m3u8?aid=6271a4d5d206c3172f3c9a9c&dnt=true&dual_render=1&uid=mRiPj2NqPIHDw9aCAs7wfXl3CRIlq9kP&sid=OEAWRfzNmOgVDPivY6aU2i9z4BQpEcky&pid=Cc3ogyWvpoOiOHEBp7Gi5ssLxwmAuOTo&ref=www.deportesrcn.com&ext_pb=0&CMCD=cid%3D%2269a9e92dcc2b7cec9dcad2c3%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22Cc3ogyWvpoOiOHEBp7Gi5ssLxwmAuOTo%22%2Csu&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&ote=1798444411507&ot=AHAiCPSr-iOveAyDfB5PWQ&proto=https&pz=us&cP=129000&awCollectionId=6271a4d5d206c3172f3c9a9c&aw_0_1st.playerId=deportesrcn&liveId=69a9e92dcc2b7cec9dcad2c3&referer=https%3A%2F%2Fwww.deportesrcn.com%2F&propertyName=deportesrcn&propertyType=web-app&propertyVersion=v1.0.134&listenerId=mRiPj2NqPIHDw9aCAs7wfXl3CRIlq9kP",
-   "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/69a9e92dcc2b7cec9dcad2c3/playlist.m3u8?aid=6271a4d5d206c3172f3c9a9c&dnt=true&dual_render=1&uid=7eRvdSzA8LOqTF7UnHo2OEMZYBVlZRO7&sid=bAH5uM0b1jPadckrzWDtcpyvAfRr6cHU&pid=DIcHUGp9zzFFH5MGmHjComMjTMdjqO4Q&ref=www.deportesrcn.com&ext_pb=0&CMCD=cid%3D%2269a9e92dcc2b7cec9dcad2c3%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22DIcHUGp9zzFFH5MGmHjComMjTMdjqO4Q%22%2Csu&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&ote=1798444411535&ot=IdQOJXsoVPt-kTIBjZQ8QQ&proto=https&pz=us&cP=129000&awCollectionId=6271a4d5d206c3172f3c9a9c&aw_0_1st.playerId=deportesrcn&liveId=69a9e92dcc2b7cec9dcad2c3&referer=https%3A%2F%2Fwww.deportesrcn.com%2F&propertyName=deportesrcn&propertyType=web-app&propertyVersion=v1.0.134&listenerId=7eRvdSzA8LOqTF7UnHo2OEMZYBVlZRO7"
+   "https://mdstrm.com/audio/69a9e92dcc2b7cec9dcad2c3/live.m3u8?dnt=true&dual_render=1&player=693aed7bb05306c99ad3e898&uid=mRiPj2NqPIHDw9aCAs7wfXl3CRIlq9kP&sid=OEAWRfzNmOgVDPivY6aU2i9z4BQpEcky&pid=Cc3ogyWvpoOiOHEBp7Gi5ssLxwmAuOTo&an=deportesrcn&at=web-app&av=v1.0.134&sc=0&ref=www.deportesrcn.com&res=1280x720&ext_pb=0",
+   "https://mdstrm.com/audio/69a9e92dcc2b7cec9dcad2c3/live.m3u8?dnt=true&dual_render=1&player=693aed7bb05306c99ad3e898&uid=7eRvdSzA8LOqTF7UnHo2OEMZYBVlZRO7&sid=bAH5uM0b1jPadckrzWDtcpyvAfRr6cHU&pid=DIcHUGp9zzFFH5MGmHjComMjTMdjqO4Q&an=deportesrcn&at=web-app&av=v1.0.134&sc=0&ref=www.deportesrcn.com&res=1280x720&ext_pb=0",
+   "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/69a9e92dcc2b7cec9dcad2c3/playlist.m3u8?aid=6271a4d5d206c3172f3c9a9c&dnt=true&dual_render=1&uid=mRiPj2NqPIHDw9aCAs7wfXl3CRIlq9kP&sid=OEAWRfzNmOgVDPivY6aU2i9z4BQpEcky&pid=Cc3ogyWvpoOiOHEBp7Gi5ssLxwmAuOTo&ref=www.deportesrcn.com&ext_pb=0&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&ote=1798444411507&ot=AHAiCPSr-iOveAyDfB5PWQ&proto=https&pz=us&cP=129000&awCollectionId=6271a4d5d206c3172f3c9a9c&aw_0_1st.playerId=deportesrcn&liveId=69a9e92dcc2b7cec9dcad2c3&referer=https%3A%2F%2Fwww.deportesrcn.com%2F&propertyName=deportesrcn&propertyType=web-app&propertyVersion=v1.0.134&listenerId=mRiPj2NqPIHDw9aCAs7wfXl3CRIlq9kP",
+   "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/69a9e92dcc2b7cec9dcad2c3/playlist.m3u8?aid=6271a4d5d206c3172f3c9a9c&dnt=true&dual_render=1&uid=7eRvdSzA8LOqTF7UnHo2OEMZYBVlZRO7&sid=bAH5uM0b1jPadckrzWDtcpyvAfRr6cHU&pid=DIcHUGp9zzFFH5MGmHjComMjTMdjqO4Q&ref=www.deportesrcn.com&ext_pb=0&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&ote=1798444411535&ot=IdQOJXsoVPt-kTIBjZQ8QQ&proto=https&pz=us&cP=129000&awCollectionId=6271a4d5d206c3172f3c9a9c&aw_0_1st.playerId=deportesrcn&liveId=69a9e92dcc2b7cec9dcad2c3&referer=https%3A%2F%2Fwww.deportesrcn.com%2F&propertyName=deportesrcn&propertyType=web-app&propertyVersion=v1.0.134&listenerId=7eRvdSzA8LOqTF7UnHo2OEMZYBVlZRO7"
   ],
   "DerryTV17.us": [
    "https://livestream.telvue.com/derrynh1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
@@ -7318,8 +7336,8 @@
    "https://vs-prodamdeonline.akamaized.net/out/v1/fa41eae1012b4ee3be316cbcccf96579/6279687cb50c471ab128fdf139c69db8/d4b279e202094b1386441012c2a0c183/cbd89e9f361a409e91704dfb5a4daa8c/5e9805d82a0a42068cd5d7b32e1a78b6/index_8_0.m3u8"
   ],
   "E40.py": [
-   "https://mdstrm.com/audio/62d81cfbbfbcee0837ba1b60/live.m3u8?dnt=true&dual_render=1&player=62fe73437936660821a79246&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=IOMJoahNDI5m7dYQNdNKEx4qB7Hx5G59&sid=8QofYLKbgSLH3h4UjfcTJWa6JfRoRuJ1&pid=oZQhZ4v5SKI1U1PZa633CPW4s7cz6yeN&an=E40-header&at=web-app&av=v1.0.134&sc=0&ref=www.estacion40.com.py&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166317_ufNR6g97_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPGZ&CMCD=cid%3D%2262d81cfbbfbcee0837ba1b60%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22oZQhZ4v5SKI1U1PZa633CPW4s7cz6yeN%22%2Csu",
-   "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/62d81cfbbfbcee0837ba1b60/playlist.m3u8?aid=62d818a924cf7908229cd029&dnt=true&dual_render=1&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=IOMJoahNDI5m7dYQNdNKEx4qB7Hx5G59&sid=8QofYLKbgSLH3h4UjfcTJWa6JfRoRuJ1&pid=oZQhZ4v5SKI1U1PZa633CPW4s7cz6yeN&ref=www.estacion40.com.py&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166317_ufNR6g97_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPGZ&CMCD=cid%3D%2262d81cfbbfbcee0837ba1b60%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22oZQhZ4v5SKI1U1PZa633CPW4s7cz6yeN%22%2Csu&ote=1798444271697&ot=6T2ZVjIfZTr2Bg3uBJG1wA&proto=https&cP=193000&awCollectionId=62d818a924cf7908229cd029&aw_0_1st.playerId=E40-header&liveId=62d81cfbbfbcee0837ba1b60&referer=https%3A%2F%2Fwww.estacion40.com.py%2F&propertyName=E40-header&propertyType=web-app&propertyVersion=v1.0.134&listenerId=IOMJoahNDI5m7dYQNdNKEx4qB7Hx5G59",
+   "https://mdstrm.com/audio/62d81cfbbfbcee0837ba1b60/live.m3u8?dnt=true&dual_render=1&player=62fe73437936660821a79246&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=IOMJoahNDI5m7dYQNdNKEx4qB7Hx5G59&sid=8QofYLKbgSLH3h4UjfcTJWa6JfRoRuJ1&pid=oZQhZ4v5SKI1U1PZa633CPW4s7cz6yeN&an=E40-header&at=web-app&av=v1.0.134&sc=0&ref=www.estacion40.com.py&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166317_ufNR6g97_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPGZ",
+   "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/62d81cfbbfbcee0837ba1b60/playlist.m3u8?aid=62d818a924cf7908229cd029&dnt=true&dual_render=1&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=IOMJoahNDI5m7dYQNdNKEx4qB7Hx5G59&sid=8QofYLKbgSLH3h4UjfcTJWa6JfRoRuJ1&pid=oZQhZ4v5SKI1U1PZa633CPW4s7cz6yeN&ref=www.estacion40.com.py&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166317_ufNR6g97_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPGZ&ote=1798444271697&ot=6T2ZVjIfZTr2Bg3uBJG1wA&proto=https&cP=193000&awCollectionId=62d818a924cf7908229cd029&aw_0_1st.playerId=E40-header&liveId=62d81cfbbfbcee0837ba1b60&referer=https%3A%2F%2Fwww.estacion40.com.py%2F&propertyName=E40-header&propertyType=web-app&propertyVersion=v1.0.134&listenerId=IOMJoahNDI5m7dYQNdNKEx4qB7Hx5G59",
    "https://sesion.desdeparaguay.net/hls/playlist.m3u8",
    "https://rds3tf.desdeparaguay.net/e40tv/e40tv_int_alta/playlist.m3u8?k=8a23939ff505d6a63f6f5a8d191eeba8d18fdc54d23afdc6777a980f1d1c121b&exp=1798327077",
    "https://rds3tf.desdeparaguay.net/e40tv/e40tv_int_med/playlist.m3u8?k=8a23939ff505d6a63f6f5a8d191eeba8d18fdc54d23afdc6777a980f1d1c121b&exp=1798327077",
@@ -7466,7 +7484,7 @@
    "https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8"
   ],
   "EdisonTV.us": [
-   "https://cablecast.edisonnj.org/live-6/live/stream-2/live.m3u8?clientId=1798358139535-uF2bY&sessionId=1798358139535-w01CJ&appId=web",
+   "https://cablecast.edisonnj.org/live-6/live/stream-2/live.m3u8?appId=web",
    "https://cablecast.edisonnj.org/live-6/live/stream-2/WIFI-2096k-1080p.m3u8",
    "https://cablecast.edisonnj.org/live-6/live/stream-2/audio.en.m3u8",
    "https://cablecast.edisonnj.org/live-6/live/stream-2/live.m3u8"
@@ -7790,7 +7808,7 @@
    "https://livestream.telvue.com/fitchburg1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8"
   ],
   "FCPublicMedia.us": [
-   "https://reflect-fcpublicmedia.cablecast.tv/live-5/live/stream-1/live.m3u8?clientId=1798358348033-KR21w&sessionId=1798358348033-84khT&appId=web",
+   "https://reflect-fcpublicmedia.cablecast.tv/live-5/live/stream-1/live.m3u8?appId=web",
    "https://reflect-fcpublicmedia.cablecast.tv/live-5/live/stream-1/live.m3u8",
    "https://reflect-fcpublicmedia.cablecast.tv/store-4/1584-Paltrocast-Nick-Sagar-v2/vod.m3u8",
    "https://reflect-fcpublicmedia.cablecast.tv/store-4/1583-Paltrocast-Matt-Kelsey-v2/vod.m3u8"
@@ -7909,7 +7927,7 @@
    "https://reflect-faribault.cablecast.tv/live-2/live/live.m3u8"
   ],
   "FarmersBranchTV.us": [
-   "https://farmersbranchtx.cablecast.tv/live/stream-1/live.m3u8?clientId=1798358344373-hw0RQ&sessionId=1798358344373-QVu0k&appId=web",
+   "https://farmersbranchtx.cablecast.tv/live/stream-1/live.m3u8?appId=web",
    "https://farmersbranchtx.cablecast.tv/live/stream-1/live.m3u8",
    "https://farmersbranchtx.cablecast.tv/vod/2127-ZBA20261217-v2/vod.m3u8",
    "https://farmersbranchtx.cablecast.tv/vod/2126-PZ20261214-v2/vod.m3u8"
@@ -7963,7 +7981,7 @@
    "https://d3t1ss6x7vm1uz.cloudfront.net/hls/master.m3u8"
   ],
   "Filstalwelle.de": [
-   "https://h055.video-stream-hosting.de/filstalwelle-live/_definst_/mp4:livestream/playlist.m3u8?&ref=filstalwelle.de&seid=272250",
+   "https://h055.video-stream-hosting.de/filstalwelle-live/_definst_/mp4:livestream/playlist.m3u8?ref=filstalwelle.de&seid=272250",
    "https://server15.streamserver24.com:443/hls/filstalwelle/filstalwelle.m3u8"
   ],
   "FirstChannelNews.am": [
@@ -7974,6 +7992,9 @@
   ],
   "FlexStudioRadioTV.bz": [
    "https://183.giatvcdn.com/ssh101/ssh101/fsradiotv/playlist.m3u8"
+  ],
+  "FocusofGodTV.ug": [
+   "https://channels.ad-ug.com/live/ch05/index.m3u8"
   ],
   "FolkTV.mk": [
    "https://stream.nasatv.com.mk/folktv/hls/folktv_live.m3u8"
@@ -8092,7 +8113,7 @@
    "https://goliveafrica.media:9998/live/647460ac1ddd6/index.m3u8"
   ],
   "GCOtv.us": [
-   "https://reflect-golden-co.cablecast.tv/live-3/live/stream-1/live.m3u8?clientId=1798358355819-L4iry&sessionId=1798358355819-n59Uu&appId=web",
+   "https://reflect-golden-co.cablecast.tv/live-3/live/stream-1/live.m3u8?appId=web",
    "https://reflect-golden-co.cablecast.tv/live-3/live/stream-1/live.m3u8",
    "https://reflect-golden-co.cablecast.tv/store-4/2722-Golden-City-Council-12-22-26-v2/vod.m3u8",
    "https://reflect-golden-co.cablecast.tv/store-4/2721-Planning-12-16-26-v2/vod.m3u8"
@@ -8162,6 +8183,7 @@
    "https://alt-stream.galaxytv.ug/jikonkone/playlist.m3u8"
   ],
   "GallopTV.za": [
+   "https://fastlyvid.telemedia.co.za/galloptv_nr/gc_gtv.smil/chunklist_b2064000_sleng.m3u8",
    "https://fastlyvid.telemedia.co.za/galloptv_nr/gc_gtv.smil/playlist.m3u8?DVR&scottsvilleendtime=1798386376&scottsvillestarttime=0&scottsvillextraWebPageID=steve&scottsvillehash=hsmfEyCIRPXQTZioFyEh7kugOHVIfaZk4rAtbYvPOls=",
    "https://fastlyvid.telemedia.co.za/galloptv_nr/gc_gtv.smil/playlist.m3u8?DVR&scottsvilleendtime=1798386376&scottsvillestarttime=0&scottsvillextraWebPageID=steve&scottsvillehash=hsmfEyCIRPXQTZioFyEh7kugOHVIfaZk4rAtbYvPOls=&qntcKey=134fe5b9d59e4026954954b6aef52ccc&id=RSA%20O"
   ],
@@ -8467,19 +8489,19 @@
    "https://reflect-hctv.cablecast.tv/live-4/live/stream-1/live.m3u8"
   ],
   "HCTVEducationalAccessChannel.us": [
-   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/live.m3u8?clientId=1798357462228-aEKgN&sessionId=1798357462228-CuJMp&appId=web",
-   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/WIFI-2096k-1080p.m3u8?clientId=1798357462228-aEKgN&sessionId=1798357462228-CuJMp&appId=web&duration=0",
+   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/live.m3u8?appId=web",
+   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/WIFI-2096k-1080p.m3u8?appId=web&duration=0",
    "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/audio.en.english.m3u8",
    "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/live.m3u8"
   ],
   "HCTVGovernmentChannel.us": [
-   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-2/live.m3u8?clientId=1798357426655-94dOI&sessionId=1798357426655-SwzHj&appId=web",
+   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-2/live.m3u8?appId=web",
    "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-2/live.m3u8",
    "https://reflect-hudsonctv.cablecast.tv/store-5/22104-School-Board-Meeting-of-12-21-26-v3/vod.m3u8",
    "https://reflect-hudsonctv.cablecast.tv/store-5/22098-Benson-Park-Advisory-Com-v3/vod.m3u8"
   ],
   "HCTVPublicAccessChannel.us": [
-   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-5/live.m3u8?clientId=1798357465315-ClSzl&sessionId=1798357465315-EDE9F&appId=web",
+   "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-5/live.m3u8?appId=web",
    "https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-5/live.m3u8",
    "https://reflect-hudsonctv.cablecast.tv/store-5/22127-Santas-Arrival-v2/vod.m3u8",
    "https://reflect-hudsonctv.cablecast.tv/store-5/22126-Tour-of-Lights-2026-Final-edit-v2/vod.m3u8"
@@ -8551,17 +8573,16 @@
    "https://stream1.28tv.online/HTVLiveCanal52/index.m3u8"
   ],
   "HWCAMGovernmentAccess.us": [
-   "https://hamiltonwenham.cablecast.tv/live-17/live/stream-1/live.m3u8?clientId=1798358229935-9RkBc&sessionId=1798358229935-prQZ0&appId=web",
+   "https://hamiltonwenham.cablecast.tv/live-17/live/stream-1/live.m3u8?appId=web",
    "https://hamiltonwenham.cablecast.tv/live-18/live/stream-2/live.m3u8",
    "https://hamiltonwenham.cablecast.tv/store-5/6420-Live-Broadcast-From-Wenham-Town-Hall-v3/vod.m3u8",
    "https://hamiltonwenham.cablecast.tv/store-5/6419-v2/vod.m3u8"
   ],
   "HaTinhTV.vn": [
-   "https://live.baohatinh.vn/httv1/index.m3u8?_t=1798357273186",
+   "https://live.baohatinh.vn/httv1/index.m3u8",
    "https://httv.1cdn.vn/programs/httv1/2026/12/27/05-30-gioi-thieu-chuong-trinh/playlist.m3u8",
    "https://httv.1cdn.vn/programs/httv1/2026/12/27/05-32-chuong-trinh-thoi-su/playlist.m3u8",
-   "https://httv.1cdn.vn/programs/httv1/2026/12/27/06-00-ban-tin/playlist.m3u8",
-   "https://live.baohatinh.vn/httv1/index.m3u8"
+   "https://httv.1cdn.vn/programs/httv1/2026/12/27/06-00-ban-tin/playlist.m3u8"
   ],
   "Haarlem105TV.nl": [
    "https://d2qm50imcbcfqx.cloudfront.net/nlpo/clr-nlpo/haarlem105/index.m3u8"
@@ -8655,7 +8676,7 @@
    "https://video12.videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8"
   ],
   "HisGloryTV.us": [
-   "https://customer-6itfaqopbksp5p0q.cloudflarestream.com/3972e89fb79bf6d6dd2a16c75455087a/manifest/video.m3u8?parentOrigin=https%3A%2F%2Fhisgloryshop.me",
+   "https://customer-6itfaqopbksp5p0q.cloudflarestream.com/3972e89fb79bf6d6dd2a16c75455087a/manifest/video.m3u8",
    "https://customer-6itfaqopbksp5p0q.cloudflarestream.com/3972e89fb79bf6d6dd2a16c75455087a/manifest/stream_t21baa9fb853c5d0897b91a76255e0294_r2106244856.m3u8?llhlsHBs=0.5&lps=afc17a12e6104662&rcu=1798357549975",
    "https://customer-6itfaqopbksp5p0q.cloudflarestream.com/3972e89fb79bf6d6dd2a16c75455087a/manifest/stream_t22dbf8d99dc0f525c1814b892adae82d_r2106244858.m3u8?llhlsHBs=0.5&lps=afc17a12e6104662&rcu=1798357549975"
   ],
@@ -8838,7 +8859,7 @@
   ],
   "IRT.ua": [
    "https://stream.irt.ua/memfs/8fac7cbb-3356-4a03-bb77-4439b727ebd2.m3u8",
-   "https://stream.irt.ua/memfs/8fac7cbb-3356-4a03-bb77-4439b727ebd2_output_0.m3u8?session=WywD5uiuTTSJZNuA7fi7tm"
+   "https://stream.irt.ua/memfs/8fac7cbb-3356-4a03-bb77-4439b727ebd2_output_0.m3u8"
   ],
   "ISATV.cl": [
    "https://scl.edge.grupoz.cl/isatv/live/playlist.m3u8",
@@ -9017,7 +9038,8 @@
    "https://bharadwajpro.github.io/m3u8-player/player/#http://176.9.102.245:1935/iShtarTV/liveStream/playlist.m3u8"
   ],
   "IsiboTV.rw": [
-   "https://5c46fa289c89f.streamlock.net/pub2live/myStream/playlist.m3u8"
+   "https://5c46fa289c89f.streamlock.net/pub2live/myStream/playlist.m3u8",
+   "https://5c46fa289c89f.streamlock.net/pub2live/myStream/chunklist_w178689574.m3u8"
   ],
   "IslaTV.ve": [
    "https://59d39900ebfb8.streamlock.net/islatv/islatv/playlist.m3u8"
@@ -9049,7 +9071,7 @@
    "https://content-ausw2-up-2.uplynk.com/channel/b880a791bf95426d917a509e0c44796a/c.m3u8?pbs=444fd4db7a2f4eb6a6371e3dd31d7e91"
   ],
   "IzzahTV.id": [
-   "https://izzah.tv/hls/live/test.m3u8?t=1798358002392",
+   "https://izzah.tv/hls/live/test.m3u8",
    "https://izzah.tv/hls/live/test.m3u8?t="
   ],
   "JBNTV.hn": [
@@ -9203,10 +9225,10 @@
    "https://cdn-cloudfront.us-east-1.prod.ingest.aws-infra.dacast.com/live/961d03a2-701d-aad9-b976-d216dcfc5f1f/source/index.m3u8"
   ],
   "KBRI8.us": [
-   "https://brightonco.cablecast.tv/live-4/live/stream-1/live.m3u8?clientId=1798358204327-g1TSV&sessionId=1798358204327-zwwZo&appId=web",
-   "https://brightonco.cablecast.tv/live-4/live/stream-1/WIFI-2096k-1080p.m3u8?clientId=1798358204327-g1TSV&sessionId=1798358204327-zwwZo&duration=0",
+   "https://brightonco.cablecast.tv/live-4/live/stream-1/live.m3u8?appId=web",
+   "https://brightonco.cablecast.tv/live-4/live/stream-1/WIFI-2096k-1080p.m3u8?duration=0",
    "https://brightonco.cablecast.tv/live-4/live/stream-1/audio.en.english.m3u8",
-   "https://brightonco.cablecast.tv/live-4/live/stream-1/WIFI-1596k-540p.m3u8?clientId=1798358204327-g1TSV&sessionId=1798358204327-zwwZo&duration=0"
+   "https://brightonco.cablecast.tv/live-4/live/stream-1/WIFI-1596k-540p.m3u8?duration=0"
   ],
   "KC2.rw": [
    "https://5c46fa289c89f.streamlock.net:443/kc2/kc2/playlist.m3u8",
@@ -9227,7 +9249,7 @@
    "https://stream.castr.net/6672e294d2ff6dbd6fe92983/live_cd5bf340140611f0b1a3bde939c8299c/index.m3u8"
   ],
   "KFONTV.us": [
-   "https://reflect-watchkfon-fontana.cablecast.tv/live-3/live/stream-1/live.m3u8?clientId=1798358246745-hb07T&sessionId=1798358246745-LhCxc&appId=web",
+   "https://reflect-watchkfon-fontana.cablecast.tv/live-3/live/stream-1/live.m3u8?appId=web",
    "https://reflect-watchkfon-fontana.cablecast.tv/live-3/live/stream-1/live.m3u8",
    "https://reflect-watchkfon-fontana.cablecast.tv/store-3/4564-Planning-12-15-26-v2/vod.m3u8",
    "https://reflect-watchkfon-fontana.cablecast.tv/store-3/4562-Council-meeting-12-8-26-1-v2/vod.m3u8"
@@ -9283,7 +9305,7 @@
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f/variant.m3u8?x-plex-token=nYJUQiJuC-8yT8KwBUcm&x-plex-advertising-identifier=&x-plex-client-identifier=43a55bda-0462-4680-a8a0-23cb9ef9a4b2&x-plex-playback-id=p_008d6185-7f02-476a-a82c-0d1a53febfbb&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Linux&x-plex-device-name=Plex+Mediaverse&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome+Headless&x-plex-platform-version=159.0.0.0&x-plex-product=Plex+Mediaverse&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=&x-plex-provider-streaming-start=1798358179&auto=0&url=d5318fb5aedf3d7373145a2157818473-d495b9d83a821aa20d32618e1899a5d49150523add7b22da6a4b8dd47aefa90dbd049170acf6c057c7265b2a55d08a3616e55ddb4d4901151f01754b3fffddc2a0044ea4044175a839d8668c5ed2016909a71233b669985f0c626bbca95a2d55ab839d2612429bcd5a3d2dd76bddae0474c2929b9044320c00c7b115965db2c7ffe98cc9c24e043c5b008cd1d3225a072acf7d0c62a60a481705d858cdff4250"
   ],
   "KMTVNews.lr": [
-   "https://customer-vy9umq2l8xzafx3x.cloudflarestream.com/ed486e085d87f1b316061105290e5513/manifest/video.m3u8?parentOrigin=https%3A%2F%2Fmykmtvnews.com&protocol=llhlsbeta&CMCD=cid%3D%22Cloudflare%20Stream%20Player%20LLHLS%20e0ab8be%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2208df69f5-e869-4ce7-ada2-f85b08d4f101%22%2Csu"
+   "https://customer-vy9umq2l8xzafx3x.cloudflarestream.com/ed486e085d87f1b316061105290e5513/manifest/video.m3u8"
   ],
   "KNMusicTV.az": [
    "https://knmusictv.ozelip.com:3573/hybrid/play.m3u8"
@@ -9634,10 +9656,10 @@
    "https://live.artidijitalmedya.com/artidijital_kanal12/kanal12/playlist.m3u8"
   ],
   "Kanal12SprembergTV.de": [
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/132729_264_live.m3u8?CMCD=cid%3D132729%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%223b5155c9-fc1c-4260-b20a-f0304faad042%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/2646b2bb3602849c_33523973_2612231141_1.m3u8?CMCD=cid%3D132729%2Cmtp%3D1200%2Cot%3Dm%2Csf%3Dh%2Csid%3D%223b5155c9-fc1c-4260-b20a-f0304faad042%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/2646b2bb3602849c_33523973_2612231141_audio.m3u8?CMCD=cid%3D132729%2Cmtp%3D1200%2Cot%3Dm%2Csf%3Dh%2Csid%3D%223b5155c9-fc1c-4260-b20a-f0304faad042%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/2646b2bb3602849c_33523973_2612231141_2.m3u8?CMCD=cid%3D132729%2Cmtp%3D1200%2Cot%3Dm%2Csf%3Dh%2Csid%3D%223b5155c9-fc1c-4260-b20a-f0304faad042%22%2Csu"
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/132729_264_live.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/2646b2bb3602849c_33523973_2612231141_1.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/2646b2bb3602849c_33523973_2612231141_audio.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132729/2646b2bb3602849c_33523973_2612231141_2.m3u8"
   ],
   "Kanal15.tr": [
    "https://live.artidijitalmedya.com/artidijital_kanal15/kanal15/playlist.m3u8"
@@ -9853,14 +9875,14 @@
    "https://d15umi5iaezxgx.cloudfront.net/LA7/DRM/HLS/Live.m3u8"
   ],
   "LACityView35.us": [
-   "https://reflect-losangeles.cablecast.tv/live/stream-2/live.m3u8?clientId=1798358206885-t6baq&sessionId=1798358206885-MoBxU&appId=web",
-   "https://reflect-losangeles.cablecast.tv/live/stream-2/WIFI-2096k-1080p.m3u8?clientId=1798358206885-t6baq&sessionId=1798358206885-MoBxU&appId=web&duration=0",
+   "https://reflect-losangeles.cablecast.tv/live/stream-2/live.m3u8?appId=web",
+   "https://reflect-losangeles.cablecast.tv/live/stream-2/WIFI-2096k-1080p.m3u8?appId=web&duration=0",
    "https://reflect-losangeles.cablecast.tv/live/stream-2/audio.en.english.m3u8",
-   "https://reflect-losangeles.cablecast.tv/live/stream-2/WIFI-696k-360p.m3u8?clientId=1798358206885-t6baq&sessionId=1798358206885-MoBxU&appId=web&duration=0"
+   "https://reflect-losangeles.cablecast.tv/live/stream-2/WIFI-696k-360p.m3u8?appId=web&duration=0"
   ],
   "LBTV.us": [
-   "https://edge-f.swagit.com/live/longbeachca/live-1-a//playlist.m3u8?t=1798358191718",
-   "https://edge-f.swagit.com/live/longbeachca/live-1-a//chunklist.m3u8?t=1798358191718"
+   "https://edge-f.swagit.com/live/longbeachca/live-1-a//playlist.m3u8",
+   "https://edge-f.swagit.com/live/longbeachca/live-1-a//chunklist.m3u8"
   ],
   "LCA.bf": [
    "https://sf2.streamfacil.es:19360/xuwjhgmsfg/xuwjhgmsfg.m3u8",
@@ -9928,7 +9950,7 @@
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f.m3u8?includeAllStreams=1&x-plex-product=Plex+Mediaverse&x-plex-token=assfSbw5Uep_SDa7pB4z&auto=0"
   ],
   "LRPAChannel25.us": [
-   "https://customer-hkk9abj2magf12q6.cloudflarestream.com/e1bd151b98aaffe912e297f9becffc49/manifest/video.m3u8?protocol=llhlsbeta"
+   "https://customer-hkk9abj2magf12q6.cloudflarestream.com/e1bd151b98aaffe912e297f9becffc49/manifest/video.m3u8"
   ],
   "LRPTV.cl": [
    "https://v2.tustreaming.cl/lrp/index.m3u8"
@@ -9944,10 +9966,10 @@
    "https://stmvideo1.livecastv.com/valleviejo/valleviejo/chunklist_w418508936.m3u8"
   ],
   "LTV.de": [
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/130321_264_live.m3u8?CMCD=cid%3D130321%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22b84549c9-375c-49f9-b3d3-396f418d116c%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/2646b30373079a97_33265953_2612260952_media_1.m3u8?CMCD=cid%3D130321%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22b84549c9-375c-49f9-b3d3-396f418d116c%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/2646b30373079a97_33265953_2612260952_media_3.m3u8?CMCD=cid%3D130321%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22b84549c9-375c-49f9-b3d3-396f418d116c%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/2646b30373079a97_33265953_2612260952_media_2.m3u8?CMCD=cid%3D130321%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22b84549c9-375c-49f9-b3d3-396f418d116c%22%2Csu"
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/130321_264_live.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/2646b30373079a97_33265953_2612260952_media_1.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/2646b30373079a97_33265953_2612260952_media_3.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/130321/2646b30373079a97_33265953_2612260952_media_2.m3u8"
   ],
   "LTV.us": [
    "https://securestream11.champds.com/LIVE/LargoFLLIVE/LargoFLLIVE.m3u8?dt=1798358248431"
@@ -10066,8 +10088,8 @@
    "https://live.enhdtv.com:8081/8206/index.m3u8"
   ],
   "LaMega.co": [
-   "https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/live.m3u8?dnt=true&dual_render=1&player=6903a93d21e23dbafa64045f&uid=uLWhj7oPSys8hZY6cMSm5XMM5fp8jvlV&sid=njGcNrCHTFsi9mL0FF8LYpGRIGuSjWOG&pid=URoMIIdaTBWOpsEVjCvgQJvyPNhbXF1w&an=player-landing-la-mega&at=web-app&av=v1.0.134&sc=0&ref=www.lamega.com.co&res=1280x720&ext_pb=0&CMCD=cid%3D%22632c9ae6660fef03fe3855fe%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22URoMIIdaTBWOpsEVjCvgQJvyPNhbXF1w%22%2Csu",
-   "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/632c9ae6660fef03fe3855fe/playlist.m3u8?aid=6271a4d5d206c3172f3c9a9c&dnt=true&dual_render=1&uid=uLWhj7oPSys8hZY6cMSm5XMM5fp8jvlV&sid=njGcNrCHTFsi9mL0FF8LYpGRIGuSjWOG&pid=URoMIIdaTBWOpsEVjCvgQJvyPNhbXF1w&ref=www.lamega.com.co&ext_pb=0&CMCD=cid%3D%22632c9ae6660fef03fe3855fe%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22URoMIIdaTBWOpsEVjCvgQJvyPNhbXF1w%22%2Csu&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&ote=1798444353892&ot=NAtmALJJLh0ZfT3LEPagWg&proto=https&pz=us&cP=97000&awCollectionId=6271a4d5d206c3172f3c9a9c&aw_0_1st.playerId=player-landing-la-mega&liveId=632c9ae6660fef03fe3855fe&referer=https%3A%2F%2Fwww.lamega.com.co%2F&propertyName=player-landing-la-mega&propertyType=web-app&propertyVersion=v1.0.134&listenerId=uLWhj7oPSys8hZY6cMSm5XMM5fp8jvlV"
+   "https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/live.m3u8?dnt=true&dual_render=1&player=6903a93d21e23dbafa64045f&uid=uLWhj7oPSys8hZY6cMSm5XMM5fp8jvlV&sid=njGcNrCHTFsi9mL0FF8LYpGRIGuSjWOG&pid=URoMIIdaTBWOpsEVjCvgQJvyPNhbXF1w&an=player-landing-la-mega&at=web-app&av=v1.0.134&sc=0&ref=www.lamega.com.co&res=1280x720&ext_pb=0",
+   "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/632c9ae6660fef03fe3855fe/playlist.m3u8?aid=6271a4d5d206c3172f3c9a9c&dnt=true&dual_render=1&uid=uLWhj7oPSys8hZY6cMSm5XMM5fp8jvlV&sid=njGcNrCHTFsi9mL0FF8LYpGRIGuSjWOG&pid=URoMIIdaTBWOpsEVjCvgQJvyPNhbXF1w&ref=www.lamega.com.co&ext_pb=0&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&ote=1798444353892&ot=NAtmALJJLh0ZfT3LEPagWg&proto=https&pz=us&cP=97000&awCollectionId=6271a4d5d206c3172f3c9a9c&aw_0_1st.playerId=player-landing-la-mega&liveId=632c9ae6660fef03fe3855fe&referer=https%3A%2F%2Fwww.lamega.com.co%2F&propertyName=player-landing-la-mega&propertyType=web-app&propertyVersion=v1.0.134&listenerId=uLWhj7oPSys8hZY6cMSm5XMM5fp8jvlV"
   ],
   "LaMegaMundial.us": [
    "https://paneltv3.videocontentstreaming.com:9443/live/437862b738b969fb05eab0c42f4807cb9fd5c2b958a35851.m3u8"
@@ -10132,7 +10154,7 @@
    "https://stream.eleden.com/lax.aac/lax.aac.stream/playlist.m3u8"
   ],
   "LabTV.it": [
-   "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/video.m3u8?parentOrigin=https%3A%2F%2Fwww.labtv.net",
+   "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/video.m3u8",
    "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/stream_tb7357f7810ae2f64794a96de6e659ed0_r2059990387.m3u8?llhlsHBs=0.5&lps=f9f7806ebaa139aa&rcu=1798358257333",
    "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/stream_t949109606360145cf4dd7330e8cd2e4f_r2059990391.m3u8?llhlsHBs=0.5&lps=f9f7806ebaa139aa&rcu=1798358257333",
    "https://customer-yzibk50951uq418a.cloudflarestream.com/a58893dee4b9922a75e41b4ec4243f84/manifest/stream_tb7357f7810ae2f64794a96de6e659ed0_r2059990387.m3u8?llhlsHBs=0.5&lps=7438c7a8d64aa5ba&rcu=1798358257337"
@@ -10148,7 +10170,7 @@
    "https://reflect-lake-havasu.cablecast.tv/live-8/live/stream-1/live.m3u8"
   ],
   "LakevilleGovernmentTelevision.us": [
-   "https://lakevillemn.cablecast.tv/live-12/live/stream-1/live.m3u8?clientId=1798358253339-NoBOW&sessionId=1798358253339-nl4Fw&appId=web",
+   "https://lakevillemn.cablecast.tv/live-12/live/stream-1/live.m3u8?appId=web",
    "https://lakevillemn.cablecast.tv/live-12/live/stream-1/live.m3u8"
   ],
   "LalegulTV.tr": [
@@ -10202,7 +10224,10 @@
    "https://streamtv.latinamedios.com:3413/live/latinatvlive.m3u8"
   ],
   "LauraDaveMediaTV.cm": [
-   "https://streaming.lauradavemedia.com/ldm/index.m3u8"
+   "https://streaming.lauradavemedia.com/ldm/index.m3u8",
+   "https://streaming.lauradavemedia.com/ldm/stream_0.m3u8",
+   "https://streaming.lauradavemedia.com/ldm/stream_1.m3u8",
+   "https://streaming.lauradavemedia.com/ldm/stream_2.m3u8"
   ],
   "LaurelTV.us": [
    "https://reflect-laurel.cablecast.tv/live-9/live/stream-2/live.m3u8"
@@ -10227,7 +10252,7 @@
   ],
   "LibertasTV.hr": [
    "https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8",
-   "https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870_output_0.m3u8?session=GPrmca7aSAaJV4GpGmLvfT"
+   "https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870_output_0.m3u8"
   ],
   "LibraryChannel.us": [
    "https://stream.catstv.net/librarystream.m3u8",
@@ -10325,6 +10350,9 @@
   ],
   "LokaleOmroepZeewolde.nl": [
    "https://stream.lokaleomroepzeewolde.nl:9443/lozlive/smil:lozlive/playlist.m3u8"
+  ],
+  "LolweTV.ke": [
+   "https://goliveafrica.media:9998/live/62580e144eb43/index.m3u8"
   ],
   "LombardiaTV.it": [
    "https://5db313b643fd8.streamlock.net:443/lmbiatv/lmbiatv/playlist.m3u8"
@@ -10450,11 +10478,18 @@
    "https://livestream.telvue.com/walthumcmttv3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
    "https://livestream.telvue.com/walthumcmttv3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/walthumcmttv3/stream1/chunks.m3u8"
   ],
+  "MBC.mw": [
+   "https://glb.bozztv.com/glb/ssh101/kwacha/index.m3u8"
+  ],
   "MBC.us": [
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f.m3u8?includeAllStreams=1&x-plex-product=Plex+Mediaverse&x-plex-token=M5PH9Hc6LSgG9Qy5_VeN&auto=0",
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f/variant.m3u8?x-plex-token=M5PH9Hc6LSgG9Qy5_VeN&x-plex-advertising-identifier=&x-plex-client-identifier=f5d42c7b-5d7a-4dcd-810a-1df895e0cb9f&x-plex-playback-id=p_9f7d1157-a7b9-4bc5-ae5c-928ef5f4fff9&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Linux&x-plex-device-name=Plex+Mediaverse&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome+Headless&x-plex-platform-version=159.0.0.0&x-plex-product=Plex+Mediaverse&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=&x-plex-provider-streaming-start=1798358243&auto=0&url=55b162b4c3b71798de7eaa955a76268f-c9517844f9e91477eac36bf3ddec33f27236c356d83021eb06f86b76e2005946e1ea5824c1ff9da5e67bccbcdadf0a552e6e8f67d4a73ddf79fb2503c5914d3aff7988ce4d4ee06ea2e99c3e1d4003fb3491e275aa583adf149f77cdb6c82b220c2bfe0539b579870b3ace8f56b645e8757b8e2a34107dce28eafe4146a55a8a366e05a3ae0dc68f4add34dbca6eb420a3a4e9acc8518726aacb38a69486d6dc",
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f/variant.m3u8?x-plex-token=M5PH9Hc6LSgG9Qy5_VeN&x-plex-advertising-identifier=&x-plex-client-identifier=f5d42c7b-5d7a-4dcd-810a-1df895e0cb9f&x-plex-playback-id=p_9f7d1157-a7b9-4bc5-ae5c-928ef5f4fff9&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Linux&x-plex-device-name=Plex+Mediaverse&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome+Headless&x-plex-platform-version=159.0.0.0&x-plex-product=Plex+Mediaverse&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=&x-plex-provider-streaming-start=1798358243&auto=0&url=bb101c526a7202b880ced66f47007e83-272991b290593a3cdeb7c3038d187a7b1edb6c040728e50223126a726edf4d20b89ce127a57273c0ab2beef1eb5be70d5ba763b2f36111618be5fd90697e670aec93f035a5707642f8a8dfcaae0174b26eeed23e304d23fea641a354353f7313e1f76df75ed8da5062d427610a919b759622ce77c2c0fa11e8eb95f669185ad4b2e22f674c22edb612baada376b4c850c7a029ebdfe3552dd7efdd57545ad806",
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f/variant.m3u8?x-plex-token=M5PH9Hc6LSgG9Qy5_VeN&x-plex-advertising-identifier=&x-plex-client-identifier=f5d42c7b-5d7a-4dcd-810a-1df895e0cb9f&x-plex-playback-id=p_9f7d1157-a7b9-4bc5-ae5c-928ef5f4fff9&x-plex-playback-session-id=&x-plex-session-id=&x-plex-device=Linux&x-plex-device-name=Plex+Mediaverse&x-plex-advertising-donottrack=0&x-plex-drm=&x-plex-model=&x-plex-platform=Chrome+Headless&x-plex-platform-version=159.0.0.0&x-plex-product=Plex+Mediaverse&x-plex-device-screen-resolution=&x-plex-device-vendor=&x-plex-version=&x-plex-provider-streaming-start=1798358243&auto=0&url=a8d607afa15010ff933939baf6160b9c-e1f24870dabe2f280e7aa33a836f8f2222a6f9ab9221fc040114c3539b28c1d1f2ea342e96c33a2606c7173dbe2fcad37ff4c53f3f7cc7057cc6694af653e2d68bf8345bffffe9d792b2843e35e72532482e3a6023c4f26bbd9856c6a8838cc71a8647af86ec58fd995df013ad862453df3187e6cc6c1d44a181ef4473ff6e292965a01d2557a348a2fadc4c1a16ccde2c9825dd121ccfa54a66f516cfd031de"
+  ],
+  "MBC1.mu": [
+   "https://radio.mbconline.xyz/hls/stream1.m3u8",
+   "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
   ],
   "MBCAmerica.us": [
    "https://cdn-cloudfront.us-east-1.prod.ingest.aws-infra.dacast.com/live/624ff8f9-db18-da92-4d42-896fa2ff3eb3/master.m3u8",
@@ -10475,7 +10510,7 @@
    "https://stream.convergen.co/mbg_stream/smil:mbStream.smil/playlist.m3u8"
   ],
   "MCMTV.us": [
-   "https://reflect-mcm11.cablecast.tv/live-3/live/stream-2/live.m3u8?clientId=1798358336251-TaaOw&sessionId=1798358336252-Nyrm6&appId=web",
+   "https://reflect-mcm11.cablecast.tv/live-3/live/stream-2/live.m3u8?appId=web",
    "https://reflect-mcm11.cablecast.tv/live-3/live/stream-2/live.m3u8"
   ],
   "MCNTV.al": [
@@ -10495,7 +10530,7 @@
    "https://685c08ed6d81a.streamlock.net:443/SanBrunoLive/mp4:SanBruno_aac/playlist.m3u8"
   ],
   "MCTV191.us": [
-   "https://reflect-mctv-midland-mi.cablecast.tv/live-18/live/stream-3/live.m3u8?clientId=1798358269672-cM5kL&sessionId=1798358269672-N6Dae&appId=web"
+   "https://reflect-mctv-midland-mi.cablecast.tv/live-18/live/stream-3/live.m3u8?appId=web"
   ],
   "MCTVChannel118.bb": [
    "https://1740288887.rsc.cdn77.org/1740288887/index.m3u8",
@@ -10517,7 +10552,7 @@
    "https://mgstv.siar.us/live/mgstv.m3u8"
   ],
   "MGTV188.us": [
-   "https://reflect-mctv-midland-mi.cablecast.tv/live-18/live/stream-3/live.m3u8?clientId=1798358262432-rLdGW&sessionId=1798358262432-Wzdcx&appId=web"
+   "https://reflect-mctv-midland-mi.cablecast.tv/live-18/live/stream-3/live.m3u8?appId=web"
   ],
   "MHOneShraddha.in": [
    "https://livestream.jswk.online/mhoneshraddha/live/playlist.m3u8"
@@ -10556,7 +10591,7 @@
    "https://zibistream.com/hls/e7f74de4b646/master.m3u8"
   ],
   "MPSTV190.us": [
-   "https://reflect-mctv-midland-mi.cablecast.tv/live-18/live/stream-3/live.m3u8?clientId=1798358384569-vkxXf&sessionId=1798358384569-qCN9s&appId=web"
+   "https://reflect-mctv-midland-mi.cablecast.tv/live-18/live/stream-3/live.m3u8?appId=web"
   ],
   "MPTVWeather.us": [
    "https://static.drm.pbs.org/v1/channel/livestream-update-needed-ga/index.m3u8"
@@ -10591,9 +10626,9 @@
    "https://edge1.socialsmart.tv/muglaturk/bant1/playlist.m3u8"
   ],
   "MX24TV.gh": [
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3YjMxOTlhZDRjZGE4MDUxM2Y1ZTE1ZTgzNDRiNzc3ZSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwODk2LCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.LDAIgMzVwGKfeQsfPtLVm-MdAkn-ta8Qzlc_HYLLdEe8jK8XI4wmxhZq5WxPzZD2Rj63KKnUeUkIwh9LBrtya29v9neryp0WId5WAkSQzYX8lgm4vS6N3depsGdQP5357Cf4MEPcnup3NMEUlUIJYGtuin5sjLBCix-tV84hEBxI9yJB5Z6HVdVF_7YutislnMqSo2xJ8B2T06p-iLvulaZC3tWus_S5XuRKNaxksHKhTH5IzaFa8LMpQnlZmU236cBiOitiiehDuKQcJjh1UecivSUaYWLDgT_2dwJhHzoSoLLVDDqWBgA6bGXtywLYpMRLqEohdrFjRSkBNrkcmg/manifest/video.m3u8?CMCD=cid%3D%221798357696700%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2224168d66-0be4-44ca-93cd-a6878ea5d5af%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3YjMxOTlhZDRjZGE4MDUxM2Y1ZTE1ZTgzNDRiNzc3ZSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwODk2LCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.LDAIgMzVwGKfeQsfPtLVm-MdAkn-ta8Qzlc_HYLLdEe8jK8XI4wmxhZq5WxPzZD2Rj63KKnUeUkIwh9LBrtya29v9neryp0WId5WAkSQzYX8lgm4vS6N3depsGdQP5357Cf4MEPcnup3NMEUlUIJYGtuin5sjLBCix-tV84hEBxI9yJB5Z6HVdVF_7YutislnMqSo2xJ8B2T06p-iLvulaZC3tWus_S5XuRKNaxksHKhTH5IzaFa8LMpQnlZmU236cBiOitiiehDuKQcJjh1UecivSUaYWLDgT_2dwJhHzoSoLLVDDqWBgA6bGXtywLYpMRLqEohdrFjRSkBNrkcmg/manifest/stream_t02de37b01aeab50628d3d38c5f0f3ee6_r2104560991.m3u8?llhlsHBs=0.5&lps=deda1a0468489a1c&rcu=1798357817075&CMCD=cid%3D%221798357696700%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2224168d66-0be4-44ca-93cd-a6878ea5d5af%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3YjMxOTlhZDRjZGE4MDUxM2Y1ZTE1ZTgzNDRiNzc3ZSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwODk2LCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.LDAIgMzVwGKfeQsfPtLVm-MdAkn-ta8Qzlc_HYLLdEe8jK8XI4wmxhZq5WxPzZD2Rj63KKnUeUkIwh9LBrtya29v9neryp0WId5WAkSQzYX8lgm4vS6N3depsGdQP5357Cf4MEPcnup3NMEUlUIJYGtuin5sjLBCix-tV84hEBxI9yJB5Z6HVdVF_7YutislnMqSo2xJ8B2T06p-iLvulaZC3tWus_S5XuRKNaxksHKhTH5IzaFa8LMpQnlZmU236cBiOitiiehDuKQcJjh1UecivSUaYWLDgT_2dwJhHzoSoLLVDDqWBgA6bGXtywLYpMRLqEohdrFjRSkBNrkcmg/manifest/stream_t0ae4d56412115001e67005547e57cbbc_r2104560992.m3u8?llhlsHBs=0.5&lps=deda1a0468489a1c&rcu=1798357817075&CMCD=cid%3D%221798357696700%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2224168d66-0be4-44ca-93cd-a6878ea5d5af%22%2Csu"
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3YjMxOTlhZDRjZGE4MDUxM2Y1ZTE1ZTgzNDRiNzc3ZSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwODk2LCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.LDAIgMzVwGKfeQsfPtLVm-MdAkn-ta8Qzlc_HYLLdEe8jK8XI4wmxhZq5WxPzZD2Rj63KKnUeUkIwh9LBrtya29v9neryp0WId5WAkSQzYX8lgm4vS6N3depsGdQP5357Cf4MEPcnup3NMEUlUIJYGtuin5sjLBCix-tV84hEBxI9yJB5Z6HVdVF_7YutislnMqSo2xJ8B2T06p-iLvulaZC3tWus_S5XuRKNaxksHKhTH5IzaFa8LMpQnlZmU236cBiOitiiehDuKQcJjh1UecivSUaYWLDgT_2dwJhHzoSoLLVDDqWBgA6bGXtywLYpMRLqEohdrFjRSkBNrkcmg/manifest/video.m3u8",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3YjMxOTlhZDRjZGE4MDUxM2Y1ZTE1ZTgzNDRiNzc3ZSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwODk2LCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.LDAIgMzVwGKfeQsfPtLVm-MdAkn-ta8Qzlc_HYLLdEe8jK8XI4wmxhZq5WxPzZD2Rj63KKnUeUkIwh9LBrtya29v9neryp0WId5WAkSQzYX8lgm4vS6N3depsGdQP5357Cf4MEPcnup3NMEUlUIJYGtuin5sjLBCix-tV84hEBxI9yJB5Z6HVdVF_7YutislnMqSo2xJ8B2T06p-iLvulaZC3tWus_S5XuRKNaxksHKhTH5IzaFa8LMpQnlZmU236cBiOitiiehDuKQcJjh1UecivSUaYWLDgT_2dwJhHzoSoLLVDDqWBgA6bGXtywLYpMRLqEohdrFjRSkBNrkcmg/manifest/stream_t02de37b01aeab50628d3d38c5f0f3ee6_r2104560991.m3u8?llhlsHBs=0.5&lps=deda1a0468489a1c&rcu=1798357817075",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3YjMxOTlhZDRjZGE4MDUxM2Y1ZTE1ZTgzNDRiNzc3ZSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwODk2LCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.LDAIgMzVwGKfeQsfPtLVm-MdAkn-ta8Qzlc_HYLLdEe8jK8XI4wmxhZq5WxPzZD2Rj63KKnUeUkIwh9LBrtya29v9neryp0WId5WAkSQzYX8lgm4vS6N3depsGdQP5357Cf4MEPcnup3NMEUlUIJYGtuin5sjLBCix-tV84hEBxI9yJB5Z6HVdVF_7YutislnMqSo2xJ8B2T06p-iLvulaZC3tWus_S5XuRKNaxksHKhTH5IzaFa8LMpQnlZmU236cBiOitiiehDuKQcJjh1UecivSUaYWLDgT_2dwJhHzoSoLLVDDqWBgA6bGXtywLYpMRLqEohdrFjRSkBNrkcmg/manifest/stream_t0ae4d56412115001e67005547e57cbbc_r2104560992.m3u8?llhlsHBs=0.5&lps=deda1a0468489a1c&rcu=1798357817075"
   ],
   "MY5.uz": [
    "https://st.my5.media/hls/hd/index.m3u8"
@@ -10764,7 +10799,7 @@
    "https://cdn.katapy.io/cache/stream/katapytv/dieu/playlist.m3u8"
   ],
   "MaximaTV.ve": [
-   "https://maximatv.net/hls/stream.m3u8?t=1798357973187"
+   "https://maximatv.net/hls/stream.m3u8"
   ],
   "MediBizTV.in": [
    "https://43wrzjnpqoxe-hls-live.wmncdn.net/marinebiztvlive/marinebiztvlive/playlist.m3u8",
@@ -11028,7 +11063,7 @@
    "https://jcp.live.opencaster.com/play_480/index.m3u8"
   ],
   "MontgomeryChannel.us": [
-   "https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8?clientId=1798357451879-CHm3X&sessionId=1798357451879-UijV5&appId=web",
+   "https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8?appId=web",
    "https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8",
    "https://reflect-montgomerycommunitymedia.cablecast.tv/store-4/22094-Heroic-Hearts-EP-7-Aging-and-the-sense-of-smell-v2/vod.m3u8",
    "https://reflect-montgomerycommunitymedia.cablecast.tv/store-4/22092-Heroic-Hearts-ep-5-Aging-and-Vision-1-v2/vod.m3u8"
@@ -11067,6 +11102,7 @@
   ],
   "MosaiqueFM.tn": [
    "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/playlist.m3u8?DVR",
+   "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/chunklist_w783475361_DVR.m3u8",
    "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/chunklist_w961512177_DVR.m3u8"
   ],
   "MotoriTV.it": [
@@ -11083,7 +11119,7 @@
   ],
   "MuldentalTV.de": [
    "https://stream.muldentaltv-stream.de/memfs/5ebf1690-e0b1-4ca4-8cda-087fc59f6417.m3u8",
-   "https://stream.muldentaltv-stream.de/memfs/5ebf1690-e0b1-4ca4-8cda-087fc59f6417_output_0.m3u8?session=aoNmUUkcCCobnshZkJMHNW"
+   "https://stream.muldentaltv-stream.de/memfs/5ebf1690-e0b1-4ca4-8cda-087fc59f6417_output_0.m3u8"
   ],
   "MulticanalTelevision.co": [
    "https://183.giatvcdn.com/ssh101/ssh101/multicanal/playlist.m3u8"
@@ -11306,9 +11342,9 @@
    "https://cdnapisec.kaltura.com/p/1496821/sp/149682100/playManifest/entryId/1_i3yjnteq/format/applehttp/protocol/https/uiConfId/24434211/a.m3u8?referrer=aHR0cHM6Ly9udGhzLm1lZGlhc3BhY2Uua2FsdHVyYS5jb20=&playSessionId=9c4d0a2e-1520-ac8a-16d0-1e7525fd6a73&ks=djJ8MTQ5NjgyMXyGDPz66kzpUtCmLqgV4agqW5DGgv_zr9z98BPECavu0GRJaE37R10kIYWvdWGjEgbTfLj3lQy8"
   ],
   "NTV.br": [
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1MTQxNGVlOWVjZDdlNzIzMmJmZmJhNDgwMmMyYzFjYSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTYwLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.jp7eh2hZ-kwuXB4V6kDKsja8eL_DZxSFHqG04uyr-66_aZaXsNLhU6FOS8DQbYt3SstgS6viZFYaDwKhhWY8hl_l8tnDNhEdVfAQF6cNxGMUBWVtCXk7k4K8mDX6jZSI43aoENnaF6mnt8VnUx467QMOtZ1lT2iolsk3A5xI3694WY4BZHQqbNmi_lapezdNU27yKIlsAGzlI6aaun8SUzfoJzdpIMY4c6lCwxxUWjixCLMa62QSxq5-xjBiHRRNGj_tWYBhoFOmQq0hcn3dPN4yaIRWUWUo0nwLypp8Lek47Ksllt0Vd5OsjTC-cy3ov7e4JJprLMrsC0rKptzZdw/manifest/video.m3u8?CMCD=cid%3D%221798357360490%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22847e9857-f498-4912-8308-d6ce2f032c47%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1MTQxNGVlOWVjZDdlNzIzMmJmZmJhNDgwMmMyYzFjYSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTYwLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.jp7eh2hZ-kwuXB4V6kDKsja8eL_DZxSFHqG04uyr-66_aZaXsNLhU6FOS8DQbYt3SstgS6viZFYaDwKhhWY8hl_l8tnDNhEdVfAQF6cNxGMUBWVtCXk7k4K8mDX6jZSI43aoENnaF6mnt8VnUx467QMOtZ1lT2iolsk3A5xI3694WY4BZHQqbNmi_lapezdNU27yKIlsAGzlI6aaun8SUzfoJzdpIMY4c6lCwxxUWjixCLMa62QSxq5-xjBiHRRNGj_tWYBhoFOmQq0hcn3dPN4yaIRWUWUo0nwLypp8Lek47Ksllt0Vd5OsjTC-cy3ov7e4JJprLMrsC0rKptzZdw/manifest/stream_taa01f8c5fe61cd3d1d8e9426e633145f_r2108458065.m3u8?llhlsHBs=0.5&lps=45c4403194a50110&rcu=1798357480686&CMCD=cid%3D%221798357360490%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22847e9857-f498-4912-8308-d6ce2f032c47%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1MTQxNGVlOWVjZDdlNzIzMmJmZmJhNDgwMmMyYzFjYSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTYwLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.jp7eh2hZ-kwuXB4V6kDKsja8eL_DZxSFHqG04uyr-66_aZaXsNLhU6FOS8DQbYt3SstgS6viZFYaDwKhhWY8hl_l8tnDNhEdVfAQF6cNxGMUBWVtCXk7k4K8mDX6jZSI43aoENnaF6mnt8VnUx467QMOtZ1lT2iolsk3A5xI3694WY4BZHQqbNmi_lapezdNU27yKIlsAGzlI6aaun8SUzfoJzdpIMY4c6lCwxxUWjixCLMa62QSxq5-xjBiHRRNGj_tWYBhoFOmQq0hcn3dPN4yaIRWUWUo0nwLypp8Lek47Ksllt0Vd5OsjTC-cy3ov7e4JJprLMrsC0rKptzZdw/manifest/stream_tc6eeb914fec78647b0bc8d59ae363108_r2108458066.m3u8?llhlsHBs=0.5&lps=45c4403194a50110&rcu=1798357480686&CMCD=cid%3D%221798357360490%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22847e9857-f498-4912-8308-d6ce2f032c47%22%2Csu"
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1MTQxNGVlOWVjZDdlNzIzMmJmZmJhNDgwMmMyYzFjYSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTYwLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.jp7eh2hZ-kwuXB4V6kDKsja8eL_DZxSFHqG04uyr-66_aZaXsNLhU6FOS8DQbYt3SstgS6viZFYaDwKhhWY8hl_l8tnDNhEdVfAQF6cNxGMUBWVtCXk7k4K8mDX6jZSI43aoENnaF6mnt8VnUx467QMOtZ1lT2iolsk3A5xI3694WY4BZHQqbNmi_lapezdNU27yKIlsAGzlI6aaun8SUzfoJzdpIMY4c6lCwxxUWjixCLMa62QSxq5-xjBiHRRNGj_tWYBhoFOmQq0hcn3dPN4yaIRWUWUo0nwLypp8Lek47Ksllt0Vd5OsjTC-cy3ov7e4JJprLMrsC0rKptzZdw/manifest/video.m3u8",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1MTQxNGVlOWVjZDdlNzIzMmJmZmJhNDgwMmMyYzFjYSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTYwLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.jp7eh2hZ-kwuXB4V6kDKsja8eL_DZxSFHqG04uyr-66_aZaXsNLhU6FOS8DQbYt3SstgS6viZFYaDwKhhWY8hl_l8tnDNhEdVfAQF6cNxGMUBWVtCXk7k4K8mDX6jZSI43aoENnaF6mnt8VnUx467QMOtZ1lT2iolsk3A5xI3694WY4BZHQqbNmi_lapezdNU27yKIlsAGzlI6aaun8SUzfoJzdpIMY4c6lCwxxUWjixCLMa62QSxq5-xjBiHRRNGj_tWYBhoFOmQq0hcn3dPN4yaIRWUWUo0nwLypp8Lek47Ksllt0Vd5OsjTC-cy3ov7e4JJprLMrsC0rKptzZdw/manifest/stream_taa01f8c5fe61cd3d1d8e9426e633145f_r2108458065.m3u8?llhlsHBs=0.5&lps=45c4403194a50110&rcu=1798357480686",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1MTQxNGVlOWVjZDdlNzIzMmJmZmJhNDgwMmMyYzFjYSIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTYwLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.jp7eh2hZ-kwuXB4V6kDKsja8eL_DZxSFHqG04uyr-66_aZaXsNLhU6FOS8DQbYt3SstgS6viZFYaDwKhhWY8hl_l8tnDNhEdVfAQF6cNxGMUBWVtCXk7k4K8mDX6jZSI43aoENnaF6mnt8VnUx467QMOtZ1lT2iolsk3A5xI3694WY4BZHQqbNmi_lapezdNU27yKIlsAGzlI6aaun8SUzfoJzdpIMY4c6lCwxxUWjixCLMa62QSxq5-xjBiHRRNGj_tWYBhoFOmQq0hcn3dPN4yaIRWUWUo0nwLypp8Lek47Ksllt0Vd5OsjTC-cy3ov7e4JJprLMrsC0rKptzZdw/manifest/stream_tc6eeb914fec78647b0bc8d59ae363108_r2108458066.m3u8?llhlsHBs=0.5&lps=45c4403194a50110&rcu=1798357480686"
   ],
   "NTV.cl": [
    "https://mdstrm.com/live-stream-playlist/5aaabe9e2c56420918184c6d.m3u8"
@@ -11599,7 +11635,7 @@
    "https://stmv1.voxtvhd.com.br/nortevision/nortevision/playlist.m3u8"
   ],
   "NorthBrunswickTV15.us": [
-   "https://northbrunswicktv.cablecast.tv/live-3/live/stream-1/live.m3u8?clientId=1798358432806-NvnRk&sessionId=1798358432806-FoPN1&appId=web",
+   "https://northbrunswicktv.cablecast.tv/live-3/live/stream-1/live.m3u8?appId=web",
    "https://northbrunswicktv.cablecast.tv/live-3/live/stream-1/live.m3u8",
    "https://northbrunswicktv.cablecast.tv/store-5/4417-Heritage-Day-Preview-Video-v2/vod.m3u8",
    "https://northbrunswicktv.cablecast.tv/store-5/4416-11-Ceremony-Video-v2/vod.m3u8"
@@ -11682,7 +11718,7 @@
    "https://cnn.hostlagarto.com/oepmtelevision/index.m3u8"
   ],
   "OFTVOffenbach.de": [
-   "https://62.113.210.6/germanpictures-live/_definst_/mp4:streamschedule/playlist.m3u8?&ref=www.of-tv.de&seid=349865"
+   "https://62.113.210.6/germanpictures-live/_definst_/mp4:streamschedule/playlist.m3u8?ref=www.of-tv.de&seid=349865"
   ],
   "OK4.de": [
    "https://s.ok54.de/abr_ok4/live/playlist.m3u8"
@@ -11691,11 +11727,11 @@
    "https://s.ok54.de/abr_okkl/webstream/playlist.m3u8"
   ],
   "OKMagdeburg.de": [
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-magdeburg_high/playlist.m3u8?&ref=www.ok-magdeburg.de&seid=246011",
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-magdeburg_high/playlist.m3u8?ref=www.ok-magdeburg.de&seid=246011",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-magdeburg_high/chunklist_w876387093.m3u8?ref=www.ok-magdeburg.de&seid=246011"
   ],
   "OKStendal.de": [
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-stendal_high/playlist.m3u8?&ref=www.ok-stendal.de&seid=294985",
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-stendal_high/playlist.m3u8?ref=www.ok-stendal.de&seid=294985",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-stendal_high/chunklist_w518328080.m3u8?ref=www.ok-stendal.de&seid=294985"
   ],
   "OKSuedwestpfalz.de": [
@@ -11855,9 +11891,9 @@
    "https://reflect-city-of-albuquerque.cablecast.tv/live-2/live/stream-1/live.m3u8"
   ],
   "OneCaribbeanTelevision.us": [
-   "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=17152&ns=8b7c62fa-17c8-414d-a102-c1b02eb18024&live=1&avod=1&cb=1798358290411&hls_marker=1&site_page=https%3A%2F%2Fonecaribbeantelevision.com&site_name=One%20Caribbean%20Television&schain=octv&deviceprovider=da-v3&pod_duration=60",
+   "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=17152&ns=8b7c62fa-17c8-414d-a102-c1b02eb18024&live=1&avod=1&hls_marker=1&site_page=https%3A%2F%2Fonecaribbeantelevision.com&site_name=One%20Caribbean%20Television&schain=octv&deviceprovider=da-v3&pod_duration=60",
    "https://stream-us-east-1.getpublica.com/cl/261227dcoca588fhec73eui3kg/480x360_1210000_0_f.m3u8?i=1358_17152",
-   "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=17152&ns=8b7c62fa-17c8-414d-a102-c1b02eb18024&live=1&avod=1&cb=1798358290411&hls_marker=1&site_page=https://onecaribbeantelevision.com&site_name=One%20Caribbean%20Television&schain=octv&dev",
+   "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=17152&ns=8b7c62fa-17c8-414d-a102-c1b02eb18024&live=1&avod=1&hls_marker=1&site_page=https://onecaribbeantelevision.com&site_name=One%20Caribbean%20Television&schain=octv&dev",
    "https://stream-us-east-1.getpublica.com/playlist.m3u8"
   ],
   "OneChannel.gr": [
@@ -11900,10 +11936,10 @@
    "https://w1.mediastreaming.it/orlertv/livestream/playlist.m3u8"
   ],
   "OscaramFreitagTV.de": [
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/135781_264_live.m3u8?CMCD=cid%3D135781%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2285ad10da-a42f-4250-b55b-ce92d5c85d64%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/2646afcdcc236f7d_33666097_2611171101_media_3.m3u8?CMCD=cid%3D135781%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2285ad10da-a42f-4250-b55b-ce92d5c85d64%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/2646afcdcc236f7d_33666097_2611171101_media_5.m3u8?CMCD=cid%3D135781%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2285ad10da-a42f-4250-b55b-ce92d5c85d64%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/2646afcdcc236f7d_33666097_2611171101_media_4.m3u8?CMCD=cid%3D135781%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2285ad10da-a42f-4250-b55b-ce92d5c85d64%22%2Csu"
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/135781_264_live.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/2646afcdcc236f7d_33666097_2611171101_media_3.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/2646afcdcc236f7d_33666097_2611171101_media_5.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/135781/2646afcdcc236f7d_33666097_2611171101_media_4.m3u8"
   ],
   "OsornoTV.cl": [
    "https://envivo.osornotv.cl/memfs/cb5800be-330b-40c9-8519-af788c7e29eb.m3u8"
@@ -11942,6 +11978,10 @@
   ],
   "Oye909FM.ve": [
    "https://streaming5.globalhostla.com/rtplive/oyetufm/playlist.m3u8"
+  ],
+  "OyerepaTV.gh": [
+   "https://oyerepa-atunwadigital.streamguys1.com/oyerepa/playlist.m3u8",
+   "https://promisefm-atunwadigital.streamguys1.com/promisefm/playlist.m3u8"
   ],
   "OzdiVarosiTV.hu": [
    "https://stream.nmih.hu:7982/live.m3u8"
@@ -11999,7 +12039,7 @@
    "https://music.sella.co.ke/hls/index.m3u8"
   ],
   "PRCTV.cm": [
-   "https://customer-doo9fy0kv3qm7yfj.cloudflarestream.com/ca0b579872242f22086208d28b03a076/manifest/video.m3u8?parentOrigin=https%3A%2F%2Fwww.prc.cm"
+   "https://customer-doo9fy0kv3qm7yfj.cloudflarestream.com/ca0b579872242f22086208d28b03a076/manifest/video.m3u8"
   ],
   "PRIDEtvLATAM.cl": [
    "https://vz-5cef510f-dd4.b-cdn.net/92a797b8-e854-47a6-a76b-82417f5e0894/playlist.m3u8"
@@ -12030,7 +12070,7 @@
    "https://streamer.zapitv.com/PTV_sevilla/index.m3u8"
   ],
   "PUNKTumFernsehen.de": [
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:punktum_high/playlist.m3u8?&ref=www.punktum-fernsehen.de&seid=194213"
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:punktum_high/playlist.m3u8?ref=www.punktum-fernsehen.de&seid=194213"
   ],
   "PWKids.us": [
    "https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-61e805952502a7a6fa84d70f.m3u8?includeAllStreams=1&x-plex-product=Plex+Mediaverse&x-plex-token=bRzmuDSXvmbyyepGog1M&auto=0",
@@ -12061,8 +12101,8 @@
    "https://live.feed.thepalmbeaches.tv/index720p/partial.m3u8"
   ],
   "PalmaTV.py": [
-   "https://mdstrm.com/audio/62d81d48f5ef320830c8becf/live.m3u8?dnt=true&dual_render=1&player=62fe70d0b5a4f567a68b45f6&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&pz=us&uid=45oOkb4hHdrEHvsjxB6Fm7TGgh84Eecc&sid=hNES1hLjlTCxDKbVgKLmsrd1dQQDOtKm&pid=Z84bintCppMkk10NjwAMG07vzEiho66Z&an=Palma-header&at=web-app&av=v1.0.134&sc=0&ref=www.palma.com.py&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b110e08088ea9a5_2077950_xTaDil2w_dXMtYjQtcC1lLXFnMTItYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001NxvV&CMCD=cid%3D%2262d81d48f5ef320830c8becf%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22Z84bintCppMkk10NjwAMG07vzEiho66Z%22%2Csu",
-   "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/62d81d48f5ef320830c8becf/playlist.m3u8?aid=62d818a924cf7908229cd029&dnt=true&dual_render=1&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&pz=us&uid=45oOkb4hHdrEHvsjxB6Fm7TGgh84Eecc&sid=hNES1hLjlTCxDKbVgKLmsrd1dQQDOtKm&pid=Z84bintCppMkk10NjwAMG07vzEiho66Z&ref=www.palma.com.py&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b110e08088ea9a5_2077950_xTaDil2w_dXMtYjQtcC1lLXFnMTItYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001NxvV&CMCD=cid%3D%2262d81d48f5ef320830c8becf%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22Z84bintCppMkk10NjwAMG07vzEiho66Z%22%2Csu&ote=1798444169064&ot=-rhCMIpt-XzCb4yxkh8OSw&proto=https&cP=128000&awCollectionId=62d818a924cf7908229cd029&aw_0_1st.playerId=Palma-header&liveId=62d81d48f5ef320830c8becf&referer=https%3A%2F%2Fwww.palma.com.py%2F&propertyName=Palma-header&propertyType=web-app&propertyVersion=v1.0.134&listenerId=45oOkb4hHdrEHvsjxB6Fm7TGgh84Eecc"
+   "https://mdstrm.com/audio/62d81d48f5ef320830c8becf/live.m3u8?dnt=true&dual_render=1&player=62fe70d0b5a4f567a68b45f6&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&pz=us&uid=45oOkb4hHdrEHvsjxB6Fm7TGgh84Eecc&sid=hNES1hLjlTCxDKbVgKLmsrd1dQQDOtKm&pid=Z84bintCppMkk10NjwAMG07vzEiho66Z&an=Palma-header&at=web-app&av=v1.0.134&sc=0&ref=www.palma.com.py&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b110e08088ea9a5_2077950_xTaDil2w_dXMtYjQtcC1lLXFnMTItYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001NxvV",
+   "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/62d81d48f5ef320830c8becf/playlist.m3u8?aid=62d818a924cf7908229cd029&dnt=true&dual_render=1&es=us-b4-p-e-qg12-audio.cdn.mdstrm.com&pz=us&uid=45oOkb4hHdrEHvsjxB6Fm7TGgh84Eecc&sid=hNES1hLjlTCxDKbVgKLmsrd1dQQDOtKm&pid=Z84bintCppMkk10NjwAMG07vzEiho66Z&ref=www.palma.com.py&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b110e08088ea9a5_2077950_xTaDil2w_dXMtYjQtcC1lLXFnMTItYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001NxvV&ote=1798444169064&ot=-rhCMIpt-XzCb4yxkh8OSw&proto=https&cP=128000&awCollectionId=62d818a924cf7908229cd029&aw_0_1st.playerId=Palma-header&liveId=62d81d48f5ef320830c8becf&referer=https%3A%2F%2Fwww.palma.com.py%2F&propertyName=Palma-header&propertyType=web-app&propertyVersion=v1.0.134&listenerId=45oOkb4hHdrEHvsjxB6Fm7TGgh84Eecc"
   ],
   "PalmarTV.do": [
    "https://streamunoapp.com:3255/live/palmartvlive.m3u8"
@@ -12093,7 +12133,7 @@
    "https://rtlfr.live.6cloud.fr/out/u/6play/rtl_c.m3u8"
   ],
   "ParkTV.us": [
-   "https://city-slp-mn.cablecast.tv/live/stream-1/live.m3u8?clientId=1798358256424-uOYkz&sessionId=1798358256424-ZrKex&appId=web",
+   "https://city-slp-mn.cablecast.tv/live/stream-1/live.m3u8?appId=web",
    "https://city-slp-mn.cablecast.tv/live/stream-1/live.m3u8",
    "https://city-slp-mn.cablecast.tv/vod/2358-Minneapolis-North-vs-St-v2/vod.m3u8",
    "https://city-slp-mn.cablecast.tv/vod/2357-Westonka-vs-St-Louis-Par-v2/vod.m3u8"
@@ -12102,8 +12142,8 @@
    "https://bttv-live-z.r53.cdn.tv1.eu/13014bundestag-hk1-abr/live_or/playlist_dvr.m3u8"
   ],
   "ParliamentTV.mu": [
-   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live.m3u8?t=2026-12-18T11:17:02&",
-   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live-audio_track=64000-video=300000.m3u8?&vbegin=1797592622"
+   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live.m3u8",
+   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live-audio_track=64000-video=300000.m3u8"
   ],
   "PartenopeTV.it": [
    "https://diretta.arcapuglia.it:8080/live/partenope/index.m3u8",
@@ -12142,15 +12182,15 @@
    "https://hls.keshishhamid.live/hls/stream.m3u8"
   ],
   "PeabodyTVEducationChannel.us": [
-   "https://reflect-peabody.cablecast.tv/live-7/live/stream-2/live.m3u8?clientId=1798358193865-pmLGq&sessionId=1798358193865-BCdyG&appId=web",
-   "https://reflect-peabody.cablecast.tv/live-7/live/stream-2/WIFI-2096k-1080p.m3u8?clientId=1798358193865-pmLGq&sessionId=1798358193865-BCdyG&appId=web&duration=0",
+   "https://reflect-peabody.cablecast.tv/live-7/live/stream-2/live.m3u8?appId=web",
+   "https://reflect-peabody.cablecast.tv/live-7/live/stream-2/WIFI-2096k-1080p.m3u8?appId=web&duration=0",
    "https://reflect-peabody.cablecast.tv/live-7/live/stream-2/audio.en.english.m3u8",
    "https://peabody.cablecast.tv/live-10/live/stream-1/live.m3u8",
    "https://peabody.cablecast.tv/live-8/live/stream-3/live.m3u8",
    "https://peabody.cablecast.tv/live-7/live/stream-2/live.m3u8"
   ],
   "PeabodyTVGovernmentChannel.us": [
-   "https://reflect-peabody.cablecast.tv/live-8/live/stream-3/live.m3u8?clientId=1798358249576-x9c9k&sessionId=1798358249576-UcLzz&appId=web",
+   "https://reflect-peabody.cablecast.tv/live-8/live/stream-3/live.m3u8?appId=web",
    "https://reflect-peabody.cablecast.tv/store-6/20440-Holiday-Stroll-v2/vod.m3u8",
    "https://reflect-peabody.cablecast.tv/store-6/20433-PVMHS-SBC-Meeting-v2/vod.m3u8",
    "https://peabody.cablecast.tv/live-10/live/stream-1/live.m3u8",
@@ -12158,7 +12198,7 @@
    "https://peabody.cablecast.tv/live-7/live/stream-2/live.m3u8"
   ],
   "PeabodyTVPublicChannel.us": [
-   "https://reflect-peabody.cablecast.tv/live-10/live/stream-1/live.m3u8?clientId=1798358360385-4ZStl&sessionId=1798358360385-Dmxco&appId=web",
+   "https://reflect-peabody.cablecast.tv/live-10/live/stream-1/live.m3u8?appId=web",
    "https://reflect-peabody.cablecast.tv/store-6/20440-Holiday-Stroll-v2/vod.m3u8",
    "https://reflect-peabody.cablecast.tv/store-6/20433-PVMHS-SBC-Meeting-v2/vod.m3u8",
    "https://peabody.cablecast.tv/live-10/live/stream-1/live.m3u8",
@@ -12273,7 +12313,7 @@
   ],
   "PolarTV.cl": [
    "https://polartv.webredirect.org/memfs/319ac83c-e602-4e91-8104-2b5501380b5e.m3u8",
-   "https://polartv.webredirect.org/memfs/319ac83c-e602-4e91-8104-2b5501380b5e_output_0.m3u8?session=VmgzSKoAFJMWqzPArhGEmv"
+   "https://polartv.webredirect.org/memfs/319ac83c-e602-4e91-8104-2b5501380b5e_output_0.m3u8"
   ],
   "PolarTV.cz": [
    "https://stream.polar.cz:443/polar/polarlive-2/playlist.m3u8"
@@ -12466,29 +12506,29 @@
    "https://storage.googleapis.com/q37vcdn/episode_video_1798233858_ba78b70e93daa574/playlist.m3u8"
   ],
   "QCTV.us": [
-   "https://reflect-qctv.cablecast.tv/live-6/live/stream-1/live.m3u8?clientId=1798358277118-MJ6AY&sessionId=1798358277119-J9Lx2&appId=web",
-   "https://reflect-qctv.cablecast.tv/live-6/live/stream-1/live.m3u8?clientId=1798358277118-MJ6AY&sessionId=1798358277119-J9Lx2&appId=web.",
+   "https://reflect-qctv.cablecast.tv/live-6/live/stream-1/live.m3u8?appId=web",
+   "https://reflect-qctv.cablecast.tv/live-6/live/stream-1/live.m3u8?appId=web.",
    "https://reflect-qctv.cablecast.tv/live-6/live/stream-1/live.m3u8",
    "https://reflect-qctv.cablecast.tv/store-28/17882-ADCC-2026-12-15-v2/vod.m3u8"
   ],
   "QCTVAndover.us": [
-   "https://reflect-qctv.cablecast.tv/live-7/live/stream-2/live.m3u8?clientId=1798358467335-0tEB5&sessionId=1798358467335-GazU9&appId=web",
+   "https://reflect-qctv.cablecast.tv/live-7/live/stream-2/live.m3u8?appId=web",
    "https://reflect-qctv.cablecast.tv/live-7/live/stream-2/live.m3u8",
    "https://reflect-qctv.cablecast.tv/store-28/17882-ADCC-2026-12-15-v2/vod.m3u8",
    "https://reflect-qctv.cablecast.tv/store-28/17856-ADPR-2026-12-03-v2/vod.m3u8"
   ],
   "QCTVPlus.us": [
-   "https://reflect-qctv.cablecast.tv/live-16/live/stream-7/live.m3u8?clientId=1798358357568-gUJR7&sessionId=1798358357569-foClq&appId=web",
+   "https://reflect-qctv.cablecast.tv/live-16/live/stream-7/live.m3u8?appId=web",
    "https://reflect-qctv.cablecast.tv/live-16/live/stream-7/live.m3u8"
   ],
   "QPVN.vn": [
    "https://qpvn.vn/live/qpvn/master.m3u8"
   ],
   "QS24tv.ch": [
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/126101_264_live.m3u8?CMCD=cid%3D126101%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2216398cb0-6fa7-436e-a6f0-2eea65f1d380%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/2646b2f8e5b7f165_32607253_2612260952_360p.m3u8?CMCD=cid%3D126101%2Cmtp%3D5000%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2216398cb0-6fa7-436e-a6f0-2eea65f1d380%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/2646b2f8e5b7f165_32607253_2612260952_audio_0.m3u8?CMCD=cid%3D126101%2Cmtp%3D5000%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2216398cb0-6fa7-436e-a6f0-2eea65f1d380%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/2646b2f8e5b7f165_32607253_2612260952_240p.m3u8?CMCD=cid%3D126101%2Cmtp%3D5000%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2216398cb0-6fa7-436e-a6f0-2eea65f1d380%22%2Csu"
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/126101_264_live.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/2646b2f8e5b7f165_32607253_2612260952_360p.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/2646b2f8e5b7f165_32607253_2612260952_audio_0.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/126101/2646b2f8e5b7f165_32607253_2612260952_240p.m3u8"
   ],
   "QausainTV.ng": [
    "https://acasmedia3.acangroup.org/qausaintv/qausaintv_output/playlist.m3u8"
@@ -12585,7 +12625,7 @@
    "https://videos-cloudfront-usp.jwpsrv.com/6b316b2d_b0e302591eb5f69ddf9d0ef9ebf39db2624c5fc0/sites/mMaUhY0c/media/yfOhpTS3/versions/yZQOsc4O/manifest.ism/manifest-audio_0_un9UXEee_kW38tTts=112063-video_0_un9UXEee_xsCDBg37=147607.m3u8"
   ],
   "RFH.de": [
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:RFH_high/playlist.m3u8?&ref=www.rfh-tv.de&seid=175928",
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:RFH_high/playlist.m3u8?ref=www.rfh-tv.de&seid=175928",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:RFH_high/chunklist_w1570101917.m3u8?ref=www.rfh-tv.de&seid=175928",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:RFH_high/chunklist_w1878618062.m3u8?ref=www.rfh-tv.de&seid=175928"
   ],
@@ -12768,7 +12808,7 @@
   "RTVSeaport.nl": [
    "https://stream.ijmond360.it/hls/stream.m3u8",
    "https://stream.ijmond360.it/hls/stream.m3u8?cachebust=dec5c8",
-   "https://stream.ijmond360.it/hls/0/stream.m3u8?cachebust=eae33f&CMCD=bl%3D0%2Cmtp%3D10000%2Cot%3Dm%2Csf%3Dh%2Csid%3D%227c295cf0-a0d4-4034-bdda-0f9f72b08b7b%22%2Cst%3Dl%2Csu%2Cv%3D2"
+   "https://stream.ijmond360.it/hls/0/stream.m3u8?cachebust=eae33f"
   ],
   "RTVSlingeland.nl": [
    "https://ms2.mx-cd.net/dtv-11/91-475821/Regio8TV.smil/playlist.m3u8",
@@ -12911,12 +12951,12 @@
    "https://www.streaming507.net:19360/videoradiohogar/videoradiohogar.m3u8"
   ],
   "RadioInfinita.cl": [
-   "https://mdstrm.com/audio/639b791cea22540890cd1d8b/live.m3u8?dnt=true&dual_render=1&player=63ab488f481cc70861bcbc41&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&pz=us&uid=hOzNYpBcJriPODeEoJkz055bbFiBLVTo&sid=JZOOvTP3DfaTIZYQa0HvALF6Gkyaf2XM&pid=9M68X74VkxjhC1e3vVOye6Y4Jsov9AWO&an=lightning-player&at=web-app&av=v1.0.134&sc=0&ref=www.infinita.cl&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6afcb80708e3720a_3411157_tJ6lPHVa_dXMtYjQtcC1lLWNnMTEtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000002XOj8&CMCD=cid%3D%22639b791cea22540890cd1d8b%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%229M68X74VkxjhC1e3vVOye6Y4Jsov9AWO%22%2Csu",
-   "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/639b791cea22540890cd1d8b/playlist.m3u8?aid=53bc2bcae41e2d9c662e1ba7&dnt=true&dual_render=1&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&pz=us&uid=hOzNYpBcJriPODeEoJkz055bbFiBLVTo&sid=JZOOvTP3DfaTIZYQa0HvALF6Gkyaf2XM&pid=9M68X74VkxjhC1e3vVOye6Y4Jsov9AWO&ref=www.infinita.cl&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6afcb80708e3720a_3411157_tJ6lPHVa_dXMtYjQtcC1lLWNnMTEtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000002XOj8&CMCD=cid%3D%22639b791cea22540890cd1d8b%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%229M68X74VkxjhC1e3vVOye6Y4Jsov9AWO%22%2Csu&ote=1798444637609&ot=437cmKviC2i-mciCqE-lbQ&proto=https&cP=128000&awCollectionId=53bc2bcae41e2d9c662e1ba7&aw_0_1st.playerId=lightning-player&liveId=639b791cea22540890cd1d8b&referer=https%3A%2F%2Fwww.infinita.cl%2F&propertyName=lightning-player&propertyType=web-app&propertyVersion=v1.0.134&listenerId=hOzNYpBcJriPODeEoJkz055bbFiBLVTo",
+   "https://mdstrm.com/audio/639b791cea22540890cd1d8b/live.m3u8?dnt=true&dual_render=1&player=63ab488f481cc70861bcbc41&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&pz=us&uid=hOzNYpBcJriPODeEoJkz055bbFiBLVTo&sid=JZOOvTP3DfaTIZYQa0HvALF6Gkyaf2XM&pid=9M68X74VkxjhC1e3vVOye6Y4Jsov9AWO&an=lightning-player&at=web-app&av=v1.0.134&sc=0&ref=www.infinita.cl&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6afcb80708e3720a_3411157_tJ6lPHVa_dXMtYjQtcC1lLWNnMTEtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000002XOj8",
+   "https://us-b4-p-e-cg11-audio.cdn.mdstrm.com/live-audio-aw/639b791cea22540890cd1d8b/playlist.m3u8?aid=53bc2bcae41e2d9c662e1ba7&dnt=true&dual_render=1&es=us-b4-p-e-cg11-audio.cdn.mdstrm.com&pz=us&uid=hOzNYpBcJriPODeEoJkz055bbFiBLVTo&sid=JZOOvTP3DfaTIZYQa0HvALF6Gkyaf2XM&pid=9M68X74VkxjhC1e3vVOye6Y4Jsov9AWO&ref=www.infinita.cl&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6afcb80708e3720a_3411157_tJ6lPHVa_dXMtYjQtcC1lLWNnMTEtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000002XOj8&ote=1798444637609&ot=437cmKviC2i-mciCqE-lbQ&proto=https&cP=128000&awCollectionId=53bc2bcae41e2d9c662e1ba7&aw_0_1st.playerId=lightning-player&liveId=639b791cea22540890cd1d8b&referer=https%3A%2F%2Fwww.infinita.cl%2F&propertyName=lightning-player&propertyType=web-app&propertyVersion=v1.0.134&listenerId=hOzNYpBcJriPODeEoJkz055bbFiBLVTo",
    "https://mdstrm.com/live-stream-playlist/63a066e54ed536087960b550.m3u8"
   ],
   "RadioInkaTV.pe": [
-   "https://server.nexostreaming.com/live-tv/fmxradio/index.m3u8?t=1798358072451"
+   "https://server.nexostreaming.com/live-tv/fmxradio/index.m3u8"
   ],
   "RadioIslaTV.pr": [
    "https://panel2.videocontentstreaming.com/live/4fd37e086394ac7e11a87acbc55e8f91.m3u8",
@@ -13227,7 +13267,7 @@
    "https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8"
   ],
   "RedeMundoTV.br": [
-   "https://cdn.br10.sbs/memfs/db7562c5-6ba7-47a3-9c0c-ca6cf779ac62.m3u8?session=FoFcHfu3XwphASECpXGKUV"
+   "https://cdn.br10.sbs/memfs/db7562c5-6ba7-47a3-9c0c-ca6cf779ac62.m3u8"
   ],
   "RedeNGT.br": [
    "https://v2.cloudecast.com/redengt/index.fmp4.m3u8",
@@ -13276,10 +13316,10 @@
    "https://www.khuwemultimedia.com/hls/reinoinfantiltv/reinoinfantiltv.m3u8"
   ],
   "RennsteigTV.de": [
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/132657_264_live.m3u8?CMCD=cid%3D132657%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%227ed8031f-a9df-4ece-88d3-1894488f6220%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/2646b2f87af897ed_33523985_2612260923_media_3.m3u8?CMCD=cid%3D132657%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%227ed8031f-a9df-4ece-88d3-1894488f6220%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/2646b2f87af897ed_33523985_2612260923_media_5.m3u8?CMCD=cid%3D132657%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%227ed8031f-a9df-4ece-88d3-1894488f6220%22%2Csu",
-   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/2646b2f87af897ed_33523985_2612260923_media_4.m3u8?CMCD=cid%3D132657%2Cmtp%3D4600%2Cot%3Dm%2Csf%3Dh%2Csid%3D%227ed8031f-a9df-4ece-88d3-1894488f6220%22%2Csu"
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/132657_264_live.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/2646b2f87af897ed_33523985_2612260923_media_3.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/2646b2f87af897ed_33523985_2612260923_media_5.m3u8",
+   "https://sdn-global-live-streaming-packager-cache.3qsdn.com/132657/2646b2f87af897ed_33523985_2612260923_media_4.m3u8"
   ],
   "ReportTV.al": [
    "https://deb20stream.duckdns.org/signed/stream.m3u8?ttl=1800"
@@ -13413,14 +13453,13 @@
    "https://videoserver.tmcreativos.com:19360/cvmhbyrcat/cvmhbyrcat.m3u8"
   ],
   "RomanticaTV.cl": [
-   "https://mdstrm.com/audio/639b78f7ff35df084fa7f964/live.m3u8?dnt=true&dual_render=1&player=63ab497c366a5208a51a7cb9&es=us-b4-p-e-jn18-audio.cdn.mdstrm.com&pz=us&uid=Rq8MqtFvC8Tom3dtuiSgiNszweSavzyx&sid=OMYJqEnZuP0Kr6TZY7GUCDIB6g6rN98H&pid=25J69QueitF4nvO3Geg1XN1G9zx33yFM&an=lightning-player&at=web-app&av=v1.0.134&sc=0&ref=www.romantica.cl&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b19652507f68531_1531652_fDyEYISk_dXMtYjQtcC1lLWpuMTgtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001hZX0&CMCD=cid%3D%22639b78f7ff35df084fa7f964%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2225J69QueitF4nvO3Geg1XN1G9zx33yFM%22%2Csu",
-   "https://us-b4-p-e-jn18-audio.cdn.mdstrm.com/live-audio-aw/639b78f7ff35df084fa7f964/playlist.m3u8?aid=53bc2bcae41e2d9c662e1ba7&dnt=true&dual_render=1&es=us-b4-p-e-jn18-audio.cdn.mdstrm.com&pz=us&uid=Rq8MqtFvC8Tom3dtuiSgiNszweSavzyx&sid=OMYJqEnZuP0Kr6TZY7GUCDIB6g6rN98H&pid=25J69QueitF4nvO3Geg1XN1G9zx33yFM&ref=www.romantica.cl&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b19652507f68531_1531652_fDyEYISk_dXMtYjQtcC1lLWpuMTgtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001hZX0&CMCD=cid%3D%22639b78f7ff35df084fa7f964%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2225J69QueitF4nvO3Geg1XN1G9zx33yFM%22%2Csu&ote=1798444458488&ot=c2QHCfC6ZuLEmIpZxZ5-VQ&proto=https&cP=128000&awCollectionId=53bc2bcae41e2d9c662e1ba7&aw_0_1st.playerId=lightning-player&liveId=639b78f7ff35df084fa7f964&referer=https%3A%2F%2Fwww.romantica.cl%2F&propertyName=lightning-player&propertyType=web-app&propertyVersion=v1.0.134&listenerId=Rq8MqtFvC8Tom3dtuiSgiNszweSavzyx",
+   "https://mdstrm.com/audio/639b78f7ff35df084fa7f964/live.m3u8?dnt=true&dual_render=1&player=63ab497c366a5208a51a7cb9&es=us-b4-p-e-jn18-audio.cdn.mdstrm.com&pz=us&uid=Rq8MqtFvC8Tom3dtuiSgiNszweSavzyx&sid=OMYJqEnZuP0Kr6TZY7GUCDIB6g6rN98H&pid=25J69QueitF4nvO3Geg1XN1G9zx33yFM&an=lightning-player&at=web-app&av=v1.0.134&sc=0&ref=www.romantica.cl&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b19652507f68531_1531652_fDyEYISk_dXMtYjQtcC1lLWpuMTgtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001hZX0",
+   "https://us-b4-p-e-jn18-audio.cdn.mdstrm.com/live-audio-aw/639b78f7ff35df084fa7f964/playlist.m3u8?aid=53bc2bcae41e2d9c662e1ba7&dnt=true&dual_render=1&es=us-b4-p-e-jn18-audio.cdn.mdstrm.com&pz=us&uid=Rq8MqtFvC8Tom3dtuiSgiNszweSavzyx&sid=OMYJqEnZuP0Kr6TZY7GUCDIB6g6rN98H&pid=25J69QueitF4nvO3Geg1XN1G9zx33yFM&ref=www.romantica.cl&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b19652507f68531_1531652_fDyEYISk_dXMtYjQtcC1lLWpuMTgtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001hZX0&ote=1798444458488&ot=c2QHCfC6ZuLEmIpZxZ5-VQ&proto=https&cP=128000&awCollectionId=53bc2bcae41e2d9c662e1ba7&aw_0_1st.playerId=lightning-player&liveId=639b78f7ff35df084fa7f964&referer=https%3A%2F%2Fwww.romantica.cl%2F&propertyName=lightning-player&propertyType=web-app&propertyVersion=v1.0.134&listenerId=Rq8MqtFvC8Tom3dtuiSgiNszweSavzyx",
    "https://mdstrm.com/live-stream-playlist/63a0674c1137d408b45d4821.m3u8"
   ],
   "RossiniTV.it": [
    "https://stream.rossinitv.it/memfs/3bca4ad7-adfc-4610-ac0e-e826743ddc57.m3u8",
-   "https://stream.rossinitv.it/memfs/3bca4ad7-adfc-4610-ac0e-e826743ddc57_output_0.m3u8?session=Y9d8ywgmmFcBA9YE8SoQaX",
-   "https://stream.rossinitv.it/memfs/3bca4ad7-adfc-4610-ac0e-e826743ddc57_output_0.m3u8?session=HnrZJokmp28MPxHyiCNb5p"
+   "https://stream.rossinitv.it/memfs/3bca4ad7-adfc-4610-ac0e-e826743ddc57_output_0.m3u8"
   ],
   "Rudana.ua": [
    "https://live.rudana.com.ua/hd/index.m3u8",
@@ -13552,13 +13591,12 @@
    "https://wearetriple.scalstrm.com/clear/slam/muxed.m3u8"
   ],
   "SLC6.us": [
-   "https://reflect-salem-schools.cablecast.tv/live-4/live/stream-1/live.m3u8?clientId=1798358351484-pJVPl&sessionId=1798358351484-tYiZl&appId=web",
+   "https://reflect-salem-schools.cablecast.tv/live-4/live/stream-1/live.m3u8?appId=web",
    "https://reflect-salem-schools.cablecast.tv/live-4/live/stream-1/WIFI-2096k-1080p.m3u8",
    "https://reflect-salem-schools.cablecast.tv/live-4/live/stream-1/audio.en.english.m3u8",
    "https://reflect-salem-schools.cablecast.tv/live-4/live/stream-1/live.m3u8"
   ],
   "SMATogoTV.tg": [
-   "https://stream.smatogo.tv/hls/smatogo.m3u8?t=1798357710466",
    "https://stream.smatogo.tv/hls/smatogo.m3u8"
   ],
   "SMCChannel329.us": [
@@ -13716,7 +13754,7 @@
    "https://live.salamtelevisi.com/hls/0/stream.m3u8"
   ],
   "SalemNewsChannel.us": [
-   "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00732-salemmediagroup-snc-ono/playlist.m3u8?",
+   "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00732-salemmediagroup-snc-ono/playlist.m3u8",
    "https://amg00732-salemmediagroup-snc-ono-ekp8j.amagi.tv/playlist/amg00732-salemmediagroup-snc-ono/playlist.m3u8",
    "https://amg00732-salemmediagroup-snc-ono-ekp8j.amagi.tv/ts-us-w2-n2/playlist/amg00732-salemmediagroup-snc-ono/cb543e1e6573638684cb3d63cef041a3f95b1fde1d6988693eb5518975d1073184bdfad39112b12d148f57d667656b554477ba599e2054a08b28d308706312779d86b17dc9816971d6a573363aef234504ee7940837e0c3b99c11f098131b06a1630e01b615b37c2ec5ca46852db80148b6f4adafb8c2360625f5c98435ee3b24aa7fce85a448e6cf2ac1c49c62658e68314cbc915bed6d44697458f73f9149cc4a6dd8219e0d6ab4b918649a96b224048aac214a6c754a2df9e290a88703c430d279ec9f1d06f4c4bc3de3e8292e5b077eb1b8ea82884723eb801e22fce50d82dc281c090cd65561f9fc26319dd5c68e2e25bf1982ab15a12b063e9abeadc3c5f91ff177940c6573b434135bdf2d11d88cf14d9e36dd5f421256991ca05b794bc96f7f09512ca1a9c93bdd81c525e6f0135835f899379947c8e2fe69d456114666c99b77988c6d5573b670fa1855ddf1c52f9f38e82db023ed9733852fa6fd45e4a3d996d222cab7db7ca7c5f88200b973c72ae0b62ce11aaca4b9fc2f7ec082eada4ae00984beaa601c6f912a30f6b00e2d22bcffcfc2a289afd553cd81cdcb48ac24c0e1e7a25/79/426x240_448720/index.m3u8"
   ],
@@ -13766,9 +13804,9 @@
    "https://cdn.adyadigitalteknologi.com:8090/vod/relay.m3u8"
   ],
   "SangatTV.uk": [
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3NmFhMWI4YjAyOTY3ODYzZjYzZTk5YzUzNGRiMTdjMCIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTIzLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.pi1VtzABEvqtuCbXtX4an_WXRsgN3vQfjHSsiNqpXpxI5uZkkYJ5jDpLwdwyXQpUgMnRjYyLVEgS6CyvjO6x2wSOQbheKrMsrqF-LA00_RWMq2gUr6jjNf4OuzdeyrY4D4UmG0X4t575cM3yU9bcEid09LmBy2p2fCCjpz-Et_lmSxt_QruKs4yu9RvQW3BDOA15V91-qVbMgHV-RhPU-mB55urBQ9sO9tc-S6li0QNl43txhYxhvYuz9gC5tBLHQTQPTzirZqc_lNv7sXynqywQmDJygCGvGdltY_yvW8DuncglylsJT0enWjVGL7v09tNWjnMm8oxYe527wwqGvg/manifest/video.m3u8?CMCD=cid%3D%221798357323677%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22e1e1d405-a1f1-439a-aa13-32126431091f%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3NmFhMWI4YjAyOTY3ODYzZjYzZTk5YzUzNGRiMTdjMCIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTIzLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.pi1VtzABEvqtuCbXtX4an_WXRsgN3vQfjHSsiNqpXpxI5uZkkYJ5jDpLwdwyXQpUgMnRjYyLVEgS6CyvjO6x2wSOQbheKrMsrqF-LA00_RWMq2gUr6jjNf4OuzdeyrY4D4UmG0X4t575cM3yU9bcEid09LmBy2p2fCCjpz-Et_lmSxt_QruKs4yu9RvQW3BDOA15V91-qVbMgHV-RhPU-mB55urBQ9sO9tc-S6li0QNl43txhYxhvYuz9gC5tBLHQTQPTzirZqc_lNv7sXynqywQmDJygCGvGdltY_yvW8DuncglylsJT0enWjVGL7v09tNWjnMm8oxYe527wwqGvg/manifest/stream_t30764750d6231fcb5ca3685128349c62_r2080740256.m3u8?llhlsHBs=0.5&lps=7fb900a872b9fd69&rcu=1798357443886&CMCD=cid%3D%221798357323677%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22e1e1d405-a1f1-439a-aa13-32126431091f%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3NmFhMWI4YjAyOTY3ODYzZjYzZTk5YzUzNGRiMTdjMCIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTIzLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.pi1VtzABEvqtuCbXtX4an_WXRsgN3vQfjHSsiNqpXpxI5uZkkYJ5jDpLwdwyXQpUgMnRjYyLVEgS6CyvjO6x2wSOQbheKrMsrqF-LA00_RWMq2gUr6jjNf4OuzdeyrY4D4UmG0X4t575cM3yU9bcEid09LmBy2p2fCCjpz-Et_lmSxt_QruKs4yu9RvQW3BDOA15V91-qVbMgHV-RhPU-mB55urBQ9sO9tc-S6li0QNl43txhYxhvYuz9gC5tBLHQTQPTzirZqc_lNv7sXynqywQmDJygCGvGdltY_yvW8DuncglylsJT0enWjVGL7v09tNWjnMm8oxYe527wwqGvg/manifest/stream_t3c51f4f03b5368a4e7d604a0d1221421_r2080740257.m3u8?llhlsHBs=0.5&lps=7fb900a872b9fd69&rcu=1798357443886&CMCD=cid%3D%221798357323677%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22e1e1d405-a1f1-439a-aa13-32126431091f%22%2Csu",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3NmFhMWI4YjAyOTY3ODYzZjYzZTk5YzUzNGRiMTdjMCIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTIzLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.pi1VtzABEvqtuCbXtX4an_WXRsgN3vQfjHSsiNqpXpxI5uZkkYJ5jDpLwdwyXQpUgMnRjYyLVEgS6CyvjO6x2wSOQbheKrMsrqF-LA00_RWMq2gUr6jjNf4OuzdeyrY4D4UmG0X4t575cM3yU9bcEid09LmBy2p2fCCjpz-Et_lmSxt_QruKs4yu9RvQW3BDOA15V91-qVbMgHV-RhPU-mB55urBQ9sO9tc-S6li0QNl43txhYxhvYuz9gC5tBLHQTQPTzirZqc_lNv7sXynqywQmDJygCGvGdltY_yvW8DuncglylsJT0enWjVGL7v09tNWjnMm8oxYe527wwqGvg/manifest/video.m3u8",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3NmFhMWI4YjAyOTY3ODYzZjYzZTk5YzUzNGRiMTdjMCIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTIzLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.pi1VtzABEvqtuCbXtX4an_WXRsgN3vQfjHSsiNqpXpxI5uZkkYJ5jDpLwdwyXQpUgMnRjYyLVEgS6CyvjO6x2wSOQbheKrMsrqF-LA00_RWMq2gUr6jjNf4OuzdeyrY4D4UmG0X4t575cM3yU9bcEid09LmBy2p2fCCjpz-Et_lmSxt_QruKs4yu9RvQW3BDOA15V91-qVbMgHV-RhPU-mB55urBQ9sO9tc-S6li0QNl43txhYxhvYuz9gC5tBLHQTQPTzirZqc_lNv7sXynqywQmDJygCGvGdltY_yvW8DuncglylsJT0enWjVGL7v09tNWjnMm8oxYe527wwqGvg/manifest/stream_t30764750d6231fcb5ca3685128349c62_r2080740256.m3u8?llhlsHBs=0.5&lps=7fb900a872b9fd69&rcu=1798357443886",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI3NmFhMWI4YjAyOTY3ODYzZjYzZTk5YzUzNGRiMTdjMCIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNTIzLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.pi1VtzABEvqtuCbXtX4an_WXRsgN3vQfjHSsiNqpXpxI5uZkkYJ5jDpLwdwyXQpUgMnRjYyLVEgS6CyvjO6x2wSOQbheKrMsrqF-LA00_RWMq2gUr6jjNf4OuzdeyrY4D4UmG0X4t575cM3yU9bcEid09LmBy2p2fCCjpz-Et_lmSxt_QruKs4yu9RvQW3BDOA15V91-qVbMgHV-RhPU-mB55urBQ9sO9tc-S6li0QNl43txhYxhvYuz9gC5tBLHQTQPTzirZqc_lNv7sXynqywQmDJygCGvGdltY_yvW8DuncglylsJT0enWjVGL7v09tNWjnMm8oxYe527wwqGvg/manifest/stream_t3c51f4f03b5368a4e7d604a0d1221421_r2080740257.m3u8?llhlsHBs=0.5&lps=7fb900a872b9fd69&rcu=1798357443886",
    "https://skyfire.vimeocdn.com/1798330851-0x48d26af7234b1b82931612b638cc71b9de00ec5a/f8d7477e-1a1e-430a-9660-1f115bfb7583/psid=aaeb8a0d6d7541e2435c6725f3df94424d8630571798327251/v2/playlist/av/primary/prot/cHI9NTQwJnFzcj0x/playlist.m3u8?omit=av1-hevc-opus&pathsig=8c953e4f~ArgPoZz2keeu8F7aHiQX-EX6ViwSbWis5YeWaJuOLoU&pr=540&qsr=1&r=dXM=&rh=UcVzq&sf=fmp4",
    "https://skyfire.vimeocdn.com/1798330851-0x48d26af7234b1b82931612b638cc71b9de00ec5a/f8d7477e-1a1e-430a-9660-1f115bfb7583/psid=aaeb8a0d6d7541e2435c6725f3df94424d8630571798327251/v2/playlist/av/primary/prot/cHI9NTQwJnFzcj0x/playlist.m3u8?omit=opus&pathsig=8c953e4f~ArgPoZz2keeu8F7aHiQX-EX6ViwSbWis5YeWaJuOLoU&pr=540&qsr=1&r=dXM=&rh=UcVzq&sf=fmp4"
   ],
@@ -13817,7 +13855,7 @@
    "https://livestream.telvue.com/savannah1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8"
   ],
   "SchladmingDachsteinTV.at": [
-   "https://h041.video-stream-hosting.de/gzSoftware-live/_definst_/smil:livestream.smil/playlist.m3u8?&ref=www.schladming-dachstein.at&seid=373300"
+   "https://h041.video-stream-hosting.de/gzSoftware-live/_definst_/smil:livestream.smil/playlist.m3u8?ref=www.schladming-dachstein.at&seid=373300"
   ],
   "ScienceVieTV.fr": [
    "https://mediawan-vod-hls.akamaized.net/abori/zEm7yDW0.smil/playlist.m3u8"
@@ -14029,7 +14067,7 @@
    "https://5d23269b3ec0c.streamlock.net:443/WEB_Smilik/ngrp:Smilik.stream-adaptive/playlist.m3u8"
   ],
   "SmyrnaTV.us": [
-   "https://reflect-smyrna.cablecast.tv/live-4/live/stream-2/live.m3u8?clientId=1798358297629-VGvzB&sessionId=1798358297629-8wFzF&appId=web",
+   "https://reflect-smyrna.cablecast.tv/live-4/live/stream-2/live.m3u8?appId=web",
    "https://reflect-smyrna.cablecast.tv/live-4/live/stream-2/live.m3u8",
    "https://reflect-smyrna.cablecast.tv/store-3/4454-Cedar-Stone-Park-Phase-2-v4/vod.m3u8",
    "https://reflect-smyrna.cablecast.tv/store-3/4453-026-Year-in-Review-Copy-03-1-v2/vod.m3u8"
@@ -14351,7 +14389,7 @@
    "https://stream-hls.castr.net/66c326077b2f5e54001a1b38/live_e7ebb6206aa411efb410076c4d9f632e/index.m3u8"
   ],
   "SuwannabhumiChannel.th": [
-   "https://live.bangkokstream.com:19360/suwannabhumi/suwannabhumi.m3u8?t=1798357310205",
+   "https://live.bangkokstream.com:19360/suwannabhumi/suwannabhumi.m3u8",
    "https://live.bangkokstream.com:19360/suwannabhumi/suwannabhumi.m3u8?t="
   ],
   "SuyaiTV.cl": [
@@ -14369,7 +14407,7 @@
   ],
   "SverigeKanalen.se": [
    "https://s1.chandrabose.no/memfs/ed0af6b1-d108-4eca-a099-2be12333f17d.m3u8",
-   "https://s1.chandrabose.no/memfs/ed0af6b1-d108-4eca-a099-2be12333f17d_output_0.m3u8?session=cobkpUX3tprRyKfSbqyZvz"
+   "https://s1.chandrabose.no/memfs/ed0af6b1-d108-4eca-a099-2be12333f17d_output_0.m3u8"
   ],
   "Syri.al": [
    "https://stream.syritv.al/live/syritv/playlist.m3u8"
@@ -14415,7 +14453,7 @@
    "https://www.nexstream.tv/index.php?option=com_nexstream&task=ajax.playProxy&format=raw&tmpl=component&no_sef=1&res=playlist.m3u8"
   ],
   "TBNUK.uk": [
-   "https://live-tbn-ssai.simplestreamcdn.com/v1/master/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/manifest.m3u8?&ads.ip=20.169.63.171&ads.app_bundle=&ads.app_store_url=https://watch.tbn.uk&ads.content_id=2b8eef6a-ffa3-11f1-b3db-020f80c0527e&ads.content_title=Winning+Walk&ads.gdpr_consent=null&ads.gdpr=0&ads.us_privacy=&ads.platform=web&ads.app_version=unknown&ads.os_type=web&ads.app_version_key=unknown&ads.device_id=&ads.springserve_user_id=&ads.ifa_type=ifa_type&ads.preroll_pod_duration=40&ads.lmt=1&ads.roku_lmt=roku_lmt",
+   "https://live-tbn-ssai.simplestreamcdn.com/v1/master/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/manifest.m3u8?ads.ip=20.169.63.171&ads.app_bundle=&ads.app_store_url=https://watch.tbn.uk&ads.content_id=2b8eef6a-ffa3-11f1-b3db-020f80c0527e&ads.content_title=Winning+Walk&ads.gdpr_consent=null&ads.gdpr=0&ads.us_privacy=&ads.platform=web&ads.app_version=unknown&ads.os_type=web&ads.app_version_key=unknown&ads.device_id=&ads.springserve_user_id=&ads.ifa_type=ifa_type&ads.preroll_pod_duration=40&ads.lmt=1&ads.roku_lmt=roku_lmt",
    "https://live-tbn-ssai.simplestreamcdn.com/v1/manifest/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/6ded8e70-b329-45e7-a9f8-63c200d7194f/0.m3u8",
    "https://live-tbn-ssai.simplestreamcdn.com/v1/manifest/774d979dd66704abea7c5b62cb34c6815fda0d35/tbn-live/6ded8e70-b329-45e7-a9f8-63c200d7194f/1.m3u8"
   ],
@@ -14713,9 +14751,9 @@
   ],
   "TV8.tr": [
    "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3&ppid=5689807068500848bc32ccfe2677baf8&dfp_paln=AQzzBGQENiNNd0nTFBKIGFQJRQvScXBUtnvamcGb57pbecb36A0EJV8EKJvwyMwwn445xB-BujgfWM8hMSfvd3Q233w3mpUgA3tEl9sO8x3Ar_CikPLE17T7NRVfEpelFfTWpuuIWzrJegF-E-6AIqIjtJWl25NmRKevWd4CCt3A58QHfLFShSs1FGSRBn540KP9Zb8sCRC9-Q0M3-lAr9YPXuBEDiGXIstMRBDkrgLC7OQ7xdA99Nlcb1uuCaZShDVqllpefxF3gxMzdwtJaHzcsAaYhQ3zwJ4Bxi9-S0q1bLtyGyJ964OBHVqMZjphYRGm_EstggEW9KiBZ-ISL5mLQ2XHWLeY8fwPGowlYEG632ZJeu-C0j8wQeHecyTK2VxmaaxgqqAtZNR3kBAeM06VuRnVJaXwz55MxAkfoBGt0FB1cblCKbBUOWnLlyh25kNMR5Vf_DBwNWExulGTplRp2QqQ15G9il74TrPQIo0rcxryy5y7pAPbrrNy7wjOCDXaKkzfa3S2Fer9qsCEpfIcL-vZMs-9maB1XdyfTfomv6flxO0PDgd9bo_gY_5CoPWyodyWJvAwyW-YuXcJeIC-ZnWIhhh_5X6oD3lYKZGgle1K2bc5F0AWfbOcaUhldXP_ItCnZSeUJ3y_U_kPrB7D1bkzkZQoJMW9tB2TjpIjECQWNkg28RM_LfstAm1rYBfdCmoWqEfPEuHCtfrozZDWellao6Ckj6ZHioMnIy93dSuV3Vqn2M7MAnYBIAb7Xg23iEloZZcs-7zo15hUqGhF6XUNcWvT1lOUk4p6c3LLpHAACsM_zzncOy9F4M4Q-EkNNlSfvfBvkLHyGHTLuB4wm0XTkSZgObIqyxfToawAdfOwCoyjfJkx2uWaWGUr2rk_9hQd8orpGtK-vz80Vs9ACbSXVO9mS-w4vLdx-KrTJPhWTKddZr3zPAn6_uX2lvsAF_miX-aT2H79oyHt2rF3zHYShXkOjRRNXwdRs-V4JQaA1GwB3x2_3c8NCdyv61it7HpMAAVCszZG6hUZjHOXkzBue5JBp-xd9NAbwfuZx7YgaXhhc5Qlxyt7vnOoHm88lTXG1bWVqyGx08-fG0Bbay-WgwCqijps9fXotuwi__JNqfhsi2OjZABeydZswL8efl_rkyLEKVbO-fRUv-21KfvsrM49xQkcex6wDCPDrdRx_6MabYo38J2h5841sRPVm2PAWgZXVbdNiEGPhHXF0_UAIDBrzHu2uqimGJXv369YVFu54Hem3PDtYIwH5o9MLs1dlgdvt3cVLyJYVxeOFuhStNZPmKxG4z6wQ_bJ7vYEw0twErsCrp-FP3dDoC8qeKHvMGPjPi2AZ0UgjryrUbBjGmAFt5jW5kXG4raCVG7JzknJ_xwWKSCbuvSUKiGAJks_7T3TNvHALI7ovOcZI8_pXzsnvXYE1WVco5A095qBhX6pF0BXM3XKRXnuXgTvtyHhfTjb7mtumQ-I88IovyqbYrU.",
-   "https://tv8.daioncdn.net/tv8/tv8_1080p.m3u8?&sid=91c17vs4snk5&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
-   "https://tv8.daioncdn.net/tv8/tv8_720p.m3u8?&sid=91c17vs4snk5&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
-   "https://tv8.daioncdn.net/tv8/tv8_480p.m3u8?&sid=91c17vs4snk5&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "https://tv8.daioncdn.net/tv8/tv8_1080p.m3u8?sid=91c17vs4snk5&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "https://tv8.daioncdn.net/tv8/tv8_720p.m3u8?sid=91c17vs4snk5&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "https://tv8.daioncdn.net/tv8/tv8_480p.m3u8?sid=91c17vs4snk5&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
    "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3"
   ],
   "TV8MoselleEst.fr": [
@@ -14726,8 +14764,8 @@
   ],
   "TV8int.tr": [
    "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3&ppid=26ed957a9e51d501d054840dcbb5b67c&dfp_paln=AQzzBGQEZEfTPlcNk6TuH9-KRHdgI9pvqXWhbKpWqXGW54Mnn9PxE8g7KE8lFt6Et96nTIQm6X9RpN49q17ql0LeNtxyyrTxryzPOC4QQuwd1sacOXovN5kVf6RfEFErRstFuvRQPvqpkVLwEyiZ4KKiXiiT4J1LPPDJ3C-kcACD_QEyTwShXls-O0y2VMhxGElwEeiDYLJc3DdcQCiw9koWj-x-k9ZabVCGO1Oe6vPKp0Zpc65ZFwcHtSIFNuza9b4Efrby22szKr8y4OSGEbSOB7-NDasC6ChwzPJaqe35ecFxkqZ2RULsoNGuhYltJCTpdIncnEM3mWkuaLNLWIJb8YRqq3R7oLcSAEYxEgLmOpIlS0l0DHqJ3M2-VnwtTBgbbeir5llKyHZcBEqGftBenN6M7iR0vwIOlvgYk4Ha2Dsks3ufgW8JreHbGLEEBxloU9TPou9Ty7ePYwXEnXh45rO6fUqdPiBXRrPwR9KDb-O-bFuBcf3FQELJNiC1IhDTuRhBG8Bfi-v4ryykqLOJyPStinkCGWDXVS0jOhlH7VJ-iT4Ux0iVPitSr3Fg0VA1IMBpB5giG-ysk8InRBuS4gBOPELMDjQOV5NtN8oIe8U4H_Xk8kCLNqqZpPioXgR2IGhUqdtldrensuXU5js-bgPBRv1YRE6HDulNvQIWAKJJpez5XH_PfcludYbWTfgZkj_gWEFbWv-412jBFkxddORRCdVNkrDPmkDAJgj3joAjcoJzUcDy7eKkq53JP4DMifQesf45YtHp6F_4LklL9vao4-8FuW1sQLRHOht8BhByB3kR5WGQad9VzIwHMCXnFH44K2HbhiCb1yvNJ7_k32TD3TiUyQdTvDBFl4ubx8PxdON_owPhf5qcp6C6VTddnpyVuPV_RriAgvRZw6HVAZ5hrC_vwbxfe7pOjPV3__o5PU4QbIqyecwjSG-Zj2zdQ8XajRKDP8otAxysq2Og8PC17Jx8zwh1epz1cO3p8xXzBCi5bkE40_cMCX3lWSqOYI7erykGBFs-UW1v4E8vwwDVchkRVFknZ_WRU51AHyDaRS7u65ly6vKgBwU0DfpQqixHfFUT7QU-cZUZ6Ag02qX8SeysST5u9Yz0ZznHLuMYQDTMi85Kcl2Ojk2rYQpgYrwzSgKGKsFcRRQML_KS_n7QWFf_sWFGC0lwin9HZHUHDWELMcfRmYHVjvHB3Thba-PWC5uOFbrrfujwPdNgjitTG0aw9COQh4JPYeZLCxLAlktYg8mI-Usv_V6GnyMn0c-3uJM4Gyb1KyA23iuFbuyfiiRDyfW0kpAo7lDO4CRdGFVGZHaNeVtILODCLpcTYJEjowfRs8vYFe2rZRiirW36si9ERW-qfa37GNL1v9BzRAr6RqF8kkkGhAQldbvd0gbjj33jnRfs16H7gd9_yg64SM5lWp9cvNjR9iI7iyGScV52NbYcp6jjBicv-FKabE2f14_ULGI23UyrKgLO11JGFePqk6UcEeod-w..",
-   "https://tv8.daioncdn.net/tv8/tv8_1080p.m3u8?&sid=91c28io2b0d7&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
-   "https://tv8.daioncdn.net/tv8/tv8_720p.m3u8?&sid=91c28io2b0d7&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "https://tv8.daioncdn.net/tv8/tv8_1080p.m3u8?sid=91c28io2b0d7&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "https://tv8.daioncdn.net/tv8/tv8_720p.m3u8?sid=91c28io2b0d7&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
    "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3"
   ],
   "TV9.sk": [
@@ -14920,7 +14958,7 @@
   ],
   "TVCosta.cl": [
    "https://tvcosta.gleeze.com/memfs/39cef946-1aac-4418-8df8-6d8ff6d0a680.m3u8",
-   "https://tvcosta.gleeze.com/memfs/39cef946-1aac-4418-8df8-6d8ff6d0a680_output_0.m3u8?session=XFUXcNUumCRsHohfiFi4iU"
+   "https://tvcosta.gleeze.com/memfs/39cef946-1aac-4418-8df8-6d8ff6d0a680_output_0.m3u8"
   ],
   "TVCreta.gr": [
    "https://live.streams.ovh/tvcreta/tvcreta/playlist.m3u8"
@@ -15032,7 +15070,7 @@
   ],
   "TVJ.jm": [
    "https://rjr-tvj-geo.akamaized.net/hls/live/2041530/TVJ_GEO/master.m3u8",
-   "https://vod2live.univtec.com/manifest/a99a1804-dc83-411f-8c1c-b62f08cdfa59.m3u8?&uuid=68940b97-ba24-48ee-be88-d26ca6fe474a&live=true&autoplay=true&volume=1&vast=aHR0cHM6Ly9wdWJhZHMuZy5kb3VibGVjbGljay5uZXQvZ2FtcGFkL2Fkcz9pdT0vMzM5NDc0NjcwLDIyNjk5MzA5Mzk0L0NUVl9BRE4vMVNwb3RNZWRpYS8"
+   "https://vod2live.univtec.com/manifest/a99a1804-dc83-411f-8c1c-b62f08cdfa59.m3u8?uuid=68940b97-ba24-48ee-be88-d26ca6fe474a&live=true&autoplay=true&volume=1&vast=aHR0cHM6Ly9wdWJhZHMuZy5kb3VibGVjbGljay5uZXQvZ2FtcGFkL2Fkcz9pdT0vMzM5NDc0NjcwLDIyNjk5MzA5Mzk0L0NUVl9BRE4vMVNwb3RNZWRpYS8"
   ],
   "TVJadran.hr": [
    "https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8"
@@ -15180,7 +15218,7 @@
    "https://5790d294af2dc.streamlock.net/tvn/tvn/chunklist_w1758871906.m3u8"
   ],
   "TVN.pa": [
-   "https://mdstrm.com/video/6a73d5c572e6db0e3055a00f.m3u8?&dnt=true&access_token=wYLoeKSyknNBZYNZv6O6TJjL9W04JIXhWFdSV3wN3xpE8jFTeetpWk9EFd0kj4MS0mQS16thHcD&ref=https%3A%2F%2Fwww.tvn-2.com%2F&CMCD=cid%3D%226a73d5c572e6db0e3055a00f%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22null%22%2Csu",
+   "https://mdstrm.com/video/6a73d5c572e6db0e3055a00f.m3u8?dnt=true&access_token=wYLoeKSyknNBZYNZv6O6TJjL9W04JIXhWFdSV3wN3xpE8jFTeetpWk9EFd0kj4MS0mQS16thHcD&ref=https%3A%2F%2Fwww.tvn-2.com%2F",
    "https://mdstrm.com/video/6a73d5c572e6db0e3055a00f.m3u8"
   ],
   "TVN14.cr": [
@@ -15615,9 +15653,9 @@
    "https://64b16f23efbee.streamlock.net:443/lunatv/lunatv/playlist.m3u8"
   ],
   "TeleMaroc.ma": [
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiJjMzRmMDllNzE4ZjUwZGQ2ZjhiYzUzMDMyN2UyNjZlZiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjgyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.eVOyARj46yTGnNJ5Sr6bd38j5QeR2WU0WpgjP5dgkNVFU7YS2CsPe-yiEfdraKzzdLwOzRzIqNnmb89sTwvR2Xf4xTM9QV8S5JYq0A2EZ3Q930JzTcdKEnY3r-9RX_YcPxRADSZeevwAQ2QwES84h40LtPkRfzHEAjaT9LMJcKnp-gkmueqNcvYzrsC3SgZqKufVDzto89NbaZAdtxKady77-czL_IAGkBHpWhOT1t1WmqHbnsh36zPS9YtadAU4u0HPYvyoazEcobsw4ut9SclMG3vc1i1OE87EyAoBzXbptD1WuLJur0G5-iNV3BwNQ5KWHmmEvQwV0SRxHcPRsQ/manifest/video.m3u8?CMCD=cid%3D%221798357482960%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22df8456c3-27ca-4423-906d-66cef086e8a7%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiJjMzRmMDllNzE4ZjUwZGQ2ZjhiYzUzMDMyN2UyNjZlZiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjgyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.eVOyARj46yTGnNJ5Sr6bd38j5QeR2WU0WpgjP5dgkNVFU7YS2CsPe-yiEfdraKzzdLwOzRzIqNnmb89sTwvR2Xf4xTM9QV8S5JYq0A2EZ3Q930JzTcdKEnY3r-9RX_YcPxRADSZeevwAQ2QwES84h40LtPkRfzHEAjaT9LMJcKnp-gkmueqNcvYzrsC3SgZqKufVDzto89NbaZAdtxKady77-czL_IAGkBHpWhOT1t1WmqHbnsh36zPS9YtadAU4u0HPYvyoazEcobsw4ut9SclMG3vc1i1OE87EyAoBzXbptD1WuLJur0G5-iNV3BwNQ5KWHmmEvQwV0SRxHcPRsQ/manifest/stream_t416540a099896b70962d1e57a140236b_r2109110070.m3u8?llhlsHBs=0.5&lps=9cf771dd39c134a5&rcu=1798357603301&CMCD=cid%3D%221798357482960%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22df8456c3-27ca-4423-906d-66cef086e8a7%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiJjMzRmMDllNzE4ZjUwZGQ2ZjhiYzUzMDMyN2UyNjZlZiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjgyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.eVOyARj46yTGnNJ5Sr6bd38j5QeR2WU0WpgjP5dgkNVFU7YS2CsPe-yiEfdraKzzdLwOzRzIqNnmb89sTwvR2Xf4xTM9QV8S5JYq0A2EZ3Q930JzTcdKEnY3r-9RX_YcPxRADSZeevwAQ2QwES84h40LtPkRfzHEAjaT9LMJcKnp-gkmueqNcvYzrsC3SgZqKufVDzto89NbaZAdtxKady77-czL_IAGkBHpWhOT1t1WmqHbnsh36zPS9YtadAU4u0HPYvyoazEcobsw4ut9SclMG3vc1i1OE87EyAoBzXbptD1WuLJur0G5-iNV3BwNQ5KWHmmEvQwV0SRxHcPRsQ/manifest/stream_t8b58823da610e72ca0c8046404e1724f_r2109110071.m3u8?llhlsHBs=0.5&lps=9cf771dd39c134a5&rcu=1798357603301&CMCD=cid%3D%221798357482960%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22df8456c3-27ca-4423-906d-66cef086e8a7%22%2Csu"
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiJjMzRmMDllNzE4ZjUwZGQ2ZjhiYzUzMDMyN2UyNjZlZiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjgyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.eVOyARj46yTGnNJ5Sr6bd38j5QeR2WU0WpgjP5dgkNVFU7YS2CsPe-yiEfdraKzzdLwOzRzIqNnmb89sTwvR2Xf4xTM9QV8S5JYq0A2EZ3Q930JzTcdKEnY3r-9RX_YcPxRADSZeevwAQ2QwES84h40LtPkRfzHEAjaT9LMJcKnp-gkmueqNcvYzrsC3SgZqKufVDzto89NbaZAdtxKady77-czL_IAGkBHpWhOT1t1WmqHbnsh36zPS9YtadAU4u0HPYvyoazEcobsw4ut9SclMG3vc1i1OE87EyAoBzXbptD1WuLJur0G5-iNV3BwNQ5KWHmmEvQwV0SRxHcPRsQ/manifest/video.m3u8",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiJjMzRmMDllNzE4ZjUwZGQ2ZjhiYzUzMDMyN2UyNjZlZiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjgyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.eVOyARj46yTGnNJ5Sr6bd38j5QeR2WU0WpgjP5dgkNVFU7YS2CsPe-yiEfdraKzzdLwOzRzIqNnmb89sTwvR2Xf4xTM9QV8S5JYq0A2EZ3Q930JzTcdKEnY3r-9RX_YcPxRADSZeevwAQ2QwES84h40LtPkRfzHEAjaT9LMJcKnp-gkmueqNcvYzrsC3SgZqKufVDzto89NbaZAdtxKady77-czL_IAGkBHpWhOT1t1WmqHbnsh36zPS9YtadAU4u0HPYvyoazEcobsw4ut9SclMG3vc1i1OE87EyAoBzXbptD1WuLJur0G5-iNV3BwNQ5KWHmmEvQwV0SRxHcPRsQ/manifest/stream_t416540a099896b70962d1e57a140236b_r2109110070.m3u8?llhlsHBs=0.5&lps=9cf771dd39c134a5&rcu=1798357603301",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiJjMzRmMDllNzE4ZjUwZGQ2ZjhiYzUzMDMyN2UyNjZlZiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjgyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.eVOyARj46yTGnNJ5Sr6bd38j5QeR2WU0WpgjP5dgkNVFU7YS2CsPe-yiEfdraKzzdLwOzRzIqNnmb89sTwvR2Xf4xTM9QV8S5JYq0A2EZ3Q930JzTcdKEnY3r-9RX_YcPxRADSZeevwAQ2QwES84h40LtPkRfzHEAjaT9LMJcKnp-gkmueqNcvYzrsC3SgZqKufVDzto89NbaZAdtxKady77-czL_IAGkBHpWhOT1t1WmqHbnsh36zPS9YtadAU4u0HPYvyoazEcobsw4ut9SclMG3vc1i1OE87EyAoBzXbptD1WuLJur0G5-iNV3BwNQ5KWHmmEvQwV0SRxHcPRsQ/manifest/stream_t8b58823da610e72ca0c8046404e1724f_r2109110071.m3u8?llhlsHBs=0.5&lps=9cf771dd39c134a5&rcu=1798357603301"
   ],
   "TeleMia.it": [
    "https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8"
@@ -15878,7 +15916,8 @@
   ],
   "TelemundoAfrica.za": [
    "https://prodamdnbcmobile.akamaized.net/out/v1/4c0353f0ed564f4dbbcc4c7b45a21bb8/d82a5837d17e4227a634077579f6845c/26fde851ad0c49beb89246ecde8e9508/index.m3u8",
-   "https://prodamdnbcmobile.akamaized.net/out/v1/4c0353f0ed564f4dbbcc4c7b45a21bb8/d82a5837d17e4227a634077579f6845c/26fde851ad0c49beb89246ecde8e9508/ae2a9d3503d64bc4a390da7d8e593034/b3532b8784d84ec99d5415063df94f1c/index_6.m3u8"
+   "https://prodamdnbcmobile.akamaized.net/out/v1/4c0353f0ed564f4dbbcc4c7b45a21bb8/d82a5837d17e4227a634077579f6845c/26fde851ad0c49beb89246ecde8e9508/ae2a9d3503d64bc4a390da7d8e593034/b3532b8784d84ec99d5415063df94f1c/index_6.m3u8",
+   "https://prodamdnbcmobile.akamaized.net/out/v1/4c0353f0ed564f4dbbcc4c7b45a21bb8/d82a5837d17e4227a634077579f6845c/26fde851ad0c49beb89246ecde8e9508/ae2a9d3503d64bc4a390da7d8e593034/b3532b8784d84ec99d5415063df94f1c/index_5.m3u8"
   ],
   "TelemundoCorpusChristi.us": [
    "https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8?ad=live&expand=ad_live&repl=aboi&v=2&ad.url=https%3A%2F%2Fwww.telemundocc.com%2Flive&ad.us_privacy=1NNN&ad.cust_params=%26inv%3Dss%3A%20on-domain%3A%20ew%20scripps%3A%20kaja%3A%20desktop%3A%20unknown%3A%20web%3A%20live%26user_id%3De26902ba-5156-427e-986c-146b0092b9ff%26pxconfig%3Dweb-live",
@@ -16052,7 +16091,7 @@
   ],
   "TelewizjaRelax.pl": [
    "https://srv1.streamingo.pl/memfs/b2293d83-1bc5-42d0-a3fb-e386c96841e7.m3u8",
-   "https://srv1.streamingo.pl/memfs/b2293d83-1bc5-42d0-a3fb-e386c96841e7_output_0.m3u8?session=8oJTFRMeZPM8KBpFpawn7Q"
+   "https://srv1.streamingo.pl/memfs/b2293d83-1bc5-42d0-a3fb-e386c96841e7_output_0.m3u8"
   ],
   "TelewizjaTorun.pl": [
    "https://mediaserwer.tvk.torun.pl/live4/mp4:kamera1.stream/playlist.m3u8",
@@ -16462,9 +16501,9 @@
    "https://v2.tustreaming.cl/utv/tracks-v1a1/mono.ts.m3u8"
   ],
   "UTV.mt": [
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1OTc3YWM5ZWRjYTFmNTI5ZTcwNGJiN2ViNGE0MzY4NyIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjkyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.Whcy9N4Yra3W9BeoR-uleKHBqrmzdAWf_mvnOzVCoBh44adyI0U2yKkHNlRiOgrr8Me5q4GYThMm1z1BOQTOl2Ks8T9dGM12GoORX30ijLMsXHImKK1tfpA0Q31_rPO6nrJIJulg6vsjlwLJQJ32UrX628Pu8ChSghTbRPfYz3lrol7gmhTjIW-RFhE5IUlX11LTnQ_UWGlpICveAI95zYPutpyoRKFYd4I_uF2x_Be82M4cT_GsJfg1w382dLjtHGS2fZO0Gga24XrAu5kc8xPRoRxiF79VlWlQMkpLfWa8pmK8UaEiq3LqmhC40Z94vRyxWu0iP5Ogv_DHuMnNrw/manifest/video.m3u8?CMCD=cid%3D%221798357492463%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2296b060dc-38f8-4077-9f2c-143af5a91e66%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1OTc3YWM5ZWRjYTFmNTI5ZTcwNGJiN2ViNGE0MzY4NyIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjkyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.Whcy9N4Yra3W9BeoR-uleKHBqrmzdAWf_mvnOzVCoBh44adyI0U2yKkHNlRiOgrr8Me5q4GYThMm1z1BOQTOl2Ks8T9dGM12GoORX30ijLMsXHImKK1tfpA0Q31_rPO6nrJIJulg6vsjlwLJQJ32UrX628Pu8ChSghTbRPfYz3lrol7gmhTjIW-RFhE5IUlX11LTnQ_UWGlpICveAI95zYPutpyoRKFYd4I_uF2x_Be82M4cT_GsJfg1w382dLjtHGS2fZO0Gga24XrAu5kc8xPRoRxiF79VlWlQMkpLfWa8pmK8UaEiq3LqmhC40Z94vRyxWu0iP5Ogv_DHuMnNrw/manifest/stream_t7879ad1da1da49d4d248b3cf340fa36b_r2098296765.m3u8?llhlsHBs=0.5&lps=20dfb6e2c1ee4fde&rcu=1798357612639&CMCD=cid%3D%221798357492463%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2296b060dc-38f8-4077-9f2c-143af5a91e66%22%2Csu",
-   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1OTc3YWM5ZWRjYTFmNTI5ZTcwNGJiN2ViNGE0MzY4NyIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjkyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.Whcy9N4Yra3W9BeoR-uleKHBqrmzdAWf_mvnOzVCoBh44adyI0U2yKkHNlRiOgrr8Me5q4GYThMm1z1BOQTOl2Ks8T9dGM12GoORX30ijLMsXHImKK1tfpA0Q31_rPO6nrJIJulg6vsjlwLJQJ32UrX628Pu8ChSghTbRPfYz3lrol7gmhTjIW-RFhE5IUlX11LTnQ_UWGlpICveAI95zYPutpyoRKFYd4I_uF2x_Be82M4cT_GsJfg1w382dLjtHGS2fZO0Gga24XrAu5kc8xPRoRxiF79VlWlQMkpLfWa8pmK8UaEiq3LqmhC40Z94vRyxWu0iP5Ogv_DHuMnNrw/manifest/stream_t5a6cfc3feaab106b1194b7b1377b77a9_r2098296766.m3u8?llhlsHBs=0.5&lps=20dfb6e2c1ee4fde&rcu=1798357612639&CMCD=cid%3D%221798357492463%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%2296b060dc-38f8-4077-9f2c-143af5a91e66%22%2Csu"
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1OTc3YWM5ZWRjYTFmNTI5ZTcwNGJiN2ViNGE0MzY4NyIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjkyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.Whcy9N4Yra3W9BeoR-uleKHBqrmzdAWf_mvnOzVCoBh44adyI0U2yKkHNlRiOgrr8Me5q4GYThMm1z1BOQTOl2Ks8T9dGM12GoORX30ijLMsXHImKK1tfpA0Q31_rPO6nrJIJulg6vsjlwLJQJ32UrX628Pu8ChSghTbRPfYz3lrol7gmhTjIW-RFhE5IUlX11LTnQ_UWGlpICveAI95zYPutpyoRKFYd4I_uF2x_Be82M4cT_GsJfg1w382dLjtHGS2fZO0Gga24XrAu5kc8xPRoRxiF79VlWlQMkpLfWa8pmK8UaEiq3LqmhC40Z94vRyxWu0iP5Ogv_DHuMnNrw/manifest/video.m3u8",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1OTc3YWM5ZWRjYTFmNTI5ZTcwNGJiN2ViNGE0MzY4NyIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjkyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.Whcy9N4Yra3W9BeoR-uleKHBqrmzdAWf_mvnOzVCoBh44adyI0U2yKkHNlRiOgrr8Me5q4GYThMm1z1BOQTOl2Ks8T9dGM12GoORX30ijLMsXHImKK1tfpA0Q31_rPO6nrJIJulg6vsjlwLJQJ32UrX628Pu8ChSghTbRPfYz3lrol7gmhTjIW-RFhE5IUlX11LTnQ_UWGlpICveAI95zYPutpyoRKFYd4I_uF2x_Be82M4cT_GsJfg1w382dLjtHGS2fZO0Gga24XrAu5kc8xPRoRxiF79VlWlQMkpLfWa8pmK8UaEiq3LqmhC40Z94vRyxWu0iP5Ogv_DHuMnNrw/manifest/stream_t7879ad1da1da49d4d248b3cf340fa36b_r2098296765.m3u8?llhlsHBs=0.5&lps=20dfb6e2c1ee4fde&rcu=1798357612639",
+   "https://customer-gllhkkbamkskdl1p.cloudflarestream.com/eyJhbGciOiJSUzI1NiIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIn0.eyJzdWIiOiI1OTc3YWM5ZWRjYTFmNTI5ZTcwNGJiN2ViNGE0MzY4NyIsImtpZCI6ImI3YmIwODNmMDhkNmQ5NWExZjIzZWE3ZWRhOWY4NTZhIiwiZXhwIjoxNzk4NDAwNjkyLCJhY2Nlc3NSdWxlcyI6W3sidHlwZSI6ImlwLmdlb2lwLmNvdW50cnkiLCJhY3Rpb24iOiJibG9jayIsImNvdW50cnkiOlsiUlUiLCJCWSJdfV19.Whcy9N4Yra3W9BeoR-uleKHBqrmzdAWf_mvnOzVCoBh44adyI0U2yKkHNlRiOgrr8Me5q4GYThMm1z1BOQTOl2Ks8T9dGM12GoORX30ijLMsXHImKK1tfpA0Q31_rPO6nrJIJulg6vsjlwLJQJ32UrX628Pu8ChSghTbRPfYz3lrol7gmhTjIW-RFhE5IUlX11LTnQ_UWGlpICveAI95zYPutpyoRKFYd4I_uF2x_Be82M4cT_GsJfg1w382dLjtHGS2fZO0Gga24XrAu5kc8xPRoRxiF79VlWlQMkpLfWa8pmK8UaEiq3LqmhC40Z94vRyxWu0iP5Ogv_DHuMnNrw/manifest/stream_t5a6cfc3feaab106b1194b7b1377b77a9_r2098296766.m3u8?llhlsHBs=0.5&lps=20dfb6e2c1ee4fde&rcu=1798357612639"
   ],
   "UTVAfrica.ng": [
    "https://oqgdro3xd4rm-hls-live.5centscdn.com/tfmediacastlivestreamUTV/8f263182c36c7e5c56a986bf770091e3.sdp/playlist.m3u8"
@@ -16582,8 +16621,8 @@
    "https://live.obslivestream.com/uraniotv/index.m3u8"
   ],
   "UrbanaTV.py": [
-   "https://mdstrm.com/audio/62d81cdabff0bc082f8f1a24/live.m3u8?dnt=true&dual_render=1&player=631b4edc34b5094d501e83ff&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=GPVFbULVGl4Z8lLqAjVGRMjTIB3hvbtP&sid=HQ2dvm0cDHDMtYI0tsfOgjY9HfzRI7RC&pid=al6MtR00fpVmnwFdzwh56UxkqVerSqWA&an=Urbana-home&at=web-app&av=v1.0.134&sc=0&ref=www.urbana.com.py&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166214_Ujw1lOdW_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPuE&CMCD=cid%3D%2262d81cdabff0bc082f8f1a24%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22al6MtR00fpVmnwFdzwh56UxkqVerSqWA%22%2Csu",
-   "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/62d81cdabff0bc082f8f1a24/playlist.m3u8?aid=62d818a924cf7908229cd029&dnt=true&dual_render=1&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=GPVFbULVGl4Z8lLqAjVGRMjTIB3hvbtP&sid=HQ2dvm0cDHDMtYI0tsfOgjY9HfzRI7RC&pid=al6MtR00fpVmnwFdzwh56UxkqVerSqWA&ref=www.urbana.com.py&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166214_Ujw1lOdW_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPuE&CMCD=cid%3D%2262d81cdabff0bc082f8f1a24%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22al6MtR00fpVmnwFdzwh56UxkqVerSqWA%22%2Csu&ote=1798444166397&ot=AnHNBcOwA8pXXu-ljl1PgQ&proto=https&cP=128000&awCollectionId=62d818a924cf7908229cd029&aw_0_1st.playerId=Urbana-home&liveId=62d81cdabff0bc082f8f1a24&referer=https%3A%2F%2Fwww.urbana.com.py%2F&propertyName=Urbana-home&propertyType=web-app&propertyVersion=v1.0.134&listenerId=GPVFbULVGl4Z8lLqAjVGRMjTIB3hvbtP"
+   "https://mdstrm.com/audio/62d81cdabff0bc082f8f1a24/live.m3u8?dnt=true&dual_render=1&player=631b4edc34b5094d501e83ff&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=GPVFbULVGl4Z8lLqAjVGRMjTIB3hvbtP&sid=HQ2dvm0cDHDMtYI0tsfOgjY9HfzRI7RC&pid=al6MtR00fpVmnwFdzwh56UxkqVerSqWA&an=Urbana-home&at=web-app&av=v1.0.134&sc=0&ref=www.urbana.com.py&res=1280x720&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166214_Ujw1lOdW_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPuE",
+   "https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/62d81cdabff0bc082f8f1a24/playlist.m3u8?aid=62d818a924cf7908229cd029&dnt=true&dual_render=1&es=us-b4-p-e-pb13-audio.cdn.mdstrm.com&pz=us&uid=GPVFbULVGl4Z8lLqAjVGRMjTIB3hvbtP&sid=HQ2dvm0cDHDMtYI0tsfOgjY9HfzRI7RC&pid=al6MtR00fpVmnwFdzwh56UxkqVerSqWA&ref=www.urbana.com.py&ext_pb=0&aw_0_awz.listenerid=null&aw_0_1st.version=1.3.1%3Ahtml5&dvr_playback_session_id=6b0fb53f08861ca0_2166214_Ujw1lOdW_dXMtYjQtcC1lLXBiMTMtYXVkaW8uY2RuLm1kc3RybS5jb206ODAwMA!!_0000001TPuE&ote=1798444166397&ot=AnHNBcOwA8pXXu-ljl1PgQ&proto=https&cP=128000&awCollectionId=62d818a924cf7908229cd029&aw_0_1st.playerId=Urbana-home&liveId=62d81cdabff0bc082f8f1a24&referer=https%3A%2F%2Fwww.urbana.com.py%2F&propertyName=Urbana-home&propertyType=web-app&propertyVersion=v1.0.134&listenerId=GPVFbULVGl4Z8lLqAjVGRMjTIB3hvbtP"
   ],
   "UrbanoRadioTV965.py": [
    "https://183.giatvcdn.com/ssh101/ssh101/urbanradiotv96/playlist.m3u8",
@@ -16679,9 +16718,9 @@
   ],
   "Vallevision.hn": [
    "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723.m3u8",
-   "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723_output_0_1.m3u8?session=jFKoSDY8i9yG6t9mHDdPdN",
-   "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723_output_0_0.m3u8?session=mUqEJPsdijCJmYAwRaGcL5",
-   "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723_output_0_2.m3u8?session=TDvr2ftf4UrfZdtK9xEHYd"
+   "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723_output_0_1.m3u8",
+   "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723_output_0_0.m3u8",
+   "https://restreamer.multicable.hn/memfs/8a0f3d8a-0475-4169-89f2-f8facf11b723_output_0_2.m3u8"
   ],
   "Value24TV.it": [
    "https://5f22d76e220e1.streamlock.net/canale1/canale1/playlist.m3u8",
@@ -16776,7 +16815,7 @@
   ],
   "VideoTouring.it": [
    "https://restreamer.auranex.cloud/memfs/0c68a44c-f5ef-42b4-a950-b1fb54fc0090.m3u8",
-   "https://restreamer.auranex.cloud/memfs/0c68a44c-f5ef-42b4-a950-b1fb54fc0090_output_0.m3u8?session=3rBPWeU9rJddacQTMxC5t6"
+   "https://restreamer.auranex.cloud/memfs/0c68a44c-f5ef-42b4-a950-b1fb54fc0090_output_0.m3u8"
   ],
   "Videolina.it": [
    "https://5bb65e9de3fdf.streamlock.net/vod/_definst_/smil:EMME_Video//20260820//369192299_PROMO_IL_CAGLIARI_IN_DIRETTA__ogni_gioved_alle_1830_EMME.smil/playlist.m3u8"
@@ -17103,7 +17142,7 @@
    "https://2-fss-2.streamhoster.com/pl_118/201450-1248872-{{msoNum}}/playlist.m3u8"
   ],
   "WTV.de": [
-   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-wettin_high/playlist.m3u8?&ref=www.wettintv.de&seid=187843",
+   "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-wettin_high/playlist.m3u8?ref=www.wettintv.de&seid=187843",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-wettin_high/chunklist_w2061970786.m3u8?ref=www.wettintv.de&seid=187843",
    "https://h056.video-stream-hosting.de/medienasa-live/_definst_/mp4:ok-wettin_high/chunklist_w1822267238.m3u8?ref=www.wettintv.de&seid=187843"
   ],
@@ -17200,9 +17239,10 @@
    "https://stream.ecast.com.br/nova-tv/index.m3u8"
   ],
   "WebTVUniversitedeBejaia.dz": [
-   "https://webtv.univ-bejaia.dz/wowza/live/smil:myStream.smil/playlist.m3u8",
    "https://webtv.univ-bejaia.dz/wowza/live_1000p/stream_live_1000p/playlist.m3u8",
    "https://webtv.univ-bejaia.dz/wowza/live_Targa/smil:myStream_Targa.smil/playlist.m3u8",
+   "https://webtv.univ-bejaia.dz/wowza/live_Targa/smil:myStream_Targa.smil/chunklist_w441365775_b264000_slFr.m3u8",
+   "https://webtv.univ-bejaia.dz/wowza/live/smil:myStream.smil/playlist.m3u8",
    "https://webtv.univ-bejaia.dz/wowza/live/smil:myStream.smil/chunklist_w568913011_b8128000_slFr.m3u8"
   ],
   "WeddingTV.it": [
@@ -17368,7 +17408,7 @@
    "https://d36vi6tuv0yhzq.cloudfront.net/live/live/playlist.m3u8"
   ],
   "Yamal.ru": [
-   "https://bl.webcaster.pro/media/start/free_eb0182bd41004b93570aa08119ad9151/4_97090908/5b7cf483e6b0ccafcd0c6e9052677dbc/4846138545.m3u8?sr=5919&live=15&uid=KP633EGI-PJRV-9QFA-ZP2X-62E71J2VRX8K&ref=https%3A%2F%2Fyamal-media.ru%2Fair&"
+   "https://bl.webcaster.pro/media/start/free_eb0182bd41004b93570aa08119ad9151/4_97090908/5b7cf483e6b0ccafcd0c6e9052677dbc/4846138545.m3u8?sr=5919&live=15&uid=KP633EGI-PJRV-9QFA-ZP2X-62E71J2VRX8K&ref=https%3A%2F%2Fyamal-media.ru%2Fair"
   ],
   "YerkirMedia.am": [
    "https://yerkirmedia.am/yerkirmedia/live.m3u8"
@@ -17401,7 +17441,6 @@
    "https://media.slactech.com:1936/ZIZDirect/ZIZDirect/playlist.m3u8"
   ],
   "ZadTV.sa": [
-   "https://593149.gvideo.io/cmaf/593149_2183883/master.m3u8?CMCD=cid%3D%22%2Fcmaf%2F593149_2183883%2Fmaster.m3u8%22%2Cmtp%3D500%2Cot%3Dm%2Csf%3Dh%2Csid%3D%22e3ac8cfa-dfb9-424a-a3fb-4bfbb62fb177%22%2Csu",
    "https://593149.gvideo.io/cmaf/593149_2183883/master.m3u8",
    "https://593149.gvideo.io/mpegts/593149_2183883/master_mpegts.m3u8"
   ],
@@ -18456,6 +18495,9 @@
   "AdaDerana24x7.lk": [
    "UCCK3OZi788Ok44K97WAhLKQ",
    "@AdaDeranaNews"
+  ],
+  "AddisMediaNetwork.et AddisMediaNetworkPlus.et": [
+   "@AddisMediaNetworkAMN"
   ],
   "AddisonCommunityTV.us": [
    "@villageaddison7743"
@@ -20472,9 +20514,6 @@
   "BlueNileChannel.sd": [
    "UC3xHkSn2j4YqfZRKGskS6eA"
   ],
-  "BlueNileChannel2.sd": [
-   "@hitclubvnmexcom"
-  ],
   "BlueZoomF.ch": [
    "@bluenews_ch",
    "UCX85rYowvEfiYE8p4VZeyYQ",
@@ -21230,6 +21269,9 @@
   ],
   "CableOndaSports.pa UniCOS.pa": [
    "c/COSportsPanama"
+  ],
+  "CableTunesTV.sc TeleSesel.sc": [
+   "UCzZjmR87arRF5vzIzI-z1xQ"
   ],
   "CablebaTVCanal9.co": [
    "UCKkmsUjQ5iOoKRB7ZHp-8-w"
@@ -23036,6 +23078,7 @@
    "UCuEgo07zsZr_FTcNTETRS5Q"
   ],
   "DMC.eg": [
+   "@dmctveg",
    "UCEeFa7t5I0fqpcLGF-36TEw"
   ],
   "DMNews.uk": [
@@ -23258,6 +23301,7 @@
    "UCLza3IgHp5MU8ckdkX9OQjQ"
   ],
   "DiamondTV.zm": [
+   "@diamondtvzambia",
    "UCQbCnOIxLOSNV1ZFdQnPWxg"
   ],
   "DianaKabelTV.bg": [
@@ -23720,6 +23764,9 @@
   "ERTSports.gr": [
    "UC0jVU-mK53vDQZcSZB5mVHg"
   ],
+  "ERiTV1.er": [
+   "UCpPhzhCfud9ctQSJJv4Kqlw"
+  ],
   "ESAETV.bj": [
    "UCA-RNC5q2tVJfU2bUOPpGcg"
   ],
@@ -23854,6 +23901,7 @@
    "user/eutube"
   ],
   "EbruTV.ke": [
+   "c/EbruTVKenya",
    "UCdYjYt4YGhEbCGMv1fbv0pg"
   ],
   "EchoroukNews.dz": [
@@ -23891,7 +23939,8 @@
    "user/CityofEdmondOK"
   ],
   "EduChannel.ke": [
-   "UCByj0XrDmb0UDUui63EOnhA"
+   "UCByj0XrDmb0UDUui63EOnhA",
+   "UC4W4NmF4c1O8QyBc4-fanzw"
   ],
   "Education1095.us PEGTVEducationChannel.us": [
    "UCGPjUo0o6YcAw3gBcmgbCVw"
@@ -24513,8 +24562,7 @@
    "@fonbet"
   ],
   "FORTTV.ug": [
-   "UCSoZQ2f-k99WUuJwP6zpw7A",
-   "c/envato"
+   "UCSoZQ2f-k99WUuJwP6zpw7A"
   ],
   "FOX13MemphisNow.us": [
    "UCZisf1g8PBQK03JfsOMvG6A"
@@ -24577,6 +24625,10 @@
   ],
   "FaithTV.us": [
    "@faithbroadcastingnetwork"
+  ],
+  "FaithTVKenya.ke": [
+   "UC5pdiJo0YSrxBkNpV4g0wbQ",
+   "@faithtoday_tv"
   ],
   "FaithTodayTV.ke FaithTVKenya.ke": [
    "UC5pdiJo0YSrxBkNpV4g0wbQ",
@@ -25076,6 +25128,10 @@
   "GTV.gh": [
    "UCm8MfVSyDrrB34TZhU3YVBA"
   ],
+  "GTV.gh ObonuTV.gh": [
+   "@gbcghanatube",
+   "@thegbcghana"
+  ],
   "GTV.id": [
    "UCHc8PjWfjZUFVmPQeLcFT2g"
   ],
@@ -25090,6 +25146,9 @@
   "GTV.sn": [
    "c/ToutinfoTV"
   ],
+  "GTVSportsPlus.gh": [
+   "@thegbcghana"
+  ],
   "GUCTV.eg": [
    "@GUCnews"
   ],
@@ -25103,6 +25162,10 @@
   ],
   "Gabon24.ga": [
    "@tvgabon24"
+  ],
+  "GabonCulture.ga": [
+   "@GABON1%C3%A8re",
+   "@pulscast"
   ],
   "GacetaUcayalina.pe": [
    "c/GacetaUcayalinaGO"
@@ -26916,6 +26979,9 @@
   "KAFTANTV.ng KAFTANTVHausa.ng KAFTANTVYoruba.ng": [
    "@KAFTANTVmedia"
   ],
+  "KAFTANTVHausa.ng KAFTANTVYoruba.ng": [
+   "@KAFTANTVmedia"
+  ],
   "KALB.us": [
    "UC98l6wEfamthnaMB_-EuXPw"
   ],
@@ -26925,6 +26991,9 @@
   ],
   "KBFDDT321.us": [
    "UCrHU0Q6fd9UkEVN0MeAe5yw"
+  ],
+  "KBN.zm": [
+   "@KBNgeorgiafirst"
   ],
   "KBRI8.us": [
    "user/brightoncokbri8"
@@ -27029,6 +27098,9 @@
   "KLRN.us": [
    "@PasadenaMediaTV"
   ],
+  "KMC.cd": [
+   "UCYOlgJKoUz7f4FMKBifoczA"
+  ],
   "KMTV.us": [
    "user/plextvapp"
   ],
@@ -27082,6 +27154,12 @@
   ],
   "KTN.ke": [
    "UCf6g7vpP47W-frkGkHIgZ7g"
+  ],
+  "KTN.ke KTNHome.ke": [
+   "UCf6g7vpP47W-frkGkHIgZ7g"
+  ],
+  "KTNFarmersTV.ke": [
+   "UCKVsdeoHExltrWMuK0hOWmg"
   ],
   "KTNHome.ke": [
    "UCkWr5PLM8hp8M4WNIkjpKsQ"
@@ -27172,6 +27250,7 @@
    "@KANKIDS"
   ],
   "KanaTV.et": [
+   "@KanaTelevision",
    "UCvgODwKEq2GS7zxacxvYa6Q"
   ],
   "KanakNews.in": [
@@ -28250,6 +28329,9 @@
   "LumenChristiTV.bj LumenChristiTVNetwork.ng": [
    "@lumenchristitv"
   ],
+  "LumenChristiTVNetwork.ng": [
+   "@lumenchristitv"
+  ],
   "LunaEstereo1064FM.co": [
    "@LunaEstereo106.4fm"
   ],
@@ -28334,6 +28416,9 @@
   ],
   "MBC1.ae": [
    "UCPvObfhnwu_QNi6mc4z5UPQ"
+  ],
+  "MBC1.mu": [
+   "@MBCOnlineMauritius"
   ],
   "MBC4.ae": [
    "UCLnQlfpGY1OSJ8HUlYRnvqw"
@@ -29195,9 +29280,6 @@
   "MemoriasdelCorazon.co": [
    "@MEMORIASproducciones"
   ],
-  "MenaTV.cy": [
-   "c/envato"
-  ],
   "MensUPTV.fr": [
    "UCXDWXmx9ULUw73qYhVlYRYg"
   ],
@@ -29933,6 +30015,9 @@
   "NTA.ng NTA2.ng NTAEntertainment.ng NTAHausa.ng NTAIgbo.ng NTAInternational.ng NTANews24.ng NTAParliament.ng NTAYoruba.ng": [
    "@NTANetworks"
   ],
+  "NTA.ng NTA2.ng NTAEntertainment.ng NTAHausa.ng NTAIgbo.ng NTANews24.ng NTAParliament.ng NTAYoruba.ng": [
+   "@NTANetworks"
+  ],
   "NTA.ua": [
    "c/NtaLvivUa"
   ],
@@ -30082,6 +30167,9 @@
   ],
   "NationalGeographicAbuDhabi.ae": [
    "UCLiTe0aOHShx7hXGyqZ9UIw"
+  ],
+  "NationalGeographicSouthAfrica.za": [
+   "UCHSOqo1eYLPaoY82fMs7_Rw"
   ],
   "NationalGeographicWild.in": [
    "UCpVm7bg6pXKo1Pr6k5kxG9A",
@@ -32737,6 +32825,9 @@
   "RTB.bf RTB2HautsBasins.bf RTB3.bf": [
    "@rtburkina"
   ],
+  "RTB2HautsBasins.bf RTB3.bf": [
+   "@rtburkina"
+  ],
   "RTBC.cg": [
    "@RTBC-africa"
   ],
@@ -32907,6 +32998,9 @@
   ],
   "RTVBudva.me": [
    "@RadioTelevizijaBudva2023"
+  ],
+  "RTVC.ci": [
+   "c/RTVCC%C3%94TEDIVOIRE"
   ],
   "RTVC.es TelevisionCanaria.es": [
    "user/TelevisionCanaria",
@@ -33870,6 +33964,9 @@
    "user/SBCSeychelles",
    "UCLvNYrmd889CSKCRTJ6upmw"
   ],
+  "SBC1.sc SBC2.sc SBC3.sc": [
+   "user/SBCSeychelles"
+  ],
   "SBC2.sc SBC3.sc": [
    "user/SBCSeychelles"
   ],
@@ -34014,6 +34111,9 @@
    "@snntv_fa"
   ],
   "SNTV2.so": [
+   "UCi5fZhV7tPitSjnhEHJirGA"
+  ],
+  "SNTV2.so SNTVDaljir.so SomaliNationalTV.so": [
    "UCi5fZhV7tPitSjnhEHJirGA"
   ],
   "SNTVDaljir.so": [
@@ -34416,6 +34516,7 @@
   ],
   "SenTV.sn": [
    "UCcQsa9n7nbtg8DMgHtNflDA",
+   "c/GroupeDMEDIACOM",
    "UC2VK0RIpDWHoWDJVQCJ6COA"
   ],
   "SenalPositivaTV.ec": [
@@ -35837,6 +35938,7 @@
    "@tv1satumare999"
   ],
   "TV1.rw": [
+   "c/tv1rwanda",
    "UCweH7GISNi4dkJLXtO1tqDQ"
   ],
   "TV1.tr": [
@@ -37001,6 +37103,7 @@
    "UCU7X37c4d77jdCQ7HZTQraw"
   ],
   "TVPlusMadagascar.mg": [
+   "@TvPlusMadagascar",
    "UCEGz7uOqsNyHZZTlPtzMBmw"
   ],
   "TVPlusPet.br": [
@@ -39390,6 +39493,9 @@
   "VranjskaPlus.rs": [
    "UCIz93HY0WNpY-n6gCbGhayw"
   ],
+  "VybezRadioTV.ke": [
+   "UCKVsdeoHExltrWMuK0hOWmg"
+  ],
   "W14DKD141.us W14DKD142.us": [
    "@tvdelmarva7713"
   ],
@@ -39755,6 +39861,10 @@
   ],
   "WeristhierderBoss.us": [
    "@PlutoTV"
+  ],
+  "WeruTV.ke": [
+   "@WeruTVOfficial",
+   "@WeruDigitalOfficial"
   ],
   "WesalTV.id": [
    "c/WesalTVKeluargaOfficial",
@@ -40491,9 +40601,6 @@
   ],
   "zenith.fr": [
    "@zenith-t"
-  ],
-  "ERiTV1.er": [
-   "UCpPhzhCfud9ctQSJJv4Kqlw"
   ]
  },
  "twitch": {

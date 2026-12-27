@@ -47,10 +47,10 @@ const atob64 = (text: string) => {
   }
 };
 export const isLasting = (url: string) => URL.canParse(url) && !NOT_OURS.test(new URL(url).hostname) && !PLATFORMS.test(new URL(url).hostname) && !FOR_ONE.test(url) && !isForOneVisit(url);
-/** Without the numbers that some players add against caches, or to count their visitors. */
+/** Without what some players add against caches, to count their visitors, or to begin at a certain hour. */
 export const tidy = (url: string) =>
   url
-    .replace(/([?&])(_=\d+|(_t|t|cb|avcb|(client|session)Id)=\d{13}(-\w+)?|session=\w{22})(?=&|$)/g, "$1")
+    .replace(/([?&])(_=\d+|(_t|t|cb|avcb|(client|session)Id)=\d{13}(-\w+)?|session=\w{22}|t=\d{4}-\d\d-\d\d[^&]*|v(begin|end)=\d+|CMCD=[^&]*|parentOrigin=[^&]*|protocol=llhlsbeta)(?=&|$)/g, "$1")
     .replace(/&&+/g, "&")
     .replace("?&", "?")
     .replace(/[?&]$/, "");

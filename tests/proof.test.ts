@@ -57,6 +57,8 @@ describe("what a player on a broadcaster's page asked for", () => {
     expect(tidy("https://a.example/play.m3u8?_=17&a=1")).toBe("https://a.example/play.m3u8?a=1");
     expect(tidy("https://a.example/live.m3u8?clientId=1798358139535-uF2bY&sessionId=1798358139535-w01CJ")).toBe("https://a.example/live.m3u8");
     expect(tidy("https://a.example/live.m3u8?session=LLm7RzPpeqpP62RwXTcyfQ")).toBe("https://a.example/live.m3u8");
+    expect(tidy("https://a.example/live.isml/live.m3u8?t=2026-12-18T11:17:02&")).toBe("https://a.example/live.isml/live.m3u8");
+    expect(tidy("https://a.example/video.m3u8?parentOrigin=https%3A%2F%2Fb.example&protocol=llhlsbeta&CMCD=cid%3D%22P%22%2Csid%3D%222c%22")).toBe("https://a.example/video.m3u8");
     expect(tidy("https://a.example/live.m3u8?t=main&id=17")).toBe("https://a.example/live.m3u8?t=main&id=17");
   });
   it("finds the page of each channel of a house", () => {

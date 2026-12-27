@@ -4,6 +4,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
+import { tidy } from "../src/lib/proof.ts";
 
 const branch = process.argv[2] ?? "official";
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28 });
@@ -27,8 +28,9 @@ const target = new URL("../data/official.json", import.meta.url);
 /** A website that does not answer this time has not taken anything back, so earlier answers stay. */
 const last = JSON.parse(await readFile(target, "utf8")) as Part;
 function join(key: "proven" | "seen" | "youtube") {
+  const neat = (said: string) => (key === "youtube" ? said : tidy(said));
   const all = new Map(Object.entries(last[key]));
-  for (const p of parts) for (const [id, said] of Object.entries(p[key])) all.set(id, [...new Set([...said, ...(all.get(id) ?? [])])].slice(0, 8));
+  for (const p of parts) for (const [id, said] of Object.entries(p[key])) all.set(id, [...new Set([...said, ...(all.get(id) ?? [])].map(neat))].slice(0, 8));
   return Object.fromEntries([...all].sort(([a], [b]) => (a < b ? -1 : 1)));
 }
 /** A stream on the websites of several broadcasters is an advertisement or a sample, or belongs to somebody else. */
