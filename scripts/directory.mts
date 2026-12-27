@@ -45,7 +45,8 @@ export async function readDirectory(films = false) {
   const entries: Channel[] = [];
   for (const { code } of COUNTRIES) {
     const text = await get(`iptv-master/streams/${code === "GB" ? "uk" : code.toLowerCase()}.m3u`);
-    if (text) entries.push(...readEntries(text, rows, blocked, films).filter((e) => known.has(e.country)));
+    // Many servers that the directory knows by an open address answer an encrypted one as well. The check finds out.
+    if (text) entries.push(...readEntries(text.replace(/^http:\/\//gm, "https://"), rows, blocked, films).filter((e) => known.has(e.country)));
   }
   return { rows, blocked, languages, known, entries };
 }
