@@ -77,11 +77,8 @@ export async function traktPicture(path: string, ctx: ExecutionContext): Promise
 
 /** "science-fiction" becomes "Science Fiction" */
 const genreName = (slug: string) => slug.replaceAll("-", " ").replace(/\b\p{L}/gu, (l) => l.toUpperCase());
-/** What Trakt says about pictures, for /api/titles/source. Holds addresses of pictures and no more. */
-let pictures = "nothing yet";
 function card(kind: Kind, raw: RawTitle | undefined): TitleCard[] {
   if (!raw?.title || !raw.ids.tmdb) return [];
-  pictures = raw.images ? JSON.stringify(raw.images.poster ?? Object.keys(raw.images)).slice(0, 200) : "no pictures sent";
   const poster = picture(raw.images?.poster);
   const day = date((raw.released ?? raw.first_aired)?.slice(0, 10));
   return [{ kind, id: raw.ids.tmdb, title: raw.title, ...(day.date ? day : raw.year && { date: String(raw.year) }), ...((raw.votes ?? 0) >= 5 && score(raw.rating)), ...(poster && { poster }), genres: (raw.genres ?? []).map(genreName) }];
@@ -109,7 +106,6 @@ interface Standing {
   /** "works", or in a few words why not. Shown at /api/titles/source, so it must never hold the key. */
   state: string;
   lists: Lists;
-  pictures?: string;
 }
 /** A saved page of a title is good for a week. After that it is only shown when Trakt refuses, and after a month not at all. */
 const PAGE_FRESH = 7 * 86_400_000;
@@ -174,7 +170,7 @@ export class TraktMemory {
     }
     if (key && (isNew || (await this.old()).length > 0 || (await this.missing()).length > 0) && (isNew || (await storage.getAlarm()) === null)) await storage.setAlarm(Date.now());
     const lists = Object.entries((await storage.get<Lists>("lists")) ?? {}).filter(([, l]) => Date.now() - l.at < TOO_OLD);
-    return Response.json({ state: (await storage.get<string>("state")) ?? "not tried yet", lists: Object.fromEntries(lists), pictures: await storage.get<string>("pictures") } satisfies Standing);
+    return Response.json({ state: (await storage.get<string>("state")) ?? "not tried yet", lists: Object.fromEntries(lists) } satisfies Standing);
   }
   async alarm(): Promise<void> {
     const key = this.env.TRAKT_CLIENT_ID?.trim();
@@ -185,7 +181,7 @@ export class TraktMemory {
       run: async () => {
         const found = await LISTS[id](key);
         const lists = (await storage.get<Lists>("lists")) ?? {};
-        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), form: FORM, list: found } }, pictures });
+        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), form: FORM, list: found } } });
       },
     }));
     if (!steps.length && !this.env.TMDB_API_KEY?.trim()) {
@@ -291,7 +287,7 @@ async function find(key: string, kind: Kind, id: number): Promise<RawTitle> {
   if (!raw) throw new Refused(404);
   return raw;
 }
-const wide = (raw: RawTitle) => picture(raw.images?.fanart?.map((u) => u.replace("/fanarts/medium/", "/fanarts/full/")));
+const wide = (raw: RawTitle) => picture(raw.images?.fanart?.map((u) => u.replace("/fanarts/medium/", "/fanarts/full/").replace("/medium/fanart", "/full/fanart")));
 export async function traktPictureOf(env: Env, key: string | undefined, kind: Kind, id: number, which: "poster" | "backdrop"): Promise<string | undefined> {
   const saved = await savedPage(env, kind, id);
   if (saved || !key) return saved?.kept[which];
@@ -368,7 +364,6 @@ export interface TraktState {
   /** How many of its titles have a poster, and one of them. */
   posters: string;
   poster?: string;
-  pictures?: string;
 }
 /** Asks Trakt for no details for five minutes, after it refused some. Its lists are still shown. */
 export async function pauseTrakt(key: string, now: TraktState, e: unknown): Promise<void> {
@@ -379,10 +374,10 @@ export async function traktKey(env: Env, ctx: ExecutionContext): Promise<{ key?:
   const key = env.TRAKT_CLIENT_ID?.trim();
   if (!key) return { now: { state: "no key", lists: 0, stamp: 0, posters: "0 of 0" } };
   const now = (await cached(await stateName(key), 30, ctx, async (): Promise<TraktState> => {
-    const { state, lists, pictures } = await standing(env);
+    const { state, lists } = await standing(env);
     const all = Object.values(lists).flatMap((l) => l.list);
     const posters = all.flatMap((t) => t.poster ?? []);
-    return { state, pictures, lists: Object.keys(lists).length, posters: `${posters.length} of ${all.length}`, poster: posters[0], stamp: Object.values(lists).reduce((sum, l) => sum + l.at, 0) };
+    return { state, lists: Object.keys(lists).length, posters: `${posters.length} of ${all.length}`, poster: posters[0], stamp: Object.values(lists).reduce((sum, l) => sum + l.at, 0) };
   }))!;
   return { now, ...(now.state === "works" && { key }) };
 }
