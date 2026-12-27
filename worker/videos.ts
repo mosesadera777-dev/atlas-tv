@@ -11,6 +11,8 @@ export interface Env {
   FOOTBALL_DATA_KEY?: string;
   /** Optional: themoviedb.org. Free only while the site earns nothing; see README. */
   TMDB_API_KEY?: string;
+  /** Optional, free, also for commercial use: trakt.tv. Films and series, with the box office. */
+  TRAKT_CLIENT_ID?: string;
   /** Optional, free, also for commercial use: movieofthenight.com. What the streaming services show. */
   STREAMING_KEY?: string;
   STREAMING?: DurableObjectNamespace;

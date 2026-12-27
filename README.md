@@ -63,7 +63,7 @@ A cinema room needs no server: the clock alone says which film runs and how far 
 
 ### Discover: details of films and series
 
-`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks one of two sources:
+`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks the first of three sources that has a working key: Trakt (`worker/trakt.ts`), TMDB, TVmaze. Trakt's [policy](https://developer.trakt.tv/docs/api-use-policy) allows sites with advertisements without a further agreement. It asks for the sentence on the page About, and that its pictures are kept and not linked, so they come through our own server. It deletes a key that is not used for 30 days. Films and series have the same numbers with Trakt and TMDB, so addresses do not change. Without Trakt:
 
 | | Without a key | With `TMDB_API_KEY` |
 | --- | --- | --- |
@@ -142,6 +142,7 @@ The Worker works without them. Never put them in a file; store them in the Cloud
 | :-- | :-- | :-- |
 | `YOUTUBE_API_KEY` | Google Cloud, YouTube Data API v3 | Shows what is live right now and leaves out matches that are blocked in the visitor's country |
 | `TMDB_API_KEY` | themoviedb.org | Films in Discover. Only while the site earns nothing |
+| `TRAKT_CLIENT_ID` | [Trakt](https://developer.trakt.tv/docs/create-an-app), free, needs a GitHub account | Box office, trending, search and details of films and series in Discover. Advertisements allowed. Comes before TMDB |
 | `STREAMING_KEY` | [Streaming Availability API](https://developers.movieofthenight.com), free plan, no payment card | The services' own top lists and new titles on the page Streaming, with links to each title. Commercial use allowed |
 | `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
 | `TELEGRAM_BOT_TOKEN` | @BotFather on Telegram | The bot. Make it an administrator of the channel |

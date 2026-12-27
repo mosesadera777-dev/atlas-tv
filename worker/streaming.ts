@@ -89,7 +89,7 @@ export function keep(raw: RawShow, country: string, trailers: Film[]): Kept {
     },
   };
 }
-/** What "movie/238" becomes: a page with cast and trailers, as long as there is a key for TMDB. */
+/** What "movie/238" becomes: a page with cast and trailers, as long as there is a key for Trakt or TMDB. */
 type Listed = TitleCard & { tmdb?: string };
 const card = ({ detail: d, tmdb }: Kept): Listed => ({ ...(tmdb && { tmdb }), kind: d.kind, id: d.id, title: d.title, genres: d.genres, ...(d.series && { series: d.series }), ...(d.date && { date: d.date }), ...(d.rating && { rating: d.rating }), ...(d.poster && { poster: d.poster }) });
 const dayOf = (at: number) => new Date(at).toISOString().slice(0, 10);
@@ -264,7 +264,7 @@ export async function streaming(path: string, env: Env, ctx: ExecutionContext, c
     if (res.ok) {
       const { services, fresh, soon, ...rest } = await res.json<Edition>();
       const link = ({ tmdb, ...t }: Listed): TitleCard => {
-        const [kind, id] = env.TMDB_API_KEY && tmdb ? tmdb.split("/") : [];
+        const [kind, id] = (env.TRAKT_CLIENT_ID || env.TMDB_API_KEY) && tmdb ? tmdb.split("/") : [];
         return id ? { ...t, kind: kind as "movie" | "tv", id: Number(id), stream: t.id } : t;
       };
       const linked = (list: Arrival[]) => list.map((a) => ({ ...a, title: link(a.title) }));

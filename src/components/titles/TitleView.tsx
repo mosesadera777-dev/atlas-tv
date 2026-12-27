@@ -175,7 +175,7 @@ function View({ t, stream }: { t: TitleDetail; stream?: TitleDetail }) {
   );
 }
 
-/** /title?movie=ID, ?tv=ID or ?show=ID. One page for all of them, because the site itself is made of plain files. */
+/** /title?movie=ID, ?tv=ID, ?show=ID or ?stream=ID. One page for all of them, because the site itself is made of plain files. */
 export default function TitleView() {
   const params = useSearchParams();
   const kind = (["movie", "tv", "show", "stream"] as const).find((k) => /^\d{1,10}$/.test(params.get(k) ?? ""));

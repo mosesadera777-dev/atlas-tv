@@ -8,7 +8,8 @@ import LiveBoard from "@/components/LiveBoard";
 import MatchGuide from "@/components/MatchGuide";
 import NewTrailers from "@/components/NewTrailers";
 import SeriesList from "@/components/SeriesList";
-import Tickets from "@/components/Tickets";
+import FilmCard from "@/components/FilmCard";
+import TopMovies from "@/components/titles/TopMovies";
 import RoomCard from "@/components/RoomCard";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
@@ -23,7 +24,8 @@ import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
 import { CARDS, BOX_OFFICE, DEMAND } from "@/lib/shows";
-import { OPEN_ROOMS, TRAILERS } from "@/lib/movies";
+import { mostWatched } from "@/lib/cinema";
+import { ALL_FILMS, OPEN_ROOMS, TRAILERS } from "@/lib/movies";
 import { CHOICES, FEATURED } from "@/lib/tv-choices";
 
 const title = `${SITE_NAME}: live TV, free movies and football on one dial`;
@@ -35,7 +37,41 @@ export default function Home() {
       <JsonLd graph={[website()]} />
       <Hero />
       <div className="shell">
-        <section aria-labelledby="demand" className="mt-16">
+        <section aria-labelledby="top" className="mt-16">
+          <h2 id="top" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Top movies
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            The big films of the moment, with trailers and where to watch them. More at the{" "}
+            <Link href="/box-office" className="link">
+              box office
+            </Link>{" "}
+            and on{" "}
+            <Link href="/streaming" className="link">
+              Netflix, HBO Max and Prime Video
+            </Link>
+          </p>
+          <TopMovies initial={BOX_OFFICE} />
+        </section>
+        <section aria-labelledby="free" className="mt-20">
+          <h2 id="free" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Top free movies
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            Whole films to watch right here, the most watched first.{" "}
+            <Link href="/movies" className="link">
+              See all {formatNumber(ALL_FILMS.length)}
+            </Link>
+          </p>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 min-[30rem]:grid-cols-2 lg:grid-cols-3">
+            {mostWatched(ALL_FILMS)
+              .slice(0, 6)
+              .map((f) => (
+                <FilmCard key={f.id} film={f} />
+              ))}
+          </div>
+        </section>
+        <section aria-labelledby="demand" className="mt-20">
           <h2 id="demand" className="display scroll-mt-24 text-3xl sm:text-4xl">
             In demand now
           </h2>
@@ -47,33 +83,21 @@ export default function Home() {
           </p>
           <InDemand initial={DEMAND} short />
         </section>
-        <section aria-labelledby="box-office" className="mt-20">
-          <h2 id="box-office" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Box office
+        <section aria-labelledby="series" className="mt-20">
+          <h2 id="series" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Series
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            The new films that most people are looking up, with their trailers.{" "}
-            <Link href="/box-office" className="link">
-              See the whole list
-            </Link>{" "}
-            or{" "}
-            <Link href="/streaming" className="link">
-              what Netflix, HBO Max and Prime Video show
+            Whole episodes from the channels that made them.{" "}
+            <Link href="/series" className="link">
+              See all series
+            </Link>
+            , or{" "}
+            <Link href="/series/new" className="link">
+              what is new this week
             </Link>
           </p>
-          <Tickets initial={BOX_OFFICE} short />
-        </section>
-        <section aria-labelledby="tv" className="mt-20">
-          <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Live TV
-          </h2>
-          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each straight from its broadcaster.{" "}
-            <Link href="/channels" className="link">
-              See all channels
-            </Link>
-          </p>
-          <ChannelBrowser initial={FEATURED.slice(0, 9)} total={CHANNELS.length} choices={CHOICES} page={9} />
+          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
         </section>
         <section aria-labelledby="movies" className="mt-20">
           <h2 id="movies" className="display scroll-mt-24 text-3xl sm:text-4xl">
@@ -92,21 +116,17 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section aria-labelledby="series" className="mt-20">
-          <h2 id="series" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Series
+        <section aria-labelledby="tv" className="mt-20">
+          <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Live TV
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            Whole episodes from the channels that made them.{" "}
-            <Link href="/series" className="link">
-              See all series
-            </Link>
-            , or{" "}
-            <Link href="/series/new" className="link">
-              what is new this week
+            {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, each straight from its broadcaster.{" "}
+            <Link href="/channels" className="link">
+              See all channels
             </Link>
           </p>
-          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
+          <ChannelBrowser initial={FEATURED.slice(0, 9)} total={CHANNELS.length} choices={CHOICES} page={9} />
         </section>
         <section aria-labelledby="trailers" className="mt-20">
           <h2 id="trailers" className="display scroll-mt-24 text-3xl sm:text-4xl">

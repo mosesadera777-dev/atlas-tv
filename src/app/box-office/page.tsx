@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Tickets from "@/components/Tickets";
+import TopMovies from "@/components/titles/TopMovies";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 import { BOX_OFFICE } from "@/lib/shows";
@@ -38,6 +39,7 @@ export default function BoxOfficePage() {
           .
         </p>
       </header>
+      <TopMovies initial={BOX_OFFICE} strict />
       <Tickets initial={BOX_OFFICE} />
       <p className="mt-3 max-w-[62ch] text-sm text-muted">
         Data from{" "}

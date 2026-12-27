@@ -66,6 +66,6 @@ In Atlas TV, "Atlas Radio" in the footer can then become a link in the menu too.
 
 Dailymotion's terms of use want its written approval before its player is used commercially. Ask for it before the TV pages carry ads, or take the series from Dailymotion off (README, "Series").
 
-TMDB's free key does not allow advertisements either. Delete `TMDB_API_KEY` in Cloudflare before they appear, unless TMDB has agreed in writing. Without the key, Discover uses TVmaze, which allows commercial use.
+TMDB's free key does not allow advertisements either. Delete `TMDB_API_KEY` in Cloudflare before they appear, unless TMDB has agreed in writing. With `TRAKT_CLIENT_ID` it is not used any more anyway, and Trakt allows advertisements. Without either key, Discover uses TVmaze, which allows them too.
 
 The page Streaming can stay as it is: Wikidata, TVmaze and the free plan of the Streaming Availability API all allow commercial use. Keep the credits below the page. When the Worker moves, its class `StreamingMemory` moves with `TelegramMemory` (wrangler.jsonc).

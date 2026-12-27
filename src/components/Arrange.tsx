@@ -9,6 +9,7 @@ const ORDERS: [Order, string][] = [
   ["a-z", "Title, A to Z"],
   ["z-a", "Title, Z to A"],
 ];
+const WATCHED: typeof ORDERS = [["", "Most watched first"], ["new", "Newest here first"], ...ORDERS.slice(1)];
 /** Of the day of the build, so that server and browser agree. */
 const NOW = Number(process.env.BUILD_YEAR ?? 2026);
 const YEARS = [...Array.from({ length: NOW - 2019 }, (_, i) => String(NOW - i)), "2010s", "2000s", "1990s", "1980s", "1970s", "1960s", "1950s", "1940s", "1930s", "1920s", "1910s", "1900s"];
@@ -21,16 +22,18 @@ interface Props {
   yearLabel: string;
   letter: string;
   onLetter: (value: string) => void;
+  /** The list comes with the most watched first. */
+  watched?: boolean;
   /** Letters that something begins with, once the whole list is there. */
   has?: Set<string>;
 }
 /** Order, year and first letter, for lists of films and series. */
-export default function Arrange({ order, onOrder, year, onYear, yearLabel, letter, onLetter, has }: Props) {
+export default function Arrange({ order, onOrder, year, onYear, yearLabel, letter, onLetter, has, watched = false }: Props) {
   return (
     <div className="mb-5">
       <div className="grid gap-2 min-[30rem]:grid-cols-2 sm:max-w-xl">
         <select value={order} onChange={(e) => onOrder(e.target.value as Order)} aria-label="Order" className="field">
-          {ORDERS.map(([value, label]) => (
+          {(watched ? WATCHED : ORDERS).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>

@@ -3,11 +3,11 @@ import type { Offer } from "./streaming.ts";
 
 /**
  * Films and series as the pages show them, whichever source they come from. The Worker translates (worker/titles.ts).
- * "stream" is from the lists of the streaming services (worker/streaming.ts), "movie", "tv" and "person" are from TMDB; "show" and "actor" from TVmaze, which needs no key but knows no films.
+ * "stream" is from the lists of the streaming services (worker/streaming.ts), "movie", "tv" and "person" are from Trakt or TMDB, and films and series have the numbers of TMDB with both; "show" and "actor" from TVmaze, which needs no key but knows no films.
  */
 export type TitleKind = "movie" | "tv" | "show" | "stream";
 export type PersonKind = "person" | "actor";
-export type Source = "tmdb" | "tvmaze";
+export type Source = "trakt" | "tmdb" | "tvmaze";
 
 export interface TitleCard {
   kind: TitleKind;
@@ -22,6 +22,8 @@ export interface TitleCard {
   /** 0 to 10, by the users of the source. */
   rating?: number;
   poster?: string;
+  /** In dollars, last weekend in the cinemas of the United States. */
+  earned?: number;
   genres: string[];
 }
 export interface PersonCard {
@@ -33,7 +35,7 @@ export interface PersonCard {
   known?: string;
 }
 export interface Row {
-  id: "trending" | "theaters" | "today" | "upcoming";
+  id: "boxoffice" | "trending" | "series" | "theaters" | "today" | "upcoming";
   list: TitleCard[];
 }
 export interface Rows {
@@ -41,8 +43,8 @@ export interface Rows {
   rows: Row[];
 }
 export interface Genres {
-  movie: { id: number; name: string }[];
-  tv: { id: number; name: string }[];
+  movie: { id: number | string; name: string }[];
+  tv: { id: number | string; name: string }[];
 }
 export interface Found {
   source: Source;

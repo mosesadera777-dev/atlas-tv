@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { RefreshCw, Search } from "lucide-react";
 import { ROOMS, getMaker } from "@/content/film-makers";
 import { arrange, inYears, letterOf, type Order } from "@/lib/arrange";
-import { shortTitle, type Film } from "@/lib/cinema";
+import { mostWatched, shortTitle, type Film } from "@/lib/cinema";
 import { filmYear } from "@/lib/film-year";
 import { count } from "@/lib/format";
 import { allRooms, newestTrailers } from "@/lib/room-films";
@@ -13,6 +13,7 @@ import Arrange from "./Arrange";
 import FilmCard from "./FilmCard";
 
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const newestFirst = (films: Film[]) => films.toSorted((a, b) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id));
 const LENGTHS = [
   { value: "", label: "Any length" },
   { value: "short", label: "Under 90 minutes" },
@@ -38,18 +39,18 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
   const fetchAll = () => {
     setFailed(false);
     const list = what === "trailers" ? newestTrailers().then((t) => t.films) : allRooms().then((r) => Object.values(r).flat());
-    list.then((films) => setAll(films.toSorted((a, b) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id))), () => setFailed(true));
+    list.then((films) => setAll((what === "films" ? mostWatched(films) : newestFirst(films))), () => setFailed(true));
   };
   useEffect(() => {
     if (!needsAll || all) return;
     const list = what === "trailers" ? newestTrailers().then((t) => t.films) : allRooms().then((r) => Object.values(r).flat());
-    list.then((films) => setAll(films.toSorted((a, b) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id))), () => setFailed(true));
+    list.then((films) => setAll((what === "films" ? mostWatched(films) : newestFirst(films))), () => setFailed(true));
   }, [needsAll, all, what]);
 
   const found = useMemo(() => {
     if (!all) return initial;
     const words = plain(query).split(/\s+/).filter(Boolean);
-    const list = arrange(all, order, (f) => shortTitle(f.title), filmYear).filter((f) => {
+    const list = arrange(order === "new" ? newestFirst(all) : all, order, (f) => shortTitle(f.title), filmYear).filter((f) => {
       const maker = getMaker(f.by);
       if (!room && ROOMS.some((r) => r.trial && r.slug === maker?.room)) return false;
       if (place && maker?.room !== place) return false;
@@ -115,7 +116,7 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
           </select>
         )}
       </search>
-      {what === "films" && <Arrange order={order} onOrder={again(setOrder)} year={year} onYear={again(setYear)} letter={letter} onLetter={again(setLetter)} yearLabel="Year of the film" has={has} />}
+      {what === "films" && <Arrange order={order} onOrder={again(setOrder)} year={year} onYear={again(setYear)} letter={letter} onLetter={again(setLetter)} yearLabel="Year of the film" has={has} watched />}
       {changed && all && (
         <p role="status" className="mb-4 text-sm text-muted">
           {count(list.length, what === "films" ? "film" : "trailer")}

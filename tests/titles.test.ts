@@ -76,9 +76,9 @@ const NONE = "" as string;
 describe("films and series from TMDB", () => {
   it("shows four rows, without people and without films that are already out among the upcoming", async () => {
     const { body } = await get<Rows>("rows");
-    expect(body.rows.map((r) => [r.id, r.list.map((t) => t.title)])).toEqual([["trending", ["A Film", "A Series"]], ["theaters", ["A Film"]], ["today", ["A Series"]], ["upcoming", ["A Film"]]]);
-    expect(body.rows[0].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2999-01-02", rating: 7.8, poster: "/p.jpg", genres: ["Action"] });
-    expect(body.rows[0].list[1]).toEqual({ kind: "tv", id: 2, title: "A Series", date: "2026-10-01", genres: ["Drama"] });
+    expect(body.rows.map((r) => [r.id, r.list.map((t) => t.title)])).toEqual([["theaters", ["A Film"]], ["trending", ["A Film", "A Series"]], ["today", ["A Series"]], ["upcoming", ["A Film"]]]);
+    expect(body.rows[1].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2999-01-02", rating: 7.8, poster: "/p.jpg", genres: ["Action"] });
+    expect(body.rows[1].list[1]).toEqual({ kind: "tv", id: 2, title: "A Series", date: "2026-10-01", genres: ["Drama"] });
   });
   it("keeps the other rows when one fails", async () => {
     refuse = { "movie/now_playing": 500, "discover/movie": 500 };

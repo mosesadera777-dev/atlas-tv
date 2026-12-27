@@ -38,7 +38,7 @@ export default function Streaming() {
   const [failed, setFailed] = useState(false);
   const [turn, setTurn] = useState(0);
   const [known, setKnown] = useState(BOX_OFFICE);
-  const [shown, setShown] = useState(12);
+  const [shown, setShown] = useState(6);
   useEffect(() => {
     let here = true;
     void nowInCinemas().then((l) => here && l.streams && setKnown(l));
@@ -89,7 +89,7 @@ export default function Streaming() {
   const on = has.find((s) => s.id === params.get("on"))?.id ?? has[0]?.id;
   const tickets = streams.filter((t) => t.on?.includes(on!));
   const pick = (id: ServiceId) => {
-    setShown(12);
+    setShown(6);
     window.history.replaceState(null, "", `${window.location.pathname}?on=${id}`);
   };
   const list = edition.services.find((s) => s.id === on) ?? { films: [], series: [] };
@@ -108,24 +108,24 @@ export default function Streaming() {
         ))}
       </div>
       <div className="space-y-14">
-        {tickets.length > 0 && (
-          <section aria-labelledby="known">
-            <h2 id="known" className="display text-3xl sm:text-4xl">
-              Movies and series on {name}
+        {[tickets.filter((t) => !t.series), tickets.filter((t) => t.series)].map((part, i) => part.length > 0 && (
+          <section key={i} aria-labelledby={`known-${i}`}>
+            <h2 id={`known-${i}`} className="display text-3xl sm:text-4xl">
+              {i === 0 ? "Movies" : "Series"} on {name}
             </h2>
             <p className="mt-2 text-muted">From the last twelve months and the next weeks. What most people look up comes first, then the newest.</p>
             <div className={`mt-5 ${GRID}`}>
-              {tickets.slice(0, shown).map((t) => (
+              {part.slice(0, shown).map((t) => (
                 <Card key={t.wiki} film={t} day={day} />
               ))}
             </div>
-            {tickets.length > shown && (
+            {part.length > shown && (
               <button type="button" className="key mt-5 min-h-11 max-sm:w-full" onClick={() => setShown((n) => n + 24)}>
                 Show more
               </button>
             )}
           </section>
-        )}
+        ))}
         {list.films.length > 0 && (
           <Strip id="films" title={`Top movies on ${name}`} lead={country && `The service’s own list (${country}).`}>
             {ranked(list.films, top)}

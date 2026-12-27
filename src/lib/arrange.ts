@@ -1,4 +1,5 @@
-export type Order = "" | "year-down" | "year-up" | "a-z" | "z-a";
+/** "" is the order the list comes in. */
+export type Order = "" | "new" | "year-down" | "year-up" | "a-z" | "z-a";
 export const LETTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "#"];
 
 /** Without "The", as in a library, and without quotation marks. */
@@ -13,7 +14,7 @@ export const inYears = (year: number | undefined, choice: string) => year !== un
 
 /** What has no year comes last, in both directions. */
 export function arrange<T>(list: T[], order: Order, name: (x: T) => string, year: (x: T) => number | undefined): T[] {
-  if (order === "") return list;
+  if (order === "" || order === "new") return list;
   const abc = new Intl.Collator("en", { sensitivity: "base", numeric: true });
   const byName = (a: T, b: T) => Number(letterOf(name(a)) === "#") - Number(letterOf(name(b)) === "#") || abc.compare(sortName(name(a)), sortName(name(b)));
   if (order === "a-z") return [...list].sort(byName);

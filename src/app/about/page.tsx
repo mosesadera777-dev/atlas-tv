@@ -57,8 +57,8 @@ export default function AboutPage() {
       <h2>Where the box office list comes from</h2>
       <p>
         From <a href="https://www.wikidata.org">Wikidata</a>, which says what was released when, and from the number of times each film’s page
-        on Wikipedia is opened. That shows what people are curious about, not how many tickets were sold. Ticket figures are only sold for
-        money, so we do not show any.
+        on Wikipedia is opened. That shows what people are curious about, not how many tickets were sold. Where the site
+        shows what films earned last weekend, the figures are from the United States and come from Trakt.
       </p>
       <h2>Where the series come from</h2>
       <p>
@@ -69,6 +69,7 @@ export default function AboutPage() {
       </p>
       <h2>Where the details of films and series come from</h2>
       <p>Titles, cast, ratings and episodes on “Discover” and “Streaming” come from the sources named here. They do not run this site.</p>
+      <p className="mt-12 max-w-[68ch] text-sm text-muted">Atlas TV uses Trakt but is not endorsed or certified by Trakt.</p>
       <Credit streaming />
       <h2>Where the predictions come from</h2>
       <p>

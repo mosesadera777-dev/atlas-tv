@@ -19,6 +19,15 @@ export default function Credit({ where = false, streaming = false, titles = true
           .
         </p>
       )}
+      {titles && data?.source === "trakt" && (
+        <p>
+          Films and series from{" "}
+          <a href="https://trakt.tv" target="_blank" rel="noopener" className="link">
+            Trakt
+          </a>
+          . Atlas TV uses Trakt but is not endorsed or certified by Trakt.
+        </p>
+      )}
       {titles && data?.source === "tmdb" && (
         <>
           <a href="https://www.themoviedb.org" target="_blank" rel="noopener" className="inline-block rounded-sm">
@@ -31,7 +40,7 @@ export default function Credit({ where = false, streaming = false, titles = true
       )}
       {titles && data && (
         <p>
-          {data.source === "tmdb" ? "Air schedule" : "Series, pictures and ratings"} from{" "}
+          {data.source !== "tvmaze" ? "Air schedule" : "Series, pictures and ratings"} from{" "}
           <a href="https://www.tvmaze.com" target="_blank" rel="noopener" className="link">
             TVmaze
           </a>{" "}

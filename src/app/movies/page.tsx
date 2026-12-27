@@ -7,12 +7,12 @@ import JsonLd from "@/components/JsonLd";
 import LiveFilms from "@/components/LiveFilms";
 import RoomCard from "@/components/RoomCard";
 import trailers from "@/data/trailers.json";
-import type { LiveFilm } from "@/lib/cinema";
+import { mostWatched, type LiveFilm } from "@/lib/cinema";
 import { formatNumber } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { getKind } from "@/lib/kinds";
 import { pageMetadata } from "@/lib/metadata";
-import { ALL_FILMS, OPEN_ROOMS, newest } from "@/lib/movies";
+import { ALL_FILMS, OPEN_ROOMS } from "@/lib/movies";
 import { channelsOfKind } from "@/lib/tv-choices";
 
 const path = "/movies";
@@ -35,12 +35,22 @@ export default function MoviesPage() {
       <header className="mb-10 mt-6 max-w-3xl">
         <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Free movies</h1>
         <p className="mt-5 text-lg leading-relaxed">
-          In every room a film is running right now. Walk in and you see the same scene as everybody else, like on television. Or pick one
-          of {formatNumber(ALL_FILMS.length)} films below and start at the beginning.
+          Pick one of {formatNumber(ALL_FILMS.length)} whole films and start at the beginning. Or{" "}
+          <a href="#rooms" className="link">
+            walk into a room
+          </a>{" "}
+          where a film is running right now, and see the same scene as everybody else, like on television.
         </p>
       </header>
-      <section aria-labelledby="rooms">
-        <h2 id="rooms" className="display mb-6 text-3xl sm:text-4xl">
+      <section aria-labelledby="films">
+        <h2 id="films" className="display text-3xl sm:text-4xl">
+          Top movies
+        </h2>
+        <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">The films that were watched most on YouTube, with something from every owner near the top.</p>
+        <FilmList initial={mostWatched(ALL_FILMS).slice(0, 12)} total={ALL_FILMS.length} what="films" />
+      </section>
+      <section aria-labelledby="rooms" className="mt-16">
+        <h2 id="rooms" className="display mb-6 scroll-mt-24 text-3xl sm:text-4xl">
           Running now
         </h2>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 min-[30rem]:grid-cols-2 lg:grid-cols-3">
@@ -61,12 +71,6 @@ export default function MoviesPage() {
             <ChannelGrid channels={channels} withCountry />
           </div>
         )}
-      </section>
-      <section aria-labelledby="films" className="mt-16">
-        <h2 id="films" className="display mb-6 text-3xl sm:text-4xl">
-          Films to start now
-        </h2>
-        <FilmList initial={newest(ALL_FILMS).slice(0, 12)} total={ALL_FILMS.length} what="films" />
       </section>
       <p className="mt-12">
         <Link href="/trailers" className="link">

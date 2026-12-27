@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { mostWatched } from "@/lib/cinema";
 import boxOffice from "@/data/box-office.json";
 import years from "@/data/film-years.json";
 import { arrange, inYears, letterOf } from "@/lib/arrange";
@@ -65,4 +66,9 @@ describe("box office", () => {
     expect(JSON.stringify(films)).not.toContain("http");
     for (const f of films) if (f.trailer) expect(f.from, f.title).toBeTruthy();
   });
+});
+
+it("puts the most watched films first, two of each owner in a round", () => {
+  const film = (id: string, by: string, views?: number) => ({ id, title: id, by, seconds: 1, at: "2026-01-01", ...(views && { views }) });
+  expect(mostWatched([film("a", "x", 9), film("b", "x", 8), film("c", "x", 7), film("d", "y", 1), film("e", "z")]).map((f) => f.id)).toEqual(["a", "b", "d", "e", "c"]);
 });

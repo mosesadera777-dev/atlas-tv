@@ -1,15 +1,18 @@
 import type { Guide } from "../src/lib/new-episodes.ts";
-import { SORTS, type Episode, type Found, type Genres, type PersonCard, type Rows, type Season, type Sort, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
+import { SORTS, type Episode, type Found, type Genres, type PersonCard, type Rows, type Season, type Sort, type Source, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
 import { cached } from "./cache.ts";
 import { guide } from "./lists.ts";
+import { answer, date, Refused, score, today } from "./source.ts";
 import { streamTitle } from "./streaming.ts";
+import { traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
 import type { Env } from "./videos.ts";
 
 /*
- * Details of films and series. With TMDB_API_KEY they come from TMDB, without it series come from TVmaze. The key goes
- * from here to TMDB and nowhere else: not into an answer, an address that visitors see, or a log.
+ * Details of films and series: from Trakt with TRAKT_CLIENT_ID, else from TMDB with TMDB_API_KEY, else series from
+ * TVmaze. Only TMDB forbids advertisements. A key goes from here to its owner and nowhere else: not into an answer, an address that visitors see, or a log.
  *
- *   /api/titles/rows                       trending, in cinemas, airing today, upcoming
+ *   /api/titles/rows                       box office, trending, airing today, upcoming
+ *   /api/titles/picture/...                pictures of Trakt, which must be kept and not linked
  *   /api/titles/genres                     genres of films and of series
  *   /api/titles/search?q=&page=            films, series and people
  *   /api/titles/browse?movie=&tv=&sort=&year=&page=   by genre ("any" or a number)
@@ -19,22 +22,8 @@ import type { Env } from "./videos.ts";
  *   /api/titles/<person|actor>/ID          what somebody plays in
  */
 
-/** The source answered with an error, or not at all. */
-class Refused extends Error {
-  status: number;
-  constructor(status: number) {
-    super(`refused with ${status}`);
-    this.status = status;
-  }
-}
 type Fields = Record<string, string>;
 
-async function answer<T>(url: string, init: RequestInit, seconds: number): Promise<T> {
-  // Without the address, because that may hold the key.
-  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(8000), cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": seconds, "300-599": 0 } } } as RequestInit).catch(() => null);
-  if (!res?.ok) throw new Refused(res?.status ?? 0);
-  return res.json<T>();
-}
 const tmdb = <T>(key: string, path: string, fields: Fields = {}, seconds = 3600): Promise<T> => {
   // TMDB gives out two kinds: a long token for the header, and a short key for the address.
   const token = key.length > 40;
@@ -43,10 +32,6 @@ const tmdb = <T>(key: string, path: string, fields: Fields = {}, seconds = 3600)
 };
 const maze = <T>(path: string, seconds = 3600): Promise<T> => answer(`https://api.tvmaze.com/${path}`, { headers: { Accept: "application/json" } }, seconds);
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const date = (d: string | null | undefined) => (d && DATE.test(d) ? { date: d } : {});
-const score = (n: number | null | undefined) => (n ? { rating: Math.round(n * 10) / 10 } : {});
-const today = () => new Date().toISOString().slice(0, 10);
 
 // ---- TMDB
 
@@ -127,8 +112,8 @@ async function tmdbRows(key: string, ctx: ExecutionContext): Promise<Rows> {
   return {
     source: "tmdb",
     rows: [
-      { id: "trending" as const, list: trending },
       { id: "theaters" as const, list: theaters },
+      { id: "trending" as const, list: trending },
       { id: "today" as const, list: airing },
       { id: "upcoming" as const, list: upcoming },
     ].filter((r) => r.list.length > 0),
@@ -178,7 +163,7 @@ async function tmdbBrowse(key: string, ctx: ExecutionContext, ask: { movie?: str
 
 const TRAILER = ["Trailer", "Teaser"];
 /** What is kept at the edge holds every country; the visitor gets only their own. */
-type Kept = Omit<TitleDetail, "where"> & { everywhere: Record<string, Omit<Where, "country">> };
+export type Kept = Omit<TitleDetail, "where"> & { everywhere: Record<string, Omit<Where, "country">> };
 async function tmdbTitle(key: string, ctx: ExecutionContext, kind: "movie" | "tv", id: number): Promise<Kept> {
   const [list, raw] = await Promise.all([
     genres(key, ctx),
@@ -275,6 +260,11 @@ async function mazeRows(ctx: ExecutionContext): Promise<Rows> {
     ].filter((r) => r.list.length > 0),
   };
 }
+/** Trakt does not say what is on today without an account. TVmaze does. */
+async function withToday(rows: Promise<Rows>, ctx: ExecutionContext): Promise<Rows> {
+  const [{ rows: list, ...rest }, maze] = await Promise.all([rows, mazeRows(ctx).catch(() => null)]);
+  return { ...rest, rows: [...list, ...(maze?.rows.filter((r) => r.id === "today") ?? [])] };
+}
 async function mazeSearch(query: string): Promise<Found> {
   const q = new URLSearchParams({ q: query });
   const [shows, people] = await Promise.all([
@@ -329,19 +319,22 @@ const send = (body: unknown, seconds: number) => Response.json(body, { headers: 
 const problem = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
-  const key = env.TMDB_API_KEY?.trim();
   const [what, number, sub, last] = parts;
+  if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
+  const own = await traktKey(env, async (make) => (await cached("titles-2/trakt-works", 600, ctx, make)) ?? { works: false });
+  const key = env.TMDB_API_KEY?.trim();
+  const source: Source = own ? "trakt" : key ? "tmdb" : "tvmaze";
   const id = whole(number);
   const page = whole(query.get("page") ?? "1", LAST_PAGE) || 1;
   // Kept for every visitor, so the source is asked once.
-  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-2/${key ? "tmdb" : "tvmaze"}/${name}`, seconds, ctx, make);
+  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-2/${source}/${name}`, seconds, ctx, make);
   try {
-    if (what === "source") return send({ source: key ? "tmdb" : "tvmaze" }, 300);
-    if (what === "rows") return send(await keep(HOUR, "rows", () => (key ? tmdbRows(key, ctx) : mazeRows(ctx))), 900);
+    if (what === "source") return send({ source }, 300);
+    if (what === "rows") return send(await keep(HOUR, "rows", () => (own ? withToday(traktRows(own), ctx) : key ? tmdbRows(key, ctx) : mazeRows(ctx))), 900);
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
       if (q.length < 2) return problem("too_short", 400);
-      return send(await keep(600, `search/${page}/${encodeURIComponent(q)}`, () => (key ? tmdbSearch(key, ctx, q, page) : mazeSearch(q))), 600);
+      return send(await keep(600, `search/${page}/${encodeURIComponent(q)}`, () => (own ? traktSearch(own, q, page) : key ? tmdbSearch(key, ctx, q, page) : mazeSearch(q))), 600);
     }
     if (what === "stream" && id && !sub) {
       const found = await streamTitle(env, id, country);
@@ -354,19 +347,19 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
       if (!sub) kept = await keep(HOUR, `show/${id}`, () => mazeTitle(id));
       else if (sub === "season" && whole(last)) return send({ episodes: await keep(HOUR, `season/${whole(last)}`, () => mazeSeason(whole(last)!)) }, HOUR);
     } else if (["genres", "browse", "movie", "tv", "person"].includes(what)) {
-      if (!key) return problem("no_key", 503);
-      if (what === "genres") return send(await genres(key, ctx), 24 * HOUR);
+      if (!own && !key) return problem("no_key", 503);
+      if (what === "genres") return send(await (own ? keep(24 * HOUR, "genres", () => traktGenres(own)) : genres(key!, ctx)), 24 * HOUR);
       if (what === "browse") {
-        const genre = (name: string) => (query.get(name) === "any" ? "any" : whole(query.get(name))?.toString());
+        const genre = (name: string) => (own ? /^[a-z][a-z-]{1,30}$/.exec(query.get(name) ?? "")?.[0] : query.get(name) === "any" ? "any" : whole(query.get(name))?.toString());
         const sort = SORTS.find((s) => s === query.get("sort")) ?? "popular";
         const year = /^(19|20)\d\d$/.exec(query.get("year") ?? "")?.[0];
         const ask = { movie: genre("movie"), tv: genre("tv"), sort, year, page };
         if (!ask.movie && !ask.tv) return problem("nothing_asked", 400);
-        return send(await keep(HOUR, `browse/${Object.values(ask).join("/")}`, () => tmdbBrowse(key, ctx, ask)), HOUR);
+        return send(await keep(HOUR, `browse/${Object.values(ask).join("/")}`, () => (own ? traktBrowse(own, ask) : tmdbBrowse(key!, ctx, ask))), HOUR);
       }
-      if (what === "person" && id) return send(await keep(HOUR, `person/${id}`, () => tmdbPerson(key, ctx, id)), HOUR);
-      if (id && !sub) kept = await keep(HOUR, `${what}/${id}`, () => tmdbTitle(key, ctx, what as "movie" | "tv", id));
-      else if (what === "tv" && id && sub === "season" && whole(last) !== undefined) return send({ episodes: await keep(HOUR, `tv/${id}/${whole(last)}`, () => tmdbSeason(key, id, whole(last)!)) }, HOUR);
+      if (what === "person" && id) return send(await keep(HOUR, `person/${id}`, () => (own ? traktPerson(own, id) : tmdbPerson(key!, ctx, id))), HOUR);
+      if (id && !sub) kept = await keep(HOUR, `${what}/${id}`, () => (own ? traktTitle(own, what as "movie" | "tv", id) : tmdbTitle(key!, ctx, what as "movie" | "tv", id)));
+      else if (what === "tv" && id && sub === "season" && whole(last) !== undefined) return send({ episodes: await keep(HOUR, `tv/${id}/${whole(last)}`, () => (own ? traktSeason(own, id, whole(last)!) : tmdbSeason(key!, id, whole(last)!))) }, HOUR);
     }
     if (!kept) return problem("not_found", 404);
     const { everywhere, ...detail } = kept;

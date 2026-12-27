@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Search, X } from "lucide-react";
 import { isShow, type Genres, type Rows, type Source, type TitleCard } from "@/lib/titles";
+import { formatMillions } from "@/lib/format";
 import { useTitles } from "@/lib/use-titles";
 import type { BoxOffice } from "@/lib/box-office";
 import Tickets from "../Tickets";
@@ -21,6 +22,13 @@ const TABS = [
 const NOW = Number(process.env.BUILD_YEAR ?? 2026);
 const YEARS = Array.from({ length: NOW - 1949 }, (_, i) => String(NOW - i));
 const NAMES: Record<Source, Record<string, [string, string]>> = {
+  trakt: {
+    boxoffice: ["Box office", "The ten films that earned most in the cinemas of the United States last weekend."],
+    trending: ["Movies trending now", "What members of Trakt watched most in the last 24 hours."],
+    series: ["TV shows trending now", "What members of Trakt watched most in the last 24 hours."],
+    today: ["Airing today", "Series with a new episode today."],
+    upcoming: ["Most awaited movies", "The films to come that are on the most lists at Trakt."],
+  },
   tmdb: {
     trending: ["Trending now", "What people look up most this week."],
     theaters: ["In theaters", "Films that are in cinemas now."],
@@ -73,8 +81,8 @@ function RowsView({ boxOffice }: { boxOffice: BoxOffice }) {
               )}
             </p>
             <div className={POSTER_STRIP} tabIndex={0} role="group" aria-label={title}>
-              {r.list.map((t) => (
-                <Poster key={`${t.kind}${t.id}`} title={t} />
+              {r.list.map((t, i) => (
+                <Poster key={`${t.kind}${t.id}`} title={t} rank={r.id === "boxoffice" ? i + 1 : undefined} note={t.earned ? formatMillions(t.earned) : undefined} />
               ))}
             </div>
           </section>
@@ -104,7 +112,7 @@ export default function Discover({ boxOffice }: { boxOffice: BoxOffice }) {
   const get = (name: string) => params.get(name) ?? "";
   const [text, setText] = useState(get("q"));
   const source = useTitles<{ source: Source }>("source").data?.source;
-  const full = source === "tmdb";
+  const full = source === "tmdb" || source === "trakt";
   const genres = useTitles<Genres>(full ? "genres" : null).data;
 
   const set = (changes: Record<string, string>) => {
@@ -180,7 +188,7 @@ export default function Discover({ boxOffice }: { boxOffice: BoxOffice }) {
                 <option key={y}>{y}</option>
               ))}
             </select>
-            {!q && !person && (
+            {source === "tmdb" && !q && !person && (
               <select value={sort} onChange={(e) => set({ sort: e.target.value })} aria-label="Order" className="field max-sm:col-span-2 sm:w-auto">
                 <option value="">Most popular first</option>
                 <option value="newest">Newest first</option>

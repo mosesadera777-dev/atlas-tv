@@ -86,3 +86,17 @@ export interface LiveFilm {
   title: string;
   by: string;
 }
+
+/** The most watched first, but two of each owner in every round, so that one busy channel does not fill the page. */
+export function mostWatched(films: Film[]): Film[] {
+  const seen = new Map<string, number>();
+  return films
+    .toSorted((a, b) => (b.views ?? 0) - (a.views ?? 0) || b.at.localeCompare(a.at) || a.id.localeCompare(b.id))
+    .map((film) => {
+      const n = seen.get(film.by) ?? 0;
+      seen.set(film.by, n + 1);
+      return { film, round: Math.floor(n / 2) };
+    })
+    .sort((a, b) => a.round - b.round)
+    .map((x) => x.film);
+}
