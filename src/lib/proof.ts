@@ -3,6 +3,7 @@
  * A page that plays a stream, or links to a YouTube channel, vouches for it.
  */
 import { ownDomain } from "./channel-rules.ts";
+import { sameChannel } from "./same-channel.ts";
 
 /** Page source with the usual ways of hiding slashes undone. */
 export const plain = (html: string) =>
@@ -73,6 +74,26 @@ export function nextPages(page: string, at: string): { links: string[]; frames: 
     .sort((a, b) => b.score - a.score || a.url.length - b.url.length);
   const frames = [...page.matchAll(/<iframe\b[^<>]{0,500}?src=["']([^"'<>]{1,800})["']/gi)].flatMap(([, src]) => full(src) ?? []).filter((u) => !/youtube|facebook|google|twitter|instagram|doubleclick|recaptcha|spotify|maps/i.test(u));
   return { links: [...new Set(links.map((l) => l.url))], frames: [...new Set(frames)] };
+}
+
+/** On the website of a house with several channels: the page of each one, by the name in the link. */
+export function linksTo(page: string, at: string, channels: { id: string; name: string }[]): { id: string; url: string }[] {
+  const found = new Map<string, string>();
+  for (const [, href, inner] of page.matchAll(/<a\b[^<>]{0,300}?href=["']([^"'<>]{1,400})["'][^<>]{0,300}>([\s\S]{0,400}?)<\/a>/gi)) {
+    const text = inner.replace(/<[^>]+>/g, " ").trim();
+    if (text.length > 60) continue; // a headline
+    let url: URL;
+    try {
+      url = new URL(href.replaceAll("&amp;", "&"), at);
+    } catch {
+      continue;
+    }
+    if (ownDomain(url.href) !== ownDomain(at) || !/^https?:$/.test(url.protocol)) continue;
+    // A link that would fit two channels proves nothing about either.
+    const fits = channels.filter((c) => sameChannel([c.name], `${text} ${readable(url.pathname).replace(/[/_-]+/g, " ")}`));
+    if (fits.length === 1 && !found.has(fits[0].id)) found.set(fits[0].id, url.href);
+  }
+  return [...found].map(([id, url]) => ({ id, url }));
 }
 
 /** Whether robots.txt closes a path to everybody. */

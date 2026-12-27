@@ -1,0 +1,55 @@
+# Opens the broadcasters' websites in a real browser and notes which streams their players ask for. Started by hand,
+# about once a month. The result goes to the branch "playing", not to the site.
+name: Official in a browser
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Websites per part, for a trial. Empty for all.
+        default: ""
+      minutes:
+        description: How long each part may look
+        default: "50"
+permissions:
+  contents: write
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node scripts/find-playing.mts ${{ matrix.part }} 20 part-${{ matrix.part }}.json
+        env:
+          LIMIT: ${{ inputs.limit }}
+          MINUTES: ${{ inputs.minutes }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: part-*.json
+  keep:
+    needs: ask
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: parts
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd parts && ls -la && git init -q -b playing
+          git config user.name mosesadera777-dev
+          git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
+          git add . && git commit -qm "Answers of the broadcasters' websites [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" playing
