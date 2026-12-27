@@ -16,3 +16,11 @@ export interface OnAir {
   allowed?: string[];
   blocked?: string[];
 }
+
+/** What a station that broadcasts for some hours a day shows, as worker/live-now.ts answers: the programme on now, or its newest recording. */
+export interface LiveNow {
+  video: string | null;
+  live: boolean;
+  /** When the recording was on. */
+  ended?: string;
+}

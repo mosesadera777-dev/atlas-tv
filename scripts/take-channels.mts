@@ -58,5 +58,7 @@ console.log("FEATURED BUT GONE:", featured.filter((id) => !ids.has(id)).join(", 
 console.log(`${old.length} channels before, ${next.length} now, from ${new Set(next.map((c) => c.country)).size} countries`);
 if (next.length < old.length * 0.8 && !process.argv.includes("--anyway")) throw new Error("A fifth of the channels would go. Nothing was changed.");
 await writeFile(file, JSON.stringify({ syncedAt, watchedAt: test.syncedAt, channels: next.map((c) => ({ ...c, says: undefined })) }, null, 1) + "\n");
+// The Worker looks up what these have on at the moment, and nothing else.
+await writeFile(new URL("../src/data/some-hours.json", import.meta.url), JSON.stringify(next.filter((c) => c.tube && c.part).map((c) => c.tube)) + "\n");
 const missed = Object.fromEntries(again.map((c) => [c.id, syncedAt]));
 await writeFile(official, JSON.stringify({ ...known, asked: { ...known.asked, ...asked }, missed }, null, 1) + "\n");

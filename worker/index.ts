@@ -3,6 +3,7 @@ import { matches, videos, type Env } from "./videos.ts";
 import { PARTS } from "../src/lib/live.ts";
 import { season } from "./season.ts";
 import { library } from "./library.ts";
+import { liveNow } from "./live-now.ts";
 import { onAir } from "./on-air.ts";
 import { stations } from "./stations.ts";
 import { TelegramMemory, telegram } from "./telegram.ts";
@@ -39,6 +40,7 @@ export default {
     }
     if (name === "videos") return videos(slug, env, ctx, country);
     if (name === "stations") return stations(country);
+    if (name === "live-now") return liveNow(slug, env, ctx);
     if (name === "season") return season(slug, env, ctx);
     if (name === "box-office") return boxOffice(ctx);
     if (name === "demand") return demand(ctx);

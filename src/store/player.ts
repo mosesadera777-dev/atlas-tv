@@ -5,7 +5,7 @@ import type { Channel } from "@/lib/channel-rules";
 import { useLibrary } from "./library";
 
 export type Item =
-  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; native?: true; video?: string; tube?: string; twitch?: string }
+  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; native?: true; video?: string; tube?: string; twitch?: string; part?: true }
   /** `from` is who posted it, where that is no league of ours. */
   | { kind: "video"; id: string; name: string; league: string; from?: string }
   /** A cinema room, which shows what the clock says. */
@@ -28,14 +28,16 @@ interface PlayerState {
   queue: Episode[] | null;
   /** YouTube will not play the current video, and only its own message says why. */
   doubt: boolean;
+  /** A station that is not on the air at the moment shows its newest broadcast: when that ended. */
+  recorded: string | null;
 }
 
-export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], list: null, queue: null, doubt: false }));
+export const usePlayer = create<PlayerState>()(() => ({ current: null, status: "idle", size: "stage", turn: 0, refused: [], list: null, queue: null, doubt: false, recorded: null }));
 
 type Episode = Extract<Item, { kind: "video" }>;
 
 export const play = (item: Item, size: "stage" | "dock" = "stage") =>
-  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" && !item.video ? "loading" : "playing", turn: s.turn + 1, doubt: false, queue: null }));
+  usePlayer.setState((s) => ({ current: item, size, status: item.kind === "channel" && (!item.video || item.part) ? "loading" : "playing", turn: s.turn + 1, doubt: false, queue: null, recorded: null }));
 export function playEpisode(queue: Episode[], at: number, size?: "stage" | "dock") {
   play(queue[at], size);
   usePlayer.setState({ queue });
@@ -48,7 +50,7 @@ export function ended(id: string) {
 }
 export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
 export function playChannel(c: Channel, size?: "stage" | "dock", list: Channel[] | null = null) {
-  play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site, native: c.native, video: c.video, tube: c.tube, twitch: c.twitch }, size);
+  play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site, native: c.native, video: c.video, tube: c.tube, twitch: c.twitch, part: c.part }, size);
   usePlayer.setState({ list });
   useLibrary.getState().watched(c.id);
 }

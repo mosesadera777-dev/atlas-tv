@@ -12,6 +12,8 @@ import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
 import { showTwitch } from "@/lib/twitch";
 import { STATIONS } from "@/content/stations";
+import { withBase } from "@/config/site";
+import type { LiveNow } from "@/lib/on-air";
 import { embedUrl, isGone, isRefused, liveUrl, watchForErrors } from "@/lib/youtube";
 
 /** Seconds until the next channel comes by itself, and how often in a row, so that nobody is sent around for ever. */
@@ -146,11 +148,36 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
   );
 }
 
+/** A station that is on YouTube for some hours a day: what it has on now, or its newest broadcast. */
+function PartTime({ item }: { item: Extract<Item, { kind: "channel" }> }) {
+  const [video, setVideo] = useState<string | null>(null);
+  useEffect(() => {
+    let gone = false;
+    fetch(withBase(`/api/live-now/${item.tube}`), { signal: AbortSignal.timeout(10_000) })
+      .then((res) => (res.ok ? (res.json() as Promise<LiveNow>) : Promise.reject(new Error(String(res.status)))))
+      .then(
+        (now) => {
+          if (gone) return;
+          if (!now.video) return usePlayer.setState({ status: "error" });
+          setVideo(now.video);
+          usePlayer.setState({ status: "playing", recorded: now.live ? null : (now.ended ?? "") });
+        },
+        // Without an answer, YouTube's player looks for itself what is on.
+        () => !gone && setVideo("")
+      );
+    return () => {
+      gone = true;
+    };
+  }, [item.tube]);
+  if (video === null) return <Loader2 className="absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />;
+  return <YouTubeVideo item={{ ...item, video }} />;
+}
+
 /** YouTube's own player, inside our page. Only opened after a click, so the page's address is known. */
 function YouTubeVideo({ item }: { item: Exclude<Item, { kind: "room" }> }) {
   const frame = useRef<HTMLIFrameElement>(null);
   // A broadcaster that starts its live stream anew gives it a new address. Then its channel is asked for what is on now.
-  const [now, setNow] = useState(false);
+  const [now, setNow] = useState(item.kind === "channel" && !item.video);
   const channel = item.kind === "channel";
   const src = channel ? (now ? liveUrl(item.tube!, window.location.origin) : embedUrl(item.video!, window.location.origin)) : embedUrl(item.id, window.location.origin);
   useEffect(() => {
@@ -216,7 +243,7 @@ function NotHere() {
 
 /** Lives in the layout, so the picture keeps going while people browse. */
 export default function TvSet() {
-  const { current, status, size, turn, doubt: refused, queue } = usePlayer();
+  const { current, status, size, turn, doubt: refused, queue, recorded } = usePlayer();
   const place = placeOf({ current, queue });
   const box = useRef<HTMLElement>(null);
   const stage = size === "stage";
@@ -300,7 +327,7 @@ export default function TvSet() {
         ) : current.twitch ? (
           status === "error" ? <Trouble key={turn} item={current} /> : <TwitchVideo key={turn} name={current.name} channel={current.twitch} />
         ) : current.video ? (
-          status === "error" ? <Trouble key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
+          status === "error" ? <Trouble key={turn} item={current} /> : current.part ? <PartTime key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
         ) : (
           <>
             <Stream key={turn} item={current} />
@@ -309,6 +336,11 @@ export default function TvSet() {
           </>
         )}
       </div>
+      {recorded !== null && (
+        <p role="status" className="px-3.5 py-2.5 text-sm leading-snug">
+          {current.name} is not on the air at the moment. This is a recording of its newest broadcast{recorded && `, from ${new Date(recorded).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`}.
+        </p>
+      )}
       {refused && (
         <p role="status" className="px-3.5 py-2.5 text-sm leading-snug">
           Does YouTube ask you to sign in? Turn off your VPN and reload the page, or sign in once. Otherwise this video is closed to your
