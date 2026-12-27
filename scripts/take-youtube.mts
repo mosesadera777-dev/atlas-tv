@@ -1,6 +1,6 @@
 /**
  * Takes over what the workflow "YouTube names" found: git show FETCH_HEAD:names.json | node scripts/take-youtube.mts
- * Only channels that link to the broadcaster's website or have at least 5,000 followers, and none of
+ * Only channels that link to the broadcaster's website or have at least 5,000 followers (1,000 if from its country), and none of
  * src/content/not-theirs.json, which turned out by eye to be somebody else's. Prints what it adds, to look through.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -22,8 +22,8 @@ for (const [id, names] of Object.entries(guesses)) {
   const site = host(rows.get(id)?.website);
   const [best] = names
     .filter((n) => known[n] && !notTheirs.includes(n))
-    .map((n) => ({ ...known[n], links: site !== "" && known[n].about.toLowerCase().includes(site) }))
-    .filter((a) => a.links || a.subscribers >= 5_000)
+    .map((n) => ({ ...known[n], links: site !== "" && known[n].about.toLowerCase().includes(site), home: known[n].country?.toLowerCase() === id.split(".").at(-1) }))
+    .filter((a) => a.links || a.subscribers >= (a.home ? 1_000 : 5_000))
     .sort((a, b) => b.subscribers - a.subscribers);
   if (!best) continue;
   for (const [key, list] of Object.entries(official.youtube)) {
