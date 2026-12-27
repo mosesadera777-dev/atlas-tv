@@ -3,6 +3,10 @@
 name: Watch channels
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: '"new" for the channels that are not on the site yet'
+        default: ""
   schedule:
     - cron: "52 8 * * 4" # after "Channels", which starts at 8:12
 permissions:
@@ -23,6 +27,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: git fetch -q origin checked && git show FETCH_HEAD:channels.json > /tmp/new.json
       - run: node scripts/watch-channels.mts ${{ matrix.part }} 12 part-${{ matrix.part }}.json /tmp/new.json
+        env:
+          ONLY: ${{ inputs.only }}
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}

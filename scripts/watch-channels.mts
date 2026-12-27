@@ -20,7 +20,9 @@ const { channels } = JSON.parse(await readFile(new URL("../src/data/channels.jso
 const coming = process.argv[5] ? (JSON.parse(await readFile(process.argv[5], "utf8")) as { channels: Channel[] }).channels : [];
 /** By address too: a channel can have another stream on the new list. The new one counts. */
 const both = new Map([...channels, ...coming].map((c) => [c.id, c]));
-const mine = [...both.values()].filter((c) => c.url || c.twitch).filter((_, i) => i % of === part);
+/** With ONLY=new just those that are not on the site yet, which takes two minutes. */
+const onSite = new Set(channels.map((c) => c.id));
+const mine = [...both.values()].filter((c) => (c.url || c.twitch) && (process.env.ONLY !== "new" || !onSite.has(c.id))).filter((_, i) => i % of === part);
 const hls = await readFile(new URL("../node_modules/hls.js/dist/hls.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
@@ -34,7 +36,6 @@ async function open(): Promise<Page> {
 }
 /** Small pictures of the channels that are not on the site yet, to see by eye that the right one plays. */
 const frames: Record<string, string> = {};
-const onSite = new Set(channels.map((c) => c.id));
 const watch = (page: Page, { url, native }: Channel): Promise<Watched & { frame?: string }> =>
   page.evaluate(
     ({ url, native, patience }) =>
