@@ -4,7 +4,7 @@ import { cached } from "./cache.ts";
 import { guide } from "./lists.ts";
 import { answer, date, Refused, score, today } from "./source.ts";
 import { streamTitle } from "./streaming.ts";
-import { traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
+import { pauseTrakt, traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -332,7 +332,7 @@ export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", en
     return undefined;
   }
 }
-export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string): Promise<Response> {
+export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string, again = false): Promise<Response> {
   const [what, number, sub, last] = parts;
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
   const { key: own, state } = await traktKey(env, ctx);
@@ -383,6 +383,11 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   } catch (error) {
     const status = error instanceof Refused ? error.status : -1;
     if (status === 404) return problem("not_found", 404);
+    // Now the next source answers. Films and series have the same numbers there, people do not.
+    if (own && !again) {
+      await pauseTrakt(own, error);
+      if (what !== "person") return titles(parts, query, env, ctx, country, true);
+    }
     console.warn(`titles ${what}: ${status === -1 ? "unexpected answer" : `refused with ${status}`}`);
     return status === 401 ? problem("bad_key", 503) : status === 429 ? problem("busy", 503) : problem("no_answer", 502);
   }

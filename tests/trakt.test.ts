@@ -47,6 +47,7 @@ beforeEach(() => {
       const day = new Date().toISOString().slice(0, 10);
       return Response.json({ syncedAt: day, episodes: [{ id: 7, show: "Maze", on: "HBO", day, genres: [], weight: 90 }] });
     }
+    if (url.hostname === "api.tvmaze.com") return Response.json([]);
     if (url.hostname !== "api.trakt.tv") return new Response("{}", { status: 404 });
     const h = new Headers(init?.headers);
     expect([h.get("trakt-api-key"), h.get("trakt-api-version")]).toEqual([ID, "2"]);
@@ -89,6 +90,15 @@ describe("films and series from Trakt", () => {
     expect((await get<Rows>("rows")).source).toBe("tvmaze");
     expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toHaveLength(1);
     expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).not.toContain(ID);
+  });
+  it("lets the next source answer when Trakt refuses in between, and leaves Trakt alone for a while", async () => {
+    expect(await get("source")).toEqual({ source: "trakt", trakt: "works" });
+    status = { "search/movie,show": 429 };
+    expect((await get<Found>("search?q=film")).source).toBe("tvmaze");
+    const before = calls.filter((c) => c.hostname === "api.trakt.tv").length;
+    expect(await get("source")).toEqual({ source: "tvmaze", trakt: "refused with 429: limit not named, try again in ? s" });
+    expect((await get<Rows>("rows")).source).toBe("tvmaze");
+    expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toHaveLength(before);
   });
   it("finds a title once, the exact name first, and people", async () => {
     const found = await get<Found>("search?q=a%20film%3A%20(x)");
