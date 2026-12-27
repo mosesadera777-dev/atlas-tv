@@ -3,7 +3,8 @@ import { mostWatched } from "@/lib/cinema";
 import boxOffice from "@/data/box-office.json";
 import years from "@/data/film-years.json";
 import { arrange, inYears, letterOf } from "@/lib/arrange";
-import { isAbout, plainTitle, wikiUrl, type BoxOffice } from "@/lib/box-office";
+import { formatMillions } from "@/lib/format";
+import { highestGrossing, isAbout, plainTitle, wikiUrl, type BoxOffice } from "@/lib/box-office";
 import { filmYear } from "@/lib/film-year";
 import { ALL_FILMS, OPEN_ROOMS } from "@/lib/movies";
 import { yearInTitle } from "@/lib/year-in-title";
@@ -57,7 +58,7 @@ describe("box office", () => {
   it("names and links the film", () => {
     expect(plainTitle("King (2026 film)")).toBe("King");
     expect(plainTitle("Verity (film)")).toBe("Verity");
-    expect(wikiUrl({ title: "King", date: "", reads: 1, wiki: "King (2026 film)" })).toBe("https://en.wikipedia.org/wiki/King_(2026_film)");
+    expect(wikiUrl({ wiki: "King (2026 film)" })).toBe("https://en.wikipedia.org/wiki/King_(2026_film)");
   });
   it("lists the most looked up first and takes over no website", () => {
     const { films } = boxOffice as BoxOffice;
@@ -71,4 +72,16 @@ describe("box office", () => {
 it("puts the most watched films first, two of each owner in a round", () => {
   const film = (id: string, by: string, views?: number) => ({ id, title: id, by, seconds: 1, at: "2026-01-01", ...(views && { views }) });
   expect(mostWatched([film("a", "x", 9), film("b", "x", 8), film("c", "x", 7), film("d", "y", 1), film("e", "z")]).map((f) => f.id)).toEqual(["a", "b", "d", "e", "c"]);
+});
+describe("the films of the year", () => {
+  it("are read from Wikipedia's table, with their names and what they earned", () => {
+    const text = `Intro\n==Highest-grossing films==\n{{legend}}\n{| class="wikitable"\n|+ Films<ref>{{cite web |access-date=December 17, 2026}}</ref>\n|-\n! Rank !! Title\n|-\n!1\n| style="background:#b6fcb6;" | ''[[Spider-Man: Brand New Day]]'' {{†}}\n| [[Sony Pictures|Sony]]\n|$2,540,668,328\n|-\n!2\n|''[[The Odyssey (2026 film)|The Odyssey]]'' \n| [[Universal Pictures|Universal]]\n|$1,812,666,310\n|}\n===Records===\n* ''[[Another]]'' made $75,000,000`;
+    expect(highestGrossing(text)).toEqual([
+      { title: "Spider-Man: Brand New Day", wiki: "Spider-Man: Brand New Day", gross: 2_540_668_328 },
+      { title: "The Odyssey", wiki: "The Odyssey (2026 film)", gross: 1_812_666_310 },
+    ]);
+    expect(highestGrossing("The article has changed")).toEqual([]);
+    expect(formatMillions(2_540_668_328)).toBe("$2.54 billion");
+    expect(formatMillions(41_900_000)).toBe("$41.9 million");
+  });
 });

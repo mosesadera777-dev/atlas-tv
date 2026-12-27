@@ -63,7 +63,7 @@ A cinema room needs no server: the clock alone says which film runs and how far 
 
 ### Discover: details of films and series
 
-`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks the first of three sources that has a working key: Trakt (`worker/trakt.ts`), TMDB, TVmaze. Trakt's [policy](https://developer.trakt.tv/docs/api-use-policy) allows sites with advertisements without a further agreement. It asks for the sentence on the page About, and that its pictures are kept and not linked, so they come through our own server. It deletes a key that is not used for 30 days. Trakt counts requests by internet address, and Workers share theirs, so it often answers "too many requests". One Durable Object (`TraktMemory`) therefore fetches the four lists for everybody, waits as long as Trakt says, and keeps them for up to a week. How it stands: `/api/titles/source`. Films and series have the same numbers with Trakt and TMDB, so addresses do not change. Without Trakt:
+`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks the first of three sources that has a working key: TMDB, Trakt (`worker/trakt.ts`), TVmaze. TMDB answers at once, so with it nobody waits for Trakt, which then only gives its lists, ahead of time. Trakt's [policy](https://developer.trakt.tv/docs/api-use-policy) allows sites with advertisements without a further agreement. It asks for the sentence on the page About, and that its pictures are kept and not linked, so they come through our own server. It deletes a key that is not used for 30 days. Trakt counts requests by internet address, and Workers share theirs, so it often answers "too many requests". One Durable Object (`TraktMemory`) therefore fetches the four lists for everybody, waits as long as Trakt says, and keeps them for up to a week. How it stands: `/api/titles/source`. Films and series have the same numbers with Trakt and TMDB, so addresses do not change. Without Trakt:
 
 | | Without a key | With `TMDB_API_KEY` |
 | --- | --- | --- |
@@ -84,6 +84,8 @@ node scripts/film-years.mts src/data/film-years.json
 ```
 
 The workflow **Box office** (daily, branch `box-office`) lists the films in cinemas that most people look up on Wikipedia. The data of Wikidata and the reading figures are CC0, so they may also be used on a site with advertisements. Anyone can edit Wikidata, so its links to websites are not used, and its trailers only from the channels in `OFFICIAL` (`scripts/box-office.mts`); the log of the workflow names those that are missing there.
+
+The same workflow collects two more lists, neither of which needs a key or an agreement: the ten films of the year that earned most, from the article "2026 in film" on Wikipedia, and the trailers that most people watch now, from the [KinoCheck API](https://api.kinocheck.com) ([terms](https://kinocheck.com/api-terms-of-use), 1,000 requests a day; we need about 20). Because they are collected ahead of time, no visitor waits for either.
 
 ### Old classics
 
@@ -142,7 +144,7 @@ The Worker works without them. Never put them in a file; store them in the Cloud
 | :-- | :-- | :-- |
 | `YOUTUBE_API_KEY` | Google Cloud, YouTube Data API v3 | Shows what is live right now and leaves out matches that are blocked in the visitor's country |
 | `TMDB_API_KEY` | themoviedb.org | Films in Discover. Only while the site earns nothing |
-| `TRAKT_CLIENT_ID` | [Trakt](https://developer.trakt.tv/docs/create-an-app), free, needs a GitHub account | Box office, trending, search and details of films and series in Discover. Advertisements allowed. Comes before TMDB |
+| `TRAKT_CLIENT_ID` | [Trakt](https://developer.trakt.tv/docs/create-an-app), free, needs a GitHub account | Box office, trending, search and details of films and series in Discover. Advertisements allowed. Only its lists while there is a TMDB key |
 | `STREAMING_KEY` | [Streaming Availability API](https://developers.movieofthenight.com), free plan, no payment card | The services' own top lists and new titles on the page Streaming, with links to each title. Commercial use allowed |
 | `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
 | `TELEGRAM_BOT_TOKEN` | @BotFather on Telegram | The bot. Make it an administrator of the channel |

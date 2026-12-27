@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Tickets from "@/components/Tickets";
 import TopMovies from "@/components/titles/TopMovies";
+import YearTop from "@/components/titles/YearTop";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 import { BOX_OFFICE } from "@/lib/shows";
@@ -27,7 +28,7 @@ export default function BoxOfficePage() {
       <header className="mb-10 mt-6 max-w-3xl">
         <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Box office</h1>
         <p className="mt-5 text-lg leading-relaxed">
-          The new films that most people are looking up this week. They run in cinemas and on paid services, so here you can watch their
+          The films that earn most, and the new ones that most people are looking up this week. They run in cinemas and on paid services, so here you can watch their
           trailers. For whole films without paying, go to{" "}
           <Link href="/movies" className="link">
             Free movies
@@ -40,6 +41,8 @@ export default function BoxOfficePage() {
         </p>
       </header>
       <TopMovies initial={BOX_OFFICE} strict />
+      <YearTop initial={BOX_OFFICE.year} />
+      <h2 className="display mb-5 text-3xl sm:text-4xl">Most looked up</h2>
       <Tickets initial={BOX_OFFICE} />
       <p className="mt-3 max-w-[62ch] text-sm text-muted">
         Data from{" "}

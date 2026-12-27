@@ -1,9 +1,11 @@
 /**
  * Lists films that came to cinemas or streaming in the last three months, or come within two weeks, with those first that
- * most people look up on Wikipedia. Wikidata and the reading figures are CC0. No key needed: node scripts/box-office.mts OUTPUT
+ * most people look up on Wikipedia, the films of the year that earned most, and the trailers that most people watch now.
+ * Wikidata and the reading figures are CC0. KinoCheck gives its trailers free of charge (kinocheck.com/api-terms-of-use).
+ * No key needed: node scripts/box-office.mts OUTPUT
  */
 import { readFile, writeFile } from "node:fs/promises";
-import { isAbout, plainTitle, type BoxOffice, type Ticket } from "../src/lib/box-office.ts";
+import { highestGrossing, isAbout, plainTitle, type BoxOffice, type Earner, type HotTrailer, type Ticket } from "../src/lib/box-office.ts";
 import type { Film } from "../src/lib/cinema.ts";
 import type { ServiceId } from "../src/lib/streaming.ts";
 import { getMaker } from "../src/content/film-makers.ts";
@@ -113,5 +115,48 @@ console.log([...count].join(" "), `${streams.filter((s) => s.trailer).length} of
 for (const f of films) console.log(`${f.reads} ${f.date} ${f.title} | ${f.trailer ?? "no trailer"} ${f.from ?? ""}${f.netflix ? " | Netflix" : ""}`);
 console.log(`${films.length} films, ${films.filter((f) => f.trailer).length} with a trailer, ${days} days`);
 if (films.length < 10) throw new Error("Too few films. The old list stays.");
-const result: BoxOffice = { syncedAt: new Date(now).toISOString(), films, ...(streams.length >= 40 && { streams }) };
+/** The page is still good without these two, so an error here stops nothing. */
+const optional = <T,>(name: string, make: () => Promise<T | undefined>) => make().catch((e: Error) => void console.log(`${name}: ${e.message}`));
+async function json<T>(url: string, more = 3): Promise<T> {
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
+  if (res.status === 429 && more > 0) {
+    // As long as they say, and longer every time.
+    await wait(Math.min(Math.max(Number(res.headers.get("Retry-After")) || 0, 15 * (4 - more)), 90) * 1000);
+    return json(url, more - 1);
+  }
+  if (!res.ok) throw new Error(`refused with ${res.status}`);
+  return (await res.json()) as T;
+}
+async function earners(year: number): Promise<BoxOffice["year"]> {
+  const page = await json<{ parse?: { wikitext: string } }>(`https://en.wikipedia.org/w/api.php?${new URLSearchParams({ format: "json", formatversion: "2", action: "parse", prop: "wikitext", redirects: "1", page: `${year} in film` })}`);
+  const films: Earner[] = highestGrossing(page.parse?.wikitext ?? "").slice(0, 10);
+  // In the first weeks of a year its own list is still empty.
+  if (films.length < 10) return new Date(now).getUTCMonth() < 3 && year === new Date(now).getUTCFullYear() ? earners(year - 1) : undefined;
+  const numbers = (await ask(`SELECT ?t (SAMPLE(?id) AS ?first) WHERE { VALUES ?t { ${films.map((f) => `${JSON.stringify(f.wiki)}@en`).join(" ")} } ?a schema:name ?t ; schema:isPartOf <https://en.wikipedia.org/> ; schema:about ?f . ?f wdt:P4947 ?id } GROUP BY ?t`)) as Row[];
+  const tmdb = new Map(numbers.map((r) => [r.t!.value, Number(r.first!.value)]));
+  return { year, films: films.map((f) => ({ ...f, ...(tmdb.get(f.wiki) && { tmdb: tmdb.get(f.wiki) }) })) };
+}
+/** KinoCheck often has several trailers of one film. The one most watched is enough. */
+async function hotTrailers(): Promise<HotTrailer[] | undefined> {
+  type Video = { youtube_video_id: string; published: string; resource: { type: string; tmdb_id: number | null } | null };
+  const at = "https://api.kinocheck.com";
+  const list = Object.entries(await json<Record<string, Video>>(`${at}/trailers/trending?language=en&limit=40`)).flatMap(([k, v]) => (/^\d+$/.test(k) ? [v] : []));
+  const found = new Map<number, HotTrailer>();
+  for (const v of list) {
+    const about = v.resource;
+    if (!about?.tmdb_id || found.has(about.tmdb_id) || !/^[\w-]{11}$/.test(v.youtube_video_id) || found.size >= 18) continue;
+    const kind = about.type === "show" ? "tv" : "movie";
+    await wait(400);
+    const { title } = await json<{ title?: string }>(`${at}/${kind === "tv" ? "shows" : "movies"}?tmdb_id=${about.tmdb_id}&language=en`);
+    // YouTube says whether other sites may show it.
+    const free = await fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${v.youtube_video_id}`, { signal: AbortSignal.timeout(10_000) }).then((r) => r.ok, () => false);
+    if (title && free) found.set(about.tmdb_id, { id: v.youtube_video_id, kind, tmdb: about.tmdb_id, title, at: v.published.slice(0, 10) });
+  }
+  return found.size >= 6 ? [...found.values()] : undefined;
+}
+const before = await optional("The last list", () => json<BoxOffice>("https://raw.githubusercontent.com/mosesadera777-dev/atlas-tv/box-office/box-office.json"));
+const [year = before?.year, hot = before?.hot] = await Promise.all([optional("Films of the year", () => earners(new Date(now).getUTCFullYear())), optional("KinoCheck", hotTrailers)]);
+for (const f of year?.films ?? []) console.log(`${year!.year}: ${f.title} ${f.gross} ${f.tmdb}`);
+for (const t of hot ?? []) console.log(`Trailer: ${t.title} ${t.at} ${t.id}`);
+const result: BoxOffice = { syncedAt: new Date(now).toISOString(), films, ...(streams.length >= 40 && { streams }), ...(year && { year }), ...(hot && { hot }) };
 await writeFile(process.argv[2], JSON.stringify(result) + "\n");

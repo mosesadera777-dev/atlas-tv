@@ -58,7 +58,9 @@ export default function AboutPage() {
       <p>
         From <a href="https://www.wikidata.org">Wikidata</a>, which says what was released when, and from the number of times each film’s page
         on Wikipedia is opened. That shows what people are curious about, not how many tickets were sold. Where the site
-        shows what films earned last weekend, the figures are from the United States and come from Trakt.
+        shows what films earned last weekend, the figures are from the United States and come from Trakt. The ten films that
+        earned most this year are from <a href="https://en.wikipedia.org">Wikipedia</a>, and the most watched trailers are chosen and posted by{" "}
+        <a href="https://kinocheck.com">KinoCheck</a>.
       </p>
       <h2>Where the series come from</h2>
       <p>

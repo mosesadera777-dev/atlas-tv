@@ -21,13 +21,42 @@ export interface Ticket {
   on?: ServiceId[];
   series?: true;
 }
+/** A trailer that many people watch now, from KinoCheck. `tmdb` is the number of its film or series. */
+export interface HotTrailer {
+  id: string;
+  kind: "movie" | "tv";
+  tmdb: number;
+  title: string;
+  /** Posted, YYYY-MM-DD. */
+  at: string;
+}
+/** A film in the list of the highest-grossing films of a year. */
+export interface Earner {
+  title: string;
+  wiki: string;
+  /** What it earned in the whole world, in dollars. */
+  gross: number;
+  tmdb?: number;
+}
 export interface BoxOffice {
   syncedAt: string;
   films: Ticket[];
   /** Films and series of the last year that belong to a streaming service. */
   streams?: Ticket[];
+  hot?: HotTrailer[];
+  year?: { year: number; films: Earner[] };
 }
-export const wikiUrl = (t: Ticket) => `https://en.wikipedia.org/wiki/${encodeURIComponent(t.wiki.replaceAll(" ", "_"))}`;
+/** The ten films of the table "Highest-grossing films" in the article "2026 in film" on English Wikipedia. */
+export function highestGrossing(wikitext: string): Earner[] {
+  const section = wikitext.split(/^==+\s*Highest-grossing films\s*==+\s*$/im)[1] ?? "";
+  const table = section.slice(section.indexOf("{|"), section.indexOf("\n|}"));
+  return table.split("\n|-").flatMap((row) => {
+    const [, wiki, shown] = /''\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\s*''/.exec(row) ?? [];
+    const gross = Number(/\$\s*([\d,]{7,})/.exec(row)?.[1].replaceAll(",", ""));
+    return wiki && gross ? [{ title: plainTitle(shown ?? wiki), wiki, gross }] : [];
+  });
+}
+export const wikiUrl = (t: Pick<Ticket, "wiki">) => `https://en.wikipedia.org/wiki/${encodeURIComponent(t.wiki.replaceAll(" ", "_"))}`;
 /** "King (2026 film)" becomes "King" */
 export const plainTitle = (article: string) => article.replace(/ \([^)]*\b(film|(mini|web |TV )?series|TV special)\)$/, "");
 

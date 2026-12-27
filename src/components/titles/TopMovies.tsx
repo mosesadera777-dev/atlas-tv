@@ -42,13 +42,12 @@ export default function TopMovies({ initial, strict = false }: { initial: BoxOff
       </>
     );
   return (
-    <section aria-labelledby="weekend" className="mb-6">
+    <section aria-labelledby="weekend" className="mb-14">
       <h2 id="weekend" className="display text-3xl sm:text-4xl">
         Last weekend
       </h2>
       <p className="mb-5 mt-2 text-muted">The ten films that earned most in the cinemas of the United States. Figures from Trakt.</p>
       {strip}
-      <h2 className="display mt-14 text-3xl sm:text-4xl">Most looked up</h2>
     </section>
   );
 }

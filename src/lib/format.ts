@@ -16,5 +16,5 @@ export const formatDate = (day: string): string =>
 export const formatPosition = (lat: number, lon: number): string =>
   `${Math.abs(lat).toFixed(1)}° ${lat < 0 ? "S" : "N"}, ${Math.abs(lon).toFixed(1)}° ${lon < 0 ? "W" : "E"}`;
 
-/** "$41.9 million" */
-export const formatMillions = (dollars: number) => (dollars >= 1e6 ? `$${(dollars / 1e6).toLocaleString("en", { maximumFractionDigits: 1 })} million` : `$${dollars.toLocaleString("en")}`);
+/** "$41.9 million", "$2.54 billion" */
+export const formatMillions = (dollars: number) => (dollars >= 1e9 ? `$${(dollars / 1e9).toLocaleString("en", { maximumFractionDigits: 2 })} billion` : dollars >= 1e6 ? `$${(dollars / 1e6).toLocaleString("en", { maximumFractionDigits: 1 })} million` : `$${dollars.toLocaleString("en")}`);
