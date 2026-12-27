@@ -41,15 +41,18 @@ const add = (id: string, url: string, part?: true) => {
 };
 const has = (c: { categories: string[] }, ...names: string[]) => names.some((n) => c.categories.includes(n));
 const weight = (c: { categories: string[] }) => (has(c, "religious") ? 3 : c.categories.length === 0 || has(c, "public", "general") ? 0 : has(c, "news") ? 1 : 2);
-/** Streams that websites play, but that are another channel or a sample. Parts of addresses, found by eye. */
+/** Streams that websites play, but that are another channel or a sample, found by eye: parts of addresses, or the channels whose website plays another. */
 const wrong = await json<string[]>("src/content/wrong-streams.json");
+/** What more than two channels of a house play on their pages is one of them, and nothing says which. */
+const shared = new Map<string, number>();
+for (const urls of Object.values(official.seen)) for (const url of new Set(urls)) shared.set(url, (shared.get(url) ?? 0) + 1);
 const listable = (id: string) => {
   const row = rows.get(id);
   return row && isListable(row, blocked) && known.has(fromRow(row).country) ? row : null;
 };
 for (const e of [...entries].sort((a, b) => Number(!!a.home) - Number(!!b.home))) if (isOwnStream(e.url, e.site)) add(e.id, e.url, e.part);
 for (const e of entries) if (official.proven[e.id]?.includes(e.url) && !isOthers(e.site)) add(e.id, e.url, e.part);
-for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url) && !wrong.some((w) => url.includes(w))) add(id, url);
+for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !wrong.includes(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url) && shared.get(url)! <= 2 && !wrong.some((w) => url.includes(w))) add(id, url);
 
 async function playlist(url: string): Promise<{ text: string; url: string; native?: true } | string> {
   try {
