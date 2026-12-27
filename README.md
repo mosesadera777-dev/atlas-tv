@@ -61,6 +61,16 @@ To take a film off, add its ID to `src/content/left-out-films.json`.
 
 A cinema room needs no server: the clock alone says which film runs and how far it is (`programme` in `src/lib/cinema.ts`).
 
+### Old classics
+
+`src/content/classics.ts` holds films from before 1931 at the Internet Archive, with the rules for choosing them. After a change, and once a week with the refresh, check them with:
+
+```bash
+node scripts/classics.mts src/data/classics.json
+```
+
+The Archive's own player shows them. Remove `trial` in `ROOMS` (`src/content/film-makers.ts`) to put the room in the menus.
+
 ## Series
 
 `src/content/series-makers.ts` lists broadcasters and producers. The workflow **Series** (every Wednesday, branch `series`) goes through their playlists and keeps those with whole episodes (`src/lib/series.ts`). Take them over with:

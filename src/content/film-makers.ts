@@ -84,13 +84,17 @@ export const MAKERS: Maker[] = [
   shorts("alter", "ALTER", "UCMOB6uDg7e-h8OuCw8dK2_Q"),
   shorts("short-of-the-week", "Short of the Week", "UCyp-EzJrdTOd9uNPvmdst-w"),
 ];
-const bySlug = new Map(MAKERS.map((m) => [m.slug, m]));
+/** Not a channel, so the collectors do not ask it. Its films are in classics.ts. */
+const ARCHIVE: Maker = { slug: "internet-archive", name: "Internet Archive", channel: "", shows: "films", room: "classics" };
+const bySlug = new Map([...MAKERS, ARCHIVE].map((m) => [m.slug, m]));
 export const getMaker = (slug: string) => bySlug.get(slug);
 
 export interface Room {
   slug: string;
   name: string;
   lead: string;
+  /** Has a page, but nothing links to it until somebody has seen it play. */
+  trial?: true;
 }
 /** Rooms of the cinema. "trailers" has its own page. */
 export const ROOMS: Room[] = [
@@ -99,6 +103,7 @@ export const ROOMS: Room[] = [
   { slug: "india", name: "Indian Cinema", lead: "Bollywood classics and dubbed films from the south, from the companies that sell them." },
   { slug: "korea", name: "Korean Classics", lead: "Restored films from the Korean Film Archive, most with English subtitles." },
   { slug: "europe", name: "European Cinema", lead: "Films from German and Italian distributors, often in those languages." },
+  { slug: "classics", name: "Old Classics", lead: "Chaplin, Keaton, Nosferatu and other films from before 1931, kept by the Internet Archive.", trial: true },
   { slug: "shorts", name: "Short Films", lead: "Award-winning short films: drama, science fiction and horror." },
   { slug: "trailers", name: "Trailers", lead: "The newest trailers, one after the other, all day long." },
 ];

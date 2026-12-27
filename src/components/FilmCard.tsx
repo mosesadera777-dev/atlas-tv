@@ -3,6 +3,8 @@
 import { Play } from "lucide-react";
 import { getMaker } from "@/content/film-makers";
 import { ownerName } from "@/content/owners";
+import { onArchive } from "@/lib/archive";
+import { pictureOf } from "@/lib/dailymotion";
 import { runs, shortTitle, type Film } from "@/lib/cinema";
 import { formatDate } from "@/lib/format";
 import { play, usePlayer } from "@/store/player";
@@ -22,7 +24,7 @@ export default function FilmCard({ film }: { film: Film }) {
         aria-label={`Play: ${name}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`https://i.ytimg.com/vi/${film.id}/mqdefault.jpg`} alt="" width={320} height={180} loading="lazy" className="size-full object-cover" />
+        <img src={pictureOf(film.id)} alt="" width={320} height={180} loading="lazy" className="size-full object-cover" />
         <span className="absolute bottom-2 left-2 flex size-10 items-center justify-center rounded-full bg-needle text-on-needle transition-transform group-hover:scale-110">
           <Play className="size-4 translate-x-px" fill="currentColor" aria-hidden="true" />
         </span>
@@ -33,7 +35,12 @@ export default function FilmCard({ film }: { film: Film }) {
           <bdi>{name}</bdi>
         </h3>
         <p className="mt-auto text-sm text-muted">
-          {from}, <time dateTime={film.at}>{formatDate(film.at)}</time>
+          {from}
+          {!onArchive(film.id) && (
+            <>
+              , <time dateTime={film.at}>{formatDate(film.at)}</time>
+            </>
+          )}
         </p>
       </div>
     </article>

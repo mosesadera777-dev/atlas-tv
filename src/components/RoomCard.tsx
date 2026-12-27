@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Play } from "lucide-react";
 import type { Room } from "@/content/film-makers";
+import { pictureOf } from "@/lib/dailymotion";
 import { shortTitle } from "@/lib/cinema";
 import { MINUTE, useNow } from "@/lib/use-now";
 import { play, usePlayer } from "@/store/player";
@@ -21,7 +22,7 @@ export default function RoomCard({ room, href }: { room: Room; href?: string }) 
       <button type="button" onClick={() => enter(room)} className="group relative block aspect-video w-full overflow-hidden bg-sunken text-left" aria-label={`Enter: ${room.name}`}>
         {now && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={`https://i.ytimg.com/vi/${now.film.id}/mqdefault.jpg`} alt="" width={320} height={180} loading="lazy" className="size-full object-cover" />
+          <img src={pictureOf(now.film.id)} alt="" width={320} height={180} loading="lazy" className="size-full object-cover" />
         )}
         <span className="absolute bottom-3 left-2 flex size-10 items-center justify-center rounded-full bg-needle text-on-needle transition-transform group-hover:scale-110">
           <Play className="size-4 translate-x-px" fill="currentColor" aria-hidden="true" />

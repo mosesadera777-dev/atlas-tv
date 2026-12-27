@@ -9,8 +9,10 @@ export const FILMS_AT = films.syncedAt;
 export const TRAILERS_AT = trailers.syncedAt;
 export const TRAILERS = (trailers.films as Film[]).toSorted((a, b) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id));
 export const FILMS_IN = byRoom(films.films as Film[]);
-export const ALL_FILMS = Object.values(FILMS_IN).flat();
-export const OPEN_ROOMS = ROOMS.filter((r) => FILMS_IN[r.slug].length >= 5);
+/** Rooms with a page. One on trial has a page that nothing links to. */
+export const ROOM_PAGES = ROOMS.filter((r) => FILMS_IN[r.slug].length >= 5);
+export const OPEN_ROOMS = ROOM_PAGES.filter((r) => !r.trial);
+export const ALL_FILMS = OPEN_ROOMS.flatMap((r) => FILMS_IN[r.slug]);
 /** The newest of every owner first, so that one busy channel does not fill the page. */
 export const newest = (list: Film[]): Film[] => {
   const place = new Map<string, number>();

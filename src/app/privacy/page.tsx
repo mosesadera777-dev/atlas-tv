@@ -25,6 +25,7 @@ export default function PrivacyPage() {
       </p>
       <h2>TV channels</h2>
       {DAILYMOTION_PLAYER && <p>Some series play from Dailymotion, and their pictures come from there. Dailymotion then sees your IP address and may use cookies of its own.</p>}
+      <p>The old classics play from the Internet Archive, and their pictures come from there. The Archive then sees your IP address.</p>
       <p>The posters in the guide to new episodes are loaded from TVmaze, which sees your IP address when they are on the page.</p>
       <p>When you watch a channel, your browser connects straight to its broadcaster, which sees your IP address like any website does. Channels marked “YouTube” open YouTube’s player, as described above.</p>
       <h2>Our own server</h2>

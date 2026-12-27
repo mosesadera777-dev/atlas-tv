@@ -8,20 +8,21 @@ import Programme from "@/components/Programme";
 import { count } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
-import { FILMS_IN, OPEN_ROOMS, newest } from "@/lib/movies";
+import { FILMS_IN, OPEN_ROOMS, ROOM_PAGES, newest } from "@/lib/movies";
 
 type Props = { params: Promise<{ room: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => OPEN_ROOMS.map(({ slug }) => ({ room: slug }));
+export const generateStaticParams = () => ROOM_PAGES.map(({ slug }) => ({ room: slug }));
 const find = async ({ params }: Props) => {
   const { room } = await params;
-  return OPEN_ROOMS.find((r) => r.slug === room);
+  return ROOM_PAGES.find((r) => r.slug === room);
 };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const room = await find(props);
   if (!room) return {};
-  return pageMetadata({ title: `${room.name}: free films, always running`, description: `${room.lead} ${count(FILMS_IN[room.slug].length, "film")}, free and without an account.`, path: `/movies/${room.slug}` });
+  const metadata = pageMetadata({ title: `${room.name}: free films, always running`, description: `${room.lead} ${count(FILMS_IN[room.slug].length, "film")}, free and without an account.`, path: `/movies/${room.slug}` });
+  return room.trial ? { ...metadata, robots: { index: false } } : metadata;
 }
 
 export default async function RoomPage(props: Props) {
@@ -46,7 +47,7 @@ export default async function RoomPage(props: Props) {
         <h2 id="films" className="display mb-6 text-3xl sm:text-4xl">
           Start one from the beginning
         </h2>
-        <FilmList initial={newest(films).slice(0, 12)} total={films.length} what="films" room={room.slug} />
+        <FilmList initial={(room.slug === "classics" ? films : newest(films)).slice(0, 12)} total={films.length} what="films" room={room.slug} />
       </section>
       <nav aria-label="Other rooms" className="mt-14">
         <h2 className="display text-2xl">Other rooms</h2>

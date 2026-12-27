@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { archiveUrl, onArchive } from "@/lib/archive";
 import { programme, shortTitle, type Film, type Showing } from "@/lib/cinema";
 import { roomFilms } from "@/lib/room-films";
 import { embedUrl, isGone, isRefused, watchForErrors } from "@/lib/youtube";
@@ -53,7 +54,7 @@ export function OnScreen({ room }: { room: string }) {
   );
 }
 
-/** YouTube's own player, opened at the scene that the room has reached. */
+/** The own player of YouTube or the Internet Archive, opened at the scene that the room has reached. */
 export default function CinemaRoom({ room }: { room: string }) {
   const [now, next] = useShowing(room);
   if (!now) return null;
@@ -63,15 +64,19 @@ export default function CinemaRoom({ room }: { room: string }) {
 function Screen({ now, next }: { now: Showing; next?: Showing }) {
   const frame = useRef<HTMLIFrameElement>(null);
   // Worked out once: a new address would start the film again.
-  const [src] = useState(() => embedUrl(now.film.id, window.location.origin, Math.min((Date.now() - now.from) / 1000, now.film.seconds - 1)));
+  const [src] = useState(() => {
+    const at = Math.min((Date.now() - now.from) / 1000, now.film.seconds - 1);
+    return onArchive(now.film.id) ? archiveUrl(now.film.id, at) : embedUrl(now.film.id, window.location.origin, at);
+  });
+  const youtube = !onArchive(now.film.id);
   const [gone, setGone] = useState(false);
   useEffect(() => {
-    if (!frame.current) return;
+    if (!frame.current || !youtube) return;
     return watchForErrors(frame.current, (code) => {
       if (isGone(code)) setGone(true);
       else if (isRefused(code)) usePlayer.setState({ doubt: true });
     });
-  }, []);
+  }, [youtube]);
   // The message about one film must not stay for the next.
   useEffect(() => () => usePlayer.setState({ doubt: false }), []);
   if (gone)

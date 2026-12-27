@@ -45,6 +45,7 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
     const words = plain(query).split(/\s+/).filter(Boolean);
     const list = all.filter((f) => {
       const maker = getMaker(f.by);
+      if (!room && ROOMS.some((r) => r.trial && r.slug === maker?.room)) return false;
       if (place && maker?.room !== place) return false;
       if (by && f.by !== by) return false;
       if (length && f.seconds >= 5400 !== (length === "long")) return false;
@@ -54,7 +55,7 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
     if (what === "trailers" || changed) return list;
     const front = new Set(initial.map((f) => f.id));
     return [...initial, ...list.filter((f) => !front.has(f.id))];
-  }, [all, initial, query, place, by, length, what, changed]);
+  }, [all, initial, query, room, place, by, length, what, changed]);
   const list = found.filter((f) => !refused.includes(f.id));
   const makers = useMemo(() => [...new Set((all ?? initial).map((f) => f.by))].flatMap((slug) => getMaker(slug) ?? []).sort((a, b) => a.name.localeCompare(b.name)), [all, initial]);
   const waiting = needsAll && !all && !failed && what === "films";
@@ -77,7 +78,7 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
             {!room && (
               <select value={place} onChange={(e) => again(setPlace)(e.target.value)} aria-label="Kind of film" className="field">
                 <option value="">Every kind</option>
-                {ROOMS.filter((r) => r.slug !== "trailers").map((r) => (
+                {ROOMS.filter((r) => r.slug !== "trailers" && !r.trial).map((r) => (
                   <option key={r.slug} value={r.slug}>
                     {r.name}
                   </option>

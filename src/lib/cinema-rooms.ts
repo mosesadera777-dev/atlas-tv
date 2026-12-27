@@ -1,4 +1,5 @@
 import { ROOMS, getMaker } from "@/content/film-makers";
+import classics from "@/data/classics.json";
 import leftOut from "@/content/left-out-films.json";
 import { isFilm, mixed, type Film } from "./cinema";
 
@@ -10,5 +11,5 @@ const fits = (f: Film) => {
 
 export function byRoom(films: Film[]): Record<string, Film[]> {
   const groups = Map.groupBy(films.filter(fits), (f) => getMaker(f.by)?.room ?? "");
-  return Object.fromEntries(ROOMS.map((r) => [r.slug, mixed(groups.get(r.slug) ?? [])]));
+  return Object.fromEntries(ROOMS.map((r) => [r.slug, r.slug === "classics" ? (classics.films as Film[]) : mixed(groups.get(r.slug) ?? [])]));
 }
