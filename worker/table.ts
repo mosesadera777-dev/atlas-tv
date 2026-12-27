@@ -25,7 +25,7 @@ export async function table(slug: string, env: Env, ctx: ExecutionContext): Prom
       return null;
     }
   };
-  const data = await cached<TableData>(`table/${slug}`, 900, ctx, async () => {
+  const fresh = await cached<TableData>(`table/${slug}`, 900, ctx, async () => {
     const [ranks, played] = await Promise.all([get<ApiStandings>("standings"), get<ApiMatches>(`matches?dateFrom=${day(-8)}&dateTo=${day(1)}`)]);
     if (!ranks && !played) return null;
     const total = ranks?.standings?.filter((s) => s.type === "TOTAL") ?? [];
@@ -37,8 +37,13 @@ export async function table(slug: string, env: Env, ctx: ExecutionContext): Prom
       .map((m) => ({ at: m.utcDate, home: team(m.homeTeam), away: team(m.awayTeam), score: [m.score.fullTime.home!, m.score.fullTime.away!] as [number, number] }))
       .sort((a, b) => b.at.localeCompare(a.at))
       .slice(0, 12);
-    return { rows, results };
+    // Only half of it came: better asked again soon than kept.
+    return ranks && played ? { rows, results } : null;
   });
+  // The last table beats none, for the moments when the ten calls are used up.
+  const spare = `table-spare/${slug}`;
+  const data = fresh ?? (await cached<TableData>(spare, 172800, ctx, async () => null));
+  if (fresh) await cached(spare, 172800, ctx, async () => fresh);
   return data
     ? Response.json(data, { headers: { "Cache-Control": "public, max-age=300" } })
     : Response.json({ error: "unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });

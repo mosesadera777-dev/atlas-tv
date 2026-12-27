@@ -3,7 +3,7 @@
  * league or federation that owns the rights, followed by broadcasters that
  * bought rights and show matches free on YouTube in the countries they serve.
  *
- * Every channel ID was read from the channel's own page on 26 December 2026.
+ * Every channel ID was read from the channel's own page on 26 and 27 December 2026.
  * Never add one from memory or by its handle: @CAF_Online and @EFL, for
  * example, belong to people who have nothing to do with those bodies.
  */
@@ -47,7 +47,7 @@ export const LEAGUES: League[] = [
     about: "European football’s governing body: Champions League moments, national teams and youth competitions." },
   { slug: "premier-league", name: "Premier League", group: "Europe", country: "GB", channel: "UCG5qGWdu8nIRZqJ_GgDwQ-w", quiet: true, site: "https://www.premierleague.com",
     fixtures: { file: "en.1", timeZone: "Europe/London" }, data: "PL",
-    about: "England’s top division. Live matches belong to paid broadcasters almost everywhere, so expect goals, archive and analysis here." },
+    about: "England’s top division, with highlights from the clubs and broadcasters of nearly every match. Whole matches are free in only a few countries." },
   { slug: "womens-super-league", name: "Women’s Super League", group: "Europe", country: "GB", channel: "UCnQpt1UxLq00NFULxTDHMww", site: "https://www.wslfootball.com",
     about: "England’s top women’s division, and one of the most generous channels in football: it posts matches in full." },
   { slug: "fa-cup", name: "FA Cup", group: "Europe", country: "GB", channel: "UCChcWqwYXCEs657MQ00qVWA", site: "https://www.thefa.com",
@@ -223,6 +223,33 @@ export const LEAGUES: League[] = [
   { slug: "cbs-golazo", name: "CBS Sports Golazo", group: "Broadcasters", country: "US", channel: "UCET00YnetHT7tOpu12v8jxg", site: "https://www.cbssports.com/soccer", limited: true, quiet: true,
     covers: ["uefa", "serie-a", "efl", "spfl"],
     about: "Extended highlights from the Champions League, Serie A and the English Football League." },
+  { slug: "sportynet", name: "SportyNet", group: "Broadcasters", country: "BR", channel: "UCMcc9elPZGpg6eU4i3YaCpA", site: "https://www.youtube.com/@SportyNetBrasil", limited: true,
+    covers: ["laliga", "serie-a", "bundesliga"],
+    about: "A free Brazilian sports channel that shows matches of LALIGA, Serie A and the Bundesliga live, in Portuguese." },
+  { slug: "nbc-sports", name: "NBC Sports", group: "Broadcasters", country: "US", channel: "UCqZQlzSHbVJrwrn5XvzrzcA", site: "https://www.nbcsports.com/soccer/premier-league", limited: true, quiet: true,
+    covers: ["premier-league"],
+    about: "Highlights of every Premier League match for the United States, minutes after the end." },
+  { slug: "sky-sports-pl", name: "Sky Sports Premier League", group: "Broadcasters", country: "GB", channel: "UCNAf1k0yIjyGu3k9BwAg3lg", site: "https://www.skysports.com/premier-league", limited: true, quiet: true,
+    covers: ["premier-league"],
+    about: "Premier League highlights from the British broadcaster, on the evening of the match." },
+  { slug: "stan-sport", name: "Stan Sport Football", group: "Broadcasters", country: "AU", channel: "UC0jPwNs4B7yJySNewHan5hQ", site: "https://www.stan.com.au/football", limited: true, quiet: true,
+    covers: ["premier-league"],
+    about: "Highlights of every Premier League match for Australia." },
+  { slug: "dazn-futbol", name: "DAZN Fútbol", group: "Broadcasters", country: "ES", channel: "UCz9FiMLz6SOgR_4VEFvjeIA", site: "https://www.dazn.com/es-ES", limited: true, quiet: true,
+    covers: ["premier-league", "laliga", "serie-a"],
+    about: "Highlights of Premier League, LALIGA and Serie A matches for Spain." },
+  { slug: "dazn-fussball", name: "DAZN Fußball", group: "Broadcasters", country: "DE", channel: "UClBFnQJMlinWDCvfSXj60CA", site: "https://www.dazn.com/de-DE", limited: true, quiet: true,
+    covers: ["laliga", "serie-a"],
+    about: "Highlights of LALIGA and Serie A matches, in German." },
+  { slug: "sky-sport-it", name: "Sky Sport Italy", group: "Broadcasters", country: "IT", channel: "UCAvNr5DMVncoJnJAotXOjOQ", site: "https://sport.sky.it", limited: true, quiet: true,
+    covers: ["premier-league"],
+    about: "Goals and highlights of Premier League matches, in Italian." },
+  { slug: "canal-sport", name: "CANAL+ Sport", group: "Broadcasters", country: "FR", channel: "UC8ggH3zU61XO0nMskSQwZdA", site: "https://www.canalplus.com/sport", limited: true, quiet: true,
+    covers: ["premier-league", "uefa"],
+    about: "The big matches of the Premier League and the Champions League in short, in French." },
+  { slug: "bein-australia", name: "beIN SPORTS Australia", group: "Broadcasters", country: "AU", channel: "UCsY7UM8d2sGHhWP_nj7WYjQ", site: "https://www.beinsports.com/en-au", limited: true, quiet: true,
+    covers: ["efl", "spfl"],
+    about: "Highlights of the English Football League and the Scottish Premiership for Australia." },
 ];
 
 const bySlug = new Map(LEAGUES.map((l) => [l.slug, l]));

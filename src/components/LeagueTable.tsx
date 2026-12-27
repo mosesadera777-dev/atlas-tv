@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { TableData } from "@/lib/table-types";
 
 /** Results and table. They need a key at football-data.org, and stay invisible without it. */
-export default function LeagueTable({ slug }: { slug: string }) {
+export default function LeagueTable({ slug, results = true }: { slug: string; results?: boolean }) {
   const [data, setData] = useState<TableData | null>(null);
   useEffect(() => {
     const control = new AbortController();
@@ -15,10 +15,10 @@ export default function LeagueTable({ slug }: { slug: string }) {
       .catch(() => {});
     return () => control.abort();
   }, [slug]);
-  if (!data || (data.rows.length === 0 && data.results.length === 0)) return null;
+  if (!data || (data.rows.length === 0 && (data.results.length === 0 || !results))) return null;
   return (
     <div className="space-y-10">
-      {data.results.length > 0 && (
+      {results && data.results.length > 0 && (
         <section aria-labelledby="results">
           <h2 id="results" className="display text-2xl">
             Results
@@ -66,7 +66,7 @@ export default function LeagueTable({ slug }: { slug: string }) {
           </table>
         </section>
       )}
-      <p className="text-sm text-muted">Football data provided by the Football-Data.org API.</p>
+      {results && <p className="text-sm text-muted">Football data provided by the Football-Data.org API.</p>}
     </div>
   );
 }

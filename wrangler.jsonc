@@ -9,9 +9,9 @@
   // Branches get a preview of their own under a workers.dev address. The block
   // can be empty, but Cloudflare cannot build previews without it.
   "previews": {},
-  // The memory of the Telegram bot, the lists of the streaming services, and those of Trakt. Free, and there is nothing to create by hand.
-  "durable_objects": { "bindings": [{ "name": "TELEGRAM", "class_name": "TelegramMemory" }, { "name": "STREAMING", "class_name": "StreamingMemory" }, { "name": "TRAKT", "class_name": "TraktMemory" }] },
-  "migrations": [{ "tag": "telegram-1", "new_sqlite_classes": ["TelegramMemory"] }, { "tag": "streaming-1", "new_sqlite_classes": ["StreamingMemory"] }, { "tag": "trakt-1", "new_sqlite_classes": ["TraktMemory"] }],
+  // The memory of the Telegram bot, the lists of the streaming services, those of Trakt, and the matches of the big leagues. Free, and there is nothing to create by hand.
+  "durable_objects": { "bindings": [{ "name": "TELEGRAM", "class_name": "TelegramMemory" }, { "name": "STREAMING", "class_name": "StreamingMemory" }, { "name": "TRAKT", "class_name": "TraktMemory" }, { "name": "FOOTBALL", "class_name": "FootballMemory" }] },
+  "migrations": [{ "tag": "telegram-1", "new_sqlite_classes": ["TelegramMemory"] }, { "tag": "streaming-1", "new_sqlite_classes": ["StreamingMemory"] }, { "tag": "trakt-1", "new_sqlite_classes": ["TraktMemory"] }, { "tag": "football-1", "new_sqlite_classes": ["FootballMemory"] }],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",

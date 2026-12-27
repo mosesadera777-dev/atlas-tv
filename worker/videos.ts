@@ -9,6 +9,7 @@ export interface Env {
   YOUTUBE_API_KEY?: string;
   /** Optional, free: football-data.org. Adds results and league tables. */
   FOOTBALL_DATA_KEY?: string;
+  FOOTBALL?: DurableObjectNamespace;
   /** Optional: themoviedb.org. Free only while the site earns nothing; see README. */
   TMDB_API_KEY?: string;
   /** Optional, free, also for commercial use: trakt.tv. Films and series, with the box office. */
@@ -168,7 +169,8 @@ export async function videos(slug: string, env: Env, ctx: ExecutionContext, coun
   const league = getLeague(slug);
   if (!league) return Response.json({ error: "not_found" }, { status: 404 });
   const list = await cached<Checked>(`videos-4/${league.slug}`, seconds(env), ctx, async () => {
-    const both = (l: League) => [l.busy ? schedule(l, env.YOUTUBE_API_KEY) : feed(l, "live", 15), feed(l, "videos", 15)];
+    // Those that never broadcast matches have nothing in their list of broadcasts.
+    const both = (l: League) => l.quiet && l.covers ? [feed(l, "videos", 15)] : [l.busy ? schedule(l, env.YOUTUBE_API_KEY) : feed(l, "live", 15), feed(l, "videos", 15)];
     const own = both(league);
     const others = broadcastersOf(league.slug).flatMap(both).map(async (part) => (await part).filter((v) => v.league === league.slug));
     return check(merge(...(await Promise.all([...own, ...others]))).slice(0, 2 * IDS_PER_CALL), env, league.slug);

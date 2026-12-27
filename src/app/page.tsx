@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BigLeagues from "@/components/BigLeagues";
 import InDemand from "@/components/InDemand";
 import Hero from "@/components/hero/Hero";
 import JsonLd from "@/components/JsonLd";
@@ -24,7 +25,7 @@ import { count, formatNumber } from "@/lib/format";
 import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
-import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
+import { CHANNELS, TV_COUNTRIES, allMatches, bigPlan } from "@/lib/tv";
 import { CARDS, BOX_OFFICE, DEMAND } from "@/lib/shows";
 import { runs } from "@/lib/cinema";
 import { ALL_FILMS, OPEN_ROOMS, TRAILERS } from "@/lib/movies";
@@ -68,6 +69,18 @@ export default function Home() {
             </Link>
           </p>
           <TopSeries />
+        </section>
+        <section aria-labelledby="football" className="mt-20">
+          <h2 id="football" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Football: the big leagues
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            Premier League, LALIGA, Serie A, Bundesliga, Ligue 1 and Champions League: scores, the next matches, and official highlights to play right here.{" "}
+            <Link href="/football" className="link">
+              See all football
+            </Link>
+          </p>
+          <BigLeagues short plan={bigPlan(6)} />
         </section>
         <section aria-labelledby="tv" className="mt-20">
           <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">

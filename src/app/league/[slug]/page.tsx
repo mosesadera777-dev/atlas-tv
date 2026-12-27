@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
+import BigLeagues from "@/components/BigLeagues";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountryPlate from "@/components/CountryPlate";
+import FreeRights from "@/components/FreeRights";
 import Fixtures from "@/components/Fixtures";
 import JsonLd from "@/components/JsonLd";
 import LeagueTable from "@/components/LeagueTable";
@@ -11,6 +13,7 @@ import VideoList from "@/components/VideoList";
 import { LEAGUES, getLeague } from "@/content/leagues";
 import { PREDICTOR_LEAGUES, predictorPath } from "@/content/predictor";
 import { breadcrumbList, videoList } from "@/lib/jsonld";
+import { isBig } from "@/lib/football";
 import { clip, pageMetadata } from "@/lib/metadata";
 import { fixturesOf, videosOf } from "@/lib/tv";
 
@@ -23,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!league) return {};
   const whole = videosOf(league.slug).some((v) => v.match);
   return pageMetadata({
-    title: `${league.name}: free ${whole ? "matches and highlights" : "highlights"}`,
-    description: clip(`Watch ${league.name} on its official channel, free. ${league.about}`),
+    title: isBig(league.slug) ? `${league.name}: scores, table and free highlights` : `${league.name}: free ${whole ? "matches and highlights" : "highlights"}`,
+    description: clip(isBig(league.slug) ? `Scores, next matches, table and official highlights of the ${league.name}, free. ${league.about}` : `Watch ${league.name} on its official channel, free. ${league.about}`),
     path: `/league/${league.slug}`,
   });
 }
@@ -40,7 +43,9 @@ export default async function LeaguePage({ params }: Props) {
     { name: "Football", path: "/football" },
     { name: league.name, path: `/league/${league.slug}` },
   ];
-  const aside = fixtures.length > 0 || league.data;
+  // The big leagues have a board with their matches, their videos and the table.
+  const big = isBig(league.slug) ? league.slug : undefined;
+  const aside = !big && (fixtures.length > 0 || league.data);
   return (
     <div className="shell pt-8 sm:pt-12">
       <JsonLd graph={[breadcrumbList(crumbs), videoList(videos.slice(0, 12))]} />
@@ -61,7 +66,17 @@ export default async function LeaguePage({ params }: Props) {
           )}
         </p>
       </header>
-      <div className={`mt-12 grid gap-12 ${aside ? "lg:grid-cols-[minmax(0,1fr)_21rem]" : ""}`}>
+      {big && (
+        <>
+          <h2 className="sr-only">Matches</h2>
+          <div className="mt-10">
+            <BigLeagues only={big} plan={{ [big]: fixtures.slice(0, 40) }} />
+          </div>
+          <FreeRights only={big} />
+          <h2 className="display mt-20 text-3xl sm:text-4xl">From the channels</h2>
+        </>
+      )}
+      <div className={`${big ? "mt-6" : "mt-12"} grid gap-12 ${aside ? "lg:grid-cols-[minmax(0,1fr)_21rem]" : ""}`}>
         <section aria-labelledby="videos" className={`min-w-0 ${aside ? "lg:[&_article]:min-w-0" : ""}`}>
           <h2 id="videos" className="sr-only">
             Videos

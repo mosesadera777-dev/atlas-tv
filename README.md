@@ -1,6 +1,6 @@
 # Atlas TV
 
-Free football from the official channels of 70 leagues and federations and 12 broadcasters, and live television from around the world, on the dial of [Atlas Radio](https://atlas-radio.com).
+Free football from the official channels of 70 leagues and federations and their broadcasters, and live television from around the world, on the dial of [Atlas Radio](https://atlas-radio.com).
 
 - Live broadcasts and whole matches, newest first, found automatically in each league's official YouTube feed.
 - A page for every league with its videos and planned fixtures.
@@ -150,7 +150,15 @@ To take a series off, add its slug to `src/content/left-out-series.json`. A play
 - **Football:** only the official channel of a league, a federation, or a broadcaster that bought the rights. Broadcasters file their matches under the competition named in the title (`src/lib/competition.ts`). Read the channel ID from the channel's own page. Handles are no proof: some obvious ones belong to strangers.
 - **Television:** only streams that provably come from the broadcaster: on its own domain, on a second domain of the same owner, in its named account at a delivery company (`src/lib/channel-rules.ts`), or played by its own website (`src/lib/proof.ts`). To take a channel off, add its ID to `src/content/left-out.json` and take the list over again.
 - **Films and trailers:** only channels of whoever made the film or sells it, never of people who collect films, and only videos that are open in every country. Look up each channel with `scripts/find-film-makers.mts`: @DisneyStudios and @MovieSphere, for example, belong to strangers.
+- **Clubs of the big leagues:** `src/content/clubs.ts`, with the channel ID read from the club's own page. At the start of a season take out the clubs that went down and add those that came up; `npx vitest run tests/football.test.ts` names the ones that are missing.
+- **Who shows the big leagues free:** `src/content/free-rights.ts`, looked up by hand, each with its source. Update `FREE_RIGHTS_AT` when you check it, and check it all before a new season.
 - **Big matches:** `src/content/free-matches.ts`, looked up by hand. List one only when the broadcaster has announced it, and update `FREE_MATCHES_AT`.
+
+## The big leagues
+
+`/football`, the home page and the pages of the big leagues show scores, results with their official videos, and the next matches. The Durable Object `FootballMemory` (`worker/football.ts`) keeps them fresh by itself: every minute while a match is on, else every five minutes. Matches and scores come from football-data.org. The videos come from the public feeds of the leagues, the clubs and the broadcasters, which cost no YouTube quota; `readVideo` in `src/lib/football.ts` recognises the match in the title and rejects a video with another score. With `YOUTUBE_API_KEY` the memory also asks where each video may be shown and what is live. Visitors only ever read what is already there (`/api/football`).
+
+Without `FOOTBALL_DATA_KEY` the pages show the season plan from `src/data/football.json` and no scores.
 
 ## The predictor
 
@@ -170,7 +178,7 @@ The Worker works without them. Never put them in a file; store them in the Cloud
 | `TMDB_API_KEY` | themoviedb.org | Films in Discover. Only while the site earns nothing |
 | `TRAKT_CLIENT_ID` | [Trakt](https://developer.trakt.tv/docs/create-an-app), free, needs a GitHub account | Box office, trending, search and details of films and series in Discover. Advertisements allowed. Only its lists while there is a TMDB key |
 | `STREAMING_KEY` | [Streaming Availability API](https://developers.movieofthenight.com), free plan, no payment card | The services' own top lists and new titles on the page Streaming, with links to each title. Commercial use allowed |
-| `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
+| `FOOTBALL_DATA_KEY` | football-data.org | Scores, results, tables and match videos of the big leagues, and newer results for the predictor |
 | `TELEGRAM_BOT_TOKEN` | @BotFather on Telegram | The bot. Make it an administrator of the channel |
 | `TELEGRAM_CHAT_ID` | Your channel, such as `@name` | Where slips and results are posted |
 

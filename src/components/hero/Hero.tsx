@@ -27,6 +27,9 @@ export default function Hero() {
         <a href="#demand" className="key min-h-12 px-4 text-base">
           New
         </a>
+        <a href="#football" className="key min-h-12 px-4 text-base">
+          Football
+        </a>
         <a href="#tv" className="key min-h-12 px-4 text-base">
           Live TV
         </a>

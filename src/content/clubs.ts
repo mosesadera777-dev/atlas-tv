@@ -1,0 +1,125 @@
+/**
+ * The clubs of the five biggest leagues, with the official channel on which most of them post highlights of their matches.
+ *
+ * Every channel was looked up in Wikidata (CC0) or by its handle, and its own page was then opened on 27 December 2026: it
+ * names the club and links to the club's website. Never add one from memory: @hullcityafc and @nffc belong to strangers.
+ *
+ * `name` is the club's name at football-data.org and in openfootball, `short` is what people call it, and `also` lists
+ * other names that titles use, without accents and in small letters.
+ */
+export interface Club {
+  name: string;
+  short: string;
+  channel?: string;
+  also?: string[];
+}
+const club = (name: string, short: string, channel?: string, ...also: string[]): Club => ({ name, short, ...(channel && { channel }), ...(also.length && { also }) });
+
+export const CLUBS: Record<string, Club[]> = {
+  "premier-league": [
+    club("AFC Bournemouth", "Bournemouth", "UCeOCuVSSweaEj6oVtJZEKQw"),
+    club("Arsenal FC", "Arsenal", "UCpryVRk_VDudG8SHXgWcG0w"),
+    club("Aston Villa FC", "Aston Villa", "UCICNP0mvtr0prFwGUQIABfQ", "villa"),
+    club("Brentford FC", "Brentford", "UCAalMUm3LIf504ItA3rqfug"),
+    club("Brighton & Hove Albion FC", "Brighton", "UCf-cpC9WAdOsas19JHipukA", "brighton hove albion"),
+    club("Chelsea FC", "Chelsea", "UCU2PacFf99vhb3hNiYDmxww"),
+    club("Coventry City FC", "Coventry", "UCch_NWdo3JWKngAyO9XlycA", "coventry city"),
+    club("Crystal Palace FC", "Crystal Palace", "UCWB9N0012fG6bGyj486Qxmg", "palace"),
+    club("Everton FC", "Everton", "UCtK4QAczAN2mt2ow_jlGinQ"),
+    club("Fulham FC", "Fulham", "UC2VLfz92cTT8jHIFOecC-LA"),
+    club("Hull City AFC", "Hull City", "UC8MRV5E-Bi5qWomGjOF0ZQg", "hull"),
+    club("Ipswich Town FC", "Ipswich", "UCjNwxJec96lMWgCXjEDhXgQ", "ipswich town"),
+    club("Leeds United FC", "Leeds", "UCyQcJHDN4uYfPa1DHzKVSnw", "leeds united"),
+    club("Liverpool FC", "Liverpool", "UC9LQwHZoucFT94I2h6JOcjw"),
+    club("Manchester City FC", "Man City", "UCkzCjdRMrW2vXLx8mvPVLdQ", "manchester city"),
+    club("Manchester United FC", "Man United", "UC6yW44UGJJBvYTlfC7CRg2Q", "manchester united", "man utd"),
+    club("Newcastle United FC", "Newcastle", "UCywGl_BPp9QhD0uAcP2HsJw", "newcastle united"),
+    club("Nottingham Forest FC", "Nottingham Forest", "UCyAxjuAr8f_BFDGCO3Htbxw", "forest", "nott m forest", "nottm forest"),
+    club("Sunderland AFC", "Sunderland", "UCrw-7k6yJc0EMJdf-0BAkoQ"),
+    club("Tottenham Hotspur FC", "Tottenham", "UCEg25rdRZXg32iwai6N6l0w", "tottenham hotspur", "spurs"),
+  ],
+  laliga: [
+    club("Athletic Club", "Athletic Club", "UCUiLE_NqFKarAXFhhmXiIFA", "athletic bilbao", "athletic", "bilbao"),
+    club("CA Osasuna", "Osasuna", "UC2JTagDPIChbcEeiLjypuYA"),
+    club("Club Atlético de Madrid", "Atlético Madrid", "UCuzKFwdh7z2GHcIOX_tXgxA", "atletico de madrid", "atletico", "atleti"),
+    club("Deportivo Alavés", "Alavés", "UC5yHOZPDde9RWodH5bn4QgA", "deportivo alaves"),
+    club("Elche CF", "Elche", "UCeY_BssoWHlT-juP90UcZZg"),
+    club("FC Barcelona", "Barcelona", "UC14UlmYlSNiQCBe9Eookf_A", "barca"),
+    club("Getafe CF", "Getafe", "UC34fUqq4rxJc0cj5Hart0zQ"),
+    club("Levante UD", "Levante", "UCvOegN2N1FGPPv4xBNN2F9A"),
+    club("Málaga CF", "Málaga", "UCo_PhWZulZooYfQRo00vU-Q"),
+    club("RC Celta de Vigo", "Celta", "UCCJLVZYqRb_85b2Flpg04cg", "celta de vigo", "celta vigo"),
+    club("RC Deportivo La Coruña", "Deportivo", "UCY2s1XaPzO60Hu6M_YZCTgA", "deportivo la coruna", "deportivo de la coruna", "a coruna", "la coruna", "depor"),
+    club("RCD Espanyol de Barcelona", "Espanyol", "UClywhnD01yUU5kO6OgAeHUQ", "espanyol de barcelona", "rcdespanyol"),
+    club("Rayo Vallecano de Madrid", "Rayo Vallecano", "UCUTkI-vFAO7BjfpqIDFO8rQ", "rayo"),
+    club("Real Betis Balompié", "Real Betis", "UCeB7JZwcar2fVoK2w2f9OwA", "betis"),
+    club("Real Madrid CF", "Real Madrid", "UCWV3obpZVGgJ3j9FVhEjF2Q", "r madrid"),
+    club("Real Racing Club de Santander", "Racing", "UCPkCdE745MkHLx8YWOwi8ew", "real racing club", "racing santander", "racing de santander", "santander"),
+    club("Real Sociedad de Fútbol", "Real Sociedad", "UCfeqewEKWQ8CXY8OiXoMxxw"),
+    club("Sevilla FC", "Sevilla", "UCLy9lmj_0cqffXUzbGHNmYA", "sevilha"),
+    club("Valencia CF", "Valencia", "UCgvyo5x49J8ht5H9imKfxMQ"),
+    club("Villarreal CF", "Villarreal", "UC0MLWyQ0L7uEZY8wbkDSTkw"),
+  ],
+  "serie-a": [
+    club("AC Milan", "Milan", "UCKcx1uK38H4AOkmfv4ywlrg", "ac milan", "ac mailand"),
+    club("AC Monza", "Monza", "UCgFNZmFK4tLKPpXpvJGS9dQ"),
+    club("ACF Fiorentina", "Fiorentina", "UC9nwpWq73kl4e2a51d1aCog", "florenz"),
+    club("AS Roma", "Roma", "UCLttSYJ6kPtlcurY96kXkQw", "as rom"),
+    club("Atalanta BC", "Atalanta", "UC0R-isVeRhMDe3vFTWP5Spg", "atalanta bergamo"),
+    club("Bologna FC 1909", "Bologna", "UCaUywe79ysewBvPXljIZ__w"),
+    club("Cagliari Calcio", "Cagliari", "UCKPvGWyCL62gKy-i_Fz_CJA"),
+    club("Como 1907", "Como", "UCCSgBfz78cc9JmIN7a7MCSg", "como 1907"),
+    club("FC Internazionale Milano", "Inter", "UCvXzEblUa0cfny4HAJ_ZOWw", "inter milan", "inter mailand", "internazionale"),
+    club("Frosinone Calcio", "Frosinone", "UC-lahCu_0mqWm8ZlUzhK4Wg"),
+    club("Genoa CFC", "Genoa", "UCcFYiZvNtDbvVak3wEj3usA"),
+    club("Juventus FC", "Juventus", "UCLzKhsxrExAC6yAdtZ-BOWw", "juve", "juventus turin"),
+    club("Parma Calcio 1913", "Parma", "UCXKXzx4PG8dcqExNJ5npUkg"),
+    club("SS Lazio", "Lazio", "UCVtDCsB0UlIkDn2kjsva3WA", "lazio rom"),
+    club("SSC Napoli", "Napoli", "UCTnCzHi0P6MH83er5OfZbzQ", "neapel", "ssc neapel"),
+    club("Torino FC", "Torino", "UCD-Q9QNPEmhrxyZb2yn3juA"),
+    club("US Lecce", "Lecce", "UCzc84VvVxLbeCQ2wYXV0VOg"),
+    club("US Sassuolo Calcio", "Sassuolo", "UCok6j2Pw2VsM-QYP_bmwU6g"),
+    club("Udinese Calcio", "Udinese"),
+    club("Venezia FC", "Venezia", "UCnEHLZTZugy5GHk8yhTH1JA"),
+  ],
+  bundesliga: [
+    club("1. FC Köln", "Köln", "UCQZhvmm636X6I5rrnLFBp1w", "koeln", "cologne", "colonia"),
+    club("1. FC Union Berlin", "Union Berlin", "UCexHeD0RsxZFZoKLhhR_IUQ", "union", "fcu"),
+    club("1. FSV Mainz 05", "Mainz", "UCMT1hwsDgOEMhS2dIfD3e6A", "mainz 05", "m05"),
+    club("Bayer 04 Leverkusen", "Leverkusen", "UCSMZmPVql528Cph9WPvt0GA", "bayer 04 leverkusen", "bayer leverkusen", "bayer 04"),
+    club("Borussia Dortmund", "Dortmund", "UCK8rTVgp3-MebXkmeJcQb1Q", "borussia dortmund", "bvb"),
+    club("Borussia Mönchengladbach", "Mönchengladbach", "UCcAV1UxgHz4czIBJp9zwNyg", "borussia monchengladbach", "borussia m gladbach", "m gladbach", "gladbach", "bmg"),
+    club("Eintracht Frankfurt", "Frankfurt", "UCDFp4bscTFm8hYxCBx-tIXg", "eintracht frankfurt", "sge"),
+    club("FC Augsburg", "Augsburg", "UCMH-8bjKSpk1eNVwN2U8VLA", "fca"),
+    club("FC Bayern München", "Bayern", "UCZkcxFIsqW5htimoUQKA0iA", "bayern munchen", "bayern munich", "bayern de munique", "bayern munique"),
+    club("FC Schalke 04", "Schalke", "UCEa_Oh2Ut2G05AGue5QNUzA", "schalke 04", "s04"),
+    club("Hamburger SV", "Hamburg", "UCUegZz1N_lW_5mKORkYykCw", "hamburger sv", "hamburger", "hsv", "hamburgo"),
+    club("RB Leipzig", "Leipzig", "UCkZwB4IGoNBvRmVT2gaO4XA", "rb leipzig", "rbl"),
+    club("SC Freiburg", "Freiburg", "UC_atVJpGbIdjIa9OC6E3yJA", "scf", "friburgo"),
+    club("SC Paderborn 07", "Paderborn", "UC-7BCMDgIT65THho_ZBXtTw"),
+    club("SV 07 Elversberg", "Elversberg", "UCCKh_CjS8h8LoisKS-AIehQ"),
+    club("SV Werder Bremen", "Bremen", "UCdjedrfgyFQEkqbkq1DJf3w", "werder bremen", "werder"),
+    club("TSG 1899 Hoffenheim", "Hoffenheim", "UCYnzpk_ECf4E2QWc9DBWjBQ", "tsg"),
+    club("VfB Stuttgart", "Stuttgart", "UCNjHTx_URHNiZvjW-uzIf4Q", "vfb"),
+  ],
+  "ligue-1": [
+    club("AJ Auxerre", "Auxerre"),
+    club("AS Monaco FC", "Monaco", "UCHy548EHHX9f-ETJlm18Jiw", "as monaco"),
+    club("Angers SCO", "Angers", "UC_tAu9uLd6s4zHYHg4UY07g"),
+    club("ES Troyes AC", "Troyes", "UCAJoyOQBOoLikYtP75cwzqQ", "estac", "estac troyes"),
+    club("FC Lorient", "Lorient", "UC1LeTxFgKYwMeQjRjLyGRTQ"),
+    club("Le Havre AC", "Le Havre", undefined, "havre ac", "havre", "hac"),
+    club("Le Mans FC", "Le Mans", undefined, "au mans", "mans"),
+    club("Lille OSC", "Lille", "UCae9u1pNGzaklyZC8OKkeCQ", "losc", "losc lille"),
+    club("OGC Nice", "Nice", "UCAvm8jHWe-8K2kZK-7ynIHA", "ogcn"),
+    club("Olympique Lyonnais", "Lyon", "UCzHCZXmqIdjqRnpdp0l_T6g", "olympique lyonnais", "ol"),
+    club("Olympique de Marseille", "Marseille", "UCoKweTwEeA-D9vuSVw_Z_DQ", "olympique de marseille", "o marseille", "om", "marselha"),
+    club("Paris FC", "Paris FC", "UCYh5fX_dsAbmpoh5Ihee45A"),
+    club("Paris Saint-Germain FC", "PSG", "UCt9a_qP9CqHCNwilf-iULag", "paris saint germain", "paris sg"),
+    club("RC Strasbourg Alsace", "Strasbourg", "UCfxu0LuxvMKtHjPX9faYVpg", "rc strasbourg"),
+    club("Racing Club de Lens", "Lens", "UCE-f1Taamum6q2S-Ve4koSw", "rc lens"),
+    club("Stade Brestois 29", "Brest", "UC0IUjVIiL24hZx73DahzITA", "stade brestois", "brestois"),
+    club("Stade Rennais FC 1901", "Rennes", undefined, "stade rennais", "rennais"),
+    club("Toulouse FC", "Toulouse", "UCYXs6c0q6Fdlltd5SyrQnjw", "tefece", "tfc"),
+  ],
+};

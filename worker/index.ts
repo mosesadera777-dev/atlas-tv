@@ -10,10 +10,11 @@ import { TelegramMemory, telegram } from "./telegram.ts";
 import { StreamingMemory, freeElsewhere, streaming } from "./streaming.ts";
 import { titles } from "./titles.ts";
 import { TraktMemory } from "./trakt.ts";
+import { FootballMemory, football } from "./football.ts";
 import { table } from "./table.ts";
 import { boxOffice, demand, newEpisodes, trailers } from "./lists.ts";
 
-export { StreamingMemory, TelegramMemory, TraktMemory };
+export { FootballMemory, StreamingMemory, TelegramMemory, TraktMemory };
 
 /*
  * The site itself is static and is served without running this code. Only
@@ -38,6 +39,7 @@ export default {
       const part = slug === "" ? 1 : Number(slug);
       if (Number.isInteger(part) && part >= 1 && part <= PARTS) return matches(part, env, ctx, country);
     }
+    if (name === "football") return football(env, ctx, country);
     if (name === "videos") return videos(slug, env, ctx, country);
     if (name === "stations") return stations(country);
     if (name === "live-now") return liveNow(slug, env, ctx);

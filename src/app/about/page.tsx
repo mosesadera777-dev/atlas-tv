@@ -23,6 +23,10 @@ export default function AboutPage() {
         somebody else.
       </p>
       <p>
+        For the big leagues we also follow the clubs themselves. Atlas TV reads the titles of their new videos, finds the match each one
+        belongs to, and puts it next to the score. If a title is unclear, the match stays without a video.
+      </p>
+      <p>
         Some broadcasters also show matches that they bought the rights to on their own YouTube channels, usually only in the countries
         they serve. Atlas TV asks YouTube where each video may be shown and lists it only there. That is why somebody in Portugal or Brazil
         may see matches here that you do not.
