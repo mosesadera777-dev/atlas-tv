@@ -10,6 +10,7 @@ import { SITE_ORIGIN, SITE_URL } from "../src/config/site.ts";
 import { fromRow, isListable, isOthers, isOwnStream, type Channel } from "../src/lib/channel-rules.ts";
 import { firstVariant } from "../src/lib/playlist.ts";
 import { isLasting } from "../src/lib/proof.ts";
+import { COUNTRIES, REGIONS } from "../src/data/countries.ts";
 import { sameChannel } from "../src/lib/same-channel.ts";
 import { PER_CALL, type OnAir } from "../src/lib/on-air.ts";
 import { readDirectory } from "./directory.mts";
@@ -20,6 +21,11 @@ const AT_ONCE = 40;
 const PATIENCE = 15_000;
 /** YouTube channels to ask about. Each costs about 3 of the 10,000 free units that YouTube gives the site a day. */
 const ASK = Number(process.env.ASK ?? 700);
+/** A continent to ask first. */
+const FIRST = process.env.FIRST ?? "";
+const goesFirst = new Set(COUNTRIES.filter((c) => FIRST && REGIONS[c.region] === FIRST).map((c) => c.code));
+/** Countries with fewer channels than this also get those that are on YouTube for some hours a day. */
+const FEW = 40;
 
 const json = async <T,>(path: string) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8")) as T;
 /** What the broadcasters' websites said. See scripts/find-official.mts. */
@@ -35,13 +41,15 @@ const add = (id: string, url: string, part?: true) => {
 };
 const has = (c: { categories: string[] }, ...names: string[]) => names.some((n) => c.categories.includes(n));
 const weight = (c: { categories: string[] }) => (has(c, "religious") ? 3 : c.categories.length === 0 || has(c, "public", "general") ? 0 : has(c, "news") ? 1 : 2);
+/** Streams that websites play, but that are another channel or a sample. Parts of addresses, found by eye. */
+const wrong = await json<string[]>("src/content/wrong-streams.json");
 const listable = (id: string) => {
   const row = rows.get(id);
   return row && isListable(row, blocked) && known.has(fromRow(row).country) ? row : null;
 };
 for (const e of [...entries].sort((a, b) => Number(!!a.home) - Number(!!b.home))) if (isOwnStream(e.url, e.site)) add(e.id, e.url, e.part);
 for (const e of entries) if (official.proven[e.id]?.includes(e.url) && !isOthers(e.site)) add(e.id, e.url, e.part);
-for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url)) add(id, url);
+for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url) && !wrong.some((w) => url.includes(w))) add(id, url);
 
 async function playlist(url: string): Promise<{ text: string; url: string; native?: true } | string> {
   try {
@@ -121,7 +129,11 @@ if (tokenUrl && tokenKey) {
   for (const c of chosen.values()) perCountry[c.country] = (perCountry[c.country] ?? 0) + 1;
   const tubeOf = new Map(before.filter((c) => c.tube).map((c) => [c.tube!, c]));
   const same = new Set(await json<string[]>("src/content/same-channel.json"));
+  /** The channel of a parent company or a platform, which many websites link to, is never that of one of them. */
+  const linked = new Map<string, number>();
+  for (const [name] of Object.values(official.youtube)) linked.set(name, (linked.get(name) ?? 0) + 1);
   const wanted = Object.entries(official.youtube)
+    .filter(([, [name]]) => linked.get(name)! <= 4)
     .flatMap(([ids, names]) => {
       const free = ids.split(" ").filter((id) => listable(id) && !chosen.has(id)).map((id) => fromRow(rows.get(id)!)).sort((a, b) => weight(a) - weight(b) || a.name.length - b.name.length);
       return free.length === 0 ? [] : names.filter((n) => /^(UC[\w-]{22}|@[\w.%-]{3,60}|user\/[\w.%-]{2,60})$/.test(n)).slice(0, 1).map((name) => ({ list: free, c: free[0], name }));
@@ -129,8 +141,8 @@ if (tokenUrl && tokenKey) {
     // Never asked first, then those asked longest ago.
     .sort((a, b) => (official.asked[a.name] ?? "").localeCompare(official.asked[b.name] ?? "") || weight(a.c) - weight(b.c));
   // One from each country in turn, those with the fewest channels first, so that small countries get their share.
-  const queues = [...Map.groupBy(wanted, (w) => w.c.country)].sort(([a], [b]) => (perCountry[a] ?? 0) - (perCountry[b] ?? 0)).map(([, q]) => q);
-  const order: typeof wanted = [];
+  const queues = [...Map.groupBy(wanted.filter((w) => !goesFirst.has(w.c.country)), (w) => w.c.country)].sort(([a], [b]) => (perCountry[a] ?? 0) - (perCountry[b] ?? 0)).map(([, q]) => q);
+  const order: typeof wanted = wanted.filter((w) => goesFirst.has(w.c.country)).slice(0, ASK);
   for (let i = 0; order.length < Math.min(ASK, wanted.length); i++) for (const q of queues) if (q[i] && order.length < ASK) order.push(q[i]);
   const byName = new Map(order.map((w) => [w.name, w.list]));
   // Those already on the site are asked again every time.
@@ -144,7 +156,7 @@ if (tokenUrl && tokenKey) {
   let token = await pass();
   for (let i = 0; i < names.length; i += PER_CALL) {
     if (i % 300 === 0) token = await pass(); // it lasts five minutes
-    const res = await fetch(`${SITE_URL}/api/on-air`, { method: "POST", headers: { Authorization: token, "Content-Type": "application/json" }, body: JSON.stringify(names.slice(i, i + PER_CALL)) }).catch(() => null);
+    const res = await fetch(`${SITE_URL}/api/on-air?any=1`, { method: "POST", headers: { Authorization: token, "Content-Type": "application/json" }, body: JSON.stringify(names.slice(i, i + PER_CALL)) }).catch(() => null);
     const group = names.slice(i, i + PER_CALL);
     if (!res?.ok) {
       const why = (await res?.text().catch(() => "")) ?? "";
@@ -159,6 +171,8 @@ if (tokenUrl && tokenKey) {
     for (const live of (await res.json()) as OnAir[]) {
       if (tubes.has(live.channel)) continue;
       const says = `${live.name}: ${live.title}`;
+      const around = live.hours >= 10;
+      if (!around && !tubeOf.has(live.asked) && !byName.get(live.asked)!.some((c) => (perCountry[c.country] ?? 0) < FEW)) continue;
       const c = byName.get(live.asked)!.find((c) => !chosen.has(c.id) && (same.has(c.id) || sameChannel([c.name, ...(rows.get(c.id)?.alt_names ?? "").split(";")], says)));
       if (!c) {
         elsewhere.add(live.asked);
@@ -169,7 +183,7 @@ if (tokenUrl && tokenKey) {
       tubes.add(live.channel);
       const home = !!live.allowed || (live.blocked?.length ?? 0) > 20;
       const about = fromRow(rows.get(c.id)!);
-      chosen.set(c.id, { ...about, url: "", video: live.video, tube: live.channel, says, ...(home && { home }), languages: languages.get(c.id) ?? [] });
+      chosen.set(c.id, { ...about, url: "", video: live.video, tube: live.channel, says, ...(!around && { part: true as const }), ...(home && { home }), languages: languages.get(c.id) ?? [] });
     }
     for (const n of group) if (!elsewhere.has(n)) askedNow[n] = today;
   }

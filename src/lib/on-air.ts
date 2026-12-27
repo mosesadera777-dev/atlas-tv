@@ -9,6 +9,8 @@ export interface OnAir {
   title: string;
   video: string;
   name: string;
+  /** On the air for so long already. Below ten only when asked for with "?any=1". */
+  hours: number;
   allowed?: string[];
   blocked?: string[];
 }

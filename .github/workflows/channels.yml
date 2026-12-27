@@ -7,6 +7,9 @@ on:
       ask:
         description: How many YouTube channels to ask about (3 units of the daily 10,000 each)
         default: "700"
+      first:
+        description: A continent to ask about first, such as Africa
+        default: ""
   schedule:
     - cron: "12 8 * * 4"
 permissions:
@@ -24,6 +27,7 @@ jobs:
       - run: mkdir result && node scripts/channels.mts result/channels.json
         env:
           ASK: ${{ inputs.ask || '700' }}
+          FIRST: ${{ inputs.first }}
       - env:
           TOKEN: ${{ github.token }}
         run: |

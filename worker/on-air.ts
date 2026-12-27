@@ -9,6 +9,8 @@ const HOURS = 3600_000;
 /** On the air for longer than this, it is a television channel and not a program. */
 const AROUND_THE_CLOCK = 10 * HOURS;
 
+const old = (v: Item) => Date.now() - Date.parse(v.liveStreamingDetails?.actualStartTime ?? "") > AROUND_THE_CLOCK;
+
 interface Item {
   id: string;
   snippet: { title: string; channelTitle: string; liveBroadcastContent?: string };
@@ -18,8 +20,8 @@ interface Item {
 }
 
 /**
- * Which YouTube channels are on the air around the clock. Costs about 3 of 10,000 free units a day for each channel,
- * so only our own workflow may ask (scripts/channels.mts).
+ * Which YouTube channels are on the air around the clock, and with "?any=1" also those that are on the air just now.
+ * Costs about 3 of 10,000 free units a day for each channel, so only our own workflow may ask (scripts/channels.mts).
  */
 export async function onAir(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST" || !(await fromOurWorkflow(request, SITE_URL))) return Response.json({ error: "forbidden" }, { status: 403 });
@@ -29,6 +31,7 @@ export async function onAir(request: Request, env: Env): Promise<Response> {
   if (!Array.isArray(names) || names.length > PER_CALL || !names.every((n): n is string => typeof n === "string" && NAME.test(n)))
     return Response.json({ error: "bad_request" }, { status: 400 });
 
+  const longEnough = new URL(request.url).searchParams.has("any") ? 0 : AROUND_THE_CLOCK;
   const ask = youtube(key);
   try {
     const found = await Promise.all(
@@ -39,9 +42,9 @@ export async function onAir(request: Request, env: Env): Promise<Response> {
         if (listed.length === 0) return null;
         const items = await ask<Item>("videos", { part: "snippet,status,contentDetails,liveStreamingDetails", fields: FIELDS, id: listed.map((i) => i.contentDetails.videoId).join() });
         const live = items
-          .filter((v) => v.snippet.liveBroadcastContent === "live" && v.status?.embeddable !== false && Date.now() - Date.parse(v.liveStreamingDetails?.actualStartTime ?? "") > AROUND_THE_CLOCK)
-          .sort((a, b) => Number(b.liveStreamingDetails?.concurrentViewers ?? 0) - Number(a.liveStreamingDetails?.concurrentViewers ?? 0))[0];
-        return live ? { asked, channel, title: live.snippet.title, video: live.id, name: live.snippet.channelTitle, ...live.contentDetails?.regionRestriction } : null;
+          .filter((v) => v.snippet.liveBroadcastContent === "live" && v.status?.embeddable !== false && Date.now() - Date.parse(v.liveStreamingDetails?.actualStartTime ?? "") > longEnough)
+          .sort((a, b) => Number(old(b)) - Number(old(a)) || Number(b.liveStreamingDetails?.concurrentViewers ?? 0) - Number(a.liveStreamingDetails?.concurrentViewers ?? 0))[0];
+        return live ? { asked, channel, title: live.snippet.title, video: live.id, name: live.snippet.channelTitle, hours: Math.floor((Date.now() - Date.parse(live.liveStreamingDetails?.actualStartTime ?? "")) / HOURS), ...live.contentDetails?.regionRestriction } : null;
       })
     );
     return Response.json(found.filter((f) => f !== null));

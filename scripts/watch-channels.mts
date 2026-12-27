@@ -32,10 +32,13 @@ async function open(): Promise<Page> {
   await page.addScriptTag({ content: hls });
   return page;
 }
-const watch = (page: Page, { url, native }: Channel): Promise<Watched> =>
+/** Small pictures of the channels that are not on the site yet, to see by eye that the right one plays. */
+const frames: Record<string, string> = {};
+const onSite = new Set(channels.map((c) => c.id));
+const watch = (page: Page, { url, native }: Channel): Promise<Watched & { frame?: string }> =>
   page.evaluate(
     ({ url, native, patience }) =>
-      new Promise<Watched>((done) => {
+      new Promise<Watched & { frame?: string }>((done) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const Hls = (window as any).Hls;
         const old = document.querySelector("video")!;
@@ -43,6 +46,15 @@ const watch = (page: Page, { url, native }: Channel): Promise<Watched> =>
         old.replaceWith(video);
         video.muted = true;
         const from = performance.now();
+        const frame = (from: HTMLVideoElement) => {
+          try {
+            const canvas = Object.assign(document.createElement("canvas"), { width: 200, height: 112 });
+            canvas.getContext("2d")!.drawImage(from, 0, 0, 200, 112);
+            return canvas.toDataURL("image/jpeg", 0.6);
+          } catch {
+            return ""; // the browser's own player does not give its pictures away
+          }
+        };
         let player = native ? null : new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
         let alone = false;
         /** The browser's own player, as in src/components/TvSet.tsx. */
@@ -58,7 +70,7 @@ const watch = (page: Page, { url, native }: Channel): Promise<Watched> =>
         let repaired = false;
         let first = -1;
         let over = false;
-        const end = (result: Watched) => {
+        const end = (result: Watched & { frame?: string }) => {
           if (over) return;
           over = true;
           clearInterval(look);
@@ -70,7 +82,7 @@ const watch = (page: Page, { url, native }: Channel): Promise<Watched> =>
         const look = setInterval(() => {
           if (video.readyState >= 2 && first < 0) first = video.currentTime;
           const after = Math.round((performance.now() - from) / 100) / 10;
-          if (first >= 0 && video.currentTime - first > 0.8) end({ ok: true, after, lines: video.videoHeight, ...(alone && { native: true }) });
+          if (first >= 0 && video.currentTime - first > 0.8) end({ ok: true, after, frame: frame(video), lines: video.videoHeight, ...(alone && { native: true }) });
           else if (after > patience) end({ ok: false, why: why || (first < 0 ? "nothing came" : "stands still") });
         }, 250);
         if (!player) return own();
@@ -133,7 +145,9 @@ async function round(list: Channel[], together: number) {
       while (next < list.length) {
         const c = list[next++];
         const limit = new Promise<Watched>((done) => setTimeout(() => done({ ok: false, why: "hangs" }), (PATIENCE + 15) * 1000));
-        result[c.id] = await Promise.race([(c.twitch ? watchTwitch(page, c.twitch) : watch(page, c)).catch((e: Error) => ({ ok: false, why: `crash ${e.message.slice(0, 60)}` })), limit]);
+        const { frame, ...seen }: Watched & { frame?: string } = await Promise.race([(c.twitch ? watchTwitch(page, c.twitch) : watch(page, c)).catch((e: Error) => ({ ok: false, why: `crash ${e.message.slice(0, 60)}` })), limit]);
+        result[c.id] = seen;
+        if (frame && !onSite.has(c.id)) frames[c.id] = frame;
         if (result[c.id].why === "hangs" || result[c.id].why?.startsWith("crash")) {
           void page.close().catch(() => {});
           page = await open();
@@ -151,5 +165,6 @@ const bad = mine.filter((c) => !result[c.id].ok);
 console.log(`${mine.length - bad.length} of ${mine.length} play`);
 for (const c of bad) console.log(`${c.country} | ${c.name} | ${c.home ? "home only" : ""} | ${result[c.id].why} | ${c.twitch ? "Twitch" : new URL(c.url).hostname}`);
 await writeFile(output, JSON.stringify(result));
+await writeFile(`frames-${part}.json`, JSON.stringify(frames));
 await browser.close();
 process.exit(0);

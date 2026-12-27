@@ -26,7 +26,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}
-          path: part-${{ matrix.part }}.json
+          path: |
+            part-${{ matrix.part }}.json
+            frames-${{ matrix.part }}.json
   together:
     needs: watch
     runs-on: ubuntu-latest
@@ -38,7 +40,8 @@ jobs:
       - env:
           TOKEN: ${{ github.token }}
         run: |
-          mkdir result && jq -s '{syncedAt: (now | todate), channels: add}' parts/*.json > result/watched.json
+          mkdir result && jq -s '{syncedAt: (now | todate), channels: add}' parts/part-*.json > result/watched.json
+          jq -s add parts/frames-*.json > result/frames.json
           cd result && git init -q -b watched
           git config user.name mosesadera777-dev
           git config user.email 360282601+mosesadera777-dev@users.noreply.github.com

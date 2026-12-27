@@ -29,7 +29,7 @@ export async function library(what: string, request: Request, env: Env): Promise
       const found = await Promise.all(
         (list as string[]).map(async (asked): Promise<About | null> => {
           const [c] = await ask<Item>("channels", { part: "snippet,statistics", fields: "items(id,snippet(title,description,customUrl,country),statistics(subscriberCount,videoCount))", ...byName(asked) });
-          return c ? { asked, channel: c.id, name: c.snippet.title, handle: c.snippet.customUrl, country: c.snippet.country, about: c.snippet.description.slice(0, 300), subscribers: Number(c.statistics.subscriberCount ?? 0), videos: Number(c.statistics.videoCount ?? 0) } : null;
+          return c ? { asked, channel: c.id, name: c.snippet.title, handle: c.snippet.customUrl, country: c.snippet.country, about: c.snippet.description.slice(0, 1000), subscribers: Number(c.statistics.subscriberCount ?? 0), videos: Number(c.statistics.videoCount ?? 0) } : null;
         })
       );
       return Response.json(found.filter((f) => f !== null));
