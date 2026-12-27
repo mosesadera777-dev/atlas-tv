@@ -13,6 +13,7 @@ export interface Env {
   TMDB_API_KEY?: string;
   /** Optional, free, also for commercial use: trakt.tv. Films and series, with the box office. */
   TRAKT_CLIENT_ID?: string;
+  TRAKT?: DurableObjectNamespace;
   /** Optional, free, also for commercial use: movieofthenight.com. What the streaming services show. */
   STREAMING_KEY?: string;
   STREAMING?: DurableObjectNamespace;

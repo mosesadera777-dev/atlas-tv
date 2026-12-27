@@ -37,6 +37,8 @@ export interface PersonCard {
 export interface Row {
   id: "boxoffice" | "trending" | "series" | "theaters" | "today" | "upcoming";
   list: TitleCard[];
+  /** When this one is not from the source of the others. */
+  from?: Source;
 }
 export interface Rows {
   source: Source;

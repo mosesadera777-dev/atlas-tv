@@ -1,10 +1,10 @@
 import type { Guide } from "../src/lib/new-episodes.ts";
-import { pictureUrl, SORTS, type Episode, type Found, type Genres, type PersonCard, type Rows, type Season, type Sort, type Source, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
+import { pictureUrl, SORTS, type Episode, type Found, type Genres, type PersonCard, type Row, type Rows, type Season, type Sort, type Source, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
 import { cached } from "./cache.ts";
 import { guide } from "./lists.ts";
 import { answer, date, Refused, score, today } from "./source.ts";
 import { streamTitle } from "./streaming.ts";
-import { pauseTrakt, traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
+import { ALL_LISTS, pauseTrakt, traktBrowse, traktGenres, traktKey, traktPerson, traktPicture, traktPictureOf, traktRows, traktSearch, traktSeason, traktTitle } from "./trakt.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -261,10 +261,18 @@ async function mazeRows(ctx: ExecutionContext): Promise<Rows> {
     ].filter((r) => r.list.length > 0),
   };
 }
-/** Trakt does not say what is on today without an account. TVmaze does. */
-async function withToday(rows: Promise<Rows>, ctx: ExecutionContext): Promise<Rows> {
-  const [{ rows: list, ...rest }, maze] = await Promise.all([rows, mazeRows(ctx).catch(() => null)]);
-  return { ...rest, rows: [...list, ...(maze?.rows.filter((r) => r.id === "today") ?? [])] };
+const ORDER_OF_ROWS: Row["id"][] = ["boxoffice", "theaters", "series", "trending", "today", "upcoming"];
+/** The lists of Trakt, as far as there are any, and the rest from the next source. What is on today, Trakt does not say. */
+async function rowsOf(key: string | undefined, env: Env, ctx: ExecutionContext): Promise<Rows> {
+  const first = await traktRows(env);
+  const whole = first.length === ALL_LISTS;
+  const rest = await (key && !whole ? tmdbRows(key, ctx) : mazeRows(ctx)).catch((e) => {
+    if (!first.length) throw e;
+    return { source: "trakt" as const, rows: [] };
+  });
+  // At TVmaze "trending" are series too, so with the series of Trakt there is no need for them.
+  const others = rest.rows.filter((r) => !first.some((f) => f.id === r.id || (f.id === "series" && r.id === "trending" && rest.source === "tvmaze")));
+  return { source: whole ? "trakt" : rest.source, rows: [...first, ...others].sort((a, b) => ORDER_OF_ROWS.indexOf(a.id) - ORDER_OF_ROWS.indexOf(b.id)) };
 }
 async function mazeSearch(query: string): Promise<Found> {
   const q = new URLSearchParams({ q: query });
@@ -335,7 +343,7 @@ export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", en
 export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string, again = false): Promise<Response> {
   const [what, number, sub, last] = parts;
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
-  const { key: own, state } = await traktKey(env, ctx);
+  const { key: own, now } = await traktKey(env, ctx);
   const key = env.TMDB_API_KEY?.trim();
   const source: Source = own ? "trakt" : key ? "tmdb" : "tvmaze";
   const id = whole(number);
@@ -343,8 +351,8 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   // Kept for every visitor, so the source is asked once.
   const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-3/${source}/${name}`, seconds, ctx, make);
   try {
-    if (what === "source") return send({ source, trakt: state }, 60);
-    if (what === "rows") return send(await keep(HOUR, "rows", () => (own ? withToday(traktRows(own), ctx) : key ? tmdbRows(key, ctx) : mazeRows(ctx))), 900);
+    if (what === "source") return send({ source, trakt: now.state, lists: now.lists }, 60);
+    if (what === "rows") return send(await cached(`titles-3/rows/${key ? "tmdb" : ""}/${now.stamp}`, HOUR, ctx, () => rowsOf(key, env, ctx)), 900);
     if (what === "search") {
       const q = (query.get("q") ?? "").trim().replace(/\s+/g, " ").toLowerCase().slice(0, 80);
       if (q.length < 2) return problem("too_short", 400);
@@ -385,7 +393,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
     if (status === 404) return problem("not_found", 404);
     // Now the next source answers. Films and series have the same numbers there, people do not.
     if (own && !again) {
-      await pauseTrakt(own, error);
+      await pauseTrakt(own, now, error);
       if (what !== "person") return titles(parts, query, env, ctx, country, true);
     }
     console.warn(`titles ${what}: ${status === -1 ? "unexpected answer" : `refused with ${status}`}`);

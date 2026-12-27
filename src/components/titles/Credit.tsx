@@ -6,7 +6,7 @@ import { useTitles } from "@/lib/use-titles";
 
 /** Who the data is from. TMDB asks for its logo and for this sentence, word for word. */
 export default function Credit({ where = false, streaming = false, titles = true }: { where?: boolean; streaming?: boolean; titles?: boolean }) {
-  const { data } = useTitles<{ source: Source }>("source");
+  const { data } = useTitles<{ source: Source; lists?: number }>("source");
   if (!data && !streaming) return null;
   return (
     <div className="mt-12 max-w-[68ch] space-y-3 text-sm text-muted">
@@ -19,7 +19,7 @@ export default function Credit({ where = false, streaming = false, titles = true
           .
         </p>
       )}
-      {titles && data?.source === "trakt" && (
+      {titles && (data?.source === "trakt" || !!data?.lists) && (
         <p>
           Films and series from{" "}
           <a href="https://trakt.tv" target="_blank" rel="noopener" className="link">

@@ -63,7 +63,7 @@ A cinema room needs no server: the clock alone says which film runs and how far 
 
 ### Discover: details of films and series
 
-`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks the first of three sources that has a working key: Trakt (`worker/trakt.ts`), TMDB, TVmaze. Trakt's [policy](https://developer.trakt.tv/docs/api-use-policy) allows sites with advertisements without a further agreement. It asks for the sentence on the page About, and that its pictures are kept and not linked, so they come through our own server. It deletes a key that is not used for 30 days. Films and series have the same numbers with Trakt and TMDB, so addresses do not change. Without Trakt:
+`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks the first of three sources that has a working key: Trakt (`worker/trakt.ts`), TMDB, TVmaze. Trakt's [policy](https://developer.trakt.tv/docs/api-use-policy) allows sites with advertisements without a further agreement. It asks for the sentence on the page About, and that its pictures are kept and not linked, so they come through our own server. It deletes a key that is not used for 30 days. Trakt counts requests by internet address, and Workers share theirs, so it often answers "too many requests". One Durable Object (`TraktMemory`) therefore fetches the four lists for everybody, waits as long as Trakt says, and keeps them for up to a week. How it stands: `/api/titles/source`. Films and series have the same numbers with Trakt and TMDB, so addresses do not change. Without Trakt:
 
 | | Without a key | With `TMDB_API_KEY` |
 | --- | --- | --- |

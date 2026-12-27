@@ -1,4 +1,4 @@
-import type { Episode, Found, Genres, PersonCard, Rows, Season, Sort, TitleCard } from "../src/lib/titles.ts";
+import type { Episode, Found, Genres, PersonCard, Row, Season, Sort, TitleCard } from "../src/lib/titles.ts";
 import type { Kept } from "./titles.ts";
 import { cached } from "./cache.ts";
 import type { Env } from "./videos.ts";
@@ -85,36 +85,84 @@ function card(kind: Kind, raw: RawTitle | undefined): TitleCard[] {
 const cards = (list: Entry[]) => list.flatMap((e) => (e.movie ? card("movie", e.movie) : card("tv", e.show)));
 const once = (list: TitleCard[]) => [...new Map(list.map((t) => [t.kind + t.id, t])).values()];
 
-/** Whether the key works. Without this, a wrong key would take the page down instead of leaving it to the next source. */
-const check = (key: string): Promise<TraktState> =>
-  trakt<Entry[]>(key, "movies/boxoffice").then(
-    (l) => (Array.isArray(l) ? "works" : "unexpected answer"),
-    trouble
-  );
-const trouble = (e: unknown): TraktState => (e instanceof Refused && e.status ? `refused with ${e.status}${e.limit ? `: ${e.limit}` : ""}` : "no answer");
-/** "works", or in a few words why not. Shown at /api/titles/source, so it must never hold the key. */
-export type TraktState = string;
-
-export async function traktRows(key: string): Promise<Rows> {
-  const list = (path: string, fields: Record<string, string> = {}) => trakt<Entry[]>(key, path, { limit: "20", ...fields });
-  const day = today();
-  // All or nothing: with a part of them, the page would have holes that the next source does not have.
-  const [boxoffice, movies, series, upcoming] = await Promise.all([
-    list("movies/boxoffice").then((l) => l.flatMap((e) => card("movie", e.movie).map((t) => ({ ...t, ...(e.revenue && { earned: e.revenue }) })))),
-    list("movies/trending").then(cards),
-    list("shows/trending").then(cards),
-    list("movies/anticipated", { limit: "40" }).then((l) => cards(l).filter((t) => !t.date || t.date > day).slice(0, 20)),
-  ]);
-  return {
-    source: "trakt",
-    rows: [
-      { id: "boxoffice" as const, list: boxoffice },
-      { id: "trending" as const, list: movies },
-      { id: "series" as const, list: series },
-      { id: "upcoming" as const, list: upcoming },
-    ].filter((r) => r.list.length > 0),
-  };
+const list = (key: string, path: string, limit = 20) => trakt<Entry[]>(key, path, { limit: String(limit) });
+const LISTS = {
+  boxoffice: async (key: string) => (await list(key, "movies/boxoffice")).flatMap((e) => card("movie", e.movie).map((t) => ({ ...t, ...(e.revenue && { earned: e.revenue }) }))),
+  series: async (key: string) => cards(await list(key, "shows/trending")),
+  trending: async (key: string) => cards(await list(key, "movies/trending")),
+  upcoming: async (key: string) => cards(await list(key, "movies/anticipated", 40)).filter((t) => !t.date || t.date > today()).slice(0, 20),
+} satisfies Partial<Record<Row["id"], (key: string) => Promise<TitleCard[]>>>;
+type ListId = keyof typeof LISTS;
+type Lists = Partial<Record<ListId, { at: number; list: TitleCard[] }>>;
+/** The box office changes once a week, the others by the hour. */
+const FRESH_FOR = 6 * 3600_000;
+const TOO_OLD = 7 * 86_400_000;
+/** Then it waits for the next visitor. */
+const MOST_TRIES = 14;
+interface Standing {
+  /** "works", or in a few words why not. Shown at /api/titles/source, so it must never hold the key. */
+  state: string;
+  lists: Lists;
 }
+const trouble = (e: unknown) => (e instanceof Refused && e.status ? `refused with ${e.status}${e.wait ? `, try again in ${e.wait} s` : ""}` : "no answer");
+
+/**
+ * Keeps the lists of Trakt. Our server shares its address on the internet with many others, and Trakt counts requests by
+ * address, so it often refuses for a few minutes. One object for the whole world asks, waits as long as Trakt says (or
+ * longer, after several refusals), and keeps each list as soon as it has it.
+ */
+export class TraktMemory {
+  private ctx: DurableObjectState;
+  private env: Env;
+  constructor(ctx: DurableObjectState, env: Env) {
+    this.ctx = ctx;
+    this.env = env;
+  }
+  private async old(): Promise<ListId[]> {
+    const lists = (await this.ctx.storage.get<Lists>("lists")) ?? {};
+    return (Object.keys(LISTS) as ListId[]).filter((id) => Date.now() - (lists[id]?.at ?? 0) > FRESH_FOR);
+  }
+  async fetch(): Promise<Response> {
+    const key = this.env.TRAKT_CLIENT_ID?.trim();
+    const { storage } = this.ctx;
+    const name = key && (await stateName(key));
+    const isNew = name !== (await storage.get<string>("key"));
+    if (isNew) await storage.put({ key: name, tries: 0, state: "not tried yet" });
+    if (key && (await this.old()).length > 0 && (isNew || (await storage.getAlarm()) === null)) await storage.setAlarm(Date.now());
+    const lists = Object.entries((await storage.get<Lists>("lists")) ?? {}).filter(([, l]) => Date.now() - l.at < TOO_OLD);
+    return Response.json({ state: (await storage.get<string>("state")) ?? "not tried yet", lists: Object.fromEntries(lists) } satisfies Standing);
+  }
+  async alarm(): Promise<void> {
+    const key = this.env.TRAKT_CLIENT_ID?.trim();
+    if (!key) return;
+    const { storage } = this.ctx;
+    for (const id of await this.old()) {
+      try {
+        const found = await LISTS[id](key);
+        const lists = (await storage.get<Lists>("lists")) ?? {};
+        await storage.put({ lists: { ...lists, [id]: { at: Date.now(), list: found } }, state: "works", tries: 0 });
+      } catch (e) {
+        const tries = ((await storage.get<number>("tries")) ?? 0) + 1;
+        await storage.put({ state: trouble(e), tries: tries < MOST_TRIES ? tries : 0 });
+        console.warn(`trakt ${id}: ${trouble(e)}`);
+        const wait = Math.max((e instanceof Refused && e.wait) || 0, Math.min(5 * 2 ** tries, 3600));
+        if (tries < MOST_TRIES) await storage.setAlarm(Date.now() + (wait + 1 + Math.random() * 5) * 1000);
+        return;
+      }
+    }
+  }
+}
+const standing = async (env: Env): Promise<Standing> => {
+  const { TRAKT: all } = env;
+  return all ? (await all.get(all.idFromName("trakt")).fetch("https://memory/")).json<Standing>() : { state: "no memory", lists: {} };
+};
+/** The lists that Trakt has given so far, in the order of the page. */
+export const traktRows = async (env: Env): Promise<Row[]> => {
+  const { lists } = await standing(env);
+  return (Object.keys(LISTS) as ListId[]).flatMap((id) => (lists[id]?.list.length ? { id, list: lists[id].list, from: "trakt" as const } : []));
+};
+export const ALL_LISTS = Object.keys(LISTS).length;
+
 export async function traktSearch(key: string, words: string, page: number): Promise<Found> {
   // These have a meaning in their search.
   const query = words.replace(/[+\-&|!(){}[\]^"~*?:/\\]+/g, " ").trim();
@@ -212,20 +260,28 @@ export async function traktPerson(key: string, id: number): Promise<Found> {
   return { source: "trakt", titles: once(all.flatMap((c) => cards([c as Entry]))).slice(0, 60), people: [], more: false };
 }
 
+/** Only a hash of the key is part of the name, so that a new key does not inherit the trouble of the old one. */
 const stateName = async (key: string) => {
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
-  return `trakt-state/${[...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  return `trakt-state-2/${[...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
 };
-/** Leaves Trakt alone for five minutes, after it refused something. */
-export async function pauseTrakt(key: string, e: unknown): Promise<void> {
-  await caches.default.put(new Request(`https://cache.atlas-tv.internal/${await stateName(key)}`), Response.json({ state: trouble(e) }, { headers: { "Cache-Control": "public, max-age=300" } }) as never);
+export interface TraktState {
+  state: string;
+  /** How many lists there are, and a number that changes with them. */
+  lists: number;
+  stamp: number;
 }
-/** The key, if there is one and it works, and how it stands. Asked again every five minutes. */
-export async function traktKey(env: Env, ctx: ExecutionContext): Promise<{ key?: string; state: TraktState }> {
+/** Asks Trakt for no details for five minutes, after it refused some. Its lists are still shown. */
+export async function pauseTrakt(key: string, now: TraktState, e: unknown): Promise<void> {
+  await caches.default.put(new Request(`https://cache.atlas-tv.internal/${await stateName(key)}`), Response.json({ ...now, state: trouble(e) }, { headers: { "Cache-Control": "public, max-age=300" } }) as never);
+}
+/** The key, if there is one and it worked last time, and how it stands. */
+export async function traktKey(env: Env, ctx: ExecutionContext): Promise<{ key?: string; now: TraktState }> {
   const key = env.TRAKT_CLIENT_ID?.trim();
-  if (!key) return { state: "no key" };
-  // A new key is tried at once, not after five minutes. Only a hash of it is part of the name.
-  const { state } = (await cached(await stateName(key), 300, ctx, async () => ({ state: await check(key) })))!;
-  if (state !== "works") console.warn(`titles: Trakt: ${state}. The next source takes over.`);
-  return { state, ...(state === "works" && { key }) };
+  if (!key) return { now: { state: "no key", lists: 0, stamp: 0 } };
+  const now = (await cached(await stateName(key), 30, ctx, async (): Promise<TraktState> => {
+    const { state, lists } = await standing(env);
+    return { state, lists: Object.keys(lists).length, stamp: Object.values(lists).reduce((sum, l) => sum + l.at, 0) };
+  }))!;
+  return { now, ...(now.state === "works" && { key }) };
 }

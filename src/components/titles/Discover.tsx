@@ -64,7 +64,7 @@ function RowsView({ boxOffice }: { boxOffice: BoxOffice }) {
   return (
     <div className="space-y-14">
       {data.rows.map((r) => {
-        const [title, lead] = NAMES[data.source][r.id];
+        const [title, lead] = NAMES[r.from ?? data.source][r.id];
         return (
           <section key={r.id} aria-labelledby={r.id}>
             <h2 id={r.id} className="display text-3xl sm:text-4xl">

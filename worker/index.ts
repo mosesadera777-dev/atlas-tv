@@ -8,10 +8,11 @@ import { stations } from "./stations.ts";
 import { TelegramMemory, telegram } from "./telegram.ts";
 import { StreamingMemory, streaming } from "./streaming.ts";
 import { titles } from "./titles.ts";
+import { TraktMemory } from "./trakt.ts";
 import { table } from "./table.ts";
 import { boxOffice, demand, newEpisodes, trailers } from "./lists.ts";
 
-export { StreamingMemory, TelegramMemory };
+export { StreamingMemory, TelegramMemory, TraktMemory };
 
 /*
  * The site itself is static and is served without running this code. Only
