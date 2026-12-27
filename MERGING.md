@@ -65,3 +65,5 @@ In Atlas TV, "Atlas Radio" in the footer can then become a link in the menu too.
 ## Before there are ads next to Atlas TV
 
 Dailymotion's terms of use want its written approval before its player is used commercially. Ask for it before the TV pages carry ads, or take the series from Dailymotion off (README, "Series").
+
+TMDB's free key does not allow advertisements either. Delete `TMDB_API_KEY` in Cloudflare before they appear, unless TMDB has agreed in writing. Without the key, Discover uses TVmaze, which allows commercial use.

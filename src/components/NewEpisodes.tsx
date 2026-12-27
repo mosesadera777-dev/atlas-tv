@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { withBase } from "@/config/site";
 import { getCountry } from "@/lib/countries";
-import { isPremiere, showUrl, which, type Guide, type NewEpisode } from "@/lib/new-episodes";
+import { isPremiere, which, type Guide, type NewEpisode } from "@/lib/new-episodes";
+import { titleHref } from "@/lib/titles";
 import { MINUTE, useNow } from "@/lib/use-now";
 
+const WEEK = "week";
 const DAY = 24 * 60 * MINUTE;
 const iso = (at: number) => {
   const d = new Date(at);
@@ -30,9 +33,9 @@ function Row({ e }: { e: NewEpisode }) {
       )}
       <div className="min-w-0">
         <h3 className="break-words font-semibold leading-snug">
-          <a href={showUrl(e.id)} target="_blank" rel="noopener" className="hover:underline">
+          <Link href={titleHref({ kind: "show", id: e.id })} prefetch={false} className="hover:underline">
             <bdi>{e.show}</bdi>
-          </a>
+          </Link>
         </h3>
         <p className="text-sm">
           {which(e)}
@@ -66,13 +69,15 @@ export default function NewEpisodes({ initial, short = false }: { initial: NewEp
   const languages = useMemo(() => [...Map.groupBy(episodes.filter((e) => e.language), (e) => e.language!)].sort((a, b) => b[1].length - a[1].length).map(([l]) => l), [episodes]);
   if (now === 0) return <p className="panel p-6 text-muted">Looking at the calendar…</p>;
   const today = days.includes(iso(now)) ? iso(now) : (days.at(-1) ?? "");
-  const day = days.includes(picked) ? picked : today;
-  const list = episodes.filter((e) => e.day === day && (!language || e.language === language));
+  const week = days.filter((d) => d >= iso(now));
+  const day = days.includes(picked) || picked === WEEK ? picked : today;
+  const shown = (day === WEEK ? week : [day]).map((d) => ({ day: d, list: episodes.filter((e) => e.day === d && (!language || e.language === language)) })).filter((d) => d.list.length > 0);
   return (
     <div>
       {!short && (
         <div className="mb-6 grid gap-2 sm:max-w-xl sm:grid-cols-2">
           <select value={day} onChange={(e) => setPicked(e.target.value)} aria-label="Day" className="field">
+            {week.length > 1 && <option value={WEEK}>Today and the next days</option>}
             {days.map((d) => (
               <option key={d} value={d}>
                 {dayName(d, now)}
@@ -87,14 +92,19 @@ export default function NewEpisodes({ initial, short = false }: { initial: NewEp
           </select>
         </div>
       )}
-      {list.length === 0 ? (
+      {shown.length === 0 ? (
         <p className="panel p-6 text-muted">Nothing new that day in this language.</p>
       ) : (
-        <ul className="grid gap-x-8 border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
-          {list.slice(0, short ? 9 : undefined).map((e) => (
-            <Row key={e.id} e={e} />
-          ))}
-        </ul>
+        shown.map(({ day: d, list }) => (
+          <section key={d} className="mb-10 last:mb-0" aria-label={dayName(d, now)}>
+            {day === WEEK && <h2 className="display mb-4 text-2xl sm:text-3xl">{dayName(d, now)}</h2>}
+            <ul className="grid gap-x-8 border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
+              {list.slice(0, short ? 9 : undefined).map((e) => (
+                <Row key={e.id} e={e} />
+              ))}
+            </ul>
+          </section>
+        ))
       )}
       <p className="mt-4 text-sm text-muted">
         Listings from{" "}

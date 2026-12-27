@@ -7,7 +7,9 @@ export interface NavItem {
 
 export const BROWSE_NAV: NavItem[] = [
   { href: "/new", label: "New" },
-  { href: "/box-office", label: "Box office" },
+  { href: "/discover", label: "Discover" },
+  { href: "/box-office", label: "Box office", menuOnly: true },
+  { href: "/series/new", label: "Air schedule", menuOnly: true },
   { href: "/channels", label: "Live TV" },
   { href: "/countries", label: "Countries", menuOnly: true },
   { href: "/movies", label: "Movies" },

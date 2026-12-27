@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const SECTIONS: Record<string, string> = {
   "/channels": "/kind/",
+  "/discover": "/title",
   "/movies": "/movies/",
   "/series": "/series/",
   "/football": "/league/",

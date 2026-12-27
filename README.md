@@ -61,6 +61,20 @@ To take a film off, add its ID to `src/content/left-out-films.json`.
 
 A cinema room needs no server: the clock alone says which film runs and how far it is (`programme` in `src/lib/cinema.ts`).
 
+### Discover: details of films and series
+
+`/discover` and `/title` ask our own server (`worker/titles.ts`), and that asks one of two sources:
+
+| | Without a key | With `TMDB_API_KEY` |
+| --- | --- | --- |
+| Source | TVmaze (CC BY-SA, commercial use allowed) | TMDB |
+| Films | only the box office list with trailers | trending, in theaters, upcoming, search, genres |
+| Series | search, seasons, episodes, cast, ratings | the same, and trailers, recommendations, where to watch |
+
+The key is a secret of the Worker (Cloudflare, Settings, Variables and Secrets). It never reaches a browser; `tests/titles.test.ts` checks that.
+
+**TMDB is free only for a site that earns nothing.** Its [terms](https://www.themoviedb.org/api-terms-of-use) count money from advertising as commercial use, which needs a written agreement. So before advertisements appear: get that agreement, or delete the key. The page then goes back to TVmaze by itself.
+
 ### Years and box office
 
 `src/lib/film-year.ts` tells the year of a film: from its title, for Nollywood from the day it was put up, and otherwise from `src/data/film-years.json`. Renew that file after taking over new films:
@@ -117,6 +131,7 @@ The Worker works without them. Never put them in a file; store them in the Cloud
 | Name | From | What it adds |
 | :-- | :-- | :-- |
 | `YOUTUBE_API_KEY` | Google Cloud, YouTube Data API v3 | Shows what is live right now and leaves out matches that are blocked in the visitor's country |
+| `TMDB_API_KEY` | themoviedb.org | Films in Discover. Only while the site earns nothing |
 | `FOOTBALL_DATA_KEY` | football-data.org | Results and tables for the big leagues, and newer results for the predictor |
 | `TELEGRAM_BOT_TOKEN` | @BotFather on Telegram | The bot. Make it an administrator of the channel |
 | `TELEGRAM_CHAT_ID` | Your channel, such as `@name` | Where slips and results are posted |

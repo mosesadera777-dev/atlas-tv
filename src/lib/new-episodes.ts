@@ -17,6 +17,10 @@ export interface NewEpisode {
   image?: string;
   /** The show's own page at the channel or service. */
   site?: string;
+  /** The day of its very first episode. */
+  since?: string;
+  /** 0 to 10, by the users of TVmaze. */
+  rating?: number;
   /** 0 to 100, how much people at TVmaze follow it. */
   weight: number;
 }
@@ -34,4 +38,3 @@ export function which(e: Pick<NewEpisode, "season" | "first" | "last">): string 
 }
 /** Starts something new. */
 export const isPremiere = (e: Pick<NewEpisode, "first">) => e.first === 1;
-export const showUrl = (id: number) => `https://www.tvmaze.com/shows/${id}`;

@@ -26,13 +26,15 @@ export async function trailers(ctx: ExecutionContext): Promise<Response> {
 }
 
 /** What is new on television and streaming services, collected by the workflow "New episodes". Passed on unread: it is ours. */
-export async function newEpisodes(ctx: ExecutionContext): Promise<Response> {
-  const guide = await cached("new-episodes", 3600, ctx, async () => {
+export const guide = (ctx: ExecutionContext): Promise<Guide | null> =>
+  cached("new-episodes", 3600, ctx, async () => {
     const res = await fetch(`${BRANCHES}/guide/new-episodes.json`, { signal: AbortSignal.timeout(10_000) }).catch(() => null);
     return res?.ok ? res.json<Guide>() : null;
   });
-  if (!guide) return Response.json({ error: "no_answer" }, { status: 503 });
-  return Response.json(guide, { headers: { "Cache-Control": "public, max-age=1800" } });
+export async function newEpisodes(ctx: ExecutionContext): Promise<Response> {
+  const list = await guide(ctx);
+  if (!list) return Response.json({ error: "no_answer" }, { status: 503 });
+  return Response.json(list, { headers: { "Cache-Control": "public, max-age=1800" } });
 }
 
 /** The newest films and episodes that many people watch, collected by the workflow "In demand". */

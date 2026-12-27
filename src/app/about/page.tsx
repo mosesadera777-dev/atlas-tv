@@ -1,3 +1,4 @@
+import Credit from "@/components/titles/Credit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextPage from "@/components/site/TextPage";
@@ -66,6 +67,9 @@ export default function AboutPage() {
         <a href="https://www.tvmaze.com">TVmaze</a>, whose data anyone may use under the CC BY-SA licence. Those episodes play on the channel
         or service named, not here.
       </p>
+      <h2>Where the details of films and series come from</h2>
+      <p>Titles, cast, ratings and episodes on “Discover” come from the sources named here. They do not run this site.</p>
+      <Credit />
       <h2>Where the predictions come from</h2>
       <p>
         From past scores and nothing else. The predictor works them out in your browser, and we{" "}
