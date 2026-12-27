@@ -1,0 +1,1919 @@
+[
+ {
+  "use": "series",
+  "name": "HUM TV",
+  "site": "https://hum.tv",
+  "handle": "@HUMTV",
+  "links": [
+   "(403)"
+  ],
+  "byHandle": {
+   "asked": "@HUMTV",
+   "channel": "UCEeEQxm6qc_qaTE7qTV5aLQ",
+   "name": "HUM TV",
+   "handle": "@humtv",
+   "country": "PK",
+   "about": "HUM TV is Pakistan’s Premier Entertainment channel, providing quality entertainment and exceptional dramas, for viewers across the globe. Home of numerous epic dramas, opulent fashion shows and astounding Award spectacles, HUM TV has become one the most esteemed network of Pakistan for more than a d",
+   "subscribers": 55900000,
+   "videos": 239251
+  }
+ },
+ {
+  "use": "series",
+  "name": "ARY Digital",
+  "site": "https://arydigital.tv",
+  "handle": "@ARYDigitalasia",
+  "links": [
+   "(403)"
+  ],
+  "byHandle": {
+   "asked": "@ARYDigitalasia",
+   "channel": "UC4JCksJF76g_MdzPVBJoC3Q",
+   "name": "ARY Digital HD",
+   "handle": "@arydigitalasia",
+   "country": "PK",
+   "about": "ARY Digital is the most watched Entertainment channel in Pakistan. ARY Digital is the flagship channel of ARY Network.\n\nExplore the best Pakistani dramas, original soundtracks, telefilms, and short films all in one place! From gripping narratives and heart-pounding plots to soulful music and unforge",
+   "subscribers": 69200000,
+   "videos": 255835
+  }
+ },
+ {
+  "use": "series",
+  "name": "Har Pal Geo",
+  "site": "https://harpalgeo.tv",
+  "handle": "@HarPalGeoOfficial",
+  "links": [
+   "UCe9JSDmyqNgA_l2BzGHq1Ug"
+  ],
+  "byHandle": {
+   "asked": "@HarPalGeoOfficial",
+   "channel": "UCe9JSDmyqNgA_l2BzGHq1Ug",
+   "name": "HAR PAL GEO",
+   "handle": "@harpalgeoofficial",
+   "country": "PK",
+   "about": "Geo Entertainment is the hub of blockbuster drama serials, feature films, telefilms and mega-hit original soundtracks enriched with Urdu prose. Being the most-watched and most subscribed channel in the Pakistani region, Har Pal Geo famously caters to an international audience as well.\n\nStay subscrib",
+   "subscribers": 74900000,
+   "videos": 233007
+  },
+  "byLink": {
+   "asked": "UCe9JSDmyqNgA_l2BzGHq1Ug",
+   "channel": "UCe9JSDmyqNgA_l2BzGHq1Ug",
+   "name": "HAR PAL GEO",
+   "handle": "@harpalgeoofficial",
+   "country": "PK",
+   "about": "Geo Entertainment is the hub of blockbuster drama serials, feature films, telefilms and mega-hit original soundtracks enriched with Urdu prose. Being the most-watched and most subscribed channel in the Pakistani region, Har Pal Geo famously caters to an international audience as well.\n\nStay subscrib",
+   "subscribers": 74900000,
+   "videos": 233007
+  }
+ },
+ {
+  "use": "series",
+  "name": "Green TV Entertainment",
+  "site": "https://greenentertainment.tv",
+  "handle": "@GreenTVEntertainment",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Express TV",
+  "site": "https://www.express.pk",
+  "handle": "@ExpressTVOfficial",
+  "links": [
+   "@ExpressNewspkofficial"
+  ],
+  "byLink": {
+   "asked": "@ExpressNewspkofficial",
+   "channel": "UCTur7oM6mLL0rM2k0znuZpQ",
+   "name": "Express News",
+   "handle": "@expressnewspkofficial",
+   "country": "PK",
+   "about": "Welcome to our 24/7 Live News Channel, your go-to source for up-to-the-minute news coverage from around the world. Our channel offers non-stop, reliable news coverage with a focus on breaking news, current events, politics, business, technology, entertainment, and sports.\n\nWith our 24/7 broadcast, y",
+   "subscribers": 5730000,
+   "videos": 205556
+  }
+ },
+ {
+  "use": "series",
+  "name": "Aan TV",
+  "site": "https://aantv.tv",
+  "handle": "@aantvofficial",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Sony SAB",
+  "site": "https://www.sonypicturesnetworks.com",
+  "handle": "@SonySAB",
+  "links": [],
+  "byHandle": {
+   "asked": "@SonySAB",
+   "channel": "UC6-F5tO8uklgE9Zy8IvbdFw",
+   "name": "Sony SAB",
+   "handle": "@sonysab",
+   "country": "IN",
+   "about": "Official Account of Sony SAB, a leading Hindi GEC within Sony Pictures Networks. It’s the ‘Home of good content’ committed to diverse storytelling & evoking real emotions. \nWe believe in ‘Jo roz choti khushiya dete hai, wohi rishtey toh bade hote hai'\n",
+   "subscribers": 106000000,
+   "videos": 119747
+  }
+ },
+ {
+  "use": "series",
+  "name": "Sony Entertainment Television",
+  "site": "https://www.sonypicturesnetworks.com",
+  "handle": "@SETIndia",
+  "links": [],
+  "byHandle": {
+   "asked": "@SETIndia",
+   "channel": "UCpEhnqL0y41EpW2TvWAHD7Q",
+   "name": "SET India",
+   "handle": "@setindia",
+   "country": "IN",
+   "about": "Sony Entertainment Television is one of the leading Hindi General Entertainment channels in India. Since its launch in October 1995, SET has created a unique space, in television programming, with movie premieres, fiction & non–fiction shows.\nThe Kapil Sharma Show, Shark Tank India, Kaun Banega Cror",
+   "subscribers": 191000000,
+   "videos": 180409
+  }
+ },
+ {
+  "use": "series",
+  "name": "Zee TV",
+  "site": "https://www.zeetv.com",
+  "handle": "@zeetv",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@zeetv",
+   "channel": "UCppHT7SZKKvar4Oc9J4oljQ",
+   "name": "Zee TV",
+   "handle": "@zeetv",
+   "country": "IN",
+   "about": "Launched in 1992, Zee TV is the pioneer of television entertainment industry in India. Official account of India’s pioneering Hindi General Entertainment Channel of India.\nWe celebrate the hopes and ambitions of the great Indian middle class community like no other.\n",
+   "subscribers": 99800000,
+   "videos": 227622
+  }
+ },
+ {
+  "use": "series",
+  "name": "Colors TV",
+  "site": "https://www.colorstv.com",
+  "handle": "@ColorsTV",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@ColorsTV",
+   "channel": "UC55IWqFLDH1Xp7iu1_xknRA",
+   "name": "Colors TV",
+   "handle": "@colorstv",
+   "country": "IN",
+   "about": "Welcome to the official main channel of Colors TV!\n\nShow some love people by subscribing to our channel: http://www.youtube.com/user/colorstv?sub_confirmation=1\nFollow us on Google+: https://plus.google.com/108336806150063826507\nFollow us on Facebook: https://www.facebook.com/ColorsTV\nFollow us on T",
+   "subscribers": 82700000,
+   "videos": 168826
+  }
+ },
+ {
+  "use": "series",
+  "name": "Dangal TV",
+  "site": "https://www.dangalplay.com",
+  "handle": "@DangalTVChannel",
+  "links": [],
+  "byHandle": {
+   "asked": "@DangalTVChannel",
+   "channel": "UCNzmmbXIbMzlqE8nD1PBXfg",
+   "name": "Dangal TV Channel",
+   "handle": "@dangaltvchannel",
+   "country": "IN",
+   "about": "Welcome to Dangal TV – India’s Favorite Family Entertainment Channel! 📺✨\n\nDangal TV is a leading 24-hour Hindi General Entertainment Channel, bringing powerful stories and unforgettable characters to millions of viewers across India. From heartwarming family dramas and emotional love stories to myt",
+   "subscribers": 67700000,
+   "videos": 56788
+  }
+ },
+ {
+  "use": "series",
+  "name": "Shemaroo TV",
+  "site": "https://www.shemarooent.com",
+  "handle": "@ShemarooTV",
+  "links": [
+   "(403)"
+  ],
+  "byHandle": {
+   "asked": "@ShemarooTV",
+   "channel": "UC5crEdQIbHcsVwOILpJrXHQ",
+   "name": "Shemaroo TV",
+   "handle": "@shemarootv",
+   "country": "IN",
+   "about": "Shemaroo TV is a wholesome family entertainment channel that offers something for everyone. Our stories cover a wide range of genres: devotion, family drama, mythology, comedy, and crime. Through these stories, Shemaroo TV strives to bring to its audience. With Best of Shows like  Crime World, Devon",
+   "subscribers": 9890000,
+   "videos": 16916
+  }
+ },
+ {
+  "use": "series",
+  "name": "Ultra TV Series",
+  "site": "https://www.ultraindia.com",
+  "handle": "@UltraTvSeries",
+  "links": [
+   "@ultrahindi"
+  ],
+  "byHandle": {
+   "asked": "@UltraTvSeries",
+   "channel": "UCHRKeZyKs_eycj9RD6Sm3rw",
+   "name": "Ultra TV Series",
+   "handle": "@ultratvseries",
+   "country": "IN",
+   "about": "Ultra-Media & Entertainment Pvt. Ltd.\n\nWelcome to the official page of Ultra Tv Series, watch the latest updates on shows & characters.Our aim is to bring stories & serial that represent quintessential culture and ethos. Subscribe to Ultra Tv Serial.",
+   "subscribers": 4210000,
+   "videos": 4942
+  }
+ },
+ {
+  "use": "series",
+  "name": "Rajshri Serials",
+  "site": "https://www.rajshri.com",
+  "handle": "@rajshrimarathi",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@rajshrimarathi",
+   "channel": "UC7NszqtDGyVuQuxUEAN_n2Q",
+   "name": "Rajshri Marathi",
+   "handle": "@rajshrimarathi",
+   "country": "IN",
+   "about": "Rajshri Marathi is the first Marathi YouTube channel that offers a gamut of entertainment options such as the latest filmy updates, celebrity gossip, entertainment news, marathi movie reviews, stage plays, marathi movies and songs to its valued audiences.\n\nFor brand collaborations and inquiries, rea",
+   "subscribers": 5280000,
+   "videos": 24730
+  }
+ },
+ {
+  "use": "series",
+  "name": "TVF",
+  "site": "https://www.tvfplay.com",
+  "handle": "@TheViralFever",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@TheViralFever",
+   "channel": "UCNJcSUSzUeFm8W9P7UUlSeQ",
+   "name": "The Viral Fever",
+   "handle": "@theviralfever",
+   "country": "IN",
+   "about": "Lights, Camera, Experiment. Subscribe to The Viral Fever for your weekly dose of humor & drama. \n\nWith over 12 Million subscribers, The Viral Fever is India's leading online entertainment company. This is the team behind acclaimed and widely loved web series like Aspirants, Kota Factory, Panchayat, ",
+   "subscribers": 13200000,
+   "videos": 2421
+  }
+ },
+ {
+  "use": "series",
+  "name": "Dice Media",
+  "site": "https://www.dicemedia.in",
+  "handle": "@DiceMediaIndia",
+  "links": [
+   "(403)"
+  ],
+  "byHandle": {
+   "asked": "@DiceMediaIndia",
+   "channel": "UCC89oVFqenaffhBoyqxd6qw",
+   "name": "Dice Media",
+   "handle": "@dicemediaindia",
+   "country": "IN",
+   "about": "Welcome to Dice Media, the home of premium Indian web series that capture the stories of our generation on Youtube and OTT\n\nWe create unforgettable characters and binge-worthy shows that explore the messy, beautiful, and hilarious journey of modern life. From award-winning dramas to heartwarming com",
+   "subscribers": 5400000,
+   "videos": 542
+  }
+ },
+ {
+  "use": "series",
+  "name": "Doordarshan National",
+  "site": "https://doordarshan.gov.in",
+  "handle": "@doordarshan",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Sun TV",
+  "site": "https://www.suntv.in",
+  "handle": "@SunTV",
+  "links": [],
+  "byHandle": {
+   "asked": "@SunTV",
+   "channel": "UCBnxEdpoZwstJqC1yZpOjRA",
+   "name": "Sun TV",
+   "handle": "@suntv",
+   "country": "IN",
+   "about": "Welcome to the official YouTube channel of Sun TV - Your one-stop YouTube channel to watch Tamil Movie Videos, Movie Songs, Full Serials & Promos of latest releases, and more.\n\nClick here to subscribe to the channel - http://bit.ly/2LlCQnT\n\nFor movie-related videos from SunNXT - http://bit.ly/2H2R0G",
+   "subscribers": 33300000,
+   "videos": 201075
+  }
+ },
+ {
+  "use": "series",
+  "name": "GMA Network",
+  "site": "https://www.gmanetwork.com",
+  "handle": "@gmanetwork",
+  "links": [],
+  "byHandle": {
+   "asked": "@gmanetwork",
+   "channel": "UCKL5hAuzgFQsyrsQKgU0Qng",
+   "name": "GMA Network",
+   "handle": "@gmanetwork",
+   "country": "PH",
+   "about": "Watch the latest episodes of your favorite Kapuso shows and subscribe to GMA Network's official YouTube channel! Click the bell button to catch the latest videos, updates, and livestreams. #GMANetwork #KapusoStream \n\nSubscribe to the GMA Network channel! - http://goo.gl/oYE4Dn\n\nVisit the GMA Network",
+   "subscribers": 41900000,
+   "videos": 264822
+  }
+ },
+ {
+  "use": "series",
+  "name": "GMA Public Affairs",
+  "site": "https://www.gmanetwork.com/news/publicaffairs",
+  "handle": "@gmapublicaffairs",
+  "links": [
+   "user/gmanews"
+  ],
+  "byHandle": {
+   "asked": "@gmapublicaffairs",
+   "channel": "UCj5RwDivLksanrNvkW0FB4w",
+   "name": "GMA Public Affairs",
+   "handle": "@gmapublicaffairs",
+   "country": "PH",
+   "about": "Welcome to the official YouTube channel of GMA Public Affairs. ",
+   "subscribers": 28700000,
+   "videos": 127219
+  },
+  "byLink": {
+   "asked": "user/gmanews",
+   "channel": "UCqYw-CTd1dU2yGI71sEyqNw",
+   "name": "GMA News",
+   "handle": "@gmanews",
+   "country": "PH",
+   "about": "Welcome to the official YouTube channel of GMA News. Walang Kinikilingan. Walang Pinoprotektahan. Noon at Ngayon, Serbisyong Totoo.\n\nFor more updates, visit our website: http://www.gmanews.tv \n\nFollow us on\nYouTube: https://www.youtube.com/@gmanews\nFacebook: http://www.facebook.com/gmanews\nTikTok: h",
+   "subscribers": 18300000,
+   "videos": 496623
+  }
+ },
+ {
+  "use": "series",
+  "name": "ABS-CBN Entertainment",
+  "site": "https://www.abs-cbn.com",
+  "handle": "@ABSCBNentertainment",
+  "links": [
+   "@abscbnnews"
+  ],
+  "byHandle": {
+   "asked": "@ABSCBNentertainment",
+   "channel": "UCstEtN0pgOmCf02EdXsGChw",
+   "name": "ABS-CBN Entertainment",
+   "handle": "@abscbnentertainment",
+   "country": "PH",
+   "about": "Watch your favorite entertainment shows from the leading television network!\n\nSubscribe to ABS-CBN Entertainment channel! - https://bit.ly/ABS-CBNEntertainment\n\nVisit our official websites!\nhttps://www.abs-cbn.com/entertainment\n\nFacebook: \nhttps://www.facebook.com/ABSCBNnetwork\n\nTwitter: \nhttps://tw",
+   "subscribers": 55500000,
+   "videos": 267457
+  },
+  "byLink": {
+   "asked": "@abscbnnews",
+   "channel": "UCE2606prvXQc_noEqKxVJXA",
+   "name": "ABS-CBN News",
+   "handle": "@abscbnnews",
+   "country": "PH",
+   "about": "The official YouTube channel of ABS-CBN News and Current Affairs. Updated daily with the latest breaking news!\n\nSubscribe to the ABS-CBN News channel! - http://bit.ly/TheABSCBNNews\n\nVisit our website at http://abs-cbn.com\nFacebook: https://www.facebook.com/abscbnNEWS\nTwitter: https://twitter.com/abs",
+   "subscribers": 19300000,
+   "videos": 309346
+  }
+ },
+ {
+  "use": "series",
+  "name": "TV5 Philippines",
+  "site": "https://www.tv5.com.ph",
+  "handle": "@TV5Philippines",
+  "links": [],
+  "byHandle": {
+   "asked": "@TV5Philippines",
+   "channel": "UCiFx0kZFjR29u0uJxTSq5MQ",
+   "name": "TV5 Philippines",
+   "handle": "@tv5philippines",
+   "about": "May gustong panoorin? May gustong malaman? May gustong ma-feel? Tara sa TV5!\n\nNandito ang mga kuwentong pinag-uusapan, mga programang inaabangan, at mga balitang dapat mong malaman. Manood ng full episodes, highlights, exclusive clips, at digital content mula sa paborito mong TV5 shows.\n\nFrom binge-",
+   "subscribers": 2930000,
+   "videos": 30866
+  }
+ },
+ {
+  "use": "series",
+  "name": "iQIYI",
+  "site": "https://www.iq.com",
+  "handle": "@iQIYIofficial",
+  "links": [
+   "UCUhpu5MJQ_bjPkXO00jyxsw"
+  ],
+  "byHandle": {
+   "asked": "@iQIYIofficial",
+   "channel": "UCUhpu5MJQ_bjPkXO00jyxsw",
+   "name": "iQIYI 爱奇艺 - Get the iQIYI APP",
+   "handle": "@iqiyiofficial",
+   "country": "SG",
+   "about": "欢迎订阅iQIYI 爱奇艺💫《云初令》《大王别慌张2》《广州风云》《请再好好活一次》《伟大的长征》正在热播！\n\n加入爱奇艺会员看更多优质内容！\nClick the link below to join iQIYI membership and access to more  exclusive titles and perks! \nhttps://bit.ly/JoinSuperKiwi\n\n下载爱奇艺App，尽享精彩内容！\nClick the link below to download iQIYI App and explore thousands of highly popular or",
+   "subscribers": 6960000,
+   "videos": 45571
+  },
+  "byLink": {
+   "asked": "UCUhpu5MJQ_bjPkXO00jyxsw",
+   "channel": "UCUhpu5MJQ_bjPkXO00jyxsw",
+   "name": "iQIYI 爱奇艺 - Get the iQIYI APP",
+   "handle": "@iqiyiofficial",
+   "country": "SG",
+   "about": "欢迎订阅iQIYI 爱奇艺💫《云初令》《大王别慌张2》《广州风云》《请再好好活一次》《伟大的长征》正在热播！\n\n加入爱奇艺会员看更多优质内容！\nClick the link below to join iQIYI membership and access to more  exclusive titles and perks! \nhttps://bit.ly/JoinSuperKiwi\n\n下载爱奇艺App，尽享精彩内容！\nClick the link below to download iQIYI App and explore thousands of highly popular or",
+   "subscribers": 6960000,
+   "videos": 45571
+  }
+ },
+ {
+  "use": "series",
+  "name": "WeTV English",
+  "site": "https://wetv.vip",
+  "handle": "@WeTVEnglish",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@WeTVEnglish",
+   "channel": "UCiu3bj4rR8KOYcUA4KNkOAA",
+   "name": "WeTV English - Get the WeTV APP",
+   "handle": "@wetvenglish",
+   "country": "GB",
+   "about": "“The Melody of Love” \"Still a Family\"&“Let's Go” On Air Now on WeTV!\nWelcome to the WeTV English Channel! Your premier destination for the hottest Chinese dramas.\n\n🔥 Featured Titles:\nAgainst The Current (Tan Song Yun & Liu Xue Yi)：Flowing upstream, bound by destiny.\nThe Vanishing Beauty (Li Yi Tong",
+   "subscribers": 4200000,
+   "videos": 24720
+  }
+ },
+ {
+  "use": "series",
+  "name": "YOUKU English",
+  "site": "https://www.youku.tv",
+  "handle": "@YOUKUEnglish",
+  "links": [],
+  "byHandle": {
+   "asked": "@YOUKUEnglish",
+   "channel": "UCI70JGG0hJS306Q-hGWfB7Q",
+   "name": "YOUKU English-Get APP now",
+   "handle": "@youkuenglish",
+   "country": "US",
+   "about": "Go to APP Store or Google Play and search \"YOUKU\" to download YOUKU International APP.\nWelcome to submit multi-subtitles to us via Email: YoukuGlobalConnect@alibaba-inc.com.\nThank you for subscribing to our YouTube Channel. \n\n💙“ Her Willing Subject \": Update 1 EP at 10:00am (UTC+8) per day. \n💙“\tWh",
+   "subscribers": 5000000,
+   "videos": 26662
+  }
+ },
+ {
+  "use": "series",
+  "name": "Mango TV English",
+  "site": "https://w.mgtv.com",
+  "handle": "@MangoTVEnglish",
+  "links": [
+   "UC1pHFqCMAIHP8gr4lYGtNLA"
+  ],
+  "byHandle": {
+   "asked": "@MangoTVEnglish",
+   "channel": "UCbDEdwiOlYh8Ixs6YW-FjTg",
+   "name": "Mango Tv English ",
+   "handle": "@mangotvenglish",
+   "about": "hello everyone my name mango I start a new yt Chanel for kids educational ai madded cartoon \nvideos\n\ndue subscribe\n\npromotional Gmail: jubinhaque3@gmail.com",
+   "subscribers": 7,
+   "videos": 2
+  },
+  "byLink": {
+   "asked": "UC1pHFqCMAIHP8gr4lYGtNLA",
+   "channel": "UC1pHFqCMAIHP8gr4lYGtNLA",
+   "name": "湖南卫视芒果TV官方频道  China HunanTV Official Channel",
+   "handle": "@mangotv-official",
+   "country": "HK",
+   "about": "芒果崽为您配送快乐🥭湖南卫视MangoTV官方频道——大家都在看的综艺频道！最全最新热门综艺，芒果快乐独家送达！\n\n下载MangoTV国际App👉 https://d.mgtv.com/zb-rXd 更多爆款内容第一时间抢先看，精彩配音、多语言字幕等你来pick！PC用户可访问MangoTV国际官方网站，同步get热门综艺戏剧\n\n会员内容同步MangoTV国际App当天更新，上线时间以实际播出为准\n加入MangoTV VIP，精彩内容会员抢先看，更有会员专享内容一次看够！👉http://bit.ly/MGTVVIP\n\n如有任何疑问或建议，请联系我们📧mgbw@mgtv.com\n",
+   "subscribers": 5470000,
+   "videos": 26132
+  }
+ },
+ {
+  "use": "series",
+  "name": "YoYo English Channel",
+  "site": "",
+  "handle": "@YoYoEnglishChannel",
+  "links": [],
+  "byHandle": {
+   "asked": "@YoYoEnglishChannel",
+   "channel": "UC3UUwfyntghfisq02q5v2tw",
+   "name": "YoYo English Channel",
+   "handle": "@yoyoenglishchannel",
+   "country": "US",
+   "about": "Join us to watch The Journey of Legend first！\n▶️https://www.youtube.com/playlist?list=PLTB73Ibi_X3GSBzgjAcf-5PePNtUvEaNC\n【Join Our “VIP” Membership to Unlock More Episodes】\nhttps://www.youtube.com/c/YoYoEnglishChannel\n\nThe Best Chinese Drama Channel \nWith the latest high-quality English subtitles fo",
+   "subscribers": 4060000,
+   "videos": 12718
+  }
+ },
+ {
+  "use": "series",
+  "name": "China Zone",
+  "site": "https://www.huace.com",
+  "handle": "@ChinaZoneEnglish",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "KBS WORLD TV",
+  "site": "https://kbsworld.kbs.co.kr",
+  "handle": "@kbsworldtv",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@kbsworldtv",
+   "channel": "UC5BMQOsAB8hKUyHu9KI6yig",
+   "name": "KBS WORLD TV",
+   "handle": "@kbsworldtv",
+   "country": "KR",
+   "about": "KBS WORLD TV is a television channel for international audiences provided by the Korean Broadcasting System (KBS).\nIt's your premier window on Korean contents with a nonstop, 24-hour a day, 7-day a week stream of Korea's latest and most popular programs.",
+   "subscribers": 20600000,
+   "videos": 89656
+  }
+ },
+ {
+  "use": "series",
+  "name": "SBS World",
+  "site": "https://www.sbs.co.kr",
+  "handle": "@SBSDrama.official",
+  "links": [],
+  "byHandle": {
+   "asked": "@SBSDrama.official",
+   "channel": "UC6erIDuvbOaAO-OT5rB2Xew",
+   "name": "SBS 스브스 Drama",
+   "handle": "@sbsdrama.official",
+   "country": "KR",
+   "about": "SBS 공식 드라마 채널 SBS Drama입니다!\nSBS 스브스 드라마 프로그램을 클립별로 제공합니다.\n\n➱SBS Official Website: http://www.sbs.co.kr\n\n➱SBS Official Drama Website: https://www.sbs.co.kr/tv/drama\n\n▶Contents Copyright and Sales inquiry: contentspartner@sbs.co.kr\nⓒSBS. Corp ALL RIGHTS RESERVED",
+   "subscribers": 7040000,
+   "videos": 354179
+  }
+ },
+ {
+  "use": "series",
+  "name": "MBC Drama",
+  "site": "https://www.imbc.com",
+  "handle": "@MBCdrama",
+  "links": [],
+  "byHandle": {
+   "asked": "@MBCdrama",
+   "channel": "UCBAEVMr0li9YYF8IwZHfusw",
+   "name": "MBC DRAMA",
+   "handle": "@mbcdrama",
+   "country": "SA",
+   "about": "MBC دراما: بدأت بثها في 27 نوفمبر 2010، حيث تزامن إطلاقها مع الذكرى العشرين للمجموعة.\nتعرض القناة مسلسلات دراما عربية 24/7، وتعتبر دليلا على ثقة المجموعة في الإنتاج العربي، والمسلسلات الدرامية على وجه الخصوص. وهو ما سيخلق فرصا للمخرجين والمنتجين، لعرض مواهبهم وأعمالهم أمام ملايين المشاهدين.\nتعرض الق",
+   "subscribers": 4210000,
+   "videos": 21880
+  }
+ },
+ {
+  "use": "series",
+  "name": "KBS Drama Classic",
+  "site": "https://www.kbs.co.kr",
+  "handle": "@KBSDramaClassic",
+  "links": [
+   "UC6wiUwl7dPhZOAM92lGgKPg",
+   "UC271vX3c3kYZsgpz7-zPBoA",
+   "UCXVfodmlGhUpLREncSjuYAw"
+  ],
+  "byHandle": {
+   "asked": "@KBSDramaClassic",
+   "channel": "UCn0nlepACCBD6rxj-GUwn5A",
+   "name": "KBS Drama Classic",
+   "handle": "@kbsdramaclassic",
+   "country": "KR",
+   "about": "KBS 명품 드라마를 풀VOD로 감상 할 수 있는 유튜브 멤버십(월정액) 서비스\n\n❤️   채널 멤버십(월정액) 가입 바로가기❤️   → \nhttps://www.youtube.com/channel/UCn0nlepACCBD6rxj-GUwn5A/join\n\n[멤버십 혜택 바로알기]\n✔ 1단계 사극 \n    ① 불멸의 이순신/용의눈물/징비록/삼국기/추노/대왕의꿈/토지/전우/서울1945/해신/\n        근초고왕/천명  등 총 70여개 드라마 FULLVOD 감상 가능\n    ② ID옆 특별 아이콘 부여 및 스트리밍/댓글에 멤버십 전용 이",
+   "subscribers": 2140000,
+   "videos": 23414
+  },
+  "byLink": {
+   "asked": "UC6wiUwl7dPhZOAM92lGgKPg",
+   "channel": "UC6wiUwl7dPhZOAM92lGgKPg",
+   "name": "KBS HUMAN : 뭉클티비",
+   "handle": "@kbshuman",
+   "country": "KR",
+   "about": "[인간극장] [이웃집 찰스] [다큐멘터리 3일] 등의 \n레전드 교양•다큐 프로그램 속 뭉클함을 선사하는 채널입니다.😍\n",
+   "subscribers": 1980000,
+   "videos": 13007
+  }
+ },
+ {
+  "use": "series",
+  "name": "Playlist Global",
+  "site": "https://playlist-studio.com",
+  "handle": "@PlaylistOriginals",
+  "links": [],
+  "byHandle": {
+   "asked": "@PlaylistOriginals",
+   "channel": "UCkfR8sObVqJBCIqlgrEo13A",
+   "name": "Playlist Originals",
+   "handle": "@playlistoriginals",
+   "country": "US",
+   "about": "Playlist Originals - Official YouTube channel; A collection of exclusive Bengali dramas and short videos! Playlist family and its owner Reediya are working hard to ensure exclusive quality video production.",
+   "subscribers": 6650,
+   "videos": 0
+  }
+ },
+ {
+  "use": "series",
+  "name": "GMMTV",
+  "site": "https://www.gmm-tv.com",
+  "handle": "@GMMTVOFFICIAL",
+  "links": [
+   "(403)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "one31",
+  "site": "https://www.one31.net",
+  "handle": "@one31Thailand",
+  "links": []
+ },
+ {
+  "use": "series",
+  "name": "Ch3Thailand",
+  "site": "https://ch3thailand.com",
+  "handle": "@Ch3Thailand",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@Ch3Thailand",
+   "channel": "UC48h7Dst_hX82HxOf3xJw_w",
+   "name": "Ch3Thailand",
+   "handle": "@ch3thailand",
+   "country": "TH",
+   "about": "YouTube Official ของ สถานีวิทยุโทรทัศน์ไทยทีวีสีช่อง 3 \n\nติดตามความเคลื่อนไหวต่างๆของช่อง3 เพิ่มเติมได้ที่\nWebsite : http://www.ch3plus.com\nFacebook : https://www.facebook.com/Ch3Thailand\nInstagram: https://www.instagram.com/Ch3Thailand\nTwitter : https://twitter.com/Ch3Thailand_33\n\n3Plus Application",
+   "subscribers": 37100000,
+   "videos": 95889
+  }
+ },
+ {
+  "use": "series",
+  "name": "MeleTOP",
+  "site": "https://www.astro.com.my",
+  "handle": "@AstroGempak",
+  "links": [
+   "user/astromalaysiatv"
+  ],
+  "byHandle": {
+   "asked": "@AstroGempak",
+   "channel": "UCfztuMBrL9F-KqLZk_SY9TA",
+   "name": "Astro Gempak",
+   "handle": "@astrogempak",
+   "country": "MY",
+   "about": "Portal Hiburan No 1 Malaysia!\nBaca berita hiburan & video best di Gempak!\nMEASAT Broadcast Network Systems Sdn Bhd 199201008561 (240064-A)\n",
+   "subscribers": 4270000,
+   "videos": 9599
+  },
+  "byLink": {
+   "asked": "user/astromalaysiatv",
+   "channel": "UCb9z_KWM3Z-4pVVip7tWDpw",
+   "name": "Astro Malaysia",
+   "handle": "@astromalaysia",
+   "country": "MY",
+   "about": "Astro Malaysia Holdings Berhad 201101004392 (932533-V) is Malaysia’s leading content and entertainment company, serving 5.6 million homes or 72% of Malaysian TV households, 8,000 enterprises, 17.5 million weekly radio listeners across FM and digital, 14.0 million digital monthly unique visitors and ",
+   "subscribers": 212000,
+   "videos": 8722
+  }
+ },
+ {
+  "use": "series",
+  "name": "Mediacorp Drama",
+  "site": "https://www.mediacorp.sg",
+  "handle": "@MediacorpDrama",
+  "links": [],
+  "byHandle": {
+   "asked": "@MediacorpDrama",
+   "channel": "UCnUQ8urh9t0vlHluTJdVLTg",
+   "name": "Mediacorp Drama",
+   "handle": "@mediacorpdrama",
+   "country": "SG",
+   "about": "",
+   "subscribers": 1160000,
+   "videos": 17207
+  }
+ },
+ {
+  "use": "series",
+  "name": "SCTV",
+  "site": "https://www.sctv.co.id",
+  "handle": "@sctv",
+  "links": [
+   "@sctvindonesia"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "RCTI Layar Drama",
+  "site": "https://www.rctiplus.com",
+  "handle": "@LayarDramaIndonesia",
+  "links": [
+   "UCDR9KL8jZnz0qcqVoU6lIMA",
+   "@RCTIPLUSOFFICIAL"
+  ],
+  "byHandle": {
+   "asked": "@LayarDramaIndonesia",
+   "channel": "UCXzNuRRJim2p9vtHHyu7sVw",
+   "name": "Layar Drama Indonesia",
+   "handle": "@layardramaindonesia",
+   "about": "",
+   "subscribers": 17,
+   "videos": 0
+  },
+  "byLink": {
+   "asked": "UCDR9KL8jZnz0qcqVoU6lIMA",
+   "channel": "UCDR9KL8jZnz0qcqVoU6lIMA",
+   "name": "RCTI001",
+   "handle": "@rctiplus-d3s",
+   "country": "ID",
+   "about": "Selamat datang di Channel Resmi RCTI+ SuperApp\n\nwww.rctiplus.com\n\nRCTI+ hadir sebagai layanan AVOD (layanan Video On Demand berbasis iklan dimana pengguna gratis dalam menggunakannya) & live streaming dari 4 TV terpopuler (RCTI, MNCTV, GTV dan iNews). Hadir juga konten eksklusif yang tidak tayang di",
+   "subscribers": 178000,
+   "videos": 1638
+  }
+ },
+ {
+  "use": "series",
+  "name": "TRT Drama",
+  "site": "https://www.trt.net.tr",
+  "handle": "@TRTDrama",
+  "links": []
+ },
+ {
+  "use": "series",
+  "name": "TRT 1",
+  "site": "https://www.trt1.com.tr",
+  "handle": "@trt1",
+  "links": [],
+  "byHandle": {
+   "asked": "@trt1",
+   "channel": "UCvFudBDDILdDljN4VIZ4Msw",
+   "name": "TRT 1",
+   "handle": "@trt1",
+   "country": "TR",
+   "about": "Türkiye'nin Ekranı",
+   "subscribers": 6800000,
+   "videos": 22754
+  }
+ },
+ {
+  "use": "series",
+  "name": "Kanal D",
+  "site": "https://www.kanald.com.tr",
+  "handle": "@KanalD",
+  "links": [
+   "user/KanalD",
+   "@kanald"
+  ],
+  "byHandle": {
+   "asked": "@KanalD",
+   "channel": "UCFoe1tg8MuHjRzmqXtV816A",
+   "name": "KanalD",
+   "handle": "@kanald",
+   "country": "TR",
+   "about": "Türkiye'nin Kanalı",
+   "subscribers": 10700000,
+   "videos": 51459
+  },
+  "byLink": {
+   "asked": "user/KanalD",
+   "channel": "UCFoe1tg8MuHjRzmqXtV816A",
+   "name": "KanalD",
+   "handle": "@kanald",
+   "country": "TR",
+   "about": "Türkiye'nin Kanalı",
+   "subscribers": 10700000,
+   "videos": 51459
+  }
+ },
+ {
+  "use": "series",
+  "name": "Kanal 7",
+  "site": "https://www.kanal7.com",
+  "handle": "@Kanal7",
+  "links": [],
+  "byHandle": {
+   "asked": "@Kanal7",
+   "channel": "UC0eqqV7viCLfcT39SphmHBQ",
+   "name": "Kanal 7",
+   "handle": "@kanal7",
+   "country": "TR",
+   "about": "Türkiye'nin ilk özel televizyonlarından biri olan Kanal 7, seviyeli, ilkeli, saygılı ve tüm aile bireylerini hedef alan politikasıyla yayınladığı; Gelin, Asiye, Kalbim Sana Emanet ve Bilmezler Ki Kalbimdesin gibi yerli ve yabancı dizileriyle, Başkent Kulisi, Muhabbet Kapısı, Nursaçan'la Sohbetler, D",
+   "subscribers": 5130000,
+   "videos": 37917
+  }
+ },
+ {
+  "use": "series",
+  "name": "ATV Turkiye",
+  "site": "https://www.atv.com.tr",
+  "handle": "@atvturkiye",
+  "links": [
+   "UCUVZ7T_kwkxDOGFcDlFI-hg",
+   "@atvturkiye"
+  ],
+  "byHandle": {
+   "asked": "@atvturkiye",
+   "channel": "UCUVZ7T_kwkxDOGFcDlFI-hg",
+   "name": "atv",
+   "handle": "@atvturkiye",
+   "country": "TR",
+   "about": "Türkiye'nin en büyük televizyon YouTube kanalı.",
+   "subscribers": 14400000,
+   "videos": 39240
+  },
+  "byLink": {
+   "asked": "UCUVZ7T_kwkxDOGFcDlFI-hg",
+   "channel": "UCUVZ7T_kwkxDOGFcDlFI-hg",
+   "name": "atv",
+   "handle": "@atvturkiye",
+   "country": "TR",
+   "about": "Türkiye'nin en büyük televizyon YouTube kanalı.",
+   "subscribers": 14400000,
+   "videos": 39240
+  }
+ },
+ {
+  "use": "series",
+  "name": "SHOW TV",
+  "site": "https://www.showtv.com.tr",
+  "handle": "@ShowTV",
+  "links": [
+   "@showtv"
+  ],
+  "byHandle": {
+   "asked": "@ShowTV",
+   "channel": "UC9JMe_We017gYrRc7kZHgmg",
+   "name": "Show TV",
+   "handle": "@showtv",
+   "country": "TR",
+   "about": "Türkiye'nin en renkli kanalı.\n\nDizi\nSevdan Bir Ateş | Çarşamba 20.00\nKızılcık Şerbeti | Cuma 20.00 \nMenekşe | Hafta İçi Her Gün 16.15\nCevher | Yakında Show TV'de!\n\nProgram \nGelin Evi  | Hafta İçi Her Gün 12.30\nShow Ana Haber | Her Gün 18.25\nGece Hattı | \"Pazartesi ve Perşembe\"\nGüldür Güldür Show | C",
+   "subscribers": 5760000,
+   "videos": 29368
+  },
+  "byLink": {
+   "asked": "@showtv",
+   "channel": "UC9JMe_We017gYrRc7kZHgmg",
+   "name": "Show TV",
+   "handle": "@showtv",
+   "country": "TR",
+   "about": "Türkiye'nin en renkli kanalı.\n\nDizi\nSevdan Bir Ateş | Çarşamba 20.00\nKızılcık Şerbeti | Cuma 20.00 \nMenekşe | Hafta İçi Her Gün 16.15\nCevher | Yakında Show TV'de!\n\nProgram \nGelin Evi  | Hafta İçi Her Gün 12.30\nShow Ana Haber | Her Gün 18.25\nGece Hattı | \"Pazartesi ve Perşembe\"\nGüldür Güldür Show | C",
+   "subscribers": 5760000,
+   "videos": 29368
+  }
+ },
+ {
+  "use": "series",
+  "name": "Star TV",
+  "site": "https://www.startv.com.tr",
+  "handle": "@StarTV",
+  "links": [
+   "user/STARTVSTAR"
+  ],
+  "byHandle": {
+   "asked": "@StarTV",
+   "channel": "UC7J-BL-W-AVLbUUvn-pbd5Q",
+   "name": "Star TV",
+   "handle": "@startv",
+   "about": "",
+   "subscribers": 1020,
+   "videos": 0
+  },
+  "byLink": {
+   "asked": "user/STARTVSTAR",
+   "channel": "UCsFINj3y7SjBaeUxiSdRjlA",
+   "name": "STAR TV",
+   "handle": "@startvresmi",
+   "country": "TR",
+   "about": "Türkiye'nin ilk özel televizyon kanalı olan Star TV, profesyonel kadrosu ve benzersiz yayıncılık deneyimi ile alanında bir öncüdür. Zengin içeriğiyle Türkiye'nin en tercih edilen kanallarından olan Star TV, dizilerden yarışma programlarına, haberlerden yabancı filmlere kadar, her yaştan izleyicinin ",
+   "subscribers": 4490000,
+   "videos": 10383
+  }
+ },
+ {
+  "use": "series",
+  "name": "Dirilis Ertugrul",
+  "site": "https://www.trt.net.tr",
+  "handle": "@DirilisErtugrulDizisi",
+  "links": []
+ },
+ {
+  "use": "series",
+  "name": "MBC Group",
+  "site": "https://www.mbc.net",
+  "handle": "@MBCGroup",
+  "links": [
+   "UCy2CIDKYZqqbeJ0NHNcJ9sQ"
+  ],
+  "byLink": {
+   "asked": "UCy2CIDKYZqqbeJ0NHNcJ9sQ",
+   "channel": "UCy2CIDKYZqqbeJ0NHNcJ9sQ",
+   "name": "MBC GROUP",
+   "handle": "@mbcgrouptv",
+   "country": "SA",
+   "about": "MBC Group is the leading media company in MENA that enriches people’s lives with news and entertainment, on multi-platforms.\n\"We See Hope Everywhere”.",
+   "subscribers": 9840000,
+   "videos": 12312
+  }
+ },
+ {
+  "use": "series",
+  "name": "CBC Drama",
+  "site": "https://www.cbc-eg.com",
+  "handle": "@CBCDramaStream",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@CBCDramaStream",
+   "channel": "UC6vnBggs5mkGu7dMaGso_rw",
+   "name": "CBCDrama Live Stream",
+   "handle": "@cbcdramastream",
+   "country": "EG",
+   "about": "سي بي سي دراما هي ثانى قناة تنضم لمجموعة قنوات سي بي سي الفضائية,و قد بدأ بثها مع بداية رمضان 2011 على تردد 11488 أفقى، لتكون ضمن أقوى قنوات الدراما مصرية.\nتقدم القناة عرضا مستمرا من المسلسلات التي تشاهدون بعضها لأول مرة فقط على شاشتها كما تعرض لكم كلاسيكيات الدراما المصرية وتنتقي لكم أفضل المسلسلات",
+   "subscribers": 396000,
+   "videos": 11
+  }
+ },
+ {
+  "use": "series",
+  "name": "DMC",
+  "site": "https://www.dmc.com.eg",
+  "handle": "@dmcdrama",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@dmcdrama",
+   "channel": "UCg0XzBIIiON7YeJZ5lOCc4g",
+   "name": "ahmed Bm",
+   "handle": "@dmcdrama",
+   "about": "",
+   "subscribers": 29,
+   "videos": 0
+  }
+ },
+ {
+  "use": "series",
+  "name": "Caracol Televisión",
+  "site": "https://www.caracoltv.com",
+  "handle": "@CaracolTV",
+  "links": [
+   "user/caracoltv"
+  ],
+  "byHandle": {
+   "asked": "@CaracolTV",
+   "channel": "UCcpE1fmG2qBZatj28bak2ng",
+   "name": "Caracol Televisión",
+   "handle": "@caracoltv",
+   "country": "CO",
+   "about": "",
+   "subscribers": 9320000,
+   "videos": 52167
+  },
+  "byLink": {
+   "asked": "user/caracoltv",
+   "channel": "UCcpE1fmG2qBZatj28bak2ng",
+   "name": "Caracol Televisión",
+   "handle": "@caracoltv",
+   "country": "CO",
+   "about": "",
+   "subscribers": 9320000,
+   "videos": 52167
+  }
+ },
+ {
+  "use": "series",
+  "name": "Canal RCN",
+  "site": "https://www.canalrcn.com",
+  "handle": "@CanalRCN",
+  "links": [
+   "(403)"
+  ],
+  "byHandle": {
+   "asked": "@CanalRCN",
+   "channel": "UCSCAJJ1RJ4rfRTVW4gjYTpQ",
+   "name": "Canal RCN",
+   "handle": "@canalrcn",
+   "country": "CO",
+   "about": "Descarga nuestra App desde canalrcn.com o desde tu móvil. 🤳🏻 ¡Encontrémonos donde y cuando tú quieras! 💜\n",
+   "subscribers": 11700000,
+   "videos": 76050
+  }
+ },
+ {
+  "use": "series",
+  "name": "Las Estrellas",
+  "site": "https://www.lasestrellas.tv",
+  "handle": "@LasEstrellas",
+  "links": [
+   "@CanalEstrellas"
+  ],
+  "byHandle": {
+   "asked": "@LasEstrellas",
+   "channel": "UCYDli2cqXJahEj0hQMmmrGQ",
+   "name": "Las Estrellas",
+   "handle": "@lasestrellas",
+   "country": "AR",
+   "about": "Cinco hermanas de diferentes madres se reúnen con motivo de la muerte de su padre, Mario Estrella. En la lectura del testamento, descubren que su progenitor les impone una condición ineludible para cobrar la herencia: deberán regentear con éxito un “hotel boutique”, por el término de un año. Así, Vi",
+   "subscribers": 894000,
+   "videos": 409
+  },
+  "byLink": {
+   "asked": "@CanalEstrellas",
+   "channel": "UCZGYvP6WnVWGM5F0QEAyoyg",
+   "name": "Las Estrellas",
+   "handle": "@canalestrellas",
+   "country": "MX",
+   "about": "Las Estrellas es la marca más importante y significativa de Televisa, canal líder en el mundo de habla hispana, que durante más de 50 años a llegado a los televisores de las familias mexicanas.   Su programación ofrece Telenovelas, noticiarios, programas de revista, deportivos, especiales, espectácu",
+   "subscribers": 12600000,
+   "videos": 91986
+  }
+ },
+ {
+  "use": "series",
+  "name": "Azteca Novelas",
+  "site": "https://www.tvazteca.com",
+  "handle": "@tvaztecanovelas",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@tvaztecanovelas",
+   "channel": "UCWW6vXEDNZvbYPBhhFeoZWw",
+   "name": "TVAztecaNovelas",
+   "handle": "@tvaztecanovelas",
+   "about": "",
+   "subscribers": 213,
+   "videos": 16
+  }
+ },
+ {
+  "use": "series",
+  "name": "Telemundo",
+  "site": "https://www.telemundo.com",
+  "handle": "@Telemundo",
+  "links": [],
+  "byHandle": {
+   "asked": "@Telemundo",
+   "channel": "UCajrNVKvG2xVlVcSr3GcsDA",
+   "name": "Telemundo",
+   "handle": "@telemundo",
+   "country": "US",
+   "about": "En Telemundo te guiamos para que disfrutes de lo mejor de nuestra programación.\n\nMira episodios completos de tus series y realities favoritos. Entérate de los nuevos estrenos de Telemundo a través de nuestros tráilers y disfruta de contenido exclusivo como detrás de cámaras, entrevistas y súper reca",
+   "subscribers": 17100000,
+   "videos": 22828
+  }
+ },
+ {
+  "use": "series",
+  "name": "Venevision",
+  "site": "https://www.venevision.com",
+  "handle": "@venevision",
+  "links": [
+   "user/venevisionweb",
+   "@venevisiondigitallab"
+  ],
+  "byHandle": {
+   "asked": "@venevision",
+   "channel": "UCKzo7oVJPgzN7FVRHo0WC-Q",
+   "name": "Venevision",
+   "handle": "@venevision",
+   "country": "US",
+   "about": "¡Novelas , comedia y mucho más! Disfruta de tu contenido favorito de Venevision y mucho más!\n\nVenevisión es una cadena de televisión abierta venezolana operado por Cisneros Media y propiedad de la Organización Cisneros. Empezó sus transmisiones el 1 de marzo de 1961. Cuenta con un canal internaciona",
+   "subscribers": 1920000,
+   "videos": 6067
+  },
+  "byLink": {
+   "asked": "user/venevisionweb",
+   "channel": "UC10OFv1_QrLdg7WrRD2q5oQ",
+   "name": "Venevision Digital",
+   "handle": "@venevisiondigitallab",
+   "country": "US",
+   "about": "Venevision Digital: ¡El futuro de la TV Digital está aquí!  Sumérgete en un mundo de contenido exclusivo de Venevision, detrás de cámaras y programas especiales diseñados para ti. Nuevo, fresco y siempre variado, ¡este es tu espacio para descubrir lo que viene!\n\nTus programas favoritos:\nLA CASA DE L",
+   "subscribers": 325000,
+   "videos": 21879
+  }
+ },
+ {
+  "use": "series",
+  "name": "Televen",
+  "site": "https://www.televen.com",
+  "handle": "@Televen",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Porta dos Fundos",
+  "site": "https://www.portadosfundos.com.br",
+  "handle": "@portadosfundos",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@portadosfundos",
+   "channel": "UCEWHPFNilsT0IfQfutVzsag",
+   "name": "Porta dos Fundos",
+   "handle": "@portadosfundos",
+   "country": "BR",
+   "about": "O Porta dos Fundos é o maior HUB de entretenimento de humor da América Latina, reunindo uma comunidade engajada de 40 milhões de pessoas. Mais do que um apenas um grande canal de distribuição digital, o Porta dos Fundos é uma plataforma transmídia especializada em diversos formatos de conteúdo.\n\nCON",
+   "subscribers": 19400000,
+   "videos": 3969
+  }
+ },
+ {
+  "use": "series",
+  "name": "RTP",
+  "site": "https://www.rtp.pt",
+  "handle": "@rtp",
+  "links": [],
+  "byHandle": {
+   "asked": "@rtp",
+   "channel": "UCWPpeeDOykyH5ducPITCDPw",
+   "name": "RTP",
+   "handle": "@rtp",
+   "country": "PT",
+   "about": "Rádio e Televisão de Portugal - Sempre Ligados. Por aqui partilhamos os melhores vídeos de programas nossos, de hoje, e de sempre.\n\nPublic Radio and Television Broadcaster of Portugal. Sharing on YouTube some of the best TV moments of our shows.",
+   "subscribers": 702000,
+   "videos": 25847
+  }
+ },
+ {
+  "use": "series",
+  "name": "Studio 100",
+  "site": "https://www.studio100.com",
+  "handle": "@Studio100",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@Studio100",
+   "channel": "UCHGtQm3ygBLNxPDYRg_sBTQ",
+   "name": "Studio 100",
+   "handle": "@studio100",
+   "country": "BE",
+   "about": "Studio 100 is het productiehuis van K3, Mega Mindy, Samson & Marie, Piet Piraat, Kabouter Plop, Bumba, ROX, Ghost Rockers, Flin & Flo, Lolly Lolbroek, Nachtwacht, Prinsessia, Maya de Bij, Wickie de Viking, Heidi, TwiniPop en zoveel meer!\nMeer info op https://www.studio100.com/\n\n",
+   "subscribers": 116000,
+   "videos": 940
+  }
+ },
+ {
+  "use": "series",
+  "name": "FilmRise Television",
+  "site": "https://filmrise.com",
+  "handle": "@FilmRiseTelevision",
+  "links": [],
+  "byHandle": {
+   "asked": "@FilmRiseTelevision",
+   "channel": "UCVVXDVee0JZ2dlPYtpdTZVg",
+   "name": "FilmRise Television",
+   "handle": "@filmrisetelevision",
+   "country": "US",
+   "about": "Find your next TV obsession on FilmRise Television. Binge iconic series like UNTOLD STORIES OF THE ER, CHEATERS, THE DICK VAN DYKE SHOW, THE RIFLEMAN, IRON CHEF and more.\n \nFilmRise Television is operated by Radial Entertainment, a newly formed global entertainment company brings timeless stories in",
+   "subscribers": 506000,
+   "videos": 2780
+  }
+ },
+ {
+  "use": "series",
+  "name": "FilmRise True Crime",
+  "site": "https://filmrise.com",
+  "handle": "@FilmRiseTrueCrime",
+  "links": [],
+  "byHandle": {
+   "asked": "@FilmRiseTrueCrime",
+   "channel": "UCU4BHh9Dwfd7-I_xTZ5037Q",
+   "name": "FilmRise True Crime",
+   "handle": "@filmrisetruecrime",
+   "country": "US",
+   "about": "Investigate true crimes from every angle on FilmRise True Crime. Watch popular series such as FORENSIC FILES, UNSOLVED MYSTERIES, MURDERED AT FIRST SIGHT, KILLERS CAUGHT ON CAMERA, WORLD’S MOST EVIL PRISONERS and more.\n\nFilmRise True Crime is operated by Radial Entertainment, an industry-leading fil",
+   "subscribers": 1630000,
+   "videos": 2160
+  }
+ },
+ {
+  "use": "series",
+  "name": "Shout TV",
+  "site": "https://www.shoutfactory.com",
+  "handle": "@ShoutTV",
+  "links": [
+   "(403)"
+  ],
+  "byHandle": {
+   "asked": "@ShoutTV",
+   "channel": "UCdroREf2FCNlXeZRQsZYA3A",
+   "name": "ShoutTV",
+   "handle": "@shouttv",
+   "about": "",
+   "subscribers": 0,
+   "videos": 0
+  }
+ },
+ {
+  "use": "series",
+  "name": "Nosey",
+  "site": "https://www.nosey.com",
+  "handle": "@Nosey",
+  "links": [
+   "@GetNosey"
+  ],
+  "byHandle": {
+   "asked": "@Nosey",
+   "channel": "UC00Hb-u-tLnpalmHVJ3AmRg",
+   "name": "Nosey",
+   "handle": "@nosey",
+   "about": "\n",
+   "subscribers": 319,
+   "videos": 2
+  },
+  "byLink": {
+   "asked": "@GetNosey",
+   "channel": "UCFhu-4h07zEuIjm3ti69Dug",
+   "name": "Nosey",
+   "handle": "@getnosey",
+   "country": "US",
+   "about": "Welcome to Nosey — where the drama never ends! 💥\n\nWatch full episodes of your favorite classic talk shows — Karamo Brown, Maury Povich, Jerry Springer, Steve Wilkos, Sally Jessy Raphael, Trisha Goddard and more.\n\nWho cheated? Who’s the father? Who’s lying? Who’s better off single?\nWe’ve got the rev",
+   "subscribers": 901000,
+   "videos": 1569
+  }
+ },
+ {
+  "use": "series",
+  "name": "Taskmaster",
+  "site": "https://www.taskmaster.tv",
+  "handle": "@Taskmaster",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@Taskmaster",
+   "channel": "UCT5C7yaO3RVuOgwP8JVAujQ",
+   "name": "Taskmaster",
+   "handle": "@taskmaster",
+   "country": "GB",
+   "about": "Well done! You've found the #Taskmaster YouTube channel. Subscribe! Your time starts now.\n\nWatch Season 22 Thursdays at 9pm on Channel 4 in the UK and here on YouTube at 10pm BST\n\nWatch Taskmaster episodes from around the globe, as well as exclusive content, outtakes, compilations and everything in ",
+   "subscribers": 2430000,
+   "videos": 1838
+  }
+ },
+ {
+  "use": "series",
+  "name": "Bob Ross",
+  "site": "https://www.bobross.com",
+  "handle": "@BobRossInc",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Mr Bean",
+  "site": "https://www.mrbean.com",
+  "handle": "@MrBean",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@MrBean",
+   "channel": "UCkAGrHCLFmlK3H2kd6isipg",
+   "name": "Mr Bean",
+   "handle": "@mrbean",
+   "about": "Welcome to the Official Mr Bean YouTube Channel!  \nFollow the adventures of everyone's favourite crazy and clumsy character Mr Bean.  \n\nHere you will find all of your favourite Mr Bean moments from the classic Mr Bean series as well as his exciting new animated adventures! Watch full episodes, funny",
+   "subscribers": 36200000,
+   "videos": 6881
+  }
+ },
+ {
+  "use": "series",
+  "name": "Real Stories",
+  "site": "https://www.littledotstudios.com",
+  "handle": "@RealStories",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@RealStories",
+   "channel": "UCu4XcDBdnZkV6-5z2f16M0g",
+   "name": "Real Stories",
+   "handle": "@realstories",
+   "country": "GB",
+   "about": "For immersive documentaries that delve into the depths of human experiences, Real Stories is your ultimate destination.\n\nHere, we curate the finest documentaries from around the globe, ensuring a diverse and captivating selection, including many award-winning films.\n\nDon't miss out on the latest upd",
+   "subscribers": 6770000,
+   "videos": 1440
+  }
+ },
+ {
+  "use": "series",
+  "name": "Timeline",
+  "site": "https://www.littledotstudios.com",
+  "handle": "@TimelineChannel",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@TimelineChannel",
+   "channel": "UC88lvyJe7aHZmcvzvubDFRg",
+   "name": "Timeline - World History Documentaries",
+   "handle": "@timelinechannel",
+   "country": "GB",
+   "about": "Welcome to Timeline - the home of world history. Every week we'll be bringing you one-off documentaries and series from the world's top broadcasters, including the BBC, Channel 4, Discovery and PBS. \n\nWe'll be exploring the mysteries of ancient Egypt, shedding light on the dark ages of medieval Euro",
+   "subscribers": 5920000,
+   "videos": 1543
+  }
+ },
+ {
+  "use": "series",
+  "name": "DW Documentary",
+  "site": "https://www.dw.com",
+  "handle": "@DWDocumentary",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@DWDocumentary",
+   "channel": "UCW39zufHfsuGgpLviKh297Q",
+   "name": "DW Documentary",
+   "handle": "@dwdocumentary",
+   "country": "DE",
+   "about": "DW Documentary gives you information beyond the headlines. Watch top documentaries from German broadcasters and international production companies. Meet intriguing people, travel to distant lands, get a look behind the complexities of daily life and build a deeper understanding of current affairs an",
+   "subscribers": 6560000,
+   "videos": 1714
+  }
+ },
+ {
+  "use": "series",
+  "name": "FRONTLINE PBS",
+  "site": "https://www.pbs.org/wgbh/frontline",
+  "handle": "@frontlinepbs",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "NOVA PBS",
+  "site": "https://www.pbs.org/wgbh/nova",
+  "handle": "@novapbs",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@novapbs",
+   "channel": "UCjHz5SVHeMT0AViCYZvsGDA",
+   "name": "NOVA PBS Official",
+   "handle": "@novapbs",
+   "country": "US",
+   "about": "Blowing your mind since 1974.\r\n\r\nNOVA is the most-watched primetime science series on television reaching an average of five million viewers weekly. The NOVA website has been pioneering new forms of web-original content since it debuted in early 1996. NOVA's online presence amplifies the impact of i",
+   "subscribers": 1570000,
+   "videos": 1643
+  }
+ },
+ {
+  "use": "series",
+  "name": "Free Documentary",
+  "site": "https://www.free-documentary.com",
+  "handle": "@FreeDocumentary",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@FreeDocumentary",
+   "channel": "UCijcd0GR0fkxCAZwkiuWqtQ",
+   "name": "Free Documentary",
+   "handle": "@freedocumentary",
+   "country": "DE",
+   "about": "Free Documentary is dedicated to bringing high-class documentaries to you on YouTube for free with the latest camera equipment used by well-known filmmakers working for famous production studios. You will see fascinating shots from the deep seas and up in the air, capturing great stories and picture",
+   "subscribers": 5860000,
+   "videos": 1023
+  }
+ },
+ {
+  "use": "series",
+  "name": "SLICE",
+  "site": "https://www.zed.fr",
+  "handle": "@SLICEDocumentary",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@SLICEDocumentary",
+   "channel": "UCvziXdVCN7PMdFZEFZ6aEqQ",
+   "name": "SLICE",
+   "handle": "@slicedocumentary",
+   "country": "FR",
+   "about": "SLICE focuses on rarely heard narratives from around the world, showcasing indigenous communities, tradition keepers, breathtaking landscapes and sustainable ways of life in the most remote territories.\n\nSLICE is a channel created and managed by independent producer and distributor ZED. For 30 years",
+   "subscribers": 1310000,
+   "videos": 1108
+  }
+ },
+ {
+  "use": "series",
+  "name": "Masha and the Bear",
+  "site": "https://mashabear.com",
+  "handle": "@MashaBearEN",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@MashaBearEN",
+   "channel": "UCu59yAFE8fM0sVNTipR4edw",
+   "name": "Masha and The Bear",
+   "handle": "@mashabearen",
+   "country": "US",
+   "about": "Click here to watch all the episodes! ⤵️\n\nMasha and the Bear animated series, produced by Animaccord, with kindness and comedy in its heart, follows the adventures of a mischievous little girl Masha and her caring friend, The Bear. Their friendship is a metaphor of how a child explores the world aro",
+   "subscribers": 55900000,
+   "videos": 2518
+  }
+ },
+ {
+  "use": "series",
+  "name": "Pocoyo",
+  "site": "https://www.pocoyo.com",
+  "handle": "@PocoyoEnglish",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@PocoyoEnglish",
+   "channel": "UCdknlZNiH-2VWrvjXkx9dJA",
+   "name": "Pocoyo English - Official Channel",
+   "handle": "@pocoyoenglish",
+   "country": "US",
+   "about": "The Official Pocoyo channel in English!\n\n✨ Enjoy Pocoyo's cartoons with all the complete episodes and songs of your favorite series here!\n\n☀️ A world full of fun, educational videos and children's songs to learn English with Pocoyo, Nina and their friends.\n\nSubscribe so you don't miss out on the lat",
+   "subscribers": 5320000,
+   "videos": 2127
+  }
+ },
+ {
+  "use": "series",
+  "name": "Shaun the Sheep",
+  "site": "https://www.shaunthesheep.com",
+  "handle": "@shaunthesheep",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Pingu",
+  "site": "https://www.pingu.jp",
+  "handle": "@Pingu",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@Pingu",
+   "channel": "UCM88mtSE0zRTn5ae4EbYcuw",
+   "name": "Pingu - Official Channel",
+   "handle": "@pingu",
+   "country": "GB",
+   "about": "The Official Pingu Youtube Channel! \n\nCheck out this funny and silly little penguin, Pingu! Along with his mom, dad, little sister, and all his friends, Pingu gets himself into some exciting and fun adventures in his snowy world. Subscribe to our channel so you can be the first to watch great Pingu ",
+   "subscribers": 7930000,
+   "videos": 723
+  }
+ },
+ {
+  "use": "series",
+  "name": "Thomas and Friends",
+  "site": "https://www.mattel.com",
+  "handle": "@thomasandfriends",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@thomasandfriends",
+   "channel": "UC0qrcKuayvbMtPj-WXNFylA",
+   "name": "Thomas & Friends",
+   "handle": "@thomasandfriends",
+   "country": "US",
+   "about": "Welcome to the official Thomas & Friends YouTube channel, where parents and kids can find new stories and adventures featuring the No. 1 Blue Tank Engine!\n\nJoin Thomas, Percy, Rosie and all their friends as they work together and form lasting bonds that help them overcome any obstacle!  These fun an",
+   "subscribers": 4180000,
+   "videos": 5937
+  }
+ },
+ {
+  "use": "series",
+  "name": "Peppa Pig",
+  "site": "https://www.peppapig.com",
+  "handle": "@PeppaPigOfficial",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@PeppaPigOfficial",
+   "channel": "UCAOtE1V7Ots4DjM8JLlrYgg",
+   "name": "Peppa Pig - Official Channel",
+   "handle": "@peppapigofficial",
+   "country": "GB",
+   "about": "Peppa lives with her mummy, daddy, her little brother George, and her baby sister Evie. Her adventures are full of fun, laughter and sometimes a few tears, but they always end happily!\n\nWelcome to the Official Peppa Pig channel and the home of Peppa on YouTube! Step into Peppa's wonderful world and ",
+   "subscribers": 45300000,
+   "videos": 5967
+  }
+ },
+ {
+  "use": "series",
+  "name": "Bluey",
+  "site": "https://www.bluey.tv",
+  "handle": "@BlueyOfficialChannel",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@BlueyOfficialChannel",
+   "channel": "UCVzLLZkDuFGAE2BGdBuBNBg",
+   "name": "Bluey - Official Channel",
+   "handle": "@blueyofficialchannel",
+   "country": "GB",
+   "about": "Welcome to the Official YouTube channel for Bluey!\n\nBluey is lovable and energetic Blue Heeler puppy who lives with her Mum, Dad and little sister Bingo. She uses her limitless energy and imagination to discover, laugh and play with all her friends and family!\n \nJoin Bluey, Bingo, Bandit and Chilli ",
+   "subscribers": 15300000,
+   "videos": 1892
+  }
+ },
+ {
+  "use": "series",
+  "name": "Totally Spies",
+  "site": "https://www.banijaykidsandfamily.com",
+  "handle": "@TotallySpies",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@TotallySpies",
+   "channel": "UC3LlU8K4ORKAHPTXsVnpLMA",
+   "name": "ToTaLLySpIeS",
+   "handle": "@totallyspies",
+   "about": "",
+   "subscribers": 13,
+   "videos": 0
+  }
+ },
+ {
+  "use": "series",
+  "name": "Miraculous",
+  "site": "https://www.miraculousladybug.com",
+  "handle": "@MiraculousLadybug",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "WildBrain",
+  "site": "https://www.wildbrain.com",
+  "handle": "@WildBrain",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@WildBrain",
+   "channel": "UCUtGQ_c7gcnb9CPe_-wpXNQ",
+   "name": "WildBrain Spark",
+   "handle": "@wildbrain",
+   "country": "GB",
+   "about": "WildBrain Spark entertains and engages kids and families globally on AVOD platforms with award-winning, broadcast-quality content. We work with leading major studios, leading digital studios and toy companies, to build and amplify brands on YouTube. We reach 1 in 3 kids globally with over 4 billion ",
+   "subscribers": 1780,
+   "videos": 2
+  }
+ },
+ {
+  "use": "series",
+  "name": "Mister Max",
+  "site": "https://www.wildbrain.com",
+  "handle": "@WildBrainCartoons",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@WildBrainCartoons",
+   "channel": "UCic2w2embCYj0Iu0exJiLEw",
+   "name": "Wild Brain cartoon's",
+   "handle": "@wildbraincartoons",
+   "about": "",
+   "subscribers": 2,
+   "videos": 4
+  }
+ },
+ {
+  "use": "series",
+  "name": "Soyuzmultfilm",
+  "site": "https://souzmult.ru",
+  "handle": "@soyuzmultfilm",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@soyuzmultfilm",
+   "channel": "UCHS2LM1n3f5cyL-ebgkqyLw",
+   "name": "Союзмультфильм",
+   "handle": "@soyuzmultfilm",
+   "country": "RU",
+   "about": "Официальный канал Киностудии «Союзмультфильм». \n \n«Союзмультфильм» – легендарная отечественная киностудия анимационных фильмов. За время ее существования выпущено более 1,5 тысяч мультфильмов в разных жанрах и художественных техниках: кукольной, пластилиновой и рисованной. Многие фильмы обогатили «з",
+   "subscribers": 4460000,
+   "videos": 5071
+  }
+ },
+ {
+  "use": "series",
+  "name": "Muse Asia",
+  "site": "https://www.museasia.com",
+  "handle": "@MuseAsia",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@MuseAsia",
+   "channel": "UCGbshtvS9t-8CW11W7TooQg",
+   "name": "Muse Asia",
+   "handle": "@museasia",
+   "country": "MY",
+   "about": "Muse Communication is trusted by our clients and has been named as the agent of more than 30 well-known anime and manga copyright partners in the global anime market. The company has expanded its influence in the anime and manga community by expanding its presence in the media, becoming a strategic ",
+   "subscribers": 9080000,
+   "videos": 13474
+  }
+ },
+ {
+  "use": "series",
+  "name": "GundamInfo",
+  "site": "https://en.gundam.info",
+  "handle": "@GundamInfo",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@GundamInfo",
+   "channel": "UCejtUitnpnf8Be-v5NuDSLw",
+   "name": "GUNDAM CHANNEL INTL",
+   "handle": "@gundaminfo",
+   "about": "Welcome to the official GUNDAM CHANNEL INTL YouTube channel.\nEnjoy the world of Japan’s  famous and popular anime, “GUNDAM” through series titles, trailers, special contents and more!\n\nFor more information such as products, events, games and latest news, head to the official website!\n▶GUNDAM Officia",
+   "subscribers": 2530000,
+   "videos": 2138
+  }
+ },
+ {
+  "use": "series",
+  "name": "TMS Anime",
+  "site": "https://www.tmsanime.com",
+  "handle": "@TMSanimeOfficial",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Pokemon",
+  "site": "https://www.pokemon.com",
+  "handle": "@pokemon",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@pokemon",
+   "channel": "UCFctpiB_Hnlk3ejWfHqSm6Q",
+   "name": "The Official Pokémon YouTube channel",
+   "handle": "@pokemon",
+   "country": "US",
+   "about": "Watch Pokémon Video Game, Trading Card Game, and Animation content, along with special features, and event highlights right here on the official Pokémon YouTube channel! We’ve been catching ‘em all since 1996. \n\nFor customer support, please visit https://support.pokemon.com",
+   "subscribers": 7280000,
+   "videos": 4374
+  }
+ },
+ {
+  "use": "series",
+  "name": "Beyblade",
+  "site": "https://beyblade.com",
+  "handle": "@beybladeofficial",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@beybladeofficial",
+   "channel": "UCktgoAFaL39_rYfiMZiD9jw",
+   "name": "BEYBLADE English - Official Channel",
+   "handle": "@beybladeofficial",
+   "country": "US",
+   "about": "Welcome to the official BEYBLADE English YouTube channel, your one-stop shop for all things BEYBLADE!\n\n** Epic Battles, Legendary Bladers **\n\nJoin us as we journey through every BEYBLADE generation, witnessing the rise of passionate Bladers on their unforgettable quest to become the ultimate champio",
+   "subscribers": 1340000,
+   "videos": 2143
+  }
+ },
+ {
+  "use": "series",
+  "name": "NdaniTV",
+  "site": "https://ndani.tv",
+  "handle": "@NdaniTV",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@NdaniTV",
+   "channel": "UCx2qMIoQIchX9o5x38hf1Bw",
+   "name": "NdaniTV",
+   "handle": "@ndanitv",
+   "country": "NG",
+   "about": "Welcome to NdaniTV, home to some of the biggest original web series out of Africa, including Skinny Girl in Transit, Gidi Up, Rumour Has It and more. We are dedicated to showcasing the very best of African art and lifestyle through quality entertainment. \n\nDISCLAIMER:\nThe views and opinions expresse",
+   "subscribers": 611000,
+   "videos": 1877
+  }
+ },
+ {
+  "use": "series",
+  "name": "REDTV",
+  "site": "https://redtv.africa",
+  "handle": "@RedTVAfrica",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Accelerate TV",
+  "site": "https://acceleratetv.com",
+  "handle": "@AccelerateTV",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "EbonyLife TV",
+  "site": "https://ebonylifetv.com",
+  "handle": "@EbonyLifeTV",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Bimbo Ademoye TV",
+  "site": "",
+  "handle": "@BimboAdemoyeTV",
+  "links": [],
+  "byHandle": {
+   "asked": "@BimboAdemoyeTV",
+   "channel": "UCneM4DHHUWMVwmYktz8X46g",
+   "name": "Bimbo Ademoye TV",
+   "handle": "@bimboademoyetv",
+   "about": "Welcome to my youtube channel serving you the best in skits, web series and more. ",
+   "subscribers": 2080000,
+   "videos": 119
+  }
+ },
+ {
+  "use": "series",
+  "name": "SCENEONE TV",
+  "site": "",
+  "handle": "@SCENEONETV",
+  "links": []
+ },
+ {
+  "use": "series",
+  "name": "Citizen TV Kenya",
+  "site": "https://www.citizen.digital",
+  "handle": "@CitizenTVKenya",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@CitizenTVKenya",
+   "channel": "UClLuu9p9zMmE4TDg8s2E2cQ",
+   "name": "Citizen Extra",
+   "handle": "@citizentvkenya",
+   "about": "Citizen Television is Kenya's biggest television station with a strong focus on local programming.",
+   "subscribers": 90200,
+   "videos": 672
+  }
+ },
+ {
+  "use": "series",
+  "name": "KTN Home",
+  "site": "https://www.standardmedia.co.ke/ktnhome",
+  "handle": "@KTNHomeKenya",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@KTNHomeKenya",
+   "channel": "UCxwLQ-jZdlaUnk8UER3YnJA",
+   "name": "KTN HOME 2",
+   "handle": "@ktnhomekenya",
+   "about": "7 December 2024\n",
+   "subscribers": 110,
+   "videos": 7
+  }
+ },
+ {
+  "use": "series",
+  "name": "NTV Kenya",
+  "site": "https://ntvkenya.co.ke",
+  "handle": "@NTVKenya",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Maisha Magic",
+  "site": "https://www.dstv.com",
+  "handle": "@MaishaMagicEast",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "Joy Prime",
+  "site": "https://www.myjoyonline.com",
+  "handle": "@JoyPrimeTV",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@JoyPrimeTV",
+   "channel": "UC9hyY_wWSJnkUKPfrfOP4dQ",
+   "name": "Joy Prime TV",
+   "handle": "@joyprimetv",
+   "country": "GH",
+   "about": "Joy Prime is an English speaking TV channel based in Ghana that offers an exciting experience with a blend of entertainment, sports, telenovela titles, news, and current affairs. Watch Joy Prime for #TheUltimateExperience.\n\nYou can also tune in for your interesting drama series, franchise, programme",
+   "subscribers": 201000,
+   "videos": 10504
+  }
+ },
+ {
+  "use": "series",
+  "name": "UTV Ghana",
+  "site": "https://www.utvghana.com",
+  "handle": "@utvghana",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@utvghana",
+   "channel": "UCpvXcuzvRyB4bM5FXJCzbGw",
+   "name": "UTV Ghana",
+   "handle": "@utvghana",
+   "country": "GH",
+   "about": "United Television (UTV) is the newest broadcasting network providing a 24/7 line-up of well produced family entertainment dedicated to delivering informative and entertaining programming to our viewers.",
+   "subscribers": 1420,
+   "videos": 3
+  }
+ },
+ {
+  "use": "series",
+  "name": "SABC 1",
+  "site": "https://www.sabc1.co.za",
+  "handle": "@SABC1",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@SABC1",
+   "channel": "UCY7LYupm64zUx2l29VSyYZg",
+   "name": "SABC1",
+   "handle": "@sabc1",
+   "about": "South Africa's premium channel, viewed by South Africans. If you ever want to know what's going on in South Africa, here's your best chance!\r\nwww.SABC1.co.za/www.Mzansitv.co.za",
+   "subscribers": 209,
+   "videos": 2
+  }
+ },
+ {
+  "use": "series",
+  "name": "Marodi TV",
+  "site": "https://www.marodi.tv",
+  "handle": "@MarodiTV",
+  "links": [
+   "(no answer)"
+  ]
+ },
+ {
+  "use": "series",
+  "name": "EvenProd",
+  "site": "https://evenprod.com",
+  "handle": "@EvenProd",
+  "links": [
+   "(no answer)"
+  ],
+  "byHandle": {
+   "asked": "@EvenProd",
+   "channel": "UCKKbOgsOxOT83r1TdfjMaYg",
+   "name": "EvenProd",
+   "handle": "@evenprod",
+   "country": "SN",
+   "about": "Evenprod est le producteur audiovisuel indépendant leader au Sénégal. \nNos séries Bété Bété, Fassema, Xalisso, ...  : des histoires qui vous parlent !\nAvec notre nouvelle chaine @evenprodmedias, nous proposons une couverture dynamique de l’information et des contenus originaux qui mettent en lumière",
+   "subscribers": 7350000,
+   "videos": 2366
+  }
+ }
+]
