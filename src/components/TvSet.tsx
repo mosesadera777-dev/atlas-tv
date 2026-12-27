@@ -44,7 +44,16 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     // A stream that shows nothing for this long is not going to.
     const patience = setTimeout(() => el.readyState < 2 && fail(), 18_000);
 
-    void import("hls.js").then(({ default: Hls }) => {
+    /** Chrome, Edge and Safari can play these streams themselves, also from servers that do not let scripts read them. */
+    const own = () => {
+      if (gone) return;
+      if (!el.canPlayType("application/vnd.apple.mpegurl")) return fail();
+      el.addEventListener("error", fail);
+      el.src = item.url;
+      void el.play().catch(() => {});
+    };
+    if (item.native) own();
+    else void import("hls.js").then(({ default: Hls }) => {
       if (gone) return;
       if (Hls.isSupported()) {
         const hls = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
@@ -60,20 +69,20 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
           if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !repaired) {
             repaired = true;
             hls.recoverMediaError();
-          } else if (data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR && !data.response?.code && tries < 7) {
+          } else if (data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR && !data.response?.code && tries < 3) {
             // No server at all. Some broadcasters send every request to another of their servers, so asking again helps.
             tries++;
             again = setTimeout(() => hls.loadSource(item.url), 500);
+          } else if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !data.response?.code) {
+            // A refusal without a number is one to scripts.
+            hls.destroy();
+            own();
           } else fail();
         });
         hls.on(Hls.Events.MANIFEST_PARSED, () => void el.play().catch(() => {})); // a blocked start leaves the play button
         hls.loadSource(item.url);
         hls.attachMedia(el);
-      } else if (el.canPlayType("application/vnd.apple.mpegurl")) {
-        el.addEventListener("error", fail);
-        el.src = item.url;
-        void el.play().catch(() => {});
-      } else fail();
+      } else own();
     }, fail);
 
     return () => {
@@ -81,10 +90,11 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
       clearTimeout(patience);
       on.forEach(([name, fn]) => el.removeEventListener(name, fn));
       undo();
+      el.removeEventListener("error", fail);
       el.removeAttribute("src");
       el.load();
     };
-  }, [item.url]);
+  }, [item.url, item.native]);
 
   return <video ref={video} controls playsInline aria-label={item.name} />;
 }

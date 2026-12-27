@@ -5,7 +5,7 @@ import type { Channel } from "@/lib/channel-rules";
 import { useLibrary } from "./library";
 
 export type Item =
-  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; video?: string; tube?: string }
+  | { kind: "channel"; id: string; name: string; country: string; url: string; site: string; native?: true; video?: string; tube?: string }
   /** `from` is who posted it, where that is no league of ours. */
   | { kind: "video"; id: string; name: string; league: string; from?: string }
   /** A cinema room, which shows what the clock says. */
@@ -48,7 +48,7 @@ export function ended(id: string) {
 }
 export const doubt = (id: string) => usePlayer.setState((s) => (s.current?.id === id ? { doubt: true } : {}));
 export function playChannel(c: Channel, size?: "stage" | "dock", list: Channel[] | null = null) {
-  play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site, video: c.video, tube: c.tube }, size);
+  play({ kind: "channel", id: c.id, name: c.name, country: c.country, url: c.url, site: c.site, native: c.native, video: c.video, tube: c.tube }, size);
   usePlayer.setState({ list });
   useLibrary.getState().watched(c.id);
 }

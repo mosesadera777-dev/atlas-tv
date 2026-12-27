@@ -9,6 +9,7 @@ import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { SITE_ORIGIN, SITE_URL } from "../src/config/site.ts";
 import { fromRow, isListable, isOthers, isOwnStream, type Channel } from "../src/lib/channel-rules.ts";
 import { firstVariant } from "../src/lib/playlist.ts";
+import { isLasting } from "../src/lib/proof.ts";
 import { sameChannel } from "../src/lib/same-channel.ts";
 import { PER_CALL, type OnAir } from "../src/lib/on-air.ts";
 import { readDirectory } from "./directory.mts";
@@ -26,7 +27,6 @@ const official = await json<{ proven: Record<string, string[]>; seen: Record<str
 const before = (await json<{ channels: Channel[] }>("src/data/channels.json")).channels;
 const { rows, blocked, languages, known, entries } = await readDirectory();
 
-const SHORT_LIVED = /[?&](token|e|exp|expires?|hash|sig|signature|hdnts|hdnea|wmsAuthSign|nimblesessionid|st|md5|auth|key|policy)=/i;
 const options = new Map<string, { url: string; part?: true }[]>();
 const add = (id: string, url: string, part?: true) => {
   const list = options.get(id) ?? [];
@@ -41,28 +41,32 @@ const listable = (id: string) => {
 };
 for (const e of [...entries].sort((a, b) => Number(!!a.home) - Number(!!b.home))) if (isOwnStream(e.url, e.site)) add(e.id, e.url, e.part);
 for (const e of entries) if (official.proven[e.id]?.includes(e.url) && !isOthers(e.site)) add(e.id, e.url, e.part);
-for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (!SHORT_LIVED.test(url)) add(id, url);
+for (const [id, urls] of Object.entries(official.seen)) if (listable(id) && !isOthers(rows.get(id)!.website)) for (const url of urls) if (isLasting(url)) add(id, url);
 
-async function playlist(url: string): Promise<{ text: string; url: string } | string> {
+async function playlist(url: string): Promise<{ text: string; url: string; native?: true } | string> {
   try {
     const res = await fetch(url, { headers: { Origin: SITE_ORIGIN, Referer: `${SITE_ORIGIN}/` }, signal: AbortSignal.timeout(PATIENCE) });
     if (!res.ok) return String(res.status);
     const allowed = res.headers.get("access-control-allow-origin");
-    if (allowed !== "*" && allowed !== SITE_ORIGIN) return "does not allow other sites";
+    // Then only the browser's own player can show it, which Chrome, Edge and Safari have and Firefox does not.
+    const native = allowed !== "*" && allowed !== SITE_ORIGIN;
     if (!res.url.startsWith("https://")) return "is not encrypted";
     const text = await res.text();
-    return text.trimStart().startsWith("#EXTM3U") ? { text, url: res.url } : "is not a playlist";
+    return text.trimStart().startsWith("#EXTM3U") ? { text, url: res.url, ...(native && { native }) } : "is not a playlist";
   } catch {
     return "does not answer";
   }
 }
+const NATIVE = "does not allow other sites";
 async function problem(url: string): Promise<string | null> {
   let at = await playlist(url);
   if (typeof at === "string") return at;
+  let { native } = at;
   const next = firstVariant(at.text, at.url);
   if (next) at = await playlist(next);
   if (typeof at === "string") return at;
-  return at.text.includes("#EXT-X-ENDLIST") ? "is a recording" : null;
+  native ||= at.native;
+  return at.text.includes("#EXT-X-ENDLIST") ? "is a recording" : native ? NATIVE : null;
 }
 
 /** `says` is for the person who looks through new channels. */
@@ -71,14 +75,17 @@ const failed: Record<string, string> = {};
 async function choose(id: string) {
   const about = fromRow(rows.get(id)!);
   let refused: { url: string; part?: true } | undefined;
+  let native: { url: string; part?: true } | undefined;
   let why = "";
   for (const option of options.get(id)!.slice(0, 6)) {
     let answer = await problem(option.url);
     if (answer === "does not answer") answer = await problem(option.url);
     if (!answer) return void chosen.set(id, { ...about, ...option, languages: languages.get(id) ?? [] });
     if (answer === "403" || answer === "451") refused ??= option;
+    if (answer === NATIVE) native ??= option;
     why ||= answer;
   }
+  if (native) return void chosen.set(id, { ...about, ...native, native: true, languages: languages.get(id) ?? [] });
   // An American channel that refuses a computer in America does not do so because of the country.
   if (refused && about.country !== "US") chosen.set(id, { ...about, ...refused, home: true, languages: languages.get(id) ?? [] });
   else failed[id] = why || "403";

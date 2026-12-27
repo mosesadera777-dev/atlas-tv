@@ -4,7 +4,7 @@ name: Watch channels
 on:
   workflow_dispatch:
   schedule:
-    - cron: "12 9 * * 3"
+    - cron: "52 8 * * 4" # after "Channels", which starts at 8:12
 permissions:
   contents: write
 jobs:
@@ -14,14 +14,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: node scripts/watch-channels.mts ${{ matrix.part }} 6 part-${{ matrix.part }}.json
+      - run: git fetch -q origin checked && git show FETCH_HEAD:channels.json > /tmp/new.json
+      - run: node scripts/watch-channels.mts ${{ matrix.part }} 12 part-${{ matrix.part }}.json /tmp/new.json
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}

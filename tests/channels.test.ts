@@ -87,6 +87,10 @@ describe("what a real browser saw", () => {
     expect(after(c("a", { home: true }), { ok: false, why: "manifestLoadError" })).toEqual(c("a", { home: true }));
     expect(after(c("a", { country: "US" }), { ok: false, why: "fragLoadError 403" })).toEqual(c("a", { country: "US", doubt: true }));
   });
+  it("does not add a new channel without a picture", () => {
+    const seen = { a: { ok: false, why: "manifestLoadError 404" }, b: { ok: false, why: "manifestLoadError 403" }, c: { ok: true, lines: 480, native: true as const } };
+    expect(applyWatched([c("a"), c("b"), c("c")], seen, () => true).channels).toEqual([c("c", { native: true }), c("b", { home: true })]);
+  });
   it("lists what plays first in every country", () => {
     for (let i = 1; i < CHANNELS.length; i++) if (CHANNELS[i].country === CHANNELS[i - 1].country) expect(order(CHANNELS[i]), CHANNELS[i].id).toBeGreaterThanOrEqual(order(CHANNELS[i - 1]));
   });

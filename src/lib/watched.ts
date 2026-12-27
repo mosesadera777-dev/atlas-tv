@@ -6,6 +6,8 @@ export interface Watched {
   ok: boolean;
   /** Seconds until then. */
   after?: number;
+  /** Only in the player of the browser itself. */
+  native?: true;
   /** Lines of the picture. 0 is sound only. */
   lines?: number;
   why?: string;
@@ -18,17 +20,18 @@ const NEVER = /Codec/;
 /** Those that showed a picture come first, then those on YouTube, then the doubtful, and last what plays at home only. */
 export const order = (c: Channel) => (c.home ? 3 : c.doubt ? 2 : c.video ? 1 : 0);
 
-/** Applies a test to the list. A channel without a picture is marked the first time, and leaves the second. */
-export function applyWatched<C extends Channel>(channels: C[], watched: Record<string, Watched>): { channels: C[]; gone: { c: C; why: string }[] } {
+/** Applies a test to the list. A channel without a picture is marked the first time, and leaves the second. A new one is not even added. */
+export function applyWatched<C extends Channel>(channels: C[], watched: Record<string, Watched>, isNew: (c: C) => boolean = () => false): { channels: C[]; gone: { c: C; why: string }[] } {
   const gone: { c: C; why: string }[] = [];
   const kept = channels.flatMap((c): C[] => {
     const seen = watched[c.id];
     if (!seen || !c.url) return [c];
-    const { doubt, home, ...rest } = c;
-    if (seen.ok && seen.lines) return [rest as C];
+    const { doubt, home, native, ...bare } = c;
+    if (seen.ok && seen.lines) return [{ ...bare, ...(seen.native && { native: true }) } as C];
+    const rest = { ...bare, ...(native && { native }) };
     const why = seen.ok ? "sound only" : (seen.why ?? "");
     if (home || (CLOSED.test(why) && c.country !== "US")) return [{ ...rest, home: true } as C];
-    if (doubt || NEVER.test(why)) {
+    if (doubt || NEVER.test(why) || isNew(c)) {
       gone.push({ c, why });
       return [];
     }

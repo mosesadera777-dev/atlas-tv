@@ -6,7 +6,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium, type BrowserContext, type Page } from "playwright-core";
 import { fromRow, isListable, isOthers, isOwnStream, ownDomain, type Channel } from "../src/lib/channel-rules.ts";
-import { closed, linksTo, nextPages, plain, streamsOn, vouchesFor, youtubeOn } from "../src/lib/proof.ts";
+import { closed, isLasting, linksTo, nextPages, plain, streamsOn, tidy, vouchesFor, youtubeOn } from "../src/lib/proof.ts";
 import { readDirectory } from "./directory.mts";
 
 const [part, parts, output] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
@@ -61,6 +61,8 @@ const seen: Record<string, string[]> = {};
 const youtube: Record<string, string[]> = {};
 /** On which page a stream was seen, for the person who looks through new channels. */
 const where: Record<string, string> = {};
+/** Channels whose website shows them in the player of Twitch. */
+const onTwitch: Record<string, string> = {};
 const put = (into: Record<string, string[]>, id: string, urls: string[]) => void (into[id] = [...new Set([...(into[id] ?? []), ...urls])].slice(0, 6));
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
@@ -87,21 +89,23 @@ async function look(page: Page, asked: Set<string>, url: string): Promise<{ html
   const text = plain([html, ...inside].join("\n").slice(0, 3_000_000));
   // What the player asked for comes first, then what is only written there.
   const written = streamsOn(text);
-  for (const u of written) asked.add(u);
+  for (const u of written) if (isLasting(u)) asked.add(tidy(u));
   return { html, text: `${text}\n${[...asked].join("\n")}` };
 }
 
 let answered = 0;
 async function visit(site: Site, context: BrowserContext) {
   const asked = new Set<string>();
+  const alone = site.all === 1;
   context.on("request", (r) => {
-    if (/^https:\/\/[^?#]+\.m3u8([?#]|$)/i.test(r.url()) && asked.size < 12) asked.add(r.url());
+    const twitch = /usher\.ttvnw\.net\/.*\/([\w]{3,30})\.m3u8/.exec(r.url())?.[1];
+    if (twitch && alone) onTwitch[site.missing[0].id] ??= twitch;
+    if (/^https:\/\/[^?#]+\.m3u8([?#]|$)/i.test(r.url()) && isLasting(r.url()) && asked.size < 12) asked.add(tidy(r.url()));
   });
   await context.route(/\.(png|jpe?g|gif|webp|avif|svg|woff2?|ttf|ts|m4s|aac|mp4|mp3|webm)([?#]|$)/i, (route) => route.abort());
   const page = await context.newPage();
   context.on("page", (p) => void p.close().catch(() => {}));
   const tube: string[] = [];
-  const alone = site.all === 1;
   const take = (text: string, ids: string[]) => {
     for (const s of site.streams) if (vouchesFor(text, s.url)) put(proven, s.id, [s.url]);
     for (const id of ids) if (asked.size > 0) {
@@ -133,7 +137,7 @@ async function visit(site: Site, context: BrowserContext) {
 process.on("uncaughtException", (e) => console.log("passed over:", e.message)); // one broken website must not end the run
 process.on("unhandledRejection", (e) => console.log("passed over:", String(e).slice(0, 100)));
 let next = 0;
-const save = () => writeFile(output, JSON.stringify({ sites: next, answered, proven, seen, youtube, where }));
+const save = () => writeFile(output, JSON.stringify({ sites: next, answered, proven, seen, youtube, where, twitch: onTwitch }));
 await Promise.all(
   Array.from({ length: AT_ONCE }, async () => {
     while (next < list.length && Date.now() < UNTIL) {

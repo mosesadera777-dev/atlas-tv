@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closed, nextPages, plain, streamsOn, vouchesFor, youtubeOn } from "@/lib/proof";
+import { closed, isLasting, linksTo, nextPages, plain, streamsOn, tidy, vouchesFor, youtubeOn } from "@/lib/proof";
 
 describe("a broadcaster's page as proof", () => {
   const stream = "https://5caf24a595d94.streamlock.net:1937/8014/8014/playlist.m3u8";
@@ -28,5 +28,22 @@ describe("a broadcaster's page as proof", () => {
     expect([closed(robots, "/"), closed(robots, "/private/a"), closed(robots, "/private/live")]).toEqual([false, true, false]);
     expect(closed("User-agent: *\nDisallow: /", "/live")).toBe(true);
     expect(closed("User-agent: *\nDisallow:", "/live")).toBe(false);
+  });
+});
+
+describe("what a player on a broadcaster's page asked for", () => {
+  it("leaves out platforms with a player of their own, and addresses for one visitor", () => {
+    for (const url of ["https://usher.ttvnw.net/api/channel/hls/kassmedia.m3u8", "https://vsd195.okcdn.ru/hls/198.m3u8", "https://a.example/bcdn_token=JF_x&token_path=a/live.m3u8", "https://a.example/live.m3u8?exp=17", "https://a.example/x/sig/ABh/expires/17/a.m3u8", "nonsense"]) expect(isLasting(url), url).toBe(false);
+    expect(isLasting("https://rtcg-live-open.morescreens.com/RTCG_1_004/playlist.m3u8")).toBe(true);
+  });
+  it("takes off numbers against caches", () => {
+    expect(tidy("https://a.example/play.m3u8?_=1798357030293")).toBe("https://a.example/play.m3u8");
+    expect(tidy("https://a.example/play.m3u8?a=1&_=1798357030293")).toBe("https://a.example/play.m3u8?a=1");
+    expect(tidy("https://a.example/play.m3u8?_=17&a=1")).toBe("https://a.example/play.m3u8?a=1");
+  });
+  it("finds the page of each channel of a house", () => {
+    const channels = [{ id: "DR1.dk", name: "DR1" }, { id: "DR2.dk", name: "DR2" }, { id: "Nova.dk", name: "Kanal Nova" }];
+    const page = `<a href="/tv/dr1">Watch <b>DR1</b></a><a href="/tv/dr2">DR2</a><a href="/both">DR1 DR2</a><a href="https://other.example/nova">Kanal Nova</a>`;
+    expect(linksTo(page, "https://www.dr.dk/", channels)).toEqual([{ id: "DR1.dk", url: "https://www.dr.dk/tv/dr1" }, { id: "DR2.dk", url: "https://www.dr.dk/tv/dr2" }]);
   });
 });

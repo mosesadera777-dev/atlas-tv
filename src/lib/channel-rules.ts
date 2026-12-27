@@ -19,6 +19,8 @@ export interface Channel {
   part?: true;
   /** The broadcaster closes it to other countries. */
   home?: true;
+  /** Its server lets browsers play it, but not scripts read it. Then only the browser's own player will do. */
+  native?: true;
   /** It showed no picture in our last test. See scripts/watch-channels.mts. */
   doubt?: true;
   /** On YouTube: the broadcast, and the channel it belongs to. `url` is empty then. */

@@ -17,9 +17,9 @@ const { watchedAt: usedAt } = JSON.parse(await readFile(file, "utf8")) as { watc
 execFileSync("git", ["fetch", "-q", "origin", "watched"]);
 const test = JSON.parse(execFileSync("git", ["show", "FETCH_HEAD:watched.json"], { encoding: "utf8", maxBuffer: 1e8 })) as { syncedAt: string; channels: Record<string, Watched> };
 const fresh = test.syncedAt !== usedAt;
-function seen<C extends Channel>(list: C[]): C[] {
+function seen<C extends Channel>(list: C[], isNew?: (c: C) => boolean): C[] {
   if (!fresh) console.log("The newest test in a browser is on the list already.");
-  const { channels, gone } = applyWatched(list, fresh ? test.channels : {});
+  const { channels, gone } = applyWatched(list, fresh ? test.channels : {}, isNew);
   console.log(`NO PICTURE ${gone.length}: ${gone.map(({ c, why }) => `${c.id} (${why})`).join(", ")}`);
   console.log(`${channels.filter((c) => c.doubt).length} are in doubt, ${channels.filter((c) => c.home).length} play at home only`);
   return channels;
@@ -43,8 +43,9 @@ const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<s
 /** One bad day at a server is no reason to go. A channel that does not play in two checks in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
 const again = old.filter((c) => !answered.has(c.id) && !known.missed?.[c.id] && /^(does not answer|is not a playlist|404|5\d\d)$/.test(failed[c.id] ?? ""));
+const onSite = new Set(old.map((c) => c.id));
 const doubted = new Set(old.filter((c) => c.doubt).map((c) => c.id));
-const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map((c) => (doubted.has(c.id) ? { ...c, doubt: true as const } : c)));
+const next: (Channel & { says?: string })[] = seen([...checked, ...again].filter((c) => !leftOut.has(c.id)).map((c) => (doubted.has(c.id) ? { ...c, doubt: true as const } : c)), (c) => !onSite.has(c.id));
 const ids = new Set(next.map((c) => c.id));
 const oldIds = new Set(old.map((c) => c.id));
 

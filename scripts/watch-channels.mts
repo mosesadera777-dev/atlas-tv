@@ -1,7 +1,8 @@
 /**
  * Watches every TV channel in a real Chrome, with the same player as the site, until the picture moves. A list of
  * pictures that can be read is no proof: their pieces can be closed to other sites, or in a format no browser knows.
- * Runs on GitHub (workflow "Watch channels"), in parts: node scripts/watch-channels.mts PART OF OUTPUT
+ * Runs on GitHub (workflow "Watch channels"), in parts: node scripts/watch-channels.mts PART OF OUTPUT [NEW]
+ * NEW is the list that the workflow "Channels" made, so that new channels are watched before they go on the site.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium, type Page } from "playwright-core";
@@ -15,7 +16,10 @@ const AT_ONCE = 8;
 const PATIENCE = 22;
 
 const { channels } = JSON.parse(await readFile(new URL("../src/data/channels.json", import.meta.url), "utf8")) as { channels: Channel[] };
-const mine = channels.filter((c) => c.url).filter((_, i) => i % of === part);
+const coming = process.argv[5] ? (JSON.parse(await readFile(process.argv[5], "utf8")) as { channels: Channel[] }).channels : [];
+/** By address too: a channel can have another stream on the new list. The new one counts. */
+const both = new Map([...channels, ...coming].map((c) => [c.id, c]));
+const mine = [...both.values()].filter((c) => c.url).filter((_, i) => i % of === part);
 const hls = await readFile(new URL("../node_modules/hls.js/dist/hls.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
@@ -27,9 +31,9 @@ async function open(): Promise<Page> {
   await page.addScriptTag({ content: hls });
   return page;
 }
-const watch = (page: Page, url: string): Promise<Watched> =>
+const watch = (page: Page, { url, native }: Channel): Promise<Watched> =>
   page.evaluate(
-    ({ url, patience }) =>
+    ({ url, native, patience }) =>
       new Promise<Watched>((done) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const Hls = (window as any).Hls;
@@ -38,13 +42,26 @@ const watch = (page: Page, url: string): Promise<Watched> =>
         old.replaceWith(video);
         video.muted = true;
         const from = performance.now();
-        const player = new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
+        let player = native ? null : new Hls({ manifestLoadingTimeOut: 12_000, manifestLoadingMaxRetry: 1 });
+        let alone = false;
+        /** The browser's own player, as in src/components/TvSet.tsx. */
+        const own = () => {
+          player?.destroy();
+          player = null;
+          alone = true;
+          video.addEventListener("error", () => end({ ok: false, why: why || `own player: ${video.error?.message.slice(0, 80)}` }));
+          video.src = url;
+          void video.play().catch(() => {});
+        };
         let why = "";
         let repaired = false;
         let first = -1;
+        let over = false;
         const end = (result: Watched) => {
+          if (over) return;
+          over = true;
           clearInterval(look);
-          player.destroy();
+          player?.destroy();
           video.removeAttribute("src");
           video.load();
           done(result);
@@ -52,9 +69,10 @@ const watch = (page: Page, url: string): Promise<Watched> =>
         const look = setInterval(() => {
           if (video.readyState >= 2 && first < 0) first = video.currentTime;
           const after = Math.round((performance.now() - from) / 100) / 10;
-          if (first >= 0 && video.currentTime - first > 0.8) end({ ok: true, after, lines: video.videoHeight });
+          if (first >= 0 && video.currentTime - first > 0.8) end({ ok: true, after, lines: video.videoHeight, ...(alone && { native: true }) });
           else if (after > patience) end({ ok: false, why: why || (first < 0 ? "nothing came" : "stands still") });
         }, 250);
+        if (!player) return own();
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         player.on(Hls.Events.ERROR, (_: unknown, e: any) => {
           const code = e.response?.code;
@@ -63,13 +81,14 @@ const watch = (page: Page, url: string): Promise<Watched> =>
           if (e.type === Hls.ErrorTypes.MEDIA_ERROR && !repaired) {
             repaired = true;
             player.recoverMediaError();
-          } else end({ ok: false, why });
+          } else if (e.type === Hls.ErrorTypes.NETWORK_ERROR && !code) own();
+          else end({ ok: false, why });
         });
         player.on(Hls.Events.MANIFEST_PARSED, () => void video.play().catch(() => {}));
         player.loadSource(url);
         player.attachMedia(video);
       }),
-    { url, patience: PATIENCE }
+    { url, native, patience: PATIENCE }
   );
 
 const result: Record<string, Watched> = {};
@@ -81,7 +100,7 @@ async function round(list: Channel[], together: number) {
       while (next < list.length) {
         const c = list[next++];
         const limit = new Promise<Watched>((done) => setTimeout(() => done({ ok: false, why: "hangs" }), (PATIENCE + 15) * 1000));
-        result[c.id] = await Promise.race([watch(page, c.url).catch((e: Error) => ({ ok: false, why: `crash ${e.message.slice(0, 60)}` })), limit]);
+        result[c.id] = await Promise.race([watch(page, c).catch((e: Error) => ({ ok: false, why: `crash ${e.message.slice(0, 60)}` })), limit]);
         if (result[c.id].why === "hangs" || result[c.id].why?.startsWith("crash")) {
           void page.close().catch(() => {});
           page = await open();
