@@ -53,8 +53,8 @@ const WORD = { movie: ["movie", "movies"], tv: ["show", "shows"] } as const;
 const trakt = <T>(key: string, path: string, fields: Record<string, string> = {}, seconds = 3600): Promise<T> =>
   answer(`https://api.trakt.tv/${path}?${new URLSearchParams({ extended: "full,images", ...fields })}`, { headers: { "Content-Type": "application/json", "User-Agent": "tv-guide/1.0", "trakt-api-version": "2", "trakt-api-key": key } }, seconds);
 
-/** "walter-r2.trakt.tv/images/movies/000/012/601/posters/thumb/e0d9dd35c5.jpg.webp" */
-const PICTURE = /^(?:https:\/\/)?(walter(?:-r2)?|media)\.trakt\.tv\/images\/((?:movies|shows|seasons|episodes|people)\/[\w/-]+\/[\w-]+\.(?:jpg|png)(?:\.webp)?)$/;
+/** "media.trakt.tv/movies/1264641/medium/poster.webp", or as in its manual "walter-r2.trakt.tv/images/movies/000/012/601/posters/thumb/e0d9dd35c5.jpg.webp" */
+const PICTURE = /^(?:https:\/\/)?(walter(?:-r2)?|media)\.trakt\.tv\/((?:images\/)?(?:movies|shows|seasons|episodes|people)\/[\w/-]+\/[\w-]+\.(?:jpg|png|webp)(?:\.webp)?)$/;
 const picture = (urls: string[] | undefined) => {
   const [, host, path] = PICTURE.exec(urls?.[0] ?? "") ?? [];
   return path && !path.includes("//") ? `/api/titles/picture/${host}/${path}` : undefined;
@@ -62,7 +62,7 @@ const picture = (urls: string[] | undefined) => {
 /** Trakt wants its pictures loaded once and then kept, not linked. So they come through here. */
 export async function traktPicture(path: string, ctx: ExecutionContext): Promise<Response> {
   const [host, ...rest] = path.split("/");
-  const url = `https://${host}.trakt.tv/images/${rest.join("/")}`;
+  const url = `https://${host}.trakt.tv/${rest.join("/")}`;
   if (!PICTURE.test(url) || url.length > 200) return Response.json({ error: "not_found" }, { status: 404 });
   const at = new Request(`https://cache.atlas-tv.internal/trakt/${path}`);
   const old = await caches.default.match(at);
@@ -99,7 +99,7 @@ const LISTS = {
 type ListId = keyof typeof LISTS;
 type Lists = Partial<Record<ListId, { at: number; form?: number; list: TitleCard[] }>>;
 /** One more whenever a list is read in another way, so that the old ones are fetched again. */
-const FORM = 3;
+const FORM = 4;
 /** The box office changes once a week, the others by the hour. */
 const FRESH_FOR = 6 * 3600_000;
 const TOO_OLD = 7 * 86_400_000;
@@ -358,7 +358,7 @@ export async function traktPerson(key: string, id: number): Promise<Found> {
 /** Only a hash of the key is part of the name, so that a new key does not inherit the trouble of the old one. */
 const stateName = async (key: string) => {
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
-  return `trakt-state-4/${[...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  return `trakt-state-5/${[...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
 };
 export interface TraktState {
   state: string;

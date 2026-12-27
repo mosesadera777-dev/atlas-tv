@@ -23,7 +23,7 @@ const TRAKT: Record<string, unknown> = {
   "search/tmdb/2": [{ type: "show", show: series }],
   "search/tmdb/99": [],
   "movies/901/people": { cast: [{ characters: ["The hero"], person: { name: "Somebody", images: { headshot: ["https://evil.test/a.jpg"] } } }] },
-  "movies/901/related": [film(7, "Another")],
+  "movies/901/related": [film(7, "Another", { images: { poster: ["media.trakt.tv/movies/1264641/medium/poster.webp"] } })],
   "shows/902/people": { cast: [] },
   "shows/902/related": [],
   "shows/902/seasons": [{ number: 0, title: "Specials", episode_count: 1 }, { number: 1, title: null, episode_count: 8, first_aired: "2026-10-01T02:00:00.000Z" }],
@@ -105,7 +105,7 @@ describe("the lists of Trakt", () => {
     const { source, rows } = await get<Rows>("rows");
     expect(source).toBe("trakt");
     expect(rows.map((r) => [r.id, r.from, r.list.map((t) => t.title)])).toEqual([["boxoffice", "trakt", ["A Film"]], ["series", "trakt", ["A Series"]], ["trending", "trakt", ["A Film"]], ["today", undefined, ["Maze"]], ["upcoming", "trakt", ["Next"]]]);
-    expect(rows[0].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2026-12-18", rating: 7.8, poster: "/api/titles/picture/walter-r2/movies/000/012/601/posters/thumb/e0d9.jpg.webp", genres: ["Science Fiction"], earned: 41_900_000 });
+    expect(rows[0].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2026-12-18", rating: 7.8, poster: "/api/titles/picture/walter-r2/images/movies/000/012/601/posters/thumb/e0d9.jpg.webp", genres: ["Science Fiction"], earned: 41_900_000 });
     expect(rows[4].list[0].rating).toBeUndefined();
     expect(titleHref(rows[1].list[0])).toBe("/title?tv=2");
   });
@@ -130,7 +130,7 @@ describe("the lists of Trakt", () => {
     await ring();
     expect(await get("source")).toMatchObject({ source: "trakt", trakt: "works", lists: 4 });
     expect(calls.filter((c) => c.pathname === "/movies/boxoffice")).toHaveLength(1);
-    expect(await get("source")).toMatchObject({ posters: "4 of 4", poster: "/api/titles/picture/walter-r2/movies/000/012/601/posters/thumb/e0d9.jpg.webp" });
+    expect(await get("source")).toMatchObject({ posters: "4 of 4", poster: "/api/titles/picture/walter-r2/images/movies/000/012/601/posters/thumb/e0d9.jpg.webp" });
   });
   it("wait longer every time, and give up until the next visitor", async () => {
     status = { all: 429 };
@@ -187,7 +187,7 @@ describe("films and series from Trakt", () => {
   it("finds a title once, the exact name first, and people", async () => {
     const found = await get<Found>("search?q=a%20film%3A%20(x)");
     expect(found.titles.map((t) => t.title)).toEqual(["A Film", "A Series"]);
-    expect(found.people).toEqual([{ kind: "person", id: 5, name: "Somebody", photo: "/api/titles/picture/walter-r2/people/000/000/005/headshots/thumb/aa.jpg.webp", known: "Acting" }]);
+    expect(found.people).toEqual([{ kind: "person", id: 5, name: "Somebody", photo: "/api/titles/picture/walter-r2/images/people/000/000/005/headshots/thumb/aa.jpg.webp", known: "Acting" }]);
     expect(calls.find((c) => c.pathname.endsWith("exact"))!.searchParams.get("query")).toBe("a film   x");
   });
   it("filters by genre and year", async () => {
@@ -200,7 +200,7 @@ describe("films and series from Trakt", () => {
   });
   it("shows a film under the same address as before", async () => {
     const t = await get<TitleDetail>("movie/1");
-    expect(t).toMatchObject({ kind: "movie", id: 1, about: "What happens.", minutes: 120, status: "Released", trailers: [{ id: "aaaaaaaaaaa" }], cast: [{ name: "Somebody", as: "The hero" }], similar: [{ id: 7 }] });
+    expect(t).toMatchObject({ kind: "movie", id: 1, about: "What happens.", minutes: 120, status: "Released", trailers: [{ id: "aaaaaaaaaaa" }], cast: [{ name: "Somebody", as: "The hero" }], similar: [{ id: 7, poster: "/api/titles/picture/media/movies/1264641/medium/poster.webp" }] });
     // A picture from elsewhere is not passed on.
     expect(t.cast[0].photo).toBeUndefined();
     expect((await ask("movie/99")).status).toBe(404);
@@ -229,7 +229,7 @@ describe("films and series from Trakt", () => {
     calls = [];
     expect(await get("movie/1")).toMatchObject({ title: "A Film", cast: [{ name: "Somebody" }], similar: [{ id: 7 }] });
     expect(await get("tv/2")).toMatchObject({ title: "A Series", on: "HBO" });
-    expect((await ask("picture/of/movie/1")).headers.get("Location")).toBe("/api/titles/picture/walter-r2/movies/000/012/601/posters/thumb/e0d9.jpg.webp");
+    expect((await ask("picture/of/movie/1")).headers.get("Location")).toBe("/api/titles/picture/walter-r2/images/movies/000/012/601/posters/thumb/e0d9.jpg.webp");
     expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toEqual([]);
     // Nobody has opened this one yet, so there is only an honest answer.
     const other = await ask("movie/7");
@@ -254,11 +254,11 @@ describe("films and series from Trakt", () => {
     expect((await get<Found>("person/5")).titles.map((t) => t.title)).toEqual(["A Film", "A Series"]);
   });
   it("keeps pictures, and passes on nothing but pictures of Trakt", async () => {
-    const path = "picture/walter-r2/movies/000/012/601/posters/thumb/e0d9.jpg.webp";
+    const path = "picture/walter-r2/images/movies/000/012/601/posters/thumb/e0d9.jpg.webp";
     for (let i = 0; i < 3; i++) expect(await (await ask(path)).text()).toBe("picture");
     expect(calls).toHaveLength(1);
     expect((await ask(path)).headers.get("Cache-Control")).toContain("max-age=2592000");
-    for (const bad of ["picture/evil/movies/1/a.jpg", "picture/walter-r2/users/1/a.jpg", "picture/walter-r2/movies/..%2Fx/a.jpg", "picture/evil.test%2F/movies/1/a.jpg", "picture"]) expect((await ask(bad)).status).toBe(404);
+    for (const bad of ["picture/evil/movies/1/a.jpg", "picture/walter-r2/images/users/1/a.jpg", "picture/walter-r2/images/movies/..%2Fx/a.jpg", "picture/evil.test%2F/movies/1/a.jpg", "picture"]) expect((await ask(bad)).status).toBe(404);
     expect(calls).toHaveLength(1);
     expect(pictureUrl(`/api/titles/${path}`, "poster")).toBe(`/api/titles/${path}`);
   });
