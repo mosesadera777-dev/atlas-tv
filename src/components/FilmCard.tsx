@@ -5,6 +5,7 @@ import { getMaker } from "@/content/film-makers";
 import { ownerName } from "@/content/owners";
 import { onArchive } from "@/lib/archive";
 import { pictureOf } from "@/lib/dailymotion";
+import { filmYear } from "@/lib/film-year";
 import { runs, shortTitle, type Film } from "@/lib/cinema";
 import { formatDate } from "@/lib/format";
 import { play, usePlayer } from "@/store/player";
@@ -15,6 +16,8 @@ export default function FilmCard({ film }: { film: Film }) {
   const from = ownerName(film.by);
   const name = shortTitle(film.title);
   const trailer = maker?.shows === "trailers";
+  const made = maker && !trailer ? filmYear(film) : undefined;
+  const year = made && !name.includes(String(made)) && !film.at.startsWith(String(made)) ? made : undefined;
   return (
     <article className={`panel flex min-w-0 flex-col overflow-hidden ${active ? "border-needle" : "hover:border-line-strong"}`}>
       <button
@@ -36,6 +39,7 @@ export default function FilmCard({ film }: { film: Film }) {
         </h3>
         <p className="mt-auto text-sm text-muted">
           {from}
+          {year && `, film of ${year}`}
           {!onArchive(film.id) && (
             <>
               , <time dateTime={film.at}>{formatDate(film.at)}</time>

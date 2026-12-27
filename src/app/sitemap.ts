@@ -5,7 +5,7 @@ import { KINDS } from "@/lib/kinds";
 import predictor from "@/data/predictor.json";
 import { PREDICTOR_LEAGUES, predictorPath } from "@/content/predictor";
 import { FILMS_AT, OPEN_ROOMS, TRAILERS_AT } from "@/lib/movies";
-import { DEMAND, GUIDE, SERIES, SERIES_AT } from "@/lib/shows";
+import { BOX_OFFICE, DEMAND, GUIDE, SERIES, SERIES_AT } from "@/lib/shows";
 import { CHANNELS_AT, FOOTBALL_AT, TV_COUNTRIES } from "@/lib/tv";
 
 export const dynamic = "force-static";
@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/movies", FILMS_AT),
     ...OPEN_ROOMS.map((r) => page(`/movies/${r.slug}`, FILMS_AT)),
     page("/new", DEMAND.syncedAt),
+    page("/box-office", BOX_OFFICE.syncedAt),
     page("/series", SERIES_AT),
     page("/series/new", GUIDE.syncedAt),
     ...SERIES.map((s) => page(`/series/${s.slug}`, s.at)),

@@ -3,12 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { SERIES_FROM, getSeriesMaker } from "@/content/series-makers";
+import { arrange, inYears, letterOf, type Order } from "@/lib/arrange";
 import { count } from "@/lib/format";
 import { isClosed } from "@/lib/series";
 import { allSeries, type SeriesCardData } from "@/lib/series-cards";
 import { useStations } from "@/lib/use-stations";
+import Arrange from "./Arrange";
 import SeriesCard from "./SeriesCard";
 
+const seriesYear = (s: SeriesCardData) => Number(s.at.slice(0, 4));
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** Search over all series, without those that YouTube does not show in the visitor's country. */
@@ -17,7 +20,14 @@ export default function SeriesList({ initial, total, page = 12, search = true }:
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [from, setFrom] = useState("");
+  const [order, setOrder] = useState<Order>("");
+  const [year, setYear] = useState("");
+  const [letter, setLetter] = useState("");
   const [shown, setShown] = useState(page);
+  const again = <T,>(set: (value: T) => void) => (value: T) => {
+    set(value);
+    setShown(page);
+  };
   const country = useStations()?.country ?? "";
   useEffect(() => {
     if (!search) return;
@@ -26,13 +36,16 @@ export default function SeriesList({ initial, total, page = 12, search = true }:
 
   const list = useMemo(() => {
     const words = plain(query).split(/\s+/).filter(Boolean);
-    return (all ?? initial).filter((s) => {
+    return arrange(all ?? initial, order, (s) => s.name, seriesYear).filter((s) => {
       const maker = getSeriesMaker(s.by);
       if (isClosed(s, country) || (from && maker?.from !== from)) return false;
+      if (year && !inYears(seriesYear(s), year)) return false;
+      if (letter && letterOf(s.name) !== letter) return false;
       const text = plain(`${s.name} ${maker?.name}`);
       return words.every((w) => text.includes(w));
     });
-  }, [all, initial, query, from, country]);
+  }, [all, initial, query, from, country, order, year, letter]);
+  const has = useMemo(() => (all ? new Set(all.filter((s) => !isClosed(s, country)).map((s) => letterOf(s.name))) : undefined), [all, country]);
   const parts = SERIES_FROM.filter((f) => (all ?? initial).some((s) => getSeriesMaker(s.by)?.from === f.slug));
 
   return (
@@ -71,7 +84,8 @@ export default function SeriesList({ initial, total, page = 12, search = true }:
               ))}
             </select>
           </search>
-          {(query || from) && all && (
+          <Arrange order={order} onOrder={again(setOrder)} year={year} onYear={again(setYear)} letter={letter} onLetter={again(setLetter)} yearLabel="Year of the newest episode" has={has} />
+          {(query || from || order || year || letter) && all && (
             <p role="status" className="mb-4 text-sm text-muted">
               {list.length} of {count(all.length, "show")}
             </p>

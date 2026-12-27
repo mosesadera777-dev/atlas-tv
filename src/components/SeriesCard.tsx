@@ -16,7 +16,7 @@ export default function SeriesCard({ series }: { series: SeriesCardData }) {
         <span className="line-clamp-2 font-semibold leading-snug group-hover:underline">
           <bdi>{series.name}</bdi>
         </span>
-        <span className="mt-auto text-sm text-muted">{getSeriesMaker(series.by)?.name}</span>
+        <span className="mt-auto text-sm text-muted">{getSeriesMaker(series.by)?.name}, {series.at.slice(0, 4)}</span>
       </span>
     </Link>
   );

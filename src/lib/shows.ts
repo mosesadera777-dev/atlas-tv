@@ -3,6 +3,8 @@ import dailymotion from "@/data/dailymotion.json";
 import guide from "@/data/new-episodes.json";
 import leftOut from "@/content/left-out-series.json";
 import { getSeriesMaker } from "@/content/series-makers";
+import boxOffice from "@/data/box-office.json";
+import type { BoxOffice } from "./box-office";
 import demand from "@/data/demand.json";
 import type { Demand } from "./demand";
 import { DAILYMOTION_PLAYER } from "./dailymotion";
@@ -30,3 +32,4 @@ export const CARDS = SERIES.toSorted((a, b) => b.at.localeCompare(a.at) || a.slu
   .sort((a, b) => a.n - b.n)
   .map((x) => x.card);
 export const DEMAND = demand as Demand;
+export const BOX_OFFICE = boxOffice as BoxOffice;

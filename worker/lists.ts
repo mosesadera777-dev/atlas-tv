@@ -1,4 +1,5 @@
 import { getMaker } from "../src/content/film-makers.ts";
+import type { BoxOffice } from "../src/lib/box-office.ts";
 import type { Demand } from "../src/lib/demand.ts";
 import type { Guide } from "../src/lib/new-episodes.ts";
 import type { Film, LiveFilm } from "../src/lib/cinema.ts";
@@ -42,4 +43,14 @@ export async function demand(ctx: ExecutionContext): Promise<Response> {
   });
   if (!list) return Response.json({ error: "no_answer" }, { status: 503 });
   return Response.json(list, { headers: { "Cache-Control": "public, max-age=600" } });
+}
+
+/** Films in cinemas that most people look up, collected by the workflow "Box office". */
+export async function boxOffice(ctx: ExecutionContext): Promise<Response> {
+  const list = await cached("box-office", 3600, ctx, async () => {
+    const res = await fetch(`${BRANCHES}/box-office/box-office.json`, { signal: AbortSignal.timeout(10_000) }).catch(() => null);
+    return res?.ok ? res.json<BoxOffice>() : null;
+  });
+  if (!list) return Response.json({ error: "no_answer" }, { status: 503 });
+  return Response.json(list, { headers: { "Cache-Control": "public, max-age=1800" } });
 }

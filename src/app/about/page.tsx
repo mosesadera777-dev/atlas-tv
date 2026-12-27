@@ -48,6 +48,17 @@ export default function AboutPage() {
         The cinema rooms are a timetable. The clock decides which film runs and how far it is, so everybody sees the same scene. The film
         itself still comes from its owner’s channel. Trailers come from the studios’ own channels and are renewed every day.
       </p>
+      <p>
+        The Old Classics are silent films from before 1931. Their copyright has run out, and the <a href="https://archive.org">Internet Archive</a>{" "}
+        keeps them. The year of a film comes from its title or from <a href="https://www.wikidata.org">Wikidata</a>. Where neither gives it
+        for certain, we leave it out.
+      </p>
+      <h2>Where the box office list comes from</h2>
+      <p>
+        From <a href="https://www.wikidata.org">Wikidata</a>, which says what was released when, and from the number of times each film’s page
+        on Wikipedia is opened. That shows what people are curious about, not how many tickets were sold. Ticket figures are only sold for
+        money, so we do not show any.
+      </p>
       <h2>Where the series come from</h2>
       <p>
         From playlists that broadcasters and producers keep on their own YouTube channels. We list those with whole episodes. Some owners

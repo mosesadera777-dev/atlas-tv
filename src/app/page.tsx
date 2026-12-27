@@ -8,6 +8,7 @@ import LiveBoard from "@/components/LiveBoard";
 import MatchGuide from "@/components/MatchGuide";
 import NewTrailers from "@/components/NewTrailers";
 import SeriesList from "@/components/SeriesList";
+import Tickets from "@/components/Tickets";
 import RoomCard from "@/components/RoomCard";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
@@ -21,7 +22,7 @@ import { website } from "@/lib/jsonld";
 import { MATCHES } from "@/lib/live";
 import { pageMetadata } from "@/lib/metadata";
 import { CHANNELS, TV_COUNTRIES, allMatches } from "@/lib/tv";
-import { CARDS, DEMAND } from "@/lib/shows";
+import { CARDS, BOX_OFFICE, DEMAND } from "@/lib/shows";
 import { OPEN_ROOMS, TRAILERS } from "@/lib/movies";
 import { CHOICES, FEATURED } from "@/lib/tv-choices";
 
@@ -45,6 +46,18 @@ export default function Home() {
             </Link>
           </p>
           <InDemand initial={DEMAND} short />
+        </section>
+        <section aria-labelledby="box-office" className="mt-20">
+          <h2 id="box-office" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Box office
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            The new films that most people are looking up, with their trailers.{" "}
+            <Link href="/box-office" className="link">
+              See the whole list
+            </Link>
+          </p>
+          <Tickets initial={BOX_OFFICE} short />
         </section>
         <section aria-labelledby="tv" className="mt-20">
           <h2 id="tv" className="display scroll-mt-24 text-3xl sm:text-4xl">

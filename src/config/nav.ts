@@ -1,12 +1,15 @@
 export interface NavItem {
   href: string;
   label: string;
+  /** In the menu and the footer, but not in the bar at the top, which is full. */
+  menuOnly?: true;
 }
 
 export const BROWSE_NAV: NavItem[] = [
   { href: "/new", label: "New" },
+  { href: "/box-office", label: "Box office" },
   { href: "/channels", label: "Live TV" },
-  { href: "/countries", label: "Countries" },
+  { href: "/countries", label: "Countries", menuOnly: true },
   { href: "/movies", label: "Movies" },
   { href: "/series", label: "Series" },
   { href: "/trailers", label: "Trailers" },

@@ -3,10 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { RefreshCw, Search } from "lucide-react";
 import { ROOMS, getMaker } from "@/content/film-makers";
-import type { Film } from "@/lib/cinema";
+import { arrange, inYears, letterOf, type Order } from "@/lib/arrange";
+import { shortTitle, type Film } from "@/lib/cinema";
+import { filmYear } from "@/lib/film-year";
 import { count } from "@/lib/format";
 import { allRooms, newestTrailers } from "@/lib/room-films";
 import { usePlayer } from "@/store/player";
+import Arrange from "./Arrange";
 import FilmCard from "./FilmCard";
 
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -24,9 +27,12 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
   const [place, setPlace] = useState(room);
   const [length, setLength] = useState("");
   const [by, setBy] = useState("");
+  const [order, setOrder] = useState<Order>("");
+  const [year, setYear] = useState("");
+  const [letter, setLetter] = useState("");
   const [shown, setShown] = useState(page);
   const refused = usePlayer((s) => s.refused);
-  const changed = query !== "" || place !== room || length !== "" || by !== "";
+  const changed = query !== "" || place !== room || length !== "" || by !== "" || order !== "" || year !== "" || letter !== "";
   const needsAll = what === "trailers" || changed || shown > initial.length;
 
   const fetchAll = () => {
@@ -43,11 +49,13 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
   const found = useMemo(() => {
     if (!all) return initial;
     const words = plain(query).split(/\s+/).filter(Boolean);
-    const list = all.filter((f) => {
+    const list = arrange(all, order, (f) => shortTitle(f.title), filmYear).filter((f) => {
       const maker = getMaker(f.by);
       if (!room && ROOMS.some((r) => r.trial && r.slug === maker?.room)) return false;
       if (place && maker?.room !== place) return false;
       if (by && f.by !== by) return false;
+      if (year && !inYears(filmYear(f), year)) return false;
+      if (letter && letterOf(shortTitle(f.title)) !== letter) return false;
       if (length && f.seconds >= 5400 !== (length === "long")) return false;
       const text = plain(`${f.title} ${maker?.name}`);
       return words.every((w) => text.includes(w));
@@ -55,9 +63,10 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
     if (what === "trailers" || changed) return list;
     const front = new Set(initial.map((f) => f.id));
     return [...initial, ...list.filter((f) => !front.has(f.id))];
-  }, [all, initial, query, room, place, by, length, what, changed]);
+  }, [all, initial, query, room, place, by, length, order, year, letter, what, changed]);
   const list = found.filter((f) => !refused.includes(f.id));
   const makers = useMemo(() => [...new Set((all ?? initial).map((f) => f.by))].flatMap((slug) => getMaker(slug) ?? []).sort((a, b) => a.name.localeCompare(b.name)), [all, initial]);
+  const has = useMemo(() => (all ? new Set(all.filter((f) => !place || getMaker(f.by)?.room === place).map((f) => letterOf(shortTitle(f.title)))) : undefined), [all, place]);
   const waiting = needsAll && !all && !failed && what === "films";
   const inAll = all ? list.length : total;
   const again = <T,>(set: (value: T) => void) => (value: T) => {
@@ -106,9 +115,11 @@ export default function FilmList({ initial, total, what, room = "", page = 12 }:
           </select>
         )}
       </search>
+      {what === "films" && <Arrange order={order} onOrder={again(setOrder)} year={year} onYear={again(setYear)} letter={letter} onLetter={again(setLetter)} yearLabel="Year of the film" has={has} />}
       {changed && all && (
         <p role="status" className="mb-4 text-sm text-muted">
           {count(list.length, what === "films" ? "film" : "trailer")}
+          {what === "films" && (year ? ". Many owners do not give the year of a film, and those are not among them." : order.startsWith("year") && ". Many owners do not give the year of a film. Those come last.")}
         </p>
       )}
       {failed ? (

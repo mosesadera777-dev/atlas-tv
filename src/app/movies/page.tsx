@@ -71,6 +71,10 @@ export default function MoviesPage() {
       <p className="mt-12">
         <Link href="/trailers" className="link">
           See the newest trailers
+        </Link>{" "}
+        or{" "}
+        <Link href="/box-office" className="link">
+          what is in demand at the box office
         </Link>
       </p>
     </div>

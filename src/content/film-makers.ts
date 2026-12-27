@@ -103,7 +103,7 @@ export const ROOMS: Room[] = [
   { slug: "india", name: "Indian Cinema", lead: "Bollywood classics and dubbed films from the south, from the companies that sell them." },
   { slug: "korea", name: "Korean Classics", lead: "Restored films from the Korean Film Archive, most with English subtitles." },
   { slug: "europe", name: "European Cinema", lead: "Films from German and Italian distributors, often in those languages." },
-  { slug: "classics", name: "Old Classics", lead: "Chaplin, Keaton, Nosferatu and other films from before 1931, kept by the Internet Archive.", trial: true },
+  { slug: "classics", name: "Old Classics", lead: "Chaplin, Keaton, Nosferatu and other films from before 1931, kept by the Internet Archive." },
   { slug: "shorts", name: "Short Films", lead: "Award-winning short films: drama, science fiction and horror." },
   { slug: "trailers", name: "Trailers", lead: "The newest trailers, one after the other, all day long." },
 ];

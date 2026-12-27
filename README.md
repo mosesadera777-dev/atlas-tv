@@ -61,6 +61,16 @@ To take a film off, add its ID to `src/content/left-out-films.json`.
 
 A cinema room needs no server: the clock alone says which film runs and how far it is (`programme` in `src/lib/cinema.ts`).
 
+### Years and box office
+
+`src/lib/film-year.ts` tells the year of a film: from its title, for Nollywood from the day it was put up, and otherwise from `src/data/film-years.json`. Renew that file after taking over new films:
+
+```bash
+node scripts/film-years.mts src/data/film-years.json
+```
+
+The workflow **Box office** (daily, branch `box-office`) lists the films in cinemas that most people look up on Wikipedia. The data of Wikidata and the reading figures are CC0, so they may also be used on a site with advertisements. Anyone can edit Wikidata, so its links to websites are not used, and its trailers only from the channels in `OFFICIAL` (`scripts/box-office.mts`); the log of the workflow names those that are missing there.
+
 ### Old classics
 
 `src/content/classics.ts` holds films from before 1931 at the Internet Archive, with the rules for choosing them. After a change, and once a week with the refresh, check them with:
@@ -69,7 +79,7 @@ A cinema room needs no server: the clock alone says which film runs and how far 
 node scripts/classics.mts src/data/classics.json
 ```
 
-The Archive's own player shows them. Remove `trial` in `ROOMS` (`src/content/film-makers.ts`) to put the room in the menus.
+The Archive's own player shows them. A room with `trial` in `ROOMS` (`src/content/film-makers.ts`) has a page that nothing links to.
 
 ## Series
 

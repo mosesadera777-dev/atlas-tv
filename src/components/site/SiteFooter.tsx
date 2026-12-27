@@ -50,7 +50,11 @@ export default function SiteFooter() {
       </div>
       <div className="shell mt-12">
         <p className="border-t border-line pt-5 text-sm text-muted">
-          Videos come from YouTube, channel listings from the public-domain{" "}
+          Videos come from YouTube, silent classics from the{" "}
+          <a href="https://archive.org" rel="noopener" target="_blank" className="link">
+            Internet Archive
+          </a>
+          , channel listings from the public-domain{" "}
           <a href="https://github.com/iptv-org/database" rel="noopener" target="_blank" className="link">
             iptv-org directory
           </a>{" "}

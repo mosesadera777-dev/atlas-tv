@@ -1,0 +1,26 @@
+# Lists the films in cinemas that most people look up on Wikipedia, and puts them on the branch "box-office", where the Worker reads them.
+name: Box office
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 4 * * *"
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: mkdir result && node scripts/box-office.mts result/box-office.json
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd result && git init -q -b box-office
+          git config user.name mosesadera777-dev
+          git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
+          git add . && git commit -qm "Box office [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" box-office

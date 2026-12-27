@@ -1,3 +1,4 @@
+import type { BoxOffice } from "./box-office";
 import type { Film, LiveFilm } from "./cinema";
 import { withBase } from "@/config/site";
 import { hotRoom, type Demand } from "./demand";
@@ -24,6 +25,13 @@ export const inDemand = (): Promise<Demand> =>
   (demand ??= fetch(withBase("/api/demand"), { signal: AbortSignal.timeout(10_000) })
     .then((res) => (res.ok ? (res.json() as Promise<Demand>) : Promise.reject(new Error(String(res.status)))))
     .catch(async () => (await import("@/data/demand.json")).default as Demand));
+
+let boxOffice: Promise<BoxOffice> | undefined;
+/** Films that most people look up now, or those of the last build. */
+export const nowInCinemas = (): Promise<BoxOffice> =>
+  (boxOffice ??= fetch(withBase("/api/box-office"), { signal: AbortSignal.timeout(10_000) })
+    .then((res) => (res.ok ? (res.json() as Promise<BoxOffice>) : Promise.reject(new Error(String(res.status)))))
+    .catch(async () => (await import("@/data/box-office.json")).default as BoxOffice));
 
 /** What runs in a room, in the order of its programme, and when the programme began. */
 export async function roomFilms(room: string): Promise<{ films: Film[]; start: number }> {

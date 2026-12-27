@@ -13,7 +13,7 @@ export default function SiteHeader() {
           <Logo />
         </Link>
         <nav aria-label="Main" className="mr-auto hidden h-full items-stretch lg:flex">
-          {[...BROWSE_NAV, ...ABOUT_NAV].map((item) => (
+          {[...BROWSE_NAV, ...ABOUT_NAV].filter((item) => !item.menuOnly).map((item) => (
             <NavLink key={item.href} href={item.href}>
               {item.label}
             </NavLink>

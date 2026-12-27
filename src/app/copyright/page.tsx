@@ -14,7 +14,7 @@ export default function CopyrightPage() {
     <TextPage title="Copyright and removal" path="/copyright" updated={PAGES_UPDATED} lead="Pictures belong to the leagues and broadcasters who make them. If yours are here and you want that changed, tell us.">
       <h2>What we host</h2>
       <p>
-        No video at all. Football plays in YouTube’s player from the league’s own channel, films, series and trailers from their owners’ channels, and television comes straight from the
+        No video at all. Football plays in YouTube’s player from the league’s own channel, films, series and trailers from their owners’ channels, silent films from before 1931 in the player of the Internet Archive, and television comes straight from the
         broadcaster’s server to the viewer. If you remove a video or stop a stream, it is gone here too.
       </p>
       <h2>If you run a channel</h2>
