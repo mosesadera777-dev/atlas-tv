@@ -25,13 +25,14 @@ const NAMES: Record<Source, Record<string, [string, string]>> = {
   trakt: {
     boxoffice: ["Box office", "The ten films that earned most in the cinemas of the United States last weekend."],
     trending: ["Movies trending now", "What members of Trakt watched most in the last 24 hours."],
-    series: ["TV shows trending now", "What members of Trakt watched most in the last 24 hours."],
+    series: ["Series showing now", "What members of Trakt watched most in the last 24 hours."],
     today: ["Airing today", "Series with a new episode today."],
     upcoming: ["Most awaited movies", "The films to come that are on the most lists at Trakt."],
   },
   tmdb: {
     trending: ["Trending now", "What people look up most this week."],
     theaters: ["In theaters", "Films that are in cinemas now."],
+    series: ["Series showing now", "What people look up most this week."],
     today: ["Airing today", "Series with a new episode today."],
     upcoming: ["Upcoming movies", "The next to come out, in order of date."],
   },

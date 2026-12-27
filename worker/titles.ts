@@ -106,13 +106,14 @@ async function tmdbRows(key: string, ctx: ExecutionContext): Promise<Rows> {
     return once.sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0)).slice(0, 20).sort((a, b) => a.release_date!.localeCompare(b.release_date!)).flatMap((r) => read(r, "movie"));
   };
   // One list that fails does not take the others with it.
-  const lists = await Promise.allSettled([ask("trending/all/week"), ask("movie/now_playing", "movie"), ask("tv/airing_today", "tv"), next()]);
+  const lists = await Promise.allSettled([ask("trending/all/week"), ask("movie/now_playing", "movie"), ask("tv/airing_today", "tv"), next(), ask("trending/tv/week", "tv")]);
   if (lists.every((l) => l.status === "rejected")) throw (lists[0] as PromiseRejectedResult).reason;
-  const [trending, theaters, airing, upcoming] = lists.map((l) => (l.status === "fulfilled" ? l.value : []));
+  const [trending, theaters, airing, upcoming, series] = lists.map((l) => (l.status === "fulfilled" ? l.value : []));
   return {
     source: "tmdb",
     rows: [
       { id: "theaters" as const, list: theaters },
+      { id: "series" as const, list: series },
       { id: "trending" as const, list: trending },
       { id: "today" as const, list: airing },
       { id: "upcoming" as const, list: upcoming },
@@ -340,7 +341,7 @@ export async function titles(parts: string[], query: URLSearchParams, env: Env, 
   const id = whole(number);
   const page = whole(query.get("page") ?? "1", LAST_PAGE) || 1;
   // Kept for every visitor, so the source is asked once.
-  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-2/${source}/${name}`, seconds, ctx, make);
+  const keep = <T>(seconds: number, name: string, make: () => Promise<T>) => cached(`titles-3/${source}/${name}`, seconds, ctx, make);
   try {
     if (what === "source") return send({ source, trakt: state }, 60);
     if (what === "rows") return send(await keep(HOUR, "rows", () => (own ? withToday(traktRows(own), ctx) : key ? tmdbRows(key, ctx) : mazeRows(ctx))), 900);

@@ -89,7 +89,7 @@ const once = (list: TitleCard[]) => [...new Map(list.map((t) => [t.kind + t.id, 
 const check = (key: string): Promise<TraktState> =>
   trakt<Entry[]>(key, "movies/boxoffice").then(
     (l) => (Array.isArray(l) ? "works" : "unexpected answer"),
-    (e) => (e instanceof Refused && e.status ? `refused with ${e.status}` : "no answer")
+    (e) => (e instanceof Refused && e.status ? `refused with ${e.status}${e.limit ? `: ${e.limit}` : ""}` : "no answer")
   );
 /** "works", or in a few words why not. Shown at /api/titles/source, so it must never hold the key. */
 export type TraktState = string;

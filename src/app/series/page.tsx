@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import NewEpisodes from "@/components/NewEpisodes";
 import SeriesList from "@/components/SeriesList";
+import TopSeries from "@/components/titles/TopSeries";
 import { formatNumber } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,12 +27,20 @@ export default function SeriesPage() {
       <JsonLd graph={[breadcrumbList(crumbs)]} />
       <Breadcrumbs crumbs={crumbs} />
       <header className="mb-10 mt-6 max-w-3xl">
-        <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Free series</h1>
+        <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Series</h1>
         <p className="mt-5 text-lg leading-relaxed">
           {formatNumber(EPISODES)} whole episodes of {CARDS.length} series, from the broadcasters and producers who own them. When one episode
           ends, the next one starts.
         </p>
       </header>
+      <section aria-labelledby="now" className="mb-16">
+        <h2 id="now" className="display text-3xl sm:text-4xl">
+          Showing now
+        </h2>
+        <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">The series that most people follow at the moment, with episodes, dates and where to watch them.</p>
+        <TopSeries />
+      </section>
+      <h2 className="display mb-6 text-3xl sm:text-4xl">Free, whole episodes</h2>
       <SeriesList initial={CARDS.slice(0, 12)} total={CARDS.length} />
       <section aria-labelledby="new" className="mt-20">
         <h2 id="new" className="display text-3xl sm:text-4xl">

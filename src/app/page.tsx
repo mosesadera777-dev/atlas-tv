@@ -10,6 +10,7 @@ import NewTrailers from "@/components/NewTrailers";
 import SeriesList from "@/components/SeriesList";
 import FilmCard from "@/components/FilmCard";
 import TopMovies from "@/components/titles/TopMovies";
+import TopSeries from "@/components/titles/TopSeries";
 import RoomCard from "@/components/RoomCard";
 import QuestionList from "@/components/QuestionList";
 import VideoList from "@/components/VideoList";
@@ -39,10 +40,10 @@ export default function Home() {
       <div className="shell">
         <section aria-labelledby="top" className="mt-16">
           <h2 id="top" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Top box office movies
+            Movies showing now
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            The big films in cinemas now, with trailers and where to watch them.{" "}
+            The top films of the box office, with trailers and where to watch them.{" "}
             <Link href="/box-office" className="link">
               See the box office
             </Link>
@@ -55,19 +56,15 @@ export default function Home() {
         </section>
         <section aria-labelledby="series" className="mt-20">
           <h2 id="series" className="display scroll-mt-24 text-3xl sm:text-4xl">
-            Series
+            Series showing now
           </h2>
           <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
-            Whole episodes from the channels that made them.{" "}
-            <Link href="/series" className="link">
-              See all series
-            </Link>
-            , or{" "}
+            The series that most people follow at the moment, with episodes, dates and where to watch them.{" "}
             <Link href="/series/new" className="link">
-              what is new this week
+              See the week
             </Link>
           </p>
-          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
+          <TopSeries />
         </section>
         <section aria-labelledby="demand" className="mt-20">
           <h2 id="demand" className="display scroll-mt-24 text-3xl sm:text-4xl">
@@ -98,6 +95,22 @@ export default function Home() {
                 <FilmCard key={f.id} film={f} />
               ))}
           </div>
+        </section>
+        <section aria-labelledby="free-series" className="mt-20">
+          <h2 id="free-series" className="display scroll-mt-24 text-3xl sm:text-4xl">
+            Free series
+          </h2>
+          <p className="mb-6 mt-3 max-w-[62ch] leading-relaxed text-muted">
+            Whole episodes from the channels that made them.{" "}
+            <Link href="/series" className="link">
+              See all series
+            </Link>
+            , or{" "}
+            <Link href="/series/new" className="link">
+              what is new this week
+            </Link>
+          </p>
+          <SeriesList initial={CARDS.slice(0, 6)} total={CARDS.length} search={false} />
         </section>
         <section aria-labelledby="movies" className="mt-20">
           <h2 id="movies" className="display scroll-mt-24 text-3xl sm:text-4xl">

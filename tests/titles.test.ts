@@ -14,6 +14,7 @@ const TMDB: Record<string, unknown> = {
   "trending/all/week": page({ ...film, media_type: "movie" }, { ...series, media_type: "tv" }, { id: 3, name: "Somebody", media_type: "person" }),
   "movie/now_playing": page(film),
   "tv/airing_today": page(series),
+  "trending/tv/week": page(series),
   "movie/upcoming": page(film, { ...film, id: 9, release_date: "2020-01-01" }),
   "search/multi": page({ ...series, media_type: "tv" }, { id: 3, name: "Somebody", media_type: "person", profile_path: "/f.jpg", known_for: [film] }),
   "discover/movie": page(film),
@@ -76,20 +77,20 @@ const NONE = "" as string;
 describe("films and series from TMDB", () => {
   it("shows four rows, without people and without films that are already out among the upcoming", async () => {
     const { body } = await get<Rows>("rows");
-    expect(body.rows.map((r) => [r.id, r.list.map((t) => t.title)])).toEqual([["theaters", ["A Film"]], ["trending", ["A Film", "A Series"]], ["today", ["A Series"]], ["upcoming", ["A Film"]]]);
-    expect(body.rows[1].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2999-01-02", rating: 7.8, poster: "/p.jpg", genres: ["Action"] });
-    expect(body.rows[1].list[1]).toEqual({ kind: "tv", id: 2, title: "A Series", date: "2026-10-01", genres: ["Drama"] });
+    expect(body.rows.map((r) => [r.id, r.list.map((t) => t.title)])).toEqual([["theaters", ["A Film"]], ["series", ["A Series"]], ["trending", ["A Film", "A Series"]], ["today", ["A Series"]], ["upcoming", ["A Film"]]]);
+    expect(body.rows[2].list[0]).toEqual({ kind: "movie", id: 1, title: "A Film", date: "2999-01-02", rating: 7.8, poster: "/p.jpg", genres: ["Action"] });
+    expect(body.rows[2].list[1]).toEqual({ kind: "tv", id: 2, title: "A Series", date: "2026-10-01", genres: ["Drama"] });
   });
   it("keeps the other rows when one fails", async () => {
     refuse = { "movie/now_playing": 500, "discover/movie": 500 };
-    expect((await get<Rows>("rows")).body.rows.map((r) => r.id)).toEqual(["trending", "today", "upcoming"]);
+    expect((await get<Rows>("rows")).body.rows.map((r) => r.id)).toEqual(["series", "trending", "today", "upcoming"]);
   });
   it("shows the one row that is left", async () => {
-    refuse = Object.fromEntries(["trending/all/week", "movie/now_playing", "tv/airing_today"].map((p) => [p, 500]));
+    refuse = Object.fromEntries(["trending/all/week", "movie/now_playing", "trending/tv/week", "tv/airing_today"].map((p) => [p, 500]));
     expect((await get<Rows>("rows")).body.rows.map((r) => r.id)).toEqual(["upcoming"]);
   });
   it("reports trouble when all rows fail", async () => {
-    refuse = Object.fromEntries(["trending/all/week", "movie/now_playing", "tv/airing_today", "genre/tv/list"].map((p) => [p, 500]));
+    refuse = Object.fromEntries(["trending/all/week", "movie/now_playing", "trending/tv/week", "tv/airing_today", "genre/tv/list"].map((p) => [p, 500]));
     expect((await get("rows")).status).toBe(502);
   });
   it("says what is wrong without giving anything away", async () => {
