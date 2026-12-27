@@ -37,7 +37,7 @@ await Promise.all(
         looked += ids.length;
         const fits = list.filter((v) => everywhere(v) && (m.shows === "trailers" ? isTrailer(v.title) && v.seconds >= 30 && v.seconds <= 300 : isFilm(v.title, v.seconds, m.shows)));
         const most = m.shows === "trailers" ? 12 : 40;
-        const found = fits.map((v): Film => ({ id: v.id, title: v.title.trim(), by: m.slug, seconds: v.seconds, at: v.at.slice(0, 10) }));
+        const found = fits.map((v): Film => ({ id: v.id, title: v.title.trim(), by: m.slug, seconds: v.seconds, at: v.at.slice(0, 10), ...(what === "films" && { views: v.views }) }));
         films.push(...found.slice(0, most));
         if (m.shows === "trailers") older.push(...found.slice(most));
         console.log(`${m.name}: ${fits.length} of ${ids.length}`);

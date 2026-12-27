@@ -7,6 +7,8 @@ export interface Film {
   seconds: number;
   /** When it was posted, YYYY-MM-DD. */
   at: string;
+  /** How often it was watched on YouTube, when the list was made. Only for whole films. */
+  views?: number;
 }
 export interface Showing {
   film: Film;
