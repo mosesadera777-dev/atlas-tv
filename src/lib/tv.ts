@@ -15,6 +15,8 @@ export const CHANNELS_AT = channelData.syncedAt;
 export const FOOTBALL_AT = football.syncedAt;
 
 export const channelsOf = (code: string): Channel[] => byCountry.get(code) ?? [];
+/** Those that play everywhere, not at home only. */
+export const openOf = (code: string): Channel[] => channelsOf(code).filter((c) => plays(c));
 /** Countries with at least one channel. Only these are printed on the dial and named to search engines. */
 export const TV_COUNTRIES: Country[] = COUNTRIES.filter((c) => byCountry.has(c.code));
 /** What of it plays everywhere: "4 live channels and 2 with their newest programs" */

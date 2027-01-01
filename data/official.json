@@ -2227,6 +2227,9 @@
   "OndaValenciaTV.es": [
    "https://cloudvideo.servers10.com:8081/8116/index.m3u8"
   ],
+  "One.mt": [
+   "https://2-fss-1.streamhoster.com/pl_148/201830-1293592-1/playlist.m3u8"
+  ],
   "OnniTV.fi": [
    "https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8"
   ],
@@ -4636,6 +4639,10 @@
    "https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8"
   ],
   "Alandskanalen.ax": [
+   "https://videostorage.alandsradio.ax/Ny%C3%A5rstal%202027/index.m3u8",
+   "https://videostorage.alandsradio.ax/20261230%20Ny%C3%A5rsfyrverkerierna/index.m3u8",
+   "https://videostorage.alandsradio.ax/20261228%20Fotboll%20Eckero%20NY/index.m3u8",
+   "https://videostorage.alandsradio.ax/Ny%C3%A5rstal%202027/v2/index.m3u8",
    "https://videostorage.alandsradio.ax/20261201%20F%C3%B6rsta%20spadtaget%20vid%20Biltema-bygget/index.m3u8",
    "https://videostorage.alandsradio.ax/20261201%20F%C3%B6rsta%20spadtaget%20vid%20Biltema-bygget/v2/index.m3u8"
   ],
@@ -8104,6 +8111,7 @@
    "https://reflect-miami-valley-cc.cablecast.tv/live-9/live/stream-3/audio.en.m3u8",
    "https://reflect-miami-valley-cc.cablecast.tv/store-8/20733-mburg-city-12-15-26-v2/vod.m3u8"
   ],
+  "GBNGospel.gd": [],
   "GBNTV.gd": [],
   "GBNews.uk": [
    "https://video.primis.tech/uploads/cn1/video/users/hls/31875/video_68384e49c4437265902561/vid68fa1cc17e9a0749883371.mp4/chunklist_440.m3u8",
@@ -11227,6 +11235,7 @@
    "https://livestream.telvue.com/neat1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8"
   ],
   "NET.mt": [
+   "https://netondemand.mt:8443/live/net/chunklist_w195726395_tkdG9rZW5zdGFydHRpbWU9MTc5ODgwNTk5NCZ0b2tlbmVuZHRpbWU9MTc5ODg0OTE5NCZ0b2tlbmhhc2g9dVVRazJ3Qng2RjdJemxFNzVmVi1DMTRqeGV4ckU5Zi1va3Q1S002WjJrRT0=.m3u8",
    "https://netondemand.mt:8443/live/net/playlist.m3u8?tokenstarttime=1798357453&tokenendtime=1798400653&tokenhash=HJNNyeP0RF7gvhrgmfdr0F4n-DM-o8g7UZofMzGtJ78=",
    "https://netondemand.mt:8443/live/net/playlist.m3u8?tokenstarttime=1798327100&tokenendtime=1798370300&tokenhash=NY5tfO2FvV-H3yUJShD-BFp2r4NogEFSqlfreQ7yPGk="
   ],
@@ -11291,6 +11300,12 @@
   "NOW.tr": [
    "https://nowtv.daioncdn.net/nowtv/nowtv.m3u8?ce=3&app=65fa8997-2b2f-4529-85ea-84318628a608&st=hMHg60mLgsJtF4vQdWMfyw&e=1798341483",
    "https://nowtv-live-ad.ercdn.net/nowtv/playlist.m3u8?st=hMHg60mLgsJtF4vQdWMfyw&e=1798341483"
+  ],
+  "NOWTV.bw": [
+   "https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-360p.m3u8",
+   "https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p.m3u8",
+   "https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-720p.m3u8",
+   "https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-480p.m3u8"
   ],
   "NPY.py": [
    "https://sesion.desdeparaguay.net/hls/playlist.m3u8",
@@ -11887,6 +11902,12 @@
   "OndambientalTV.co": [
    "https://stmv3.voxtvhd.com.br/ondastereotv/ondastereotv/playlist.m3u8"
   ],
+  "One.mt": [
+   "https://2-fss-1.streamhoster.com/pl_148/201830-1293592-1/playlist.m3u8",
+   "https://2-fss-1.streamhoster.com/pl_148/201830-1293592-1/chunklist.m3u8",
+   "https://2-fss-1.streamhoster.com/pl_148/amlst:201830-1293592/playlist.m3u8",
+   "https://2-fss-1.streamhoster.com/pl_148/201830-1293592-{{msoNum}}/playlist.m3u8"
+  ],
   "OneAlbuquerqueMedia.us": [
    "https://reflect-city-of-albuquerque.cablecast.tv/live-2/live/stream-1/live.m3u8"
   ],
@@ -12142,8 +12163,8 @@
    "https://bttv-live-z.r53.cdn.tv1.eu/13014bundestag-hk1-abr/live_or/playlist_dvr.m3u8"
   ],
   "ParliamentTV.mu": [
-   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live.m3u8",
-   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live-audio_track=64000-video=300000.m3u8"
+   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live-audio_track=64000-video=300000.m3u8",
+   "https://d3haas31wb246g.cloudfront.net/live/bd7a8ddb-4d8f-4370-a865-028bdc9711ff/live.isml/live.m3u8"
   ],
   "PartenopeTV.it": [
    "https://diretta.arcapuglia.it:8080/live/partenope/index.m3u8",
@@ -12716,6 +12737,10 @@
    "https://stream.rtl.lu/data/live/radio/rtlplus90er/playlist.m3u8",
    "https://stream.rtl.lu/data/live/radio/rtlplusrock/playlist.m3u8"
   ],
+  "RTNBTV.bi": [
+   "https://tv1-stream.rtnb.bi/hls/master.m3u8",
+   "https://tv2-stream.rtnb.bi/hls/master.m3u8"
+  ],
   "RTNChicago.us": [
    "https://651c69fa2ff4e.streamlock.net/3707/live1/playlist.m3u8",
    "https://651c69fa2ff4e.streamlock.net/3707/live1/chunklist_w1996398637.m3u8"
@@ -12840,8 +12865,11 @@
    "https://ss2.tvrdomi.com:1936/rvida/rvida/playlist.m3u8"
   ],
   "RaajjeTV.mv": [
-   "https://cdn.raajje.mv/videos/a570a83b-fe37-4b06-88b8-8f9a4a2fa279.m3u8",
+   "https://cdn.raajje.mv/videos/88df6e83-de5c-4533-a063-0931092f71e9.m3u8",
+   "https://cdn.raajje.mv/shorts/hls/ef6b83b7-8e0a-492d-82f3-76e738f230eb/output.m3u8",
+   "https://cdn.raajje.mv/shorts/hls/6f87aad1-4683-49be-9110-44400bbf51dc/output.m3u8",
    "https://cdn.raajje.mv/shorts/hls/5b23e11f-e1ee-4bac-a618-5e946bbdd3f3/output.m3u8",
+   "https://cdn.raajje.mv/videos/a570a83b-fe37-4b06-88b8-8f9a4a2fa279.m3u8",
    "https://cdn.raajje.mv/shorts/hls/94374ccd-22a2-45b1-9675-b339e4dff19d/output.m3u8",
    "https://cdn.raajje.mv/shorts/hls/8a1afc32-691a-47b9-8ebd-20c1d6253260/output.m3u8"
   ],
@@ -13547,8 +13575,9 @@
    "https://cdn-th-vip2.livestreaming.in.th/watsanghathan/watsanghathan/chunklist_w875757970.m3u8"
   ],
   "SBC1.sc": [
-   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/low/index.m3u8?session_id=KTGpMBZOuRobf92&device_id=t19qrQbo",
-   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/index.m3u8"
+   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/low/index.m3u8?session_id=IBUE1gqn2FHpCTe&device_id=xu6VM8D9",
+   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/index.m3u8",
+   "https://streaming.fabrik.fm/paradise-fm/echocast/audio/low/index.m3u8?session_id=KTGpMBZOuRobf92&device_id=t19qrQbo"
   ],
   "SBTV.hr": [
    "https://live.leveex.hr/hls/live.m3u8"
@@ -13789,8 +13818,12 @@
    "https://vs20.live.opencaster.com/sanalbertotv_4d457b2d/index.m3u8"
   ],
   "SanMarinoRTV.sm": [
-   "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch02/playlist.m3u8",
    "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch01/playlist.m3u8",
+   "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch02/playlist.m3u8",
+   "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch01/chunklist_w216986158.m3u8",
+   "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch02/chunklist_w261119887.m3u8",
+   "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch02/chunklist_w123630175.m3u8",
+   "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch01/chunklist_w1553500415.m3u8",
    "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch02/chunklist_w896760876.m3u8",
    "https://d18ufyp3q60j7u.cloudfront.net/radio-ch01/radio-ch01/chunklist_w218132147.m3u8"
   ],
@@ -14476,10 +14509,23 @@
    "https://live-tdk42kz.cdnvideo.ru/tdk42kz/tdk42kz_720.smil/playlist.m3u8"
   ],
   "TDMEntertainment.mo": [
+   "https://globallive.tdm.com.mo/ch6/hd_ch6.live/playlist.m3u8",
    "https://globallive.tdm.com.mo/ch1/ch1.live/playlist.m3u8"
   ],
   "TDMHD.mo": [
    "https://globallive.tdm.com.mo/ch1/ch1.live/playlist.m3u8"
+  ],
+  "TDMInformation.mo": [
+   "https://globallive.tdm.com.mo/ch5/info_ch5.live/playlist.m3u8"
+  ],
+  "TDMMacauSatellite.mo": [
+   "https://globallive.tdm.com.mo/ch3/ch3.live/playlist.m3u8"
+  ],
+  "TDMOuMun.mo": [
+   "https://globallive.tdm.com.mo/ch1/ch1.live/playlist.m3u8"
+  ],
+  "TDMSports.mo": [
+   "https://globallive.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8"
   ],
   "TDNTV.dm": [
    "https://veestreamzcomlive.cdn.ypt.me/62ec67ea435c6.m3u8"
@@ -15521,6 +15567,9 @@
   ],
   "TakbeerTV.uk": [
    "https://cd198.anystream.uk:9092/iqapp/t5kb86tv/playlist.m3u8"
+  ],
+  "TalTV.ne": [
+   "https://rtn-ott-api.72-60-95-161.sslip.io/web-live/7d7347895170ee1015b2ace294bcdd93fc684f7b2a84ba5bdbe9de2e5cecca36/taltv.m3u8"
   ],
   "TamilanTV.in": [
    "https://cdn.zionmediait.com/zionmediaitserver2024/97484f5ce6da96e496a9b87c439835d0.sdp/playlist.m3u8"
@@ -19817,6 +19866,9 @@
   "BBSChannel3.bt": [
    "UC_Wxhj41lNdFpslDzQXsuDQ"
   ],
+  "BBSProgramme.bt": [
+   "@bbsbhutan"
+  ],
   "BBSTV.bt": [
    "@bbsbhutan"
   ],
@@ -22258,6 +22310,9 @@
   "Channel16.il": [
    "UCUcFbtePM7kExCfzYhJVisg"
   ],
+  "Channel2.fj FijiOne.fj": [
+   "UCVTeoj32Acm0PdM5k69P6YQ"
+  ],
   "Channel24.bd": [
    "UCHLqIOMPk20w-6cFgkA90jw",
    "@channel24ctg",
@@ -23027,6 +23082,9 @@
    "@DBSTELEVISION",
    "@DBSradio",
    "@DBSOBITS"
+  ],
+  "DBSTelevision.dm": [
+   "@dbsradio"
   ],
   "DCCMakingtheTeam.us": [
    "@PlutoTV"
@@ -24576,6 +24634,9 @@
   "FTV.uz UzReportTV.uz UzReportWorld.uz": [
    "@uzreport"
   ],
+  "FTV.uz UzReportWorld.uz": [
+   "@uzreport"
+  ],
   "FTVNews.tw": [
    "UC2VmWn8dAqkzlQqvy02E1PA"
   ],
@@ -25015,6 +25076,9 @@
   ],
   "GAORASPORTS.jp": [
    "user/GAORATV"
+  ],
+  "GBNGospel.gd": [
+   "UC_xvFuli4SHj4Ja9HhDp-kA"
   ],
   "GBNTV.gd": [
    "UC_xvFuli4SHj4Ja9HhDp-kA"
@@ -25575,6 +25639,9 @@
   ],
   "GuayapeTV.hn": [
    "UCFMk9l_sZoOtj2u9qJNE0Kw"
+  ],
+  "GuernseyPress.gg": [
+   "@Guernsey_Press"
   ],
   "GugakTV.kr": [
    "UChGH9Y7DVCJXFlBtNXTf98A"
@@ -27741,6 +27808,9 @@
   "LNTV1.la LNTV3.la": [
    "UCh8r4Noa2sL6QjOiuAOzUvg"
   ],
+  "LNTV3.la": [
+   "UCh8r4Noa2sL6QjOiuAOzUvg"
+  ],
   "LOLStandUp.us": [
    "user/plextvapp"
   ],
@@ -28953,6 +29023,10 @@
   "MahimaiTV.in": [
    "UChrE6coaOOlcaVJeYkDjp5g"
   ],
+  "MaiTV.fj": [
+   "UCXiYmoWyQcPCIOAUXYpIwng",
+   "@maitvfiji"
+  ],
   "MainStreetTelevision.us": [
    "@KCWX2TV"
   ],
@@ -29031,6 +29105,10 @@
   ],
   "ManwithaPlan.se": [
    "@PlutoTV"
+  ],
+  "ManxRadio.im": [
+   "UCG4nB2TvNY2At0WYeF0jDzg",
+   "@manxradioiom"
   ],
   "Manzanares10TV.es": [
    "user/wwwmanzanareses"
@@ -32374,8 +32452,8 @@
   ],
   "PrensaLatinaTV.cu": [
    "UCgF1c2Q8T2OeCR_WeQH3AOA",
-   "@AgenciaPrensaLatina",
-   "@AgenciaPrensa_Latina"
+   "@AgenciaPrensa_Latina",
+   "@AgenciaPrensaLatina"
   ],
   "PresenciaTelevision.gt": [
    "@palabraenaccionoficial",
@@ -32828,8 +32906,17 @@
   "RTB2HautsBasins.bf RTB3.bf": [
    "@rtburkina"
   ],
+  "RTBAneka.bn": [
+   "@RTBBN"
+  ],
   "RTBC.cg": [
    "@RTBC-africa"
+  ],
+  "RTBPerdana.bn": [
+   "@RTBBN"
+  ],
+  "RTBSukmaindera.bn": [
+   "@RTBBN"
   ],
   "RTCQuartaRete.it": [
    "UCcyzetpwnpb6QlifY8pBGnw"
@@ -32904,6 +32991,9 @@
   ],
   "RTN.us": [
    "UCO9uzKiNiz3DJYgNWGTinZQ"
+  ],
+  "RTNBTV.bi": [
+   "@tvrtnb"
   ],
   "RTNC.cd": [
    "UCip2DNtZUPC82a_xLLTFcgA"
@@ -33283,6 +33373,9 @@
   ],
   "RadioNatividadTV.ve": [
    "c/RADIONATIVIDAD1017"
+  ],
+  "RadioNdekeLuka.cf": [
+   "UCLurXoVzND8Fdv97z7f7INA"
   ],
   "RadioNorbaTV.it": [
    "user/radionorbatv"
@@ -35679,10 +35772,23 @@
    "UCFeoDh0H6-wwL3tCecDX9wQ"
   ],
   "TDMEntertainment.mo": [
+   "user/CanalMacau",
    "@TDM_MACAU"
   ],
   "TDMHD.mo": [
    "@TDM_MACAU"
+  ],
+  "TDMInformation.mo": [
+   "user/CanalMacau"
+  ],
+  "TDMMacauSatellite.mo": [
+   "user/CanalMacau"
+  ],
+  "TDMOuMun.mo": [
+   "user/CanalMacau"
+  ],
+  "TDMSports.mo": [
+   "user/CanalMacau"
   ],
   "TDTMultimedia.bo": [
    "@tdtmultimedia"
@@ -37543,6 +37649,9 @@
   "TakeshisCastle.de": [
    "@PlutoTV"
   ],
+  "TalTV.ne": [
+   "@RTN-Niger"
+  ],
   "TalaKidsClub.jo": [
    "@talakidsclub"
   ],
@@ -37957,6 +38066,9 @@
   ],
   "Telemantova.it": [
    "UCuumhdK0iWmvJsiFfp2UemQ"
+  ],
+  "Telemayabeque.cu": [
+   "@telemayabeque"
   ],
   "TelemediosCanal8.do": [
    "UCeX08MbkSrsyabtxLoC5Cpg"
@@ -39165,6 +39277,7 @@
    "UCOBrKVhgjiUcSoGyqeo29WA"
   ],
   "VaticanMedia.va": [
+   "c/VaticanNewsEN",
    "c/VaticanNewsIT"
   ],
   "VavTV.tr": [

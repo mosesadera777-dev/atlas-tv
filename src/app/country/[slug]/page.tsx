@@ -13,7 +13,7 @@ import { LEAGUES } from "@/content/leagues";
 import { COUNTRIES, getCountryBySlug, inSentence, nearbyCountries } from "@/lib/countries";
 import { breadcrumbList } from "@/lib/jsonld";
 import { clip, pageMetadata } from "@/lib/metadata";
-import { channelsOf, howMany } from "@/lib/tv";
+import { channelsOf, howMany, openOf } from "@/lib/tv";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!country) return {};
   const channels = channelsOf(country.code);
   const place = inSentence(country);
-  const live = channels.some((c) => c.url || c.video || c.twitch);
+  const live = openOf(country.code).some((c) => c.url || c.video || c.twitch);
   return pageMetadata({
     title: `${live ? "Live TV" : "TV"} from ${place}`,
     description: channels.length > 0 ? clip(`Free television from ${place}: ${howMany(channels)}. ${channels.slice(0, 5).map((c) => c.name).join(", ")}.`) : `Where to find television and radio from ${place}, and what its neighbors broadcast.`,
@@ -38,7 +38,7 @@ export default async function CountryPage({ params }: Props) {
   if (!country) notFound();
   const channels = channelsOf(country.code);
   const leagues = LEAGUES.filter((l) => l.country === country.code);
-  const near = nearbyCountries(country).filter((c) => channelsOf(c.code).length > 0);
+  const near = nearbyCountries(country).filter((c) => openOf(c.code).length > 0);
   const place = inSentence(country);
   const crumbs = [
     { name: "Home", path: "/" },
@@ -59,22 +59,21 @@ export default async function CountryPage({ params }: Props) {
         </div>
         <CountryPlate code={country.code} large />
       </header>
-      <div className="mt-10">
-        {channels.length > 0 ? (
+      {channels.length > 0 && (
+        <div className="mt-10">
           <CountryChannels name={place} channels={channels} />
-        ) : (
-          near.length > 0 && (
-            <section aria-labelledby="neighbors">
-              <h2 id="neighbors" className="display text-2xl">
-                On the air next door
-              </h2>
-              <div className="mt-5">
-                <ChannelGrid channels={near.flatMap((c) => channelsOf(c.code).slice(0, near.length > 3 ? 1 : 2))} withCountry />
-              </div>
-            </section>
-          )
-        )}
-      </div>
+        </div>
+      )}
+      {openOf(country.code).length === 0 && near.length > 0 && (
+        <section aria-labelledby="neighbors" className={channels.length > 0 ? "mt-14" : "mt-10"}>
+          <h2 id="neighbors" className="display text-2xl">
+            On the air next door
+          </h2>
+          <div className="mt-5">
+            <ChannelGrid channels={near.flatMap((c) => openOf(c.code).slice(0, near.length > 3 ? 1 : 2))} withCountry />
+          </div>
+        </section>
+      )}
       {leagues.length > 0 && (
         <section className="mt-14">
           <h2 className="display text-2xl">Football from here</h2>

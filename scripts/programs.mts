@@ -35,9 +35,11 @@ const isReligious = (c: { categories: string[] }) => c.categories.includes("reli
 const open = new Map<string, number>();
 for (const c of channels) if (reachOf(c) === 0 && !isReligious(c)) open.set(c.country, (open.get(c.country) ?? 0) + 1);
 
+/** What the website links to most often. "c/Name" is an old address that cannot be looked up. */
+const firstName = (list: string[]) => list.find((name) => !name.startsWith("c/"));
 /** What many websites link to is the channel of a parent company or a platform. */
 const linked = new Map<string, number>();
-for (const [name] of Object.values(official.youtube)) linked.set(name, (linked.get(name) ?? 0) + 1);
+for (const list of Object.values(official.youtube)) for (const name of new Set([list[0], firstName(list)])) if (name) linked.set(name, (linked.get(name) ?? 0) + 1);
 const names = new Map<string, { name: string; by: Found["by"] }[]>();
 const add = (id: string, name: string, by: Found["by"]) => {
   if (!/^(UC[\w-]{22}|@[\w.%-]{3,60}|(user|video)\/[\w.%-]{2,60})$/.test(name) || notTheirs.includes(name)) return;
@@ -46,7 +48,15 @@ const add = (id: string, name: string, by: Found["by"]) => {
   names.set(id, list);
 };
 for (const [id, list] of Object.entries(guesses)) for (const name of list.slice(0, 3)) add(id, name, "search");
-for (const [ids, [name]] of Object.entries(official.youtube)) if (linked.get(name)! <= 4) for (const id of ids.split(" ")) add(id, name, "website");
+for (const [ids, list] of Object.entries(official.youtube)) {
+  const name = firstName(list);
+  if (linked.get(list[0])! > 4 || (name && linked.get(name)! > 4)) continue;
+  for (const id of ids.split(" ")) {
+    if (name) add(id, name, "website");
+    // Most channels kept their old name as their new one, but that is no proof.
+    if (list[0].startsWith("c/")) add(id, `@${list[0].slice(2)}`, "search");
+  }
+}
 
 const weight = (c: ReturnType<typeof fromRow>) => (main.includes(c.id) ? 0 : isReligious(c) ? 5 : c.categories.some((x) => x === "general" || x === "public") ? 1 : c.categories.includes("news") ? 2 : 3);
 const wanted = [...names.keys()].flatMap((id) => {

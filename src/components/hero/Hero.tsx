@@ -1,13 +1,13 @@
 import SurpriseButton from "@/components/SurpriseButton";
 import { COMPETITIONS } from "@/content/leagues";
 import { printDial } from "@/lib/dial-layout";
-import { TV_COUNTRIES, channelsOf } from "@/lib/tv";
+import { TV_COUNTRIES, channelsOf, openOf } from "@/lib/tv";
 import Receiver from "./Receiver";
 
 const BRIGHT = 30; // this many countries with the most channels are printed brighter
 
 export default function Hero() {
-  const channels = Object.fromEntries(TV_COUNTRIES.map((c) => [c.code, channelsOf(c.code).length]));
+  const channels = Object.fromEntries(TV_COUNTRIES.map((c) => [c.code, openOf(c.code).length || channelsOf(c.code).length]));
   const busy = Object.keys(channels)
     .sort((a, b) => channels[b] - channels[a])
     .slice(0, BRIGHT);

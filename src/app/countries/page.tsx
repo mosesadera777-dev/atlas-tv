@@ -7,7 +7,7 @@ import { CONTINENTS, COUNTRIES, regionsOf } from "@/lib/countries";
 import { formatDate, formatNumber } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
-import { CHANNELS, CHANNELS_AT, TV_COUNTRIES, channelsOf } from "@/lib/tv";
+import { CHANNELS, CHANNELS_AT, TV_COUNTRIES, openOf } from "@/lib/tv";
 
 const path = "/countries";
 export const metadata: Metadata = pageMetadata({
@@ -30,7 +30,7 @@ export default function CountriesPage() {
           <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Live TV by country</h1>
           <p className="mt-5 text-lg leading-relaxed">
             {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, listed on {formatDate(CHANNELS_AT)}. The number
-            beside each name is how many it has. Where there is none, the page leads on to the radio and the neighbors.
+            beside each name is how many play everywhere. Where there is none, the page leads on to the neighbors and the radio.
           </p>
         </div>
         <CountryJump codes={COUNTRIES.map((c) => c.code)} />
@@ -48,7 +48,7 @@ export default function CountriesPage() {
                 <li key={c.code} className="break-inside-avoid border-b border-line">
                   <Link href={`/country/${c.slug}`} prefetch={false} className="group flex items-baseline gap-3 py-2">
                     <span className="min-w-0 flex-1 truncate font-medium group-hover:underline">{c.name}</span>
-                    <span className="readout text-sm text-muted">{channelsOf(c.code).length}</span>
+                    <span className="readout text-sm text-muted">{openOf(c.code).length}</span>
                   </Link>
                 </li>
               ))}
