@@ -34,7 +34,16 @@ export default function AboutPage() {
       <h2>Where the television comes from</h2>
       <p>
         Channels come from a public directory that volunteers look after. We take a channel only if its stream comes from the
-        broadcaster itself: from its own web address, from its account at a delivery company, or because its own website plays it. Broadcasters without such a stream are shown from their official YouTube channel, if they are on the air there day and night. We leave out most film channels, because few of them own what they show, and also streams that work only with a trick, and anything on the directory’s blocklist.
+        broadcaster itself: from its own web address, from its account at a delivery company, or because its own website plays it. We leave
+        out most film channels, because few of them own what they show, and also streams that work only with a trick, and anything on the
+        directory’s blocklist.
+      </p>
+      <p>
+        Broadcasters without such a stream are shown from their official YouTube channel. If nothing is live there, you see their newest
+        broadcasts or programs, one after the other, and the player says so. That way small countries have something to watch too.
+      </p>
+      <p>
+        A real browser tries every channel once a day. One that shows no picture two days running moves to the end of its list until it is back.
       </p>
       <p>
         Some broadcasters open their stream only in their own country. Those channels say “home country only”. We work that out from a

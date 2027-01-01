@@ -38,9 +38,13 @@ it("plain links carry the folder of the site, which only the links of Next.js ge
 });
 
 describe("the Worker after the move", () => {
-  afterEach(() => vi.resetModules());
+  afterEach(() => {
+    vi.resetModules();
+    vi.unstubAllGlobals();
+  });
   it("answers under /tv, sends old links on, and keeps the old service address", async () => {
     vi.resetModules();
+    vi.stubGlobal("caches", { default: { match: async () => Response.json([]), put: async () => {} } });
     vi.doMock("../src/config/place.ts", () => ({ PLACE: "radio" }));
     const { default: worker } = await import("../worker/index");
     const files = { fetch: async (r: Request) => new Response(`file ${new URL(r.url).pathname}`) };

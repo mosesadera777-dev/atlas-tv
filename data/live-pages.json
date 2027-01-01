@@ -65,6 +65,9 @@
  "BukeddeTV1.ug": [
   "https://www.bukedde.co.ug/live"
  ],
+ "CBCTV8.bb": [
+  "https://www.cbc.bb/live/"
+ ],
  "CLARTV.lr": [
   "https://kingsradioliberia.com"
  ],
@@ -155,6 +158,9 @@
  ],
  "GBCTV.gi": [
   "https://www.gbc.gi/tv/watch-live"
+ ],
+ "GBNTV.gd": [
+  "https://gbn.gd/live-television/"
  ],
  "GMNTV.tl": [
   "https://gmntv.tl/live"
@@ -470,7 +476,7 @@
   "https://www.tdm.com.mo/en/live?Channel=7&type=tv"
  ],
  "TDMInformation.mo": [
-  "https://www.tdm.com.mo/en/live?Channel=6&type=tv"
+  "https://www.tdm.com.mo/en/live?Channel=5&type=tv"
  ],
  "TDMMacauSatellite.mo": [
   "https://www.tdm.com.mo/en/live?Channel=8&type=tv"
@@ -479,7 +485,7 @@
   "https://www.tdm.com.mo/en/live?Channel=1&type=tv"
  ],
  "TDMSports.mo": [
-  "https://www.tdm.com.mo/en/live?Channel=5&type=tv"
+  "https://www.tdm.com.mo/en/live?Channel=6&type=tv"
  ],
  "TFM.sn": [
   "https://www.tfm.sn"

@@ -1,5 +1,6 @@
 # Collects the TV channels and tries every one of them. Changes nothing on the site: the result goes to the
-# branch "checked", to be looked through first.
+# branch "checked", to be looked through first. Started on another branch than main, it goes to "checked-try", and
+# YouTube is not asked, because the Worker answers only to main.
 name: Channels
 on:
   workflow_dispatch:
@@ -15,6 +16,8 @@ on:
 permissions:
   contents: write
   id-token: write # to show the Worker who is asking
+env:
+  RESULT: ${{ github.ref_name == 'main' && 'checked' || 'checked-try' }}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -31,8 +34,8 @@ jobs:
       - env:
           TOKEN: ${{ github.token }}
         run: |
-          cd result && git init -q -b checked
+          cd result && git init -q -b "$RESULT"
           git config user.name mosesadera777-dev
           git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
           git add . && git commit -qm "Channels that play [skip ci]"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" checked
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "$RESULT"

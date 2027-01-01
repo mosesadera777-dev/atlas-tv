@@ -4,7 +4,9 @@ import { STATIONS } from "@/content/stations";
 import { getCountry } from "@/lib/countries";
 import { MATCHES } from "@/lib/live";
 import { playStation, stop, usePlayer } from "@/store/player";
+import tubes from "@/data/tubes.json";
 import worker from "../worker/index";
+import { choose, readShelf, type Shelf } from "../worker/live-now";
 import { inTurns } from "../worker/videos";
 
 const entry = (id: string, title: string, at: string) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${at}</published></entry>`;
@@ -14,6 +16,7 @@ const calls: string[] = [];
 let api: unknown = null;
 let feedsWork = true;
 let season: unknown = null;
+let dark: unknown = null;
 let store: Map<string, Response>;
 
 beforeEach(() => {
@@ -21,6 +24,7 @@ beforeEach(() => {
   api = null;
   feedsWork = true;
   season = null;
+  dark = null;
   store = new Map();
   vi.stubGlobal("caches", { default: { match: async (r: Request) => store.get(r.url)?.clone(), put: async (r: Request, res: Response) => void store.set(r.url, res) } });
   vi.stubGlobal("fetch", async (input: string | URL, init?: RequestInit) => {
@@ -33,6 +37,7 @@ beforeEach(() => {
       if (url.includes(`UULV${LIVEMODE}`)) return new Response(`<feed>${entry("eeeeeeeeeee", "HULL CITY X LIVERPOOL | PREMIER LEAGUE", "2026-12-19T12:00:00Z")}${entry("fffffffffff", "HULL CITY X LIVERPOOL | PREMIER LEAGUE", "2026-12-19T11:00:00Z")}${entry("ggggggggggg", "SKI X", "2026-12-23T12:00:00Z")}</feed>`);
       return new Response("<feed></feed>");
     }
+    if (url.endsWith("/watched/dark.json")) return dark ? Response.json(dark) : new Response("", { status: 404 });
     if (url.includes("googleapis.com")) return api ? Response.json(api) : new Response("", { status: 403 });
     if (url.includes("football-data.org")) {
       expect(new Headers(init?.headers).get("X-Auth-Token")).toBe("fd");
@@ -207,8 +212,12 @@ describe("stations", () => {
     expect(await open("ES")).not.toContain("trt-spor");
     expect(await open("TR")).toContain("trt-spor");
   });
-  it("come with the country they are for", async () => {
-    expect((await get("/api/stations", {}, "KE")).body).toMatchObject({ country: "KE" });
+  it("come with the country they are for, and the channels that show no picture these days", async () => {
+    dark = ["a.tg", 5, "b.tg"];
+    expect((await get("/api/stations", {}, "KE")).body).toMatchObject({ country: "KE", dark: ["a.tg", "b.tg"] });
+    store = new Map();
+    dark = null;
+    expect((await get("/api/stations", {}, "KE")).body).toMatchObject({ dark: [] });
   });
   it("are complete, each on https", () => {
     expect(new Set(STATIONS.map((s) => s.id)).size).toBe(STATIONS.length);
@@ -229,5 +238,48 @@ describe("the share of each channel", () => {
     const list = (by: string, n: number) => Array.from({ length: n }, (_, i) => ({ id: `${by}${i}`, title: "", at: "", league: "x", by, match: false }));
     expect(inTurns([list("a", 9), list("b", 1), [], list("c", 2)], 5).map((v) => v.id)).toEqual(["a0", "b0", "c0", "a1", "c1"]);
     expect(inTurns([], 5)).toEqual([]);
+  });
+});
+
+describe("a station at YouTube", () => {
+  const now = Date.parse("2027-01-01T12:00:00Z");
+  const shelf = (more: Partial<Shelf> = {}): Shelf => ({ live: [], ended: [], programs: [], ...more });
+
+  it("shows what is live, the broadcast of our list before its others", () => {
+    const live = [{ id: "radio", at: "" }, { id: "television", at: "" }];
+    expect(choose(shelf({ live }), "KE", "television", now)).toEqual({ video: "television", live: true });
+    expect(choose(shelf({ live }), "KE", "ended", now)).toEqual({ video: "radio", live: true });
+  });
+  it("else its newest broadcasts, and programs when those are old", () => {
+    const ended = [{ id: "a", at: "2026-12-31T20:00:00Z" }, { id: "b", at: "2026-12-30T20:00:00Z" }, { id: "c", at: "2026-10-01T20:00:00Z" }];
+    const programs = [{ id: "p", at: "2026-12-29T09:00:00Z" }];
+    expect(choose(shelf({ ended, programs }), "KE", "", now)).toEqual({ video: "a", live: false, ended: "2026-12-31T20:00:00Z", more: ["b"] });
+    expect(choose(shelf({ ended: ended.slice(2), programs }), "KE", "", now)).toEqual({ video: "p", live: false, posted: "2026-12-29T09:00:00Z" });
+    expect(choose(shelf({ ended: ended.slice(2) }), "KE", "", now)).toMatchObject({ video: "c" });
+    expect(choose(shelf(), "KE", "", now)).toEqual({ video: null, live: false });
+  });
+  it("never what is closed to the visitor's country", () => {
+    const live = [{ id: "home", at: "", allowed: ["TG"] }, { id: "most", at: "", blocked: ["DE"] }];
+    expect([choose(shelf({ live }), "TG").video, choose(shelf({ live }), "KE").video, choose(shelf({ live }), "DE").video]).toEqual(["home", "most", null]);
+  });
+  it("is looked up with few questions, and its clips and closed videos are left out", async () => {
+    const asked: string[] = [];
+    const video = (id: string, more: object = {}) => ({ id, snippet: { publishedAt: `2026-12-${id}T00:00:00Z`, liveBroadcastContent: "none" }, contentDetails: { duration: "PT20M" }, ...more });
+    const ask = (lists: Record<string, unknown[]>) => async (what: string, query: Record<string, string>) => {
+      asked.push(what === "videos" ? what : query.playlistId.slice(0, 4));
+      return (what === "videos" ? query.id.split(",").map((id) => Object.values(lists).flat().find((v) => (v as { id: string }).id === id)) : (lists[query.playlistId.slice(0, 4)] ?? []).map((v) => ({ contentDetails: { videoId: (v as { id: string }).id } }))) as never;
+    };
+    const UULF = [video("10"), video("12"), video("11", { contentDetails: { duration: "PT40S" } }), video("13", { status: { embeddable: false } })];
+    expect((await readShelf("UCx", ask({ UULF }) as never, "", now)).programs.map((p) => p.id)).toEqual(["12", "10"]);
+    expect(asked).toEqual(["UULV", "UULF", "videos"]);
+    asked.length = 0;
+    const UULV = [video("20", { snippet: { publishedAt: "", liveBroadcastContent: "live" } })];
+    expect(await readShelf("UCx", ask({ UULF, UULV }) as never, "", now)).toEqual({ live: [{ id: "20", at: "" }], ended: [], programs: [] });
+    expect(asked).toEqual(["UULV", "videos"]);
+  });
+  it("is only asked about when it is on our list", async () => {
+    expect((await get("/api/live-now/UCnobodyknowsthischannel", { YOUTUBE_API_KEY: "k" })).status).toBe(404);
+    expect(calls).toEqual([]);
+    expect((await get(`/api/live-now/${Object.keys(tubes)[0]}`)).status).toBe(503);
   });
 });

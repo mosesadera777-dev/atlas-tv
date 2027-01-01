@@ -7,7 +7,7 @@ import { merge, type Video } from "@/lib/feed";
 import type { Fixture } from "@/lib/fixtures";
 import { count } from "@/lib/format";
 import { BIG, type Big } from "@/lib/football";
-import { inOrder } from "@/lib/main-stations";
+import { inOrder, plays } from "@/lib/main-stations";
 
 const byCountry = new Map([...Map.groupBy(channelData.channels as Channel[], (c) => c.country)].map(([code, list]) => [code, inOrder(list)]));
 export const CHANNELS: Channel[] = [...byCountry.values()].flat();
@@ -17,11 +17,14 @@ export const FOOTBALL_AT = football.syncedAt;
 export const channelsOf = (code: string): Channel[] => byCountry.get(code) ?? [];
 /** Countries with at least one channel. Only these are printed on the dial and named to search engines. */
 export const TV_COUNTRIES: Country[] = COUNTRIES.filter((c) => byCountry.has(c.code));
-/** "4 live channels and 2 that show their newest programs" */
+/** What of it plays everywhere: "4 live channels and 2 with their newest programs" */
 export function howMany(channels: Channel[]): string {
-  const live = channels.filter((c) => c.url || c.video || c.twitch).length;
-  const rest = channels.length - live;
-  return [live > 0 && count(live, "live channel"), rest > 0 && (live > 0 ? `${rest} with ${rest === 1 ? "its" : "their"} newest programs` : `${count(rest, "channel")} with ${rest === 1 ? "its" : "their"} newest programs`)].filter(Boolean).join(" and ");
+  const good = channels.filter((c) => plays(c));
+  if (good.length === 0) return `${count(channels.length, "channel")}, closed to other countries or off the air`;
+  const taped = good.filter((c) => c.programs && (!c.url || c.home || c.doubt)).length;
+  const live = good.length - taped;
+  if (taped === 0) return count(live, "live channel");
+  return `${live > 0 ? `${count(live, "live channel")} and ${taped}` : count(taped, "channel")} with ${taped === 1 ? "its" : "their"} newest programs`;
 }
 
 const videos = football.videos as Record<string, Video[]>;

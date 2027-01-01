@@ -4,7 +4,8 @@ import { getCountry } from "@/lib/countries";
 import { printDial } from "@/lib/dial-layout";
 import { ROWS } from "@/lib/dial";
 import { parseFixtures, zonedToUtc } from "@/lib/fixtures";
-import { TV_COUNTRIES, allMatches } from "@/lib/tv";
+import type { Channel } from "@/lib/channel-rules";
+import { TV_COUNTRIES, allMatches, howMany } from "@/lib/tv";
 
 describe("leagues", () => {
   it("have one address and one channel each", () => {
@@ -28,6 +29,15 @@ describe("leagues", () => {
     expect(limited).toContain("bundesliga");
     expect(allMatches().some((v) => limited.includes(v.by ?? v.league))).toBe(false);
   });
+});
+
+it("says how many channels of a country play everywhere", () => {
+  const c = (more: object = {}) => ({ id: "x", name: "x", country: "TG", categories: [], site: "", url: "https://a.tg/a.m3u8", ...more }) as Channel;
+  const taped = c({ url: "", tube: "UCx", programs: true });
+  expect(howMany([c(), c({ part: true }), c({ home: true })])).toBe("2 live channels");
+  expect(howMany([c(), taped])).toBe("1 live channel and 1 with its newest programs");
+  expect(howMany([taped, c({ home: true, tube: "UCy", programs: true })])).toBe("2 channels with their newest programs");
+  expect(howMany([c({ home: true })])).toBe("1 channel, closed to other countries or off the air");
 });
 
 it("the dial prints every country that has a channel", () => {

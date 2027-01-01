@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { isOwnStream, ownDomain, parseCsv, readEntries, type Row } from "@/lib/channel-rules";
-import { byStanding } from "@/lib/main-stations";
+import { isOwnStream, ownDomain, parseCsv, reachOf, readEntries, type Channel, type Row } from "@/lib/channel-rules";
+import { byStanding, firstOf, inOrder, plays } from "@/lib/main-stations";
 import { firstVariant } from "@/lib/playlist";
 import { isForOneVisit, tidy } from "@/lib/proof";
 import { CHANNELS, CHANNELS_AT } from "@/lib/tv";
-import { applyWatched, order } from "@/lib/watched";
+import { ENOUGH, addPrograms, type Found } from "@/lib/programs";
+import { applyWatched, countMissed, inTheDark, type Watched } from "@/lib/watched";
 import official from "../data/official.json";
 import blockedHere from "@/content/left-out.json";
+import notTheirs from "@/content/not-theirs.json";
+import tubes from "@/data/tubes.json";
 
 const row = (id: string, more: Partial<Row> = {}): [string, Row] => [id, { id, name: id, country: "KE", categories: "news", is_nsfw: "FALSE", closed: "", website: "https://www.kbc.co.ke/", ...more }];
 const read = (info: string, url: string, rows: [string, Row][], blocked: string[] = []) => readEntries(`#EXTM3U\n#EXTINF:-1 ${info}\n${url}\n`, new Map(rows), new Set(blocked)).filter((e) => isOwnStream(e.url, e.site));
@@ -52,6 +55,15 @@ describe("which channels may be listed", () => {
     const vouched = (id: string) => [...((official.proven as Record<string, string[]>)[id] ?? []), ...((official.seen as Record<string, string[]>)[id] ?? [])];
     for (const c of CHANNELS) {
       expect(blockedHere as string[]).not.toContain(c.id);
+      if (c.tube) {
+        expect(c.tube, c.id).toMatch(/^UC[\w-]{22}$/);
+        expect(notTheirs as string[], c.id).not.toContain(c.tube);
+        expect(tubes, "the Worker answers for it").toHaveProperty(c.tube);
+      }
+      if (c.programs && !c.url) {
+        expect([c.tube, c.video, c.twitch, c.home, c.doubt, c.part], c.id).toEqual([expect.any(String), undefined, undefined, undefined, undefined, undefined]);
+        continue;
+      }
       if (c.video) {
         expect([c.video, c.tube, c.url], c.id).toEqual([expect.stringMatching(/^[\w-]{11}$/), expect.stringMatching(/^UC[\w-]{22}$/), ""]);
         continue;
@@ -98,14 +110,96 @@ describe("what a real browser saw", () => {
     const seen = { a: { ok: false, why: "manifestLoadError 404" }, b: { ok: false, why: "manifestLoadError 403" }, c: { ok: true, lines: 480, native: true as const } };
     expect(applyWatched([c("a"), c("b"), c("c")], seen, () => true).channels).toEqual([c("c", { native: true }), c("b", { home: true })]);
     // Nor one that nobody has looked at yet, while one on the site stays without a new test.
-    expect(applyWatched([c("a"), c("d", { video: "x" })], {}, () => true).channels).toEqual([c("d", { video: "x" })]);
+    expect(applyWatched([c("a"), c("d", { video: "x", url: "" })], {}, () => true).channels).toEqual([c("d", { video: "x", url: "" })]);
     expect(applyWatched([c("a")], {}, () => false).channels).toEqual([c("a")]);
   });
-  it("lists the stations people know first in every country, then what plays, then the doubtful, then what plays at home only", () => {
-    const standing = byStanding();
-    for (let i = 1; i < CHANNELS.length; i++) {
-      const [before, c] = [CHANNELS[i - 1], CHANNELS[i]];
-      if (c.country === before.country) expect(standing(before, c) || order(before) - order(c), c.id).toBeLessThanOrEqual(0);
+  it("takes off what showed nothing for three days, without waiting for the next list", () => {
+    expect(after(c("a"), { ok: false, why: "nothing came", missed: 2 })).toEqual(c("a", { doubt: true }));
+    expect(after(c("a"), { ok: false, why: "nothing came", missed: 3 })).toBeUndefined();
+    expect(after(c("a"), { ok: false, why: "fragLoadError 403", missed: 3 })).toEqual(c("a", { home: true }));
+  });
+  it("leaves a station its newest programs when its stream goes", () => {
+    const station = { tube: "UCx", programs: true };
+    expect(after(c("a", { ...station, doubt: true }), { ok: false, why: "nothing came" })).toEqual(c("a", { ...station, url: "" }));
+    expect(after(c("a", { ...station, url: "" }), { ok: false, why: "nothing came" })).toEqual(c("a", { ...station, url: "" }));
+  });
+  it("counts the days without a picture, and passes over a channel from the second on", () => {
+    const [dead, closed, fine]: Watched[] = [{ ok: false, why: "nothing came" }, { ok: false, why: "fragLoadError 403" }, { ok: true, lines: 720 }];
+    const first = countMissed({ dead, closed, fine, mute: { ok: true, lines: 0 } }, {}, "2027-01-01T08:00:00Z");
+    expect(inTheDark(first)).toEqual([]);
+    const sameDay = countMissed({ dead, closed, fine }, first, "2027-01-01T20:00:00Z");
+    expect(inTheDark(sameDay)).toEqual([]);
+    const second = countMissed({ dead, closed, fine, mute: { ok: true, lines: 0 } }, first, "2027-01-02T08:00:00Z");
+    expect(inTheDark(second)).toEqual(["dead", "mute"]);
+    expect(second.closed.missed).toBe(2);
+    expect(inTheDark(countMissed({ dead: fine, closed, fine }, second, "2027-01-03T08:00:00Z"))).toEqual([]);
+  });
+});
+
+describe("the order within a country", () => {
+  const c = (id: string, more: Partial<Channel> = {}): Channel => ({ id, name: id, country: "TG", categories: ["general"], site: "", url: `https://${id}.example/a.m3u8`, ...more });
+  const ids = (list: Channel[], own = "", dark: string[] = []) => inOrder(list, own, new Set(dark)).map((x) => x.id).join(" ");
+  const [live, sermon, hours, closed, doubtful] = [c("live"), c("sermon", { categories: ["religious"] }), c("hours", { part: true }), c("closed", { home: true }), c("doubtful", { doubt: true })];
+  const programs = c("programs", { url: "", tube: "UCx", programs: true });
+  const spare = c("spare", { home: true, tube: "UCy", programs: true });
+
+  it("begins with what is live, whatever else there is", () => {
+    expect(ids([closed, doubtful, hours, sermon, live])).toBe("live hours sermon doubtful closed");
+    expect(ids([closed, programs, sermon])).toBe("programs sermon closed");
+    expect(ids([doubtful, sermon])).toBe("sermon doubtful");
+  });
+  it("passes over what showed no picture in the last days, until it is back", () => {
+    expect(ids([live, hours], "", ["live"])).toBe("hours live");
+    expect(ids([live, spare], "", ["live", "spare"])).toBe("spare live"); // it has its programs
+    expect(ids([live, hours], "TG", ["live"])).toBe("live hours"); // the test was not in Togo
+  });
+  it("knows that at home more plays", () => {
+    expect(ids([hours, closed])).toBe("hours closed");
+    expect(ids([hours, closed], "TG")).toBe("closed hours");
+    expect([reachOf(closed), reachOf(closed, "TG"), reachOf(spare), reachOf(programs), reachOf(doubtful)]).toEqual([3, 0, 1, 1, 2]);
+  });
+  it("starts with something that plays wherever there is anything", () => {
+    for (const [code, list] of Map.groupBy(CHANNELS, (x) => x.country)) {
+      const good = list.filter((x) => plays(x)).length;
+      expect(list.slice(0, good).every((x) => plays(x)), code).toBe(true);
+      expect(firstOf(list)).toBe(list[0]);
+      // After the first one, those that people know come before the others.
+      const standing = byStanding();
+      for (let i = 2; i < good; i++) expect(standing(list[i - 1], list[i]), list[i].id).toBeLessThanOrEqual(0);
     }
+  });
+});
+
+describe("the newest programs of stations without a stream", () => {
+  const station = (id: string, country = "TG", categories = "general") => row(id, { country, categories, website: `https://${id}.tg/` });
+  const found = (tube: string, more: Partial<Found> = {}): Found => ({ tube, by: "website", links: false, name: tube, about: "", followers: 9, videos: 99, usable: 30, newest: "2026-12-30", minutes: 20, titles: [], ...more });
+  const add = (channels: Channel[], list: Record<string, Found>, rows: [string, Row][], known: string[] = []) => addPrograms(channels, list, new Map(rows), new Set(known), "2027-01-01");
+  const live = (id: string, country = "TG"): Channel => ({ id, name: id, country, categories: [], site: "", url: `https://${id}.example/a.m3u8` });
+
+  it("come from the station's own channel, and only while that is alive", () => {
+    const rows = ["good", "old", "few", "guess", "named", "looked"].map((id) => station(id));
+    const list = { good: found("1"), old: found("2", { newest: "2026-03-01" }), few: found("3", { usable: 3 }), guess: found("4", { by: "search" }), named: found("5", { by: "search", links: true }), looked: found("6", { by: "search" }) };
+    const { channels, added, passed } = add([live("a"), live("b")], list, rows, ["looked"]);
+    expect(added).toEqual(["good", "named", "looked"]);
+    expect(Object.keys(passed)).toEqual(["old", "few", "guess"]);
+    expect(channels.find((c) => c.id === "good")).toMatchObject({ url: "", tube: "1", programs: true, country: "TG" });
+  });
+  it("may be older where a country has nothing else", () => {
+    expect(add([], { old: found("2", { newest: "2026-03-01" }) }, [station("old")]).added).toEqual(["old"]);
+    expect(add([], { old: found("2", { newest: "2025-03-01" }) }, [station("old")]).added).toEqual([]);
+  });
+  it("are left out where enough plays, and for the same channel under two names", () => {
+    const many = Array.from({ length: ENOUGH }, (_, i) => live(`c${i}`));
+    expect(add(many, { x: found("1") }, [station("x")]).added).toEqual([]);
+    expect(add([], { x: found("1"), y: found("1") }, [station("x"), station("y")]).added).toEqual(["x"]);
+    expect(add([live("a")], { church: found("1") }, [station("church", "TG", "religious")]).added).toEqual([]);
+  });
+  it("stand in for a stream that is closed to others, and go when they stop", () => {
+    const closed = { ...live("x"), home: true as const };
+    const { channels } = add([closed], { x: found("1") }, [station("x")]);
+    expect(channels).toEqual([{ ...closed, tube: "1", programs: true }]);
+    expect(add(channels, { x: found("1", { usable: 0 }) }, [station("x")]).channels).toEqual([closed]);
+    const only = add([], { x: found("1") }, [station("x")]).channels;
+    expect(add(only, { x: found("1", { usable: 0 }) }, [station("x")]).channels).toEqual([]);
   });
 });

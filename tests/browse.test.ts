@@ -5,7 +5,7 @@ import { findChannels } from "@/lib/find-channels";
 import { KINDS, kindsOf } from "@/lib/kinds";
 import { CHANNELS } from "@/lib/tv";
 import { FEATURED } from "@/lib/tv-choices";
-import { playChannel, step, usePlayer } from "@/store/player";
+import { failed, neighbor, playChannel, step, usePlayer } from "@/store/player";
 
 const make = (id: string, name: string, country = "FR", categories = ["news"], languages = ["fra"]): Channel => ({ id, name, country, categories, languages, url: `https://a.tv/${id}.m3u8`, site: "https://a.tv" });
 const all = [make("a", "Télé Nord"), make("b", "France Info"), make("c", "Ma Télé", "BE", ["music"], ["fra", "nld"]), make("d", "Hôtel", "BE", [])];
@@ -62,5 +62,26 @@ describe("the next channel", () => {
     expect(usePlayer.getState().current?.id).toBe("a");
     await step(-1);
     expect(usePlayer.getState().current?.id).toBe("c");
+  });
+  it("passes over those that show nothing here, unless there is nothing else", async () => {
+    const [closed, doubtful] = [{ ...all[1], home: true as const }, { ...all[2], doubt: true as const }];
+    playChannel(all[0], "dock", [all[0], closed, doubtful, all[3]]);
+    expect((await neighbor(1))?.id).toBe("d");
+    playChannel(closed, "dock", [all[0], closed, doubtful]);
+    expect((await neighbor(1))?.id).toBe("a");
+    playChannel(closed, "dock", [closed, doubtful]);
+    expect((await neighbor(1))?.id).toBe("c");
+  });
+  it("is not needed while a station has its newest programs at YouTube", () => {
+    playChannel({ ...all[0], tube: "UCx", programs: true });
+    expect(usePlayer.getState()).toMatchObject({ spare: false, status: "loading" });
+    failed();
+    expect(usePlayer.getState()).toMatchObject({ spare: true, status: "loading" });
+    failed();
+    expect(usePlayer.getState().status).toBe("error");
+    playChannel(all[1]);
+    expect(usePlayer.getState().spare).toBe(false);
+    failed();
+    expect(usePlayer.getState().status).toBe("error");
   });
 });

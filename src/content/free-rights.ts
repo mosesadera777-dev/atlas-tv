@@ -40,7 +40,7 @@ export const FREE_RIGHTS: FreeRight[] = [
   { ...PL_ABROAD, countries: ["GH", "KE", "NG"], channel: "SportyTV", link: SPORTY.link },
   { ...PL_ABROAD, countries: ["CI"], channel: "NCI", link: "https://www.nci.ci/", tv: "NCI.ci" },
   { ...PL_ABROAD, countries: ["MZ"], channel: "TV Miramar", tv: "TVMiramar.mz" },
-  { ...PL_ABROAD, countries: ["NA"], channel: "One Africa TV", link: "https://www.oneafrica.tv/", tv: "OneAfricaTV.na" },
+  { ...PL_ABROAD, countries: ["NA"], channel: "One Africa TV", link: "https://www.oneafrica.tv/" },
   { ...PL_ABROAD, countries: ["SZ"], channel: "Eswatini TV", link: "https://eswatinitv.co.sz/", tv: "EswatiniTV.sz" },
   { ...PL_ABROAD, countries: ["BJ"], channel: "Bénin TV", link: "https://srtb.bj/" },
   { ...PL_ABROAD, countries: ["BW"], channel: "YTV" },

@@ -32,10 +32,10 @@ npm run dev
 
 ## The list of TV channels
 
-Two workflows on GitHub make it and a third watches it, because they have to reach thousands of websites and broadcasters. Neither changes the site.
+Workflows on GitHub make it and watch it, because they have to reach thousands of websites and broadcasters. None of them changes the list: each leaves its result on a branch, to be looked through first.
 
 - **Official** (by hand, about once a month) reads the broadcasters' own websites and notes which streams they play and which YouTube channel they link to. Take it over with `git fetch origin official`, then `node scripts/take-official.mts`.
-- **Channels** (every Thursday) tries every stream that is proven to come from its broadcaster. Channels without one are looked up on YouTube, and listed when their own channel is on the air around the clock. In countries with fewer than 40 channels, those that are on for some hours on most days are listed too (“some hours”): `/api/live-now` finds out what they have on when somebody opens them, or gives their newest broadcast, which the player calls a recording. Started by hand, `first` names a continent to ask about first. Take it over with:
+- **Channels** (every Thursday) tries every stream that is proven to come from its broadcaster. Channels without one are looked up on YouTube, and listed when their own channel is on the air around the clock. In countries with fewer than 40 channels, those that are on for some hours on most days are listed too (“some hours”). Started by hand, `first` names a continent to ask about first. Take it over with:
 
 ```bash
 git fetch origin checked && git show FETCH_HEAD:channels.json | npm run -s data:channels
@@ -44,6 +44,18 @@ git fetch origin checked && git show FETCH_HEAD:channels.json | npm run -s data:
 A channel that fails one check stays, and leaves if it fails again on another day. If a YouTube channel is the right one under another name (“OTHER NAME” in the output), add its ID to `src/content/same-channel.json`.
 
 That prints every new channel. Look through them by eye before they go on: an address of its own does not prove that somebody may show what they show.
+
+- **Newest programs** (by hand, about once a month, only on `main`) is for countries where little plays. It looks at the YouTube channels of stations that are not on the site, or not open to everybody, and notes which ones bring new programs. Take it over with:
+
+```bash
+git fetch origin programs && git show FETCH_HEAD:programs.json | npm run -s data:programs
+```
+
+It prints what it adds, until each country has 8 channels that play. Look at each name, its followers and its titles: a channel that belongs to somebody else goes on `src/content/not-theirs.json`, then run it again. “is it theirs?” marks names that only a search found. If they are right, name the stations with `-- --ok=ID,ID`. On the site these channels say “newest programs”.
+
+`/api/live-now` finds out what a station has on at YouTube when somebody opens it: what is live, else its newest broadcasts of the last two weeks, else its newest programs, one after the other. It answers only for the channels in `src/data/tubes.json`, which the two commands above write.
+
+Stations that the directory lacks, mostly of small islands, are in `src/content/more-stations.json`.
 
 More ways to find channels, each about once a month:
 
@@ -58,7 +70,7 @@ Two kinds of streams never go on the list. Addresses made for one visit, with an
 
 `src/content/main-stations.json` names the stations that people look for first, in that order. They come first in their country. What plays at home only comes last, except for a visitor who is there.
 
-A third workflow, **Watch channels** (every Wednesday, or by hand) opens every stream in a real Chrome with the player of the site, and waits until the picture moves. The command above adds the newest result by itself; `node scripts/take-channels.mts --watched` adds only that. One without a picture is marked “often off the air” the first time and leaves the second. A new channel only comes on the site once it was seen playing here. One on the site keeps its address through one bad day, because another address on the same website can be a sister station’s. The test runs in the United States, so what is closed there counts as open at home only.
+**Watch channels** (every day, or by hand) opens every stream in a real Chrome with the player of the site, and waits until the picture moves. Channels that showed none for two days are in `dark.json` on the branch `watched`. The Worker reads that list, and the site puts them at the end of their country and passes over them, until they are back. So dead channels get out of the way without anybody’s help. The commands above add the newest result to the list; `node scripts/take-channels.mts --watched` adds only that. One without a picture is marked “often off the air” the first time and leaves the second, or at once after three days. A new channel only comes on the site once it was seen playing here. One on the site keeps its address through one bad day, because another address on the same website can be a sister station’s. The test runs in the United States, so what is closed there counts as open at home only.
 
 ## Films and trailers
 
