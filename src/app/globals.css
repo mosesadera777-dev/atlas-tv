@@ -2,6 +2,8 @@
 
 /* "dark:" styles apply whenever <html> has the class "dark" */
 @custom-variant dark (&:where(.dark, .dark *));
+/* A wide window with little height, as on most laptops. The front page saves space there, so that the dial stays in view. */
+@custom-variant low (@media (min-width: 64rem) and (max-height: 58rem));
 
 /*
  * Palette: the glass and steel of a television set, a sibling of Atlas Radio.
@@ -619,21 +621,21 @@
     --needle-x: 68%;
     --r: min(23vw, 21rem, 40svh);
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    height: clamp(43rem, calc(100svh - 4.1rem - var(--player)), 54rem);
-    transition: height 500ms var(--ease-dial);
+    /* As high as the screen. If the words need more, the end of the dial slides below the edge: nothing may be cut off. */
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
+    min-height: clamp(37rem, calc(100svh - 6.35rem - var(--player)), 54rem);
+    transition: min-height 500ms var(--ease-dial);
   }
   .receiver-top {
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 0;
   }
   .receiver-text {
     position: relative;
     z-index: 5;
     width: 44%;
-    padding: 0 0 0 max(clamp(1rem, 4vw, 2rem), calc((100vw - 76rem) / 2 + 2rem));
+    padding: 0.5rem 0 0.5rem max(clamp(1rem, 4vw, 2rem), calc((100vw - 76rem) / 2 + 2rem));
     pointer-events: none;
   }
   .receiver-text > * {
@@ -656,6 +658,22 @@
   }
   .receiver-readout > :first-child {
     padding-left: max(clamp(1rem, 4vw, 2rem), calc((100vw - 76rem) / 2 + 2rem));
+  }
+}
+@variant low {
+  .receiver-readout {
+    padding-block: 0.65rem;
+  }
+}
+
+/*
+ * On wide screens the header stays in view, apart from the band switch at its top, which scrolls away.
+ * In the installed app on a tablet the clock lies over the page, and nothing may slide under it: there all of it stays.
+ */
+@media (min-width: 64rem) {
+  .site-header {
+    position: sticky;
+    top: min(0px, calc(env(safe-area-inset-top, 0px) * 100 - 2.25rem));
   }
 }
 

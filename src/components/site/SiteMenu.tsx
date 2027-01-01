@@ -29,7 +29,7 @@ export default function SiteMenu() {
       {open && (
         <div
           id="site-menu"
-          className="rise absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-surface shadow-xl"
+          className="rise absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-6.5rem-env(safe-area-inset-top,0px))] overflow-y-auto border-b border-line bg-surface shadow-xl"
         >
           <div className="shell space-y-5 py-5">
             <nav aria-label="Menu">

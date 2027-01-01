@@ -37,7 +37,7 @@ export default function Readout({
       <div className="flex min-w-0 items-center gap-4 max-lg:justify-between lg:flex-row-reverse lg:justify-end lg:gap-6">
         <div className="min-w-0">
           {/* the padding gives letters such as g and y room, which the cut-off edge would shorten */}
-          <p className="display -mb-[0.14em] truncate pb-[0.14em] text-[1.9rem] sm:text-4xl xl:text-[2.75rem]">{country.capital.replace("'", "’")}</p>
+          <p className="display -mb-[0.14em] truncate pb-[0.14em] text-[1.9rem] sm:text-4xl xl:text-[2.75rem] low:text-4xl">{country.capital.replace("'", "’")}</p>
           <p className="mt-1.5 text-[0.95rem] text-muted">
             <FitLine rest={<LocalOffset timeZone={country.timeZone} />}>
               <span className="text-ink">{country.name}</span>, <LocalTime timeZone={country.timeZone} />

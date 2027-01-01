@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { ABOUT_NAV, BROWSE_NAV, LEGAL_NAV } from "@/config/nav";
+import { RADIO_URL } from "@/config/site";
 import { LEAGUES } from "@/content/leagues";
 
 const heading = "text-sm font-semibold";
@@ -20,7 +21,7 @@ export default function SiteFooter() {
           </p>
           <p className="mt-4 text-sm text-muted">
             For the ears:{" "}
-            <a href="https://atlas-radio.com" className="link">
+            <a href={RADIO_URL} className="link">
               Atlas Radio
             </a>
           </p>

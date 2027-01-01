@@ -2,7 +2,7 @@ import Credit from "@/components/titles/Credit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextPage from "@/components/site/TextPage";
-import { CONTACT_EMAIL, PAGES_UPDATED } from "@/config/site";
+import { CONTACT_EMAIL, PAGES_UPDATED, RADIO_URL } from "@/config/site";
 import { COMPETITIONS } from "@/content/leagues";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -89,7 +89,7 @@ export default function AboutPage() {
       </p>
       <h2>Who makes it</h2>
       <p>
-        Atlas TV is built by Moses Adera, who also makes <a href="https://atlas-radio.com">Atlas Radio</a>. Questions and corrections are
+        Atlas TV is built by Moses Adera, who also makes <a href={RADIO_URL}>Atlas Radio</a>. Questions and corrections are
         welcome at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. To have a channel changed or removed, see{" "}
         <Link href="/copyright">copyright and removal</Link>.
       </p>

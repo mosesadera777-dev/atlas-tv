@@ -12,6 +12,8 @@ export const SITE_URL = SITE_ORIGIN + BASE_PATH;
 export const withBase = (path: string) => BASE_PATH + path;
 export const SITE_NAME = "Atlas TV";
 export const CONTACT_EMAIL = "hello@atlas-radio.com";
+/** The sister site. The two are built separately, so links to it are normal links, under /tv as well. */
+export const RADIO_URL = "https://atlas-radio.com";
 
 export const SITE_DESCRIPTION =
   "Live TV from broadcasters around the world, movies that are always running, whole series, new trailers, and football from the official channels of the leagues. Free, no account needed.";

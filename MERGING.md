@@ -21,6 +21,8 @@ Decided on 26 December 2026, planned for January 2027: both become one app on `a
 
 The simple move below is the fallback: two sites on one domain, ready today.
 
+Since January 2027, both sites have the Radio | TV switch at the top (`src/components/site/BandSwitch.tsx` in each project). Until the move, it leads from one address to the other. Changing over stops what is playing, except in a new tab.
+
 # Fallback: moving Atlas TV to atlas-radio.com/tv
 
 Atlas Radio and Atlas TV can share one domain: radio at `atlas-radio.com`, television at `atlas-radio.com/tv`. The switch is built and tested, and it is off. Both stay separate projects and separate Workers, so neither can break the other, and the move can be undone.
@@ -44,12 +46,10 @@ Atlas Radio and Atlas TV can share one domain: radio at `atlas-radio.com`, telev
 
 Small changes, made after step 4 works:
 
-- A "TV" link to `/tv` in the menu (`src/config/nav.ts`). It must be a normal link, `<a href="/tv">`, because the two sites are built separately.
+- `TV_URL` in `src/config/site.ts`: `https://atlas-radio.com/tv`. The switch at the top and the footer use it. They must stay normal links, because the two sites are built separately.
 - `src/app/robots.ts`: add `https://atlas-radio.com/tv/sitemap.xml` to the sitemaps and `/tv/api/` to the closed paths. Atlas TV's own robots.txt does not count under `/tv`.
 - `public/sw.js`: let requests for `/tv` pass, so that television pages do not push radio pages out of the offline store. Raise VERSION.
 - Privacy and terms: mention television, or link to `/tv/privacy` and `/tv/terms`.
-
-In Atlas TV, "Atlas Radio" in the footer can then become a link in the menu too.
 
 ## Good to know
 
