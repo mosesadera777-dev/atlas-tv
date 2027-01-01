@@ -35,6 +35,8 @@ const isReligious = (c: { categories: string[] }) => c.categories.includes("reli
 const open = new Map<string, number>();
 for (const c of channels) if (reachOf(c) === 0 && !isReligious(c)) open.set(c.country, (open.get(c.country) ?? 0) + 1);
 
+/** Those that play for everybody need no programs. Those that show them already are looked at again. */
+const wants = (c: Channel) => !!(c.home || c.doubt || c.programs);
 /** What the website links to most often. "c/Name" is an old address that cannot be looked up. */
 const firstName = (list: string[]) => list.find((name) => !name.startsWith("c/"));
 /** What many websites link to is the channel of a parent company or a platform. */
@@ -42,11 +44,13 @@ const linked = new Map<string, number>();
 for (const list of Object.values(official.youtube)) for (const name of new Set([list[0], firstName(list)])) if (name) linked.set(name, (linked.get(name) ?? 0) + 1);
 const names = new Map<string, { name: string; by: Found["by"] }[]>();
 const add = (id: string, name: string, by: Found["by"]) => {
-  if (!/^(UC[\w-]{22}|@[\w.%-]{3,60}|(user|video)\/[\w.%-]{2,60})$/.test(name) || notTheirs.includes(name)) return;
+  if (!/^(UC[\w-]{22}|@[\w.%-]{3,60}|(user|video)\/[\w.%-]{2,60})$/.test(name) || notTheirs.includes(name) || spoken.has(name)) return;
   const list = names.get(id) ?? [];
   if (!list.some((n) => n.name === name)) list.push({ name, by });
   names.set(id, list);
 };
+/** Sister channels often link to the channel of the best-known one. If that plays, theirs would show the same under a wrong name. */
+const spoken = new Set([...Object.entries(official.youtube), ...Object.entries(guesses)].flatMap(([ids, list]) => (ids.split(" ").some((id) => site.has(id) && !wants(site.get(id)!)) ? list : [])));
 for (const [id, list] of Object.entries(guesses)) for (const name of list.slice(0, 3)) add(id, name, "search");
 for (const [ids, list] of Object.entries(official.youtube)) {
   const name = firstName(list);
@@ -64,8 +68,7 @@ const wanted = [...names.keys()].flatMap((id) => {
   if (!row || !isListable(row, blocked) || isOthers(row.website)) return [];
   const c = fromRow(row);
   const on = site.get(id);
-  // Those that play for everybody need no programs. Those that show them already are looked at again.
-  return known.has(c.country) && (!on || on.home || on.doubt || on.programs) ? [c] : [];
+  return known.has(c.country) && (!on || wants(on)) ? [c] : [];
 });
 const each = Map.groupBy(wanted, (c) => c.country);
 const order = COUNTRIES.map(({ code }) => code)
