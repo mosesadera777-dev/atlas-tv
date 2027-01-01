@@ -38122,6 +38122,19 @@
    ]
   },
   {
+   "id": "ParliamentofSolomonIslands.sb",
+   "name": "National Parliament of Solomon Islands",
+   "country": "SB",
+   "categories": [
+    "legislative"
+   ],
+   "site": "https://www.parliament.gov.sb/",
+   "url": "",
+   "tube": "UCqGCc68Oy5I19akSiXsm5Ow",
+   "programs": true,
+   "languages": []
+  },
+  {
    "id": "SBC1.sc",
    "name": "SBC1",
    "country": "SC",
@@ -39202,6 +39215,19 @@
    "site": "https://www.telanon.info/",
    "url": "",
    "tube": "UCK_LEkRn4ICuil2zZ5xrhMw",
+   "programs": true,
+   "languages": []
+  },
+  {
+   "id": "RSTP.st",
+   "name": "RSTP",
+   "country": "ST",
+   "categories": [
+    "news"
+   ],
+   "site": "https://www.rstp.st/",
+   "url": "",
+   "tube": "UC_F2sKyFK8C_kckbFZ2GYVg",
    "programs": true,
    "languages": []
   },
@@ -40648,6 +40674,35 @@
    ]
   },
   {
+   "id": "TelevisionTonga.to",
+   "name": "Television Tonga",
+   "country": "TO",
+   "categories": [
+    "general"
+   ],
+   "site": "http://www.tonga-broadcasting.net",
+   "url": "",
+   "tube": "UCanaUoPnbgGMNc_bMmGF2Rg",
+   "programs": true,
+   "languages": [
+    "eng",
+    "ton"
+   ]
+  },
+  {
+   "id": "BroadcomBroadcasting.to",
+   "name": "BroadCom 87.5 FM",
+   "country": "TO",
+   "categories": [
+    "general"
+   ],
+   "site": "",
+   "url": "",
+   "tube": "UCDXbo0YXs0dQmvVTlV39hUA",
+   "programs": true,
+   "languages": []
+  },
+  {
    "id": "AfroturkTV.tr",
    "name": "Afroturk TV",
    "country": "TR",
@@ -41914,6 +41969,19 @@
    "languages": [
     "eng"
    ]
+  },
+  {
+   "id": "TuvaluTrade.tv",
+   "name": "Tuvalu Trade",
+   "country": "TV",
+   "categories": [
+    "business"
+   ],
+   "site": "",
+   "url": "",
+   "tube": "UCPlzEFSd-WR3dFCO3uPbaPg",
+   "programs": true,
+   "languages": []
   },
   {
    "id": "WeiXinTV.tw",
@@ -49351,6 +49419,19 @@
    "languages": [
     "eng"
    ]
+  },
+  {
+   "id": "ZambiaTodayTelevision.zm",
+   "name": "Zambia Today Television",
+   "country": "ZM",
+   "categories": [
+    "news"
+   ],
+   "site": "",
+   "url": "",
+   "tube": "UChAvHMaSvsHxGOXA4Dfb5XQ",
+   "programs": true,
+   "languages": []
   },
   {
    "id": "DivineKingdomTV.zw",
