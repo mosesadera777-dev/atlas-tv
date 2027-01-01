@@ -20,7 +20,7 @@ async function look([id, url]: string[], n: number) {
   const page = await context.newPage();
   const asked = new Map<string, string>();
   context.on("request", (r) => { const u = r.url(); if (KEEP.test(u) && !NOISE.test(u) && !u.startsWith("data:") && asked.size < 60) asked.set(u.slice(0, 260), ""); });
-  context.on("response", (r) => { const u = r.url().slice(0, 260); if (asked.has(u)) asked.set(u, String(r.status())); });
+  context.on("response", (r) => { const u = r.url().slice(0, 260); if (asked.has(u)) asked.set(u, `${r.status()}${/\.m3u8|\.mpd/.test(u) ? ` [cors ${r.headers()["access-control-allow-origin"] ?? "none"}]` : ""}`); });
   const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 35_000 }).catch((e: Error) => e.message.split("\n")[0].slice(0, 140));
   await pause(5_000);
   for (const b of await page.getByRole("button").all().catch(() => [])) { const t = ((await b.textContent().catch(() => "")) ?? "").trim(); if (ACCEPT.test(t)) { await b.click({ timeout: 1_500 }).catch(() => {}); break; } }
@@ -36,7 +36,7 @@ async function look([id, url]: string[], n: number) {
   await context.close();
 }
 let next = 0;
-await Promise.all(Array.from({ length: 7 }, async () => { while (next < list.length) { const n = next++; await Promise.race([look(list[n], n).catch((e: Error) => console.log(`\n### ${list[n].join(" ")}\n  ${e.message.slice(0, 140)}`)), pause(90_000)]); } }));
+await Promise.all(Array.from({ length: 10 }, async () => { while (next < list.length) { const n = next++; await Promise.race([look(list[n], n).catch((e: Error) => console.log(`\n### ${list[n].join(" ")}\n  ${e.message.slice(0, 140)}`)), pause(90_000)]); } }));
 await writeFile("result/pages.json", JSON.stringify(all, null, 1));
 await browser.close();
 process.exit(0);
