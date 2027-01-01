@@ -22,3 +22,9 @@ export async function resolve(ask: Ask, name: string): Promise<string | null> {
   const [hit] = await ask<{ id: string }>("channels", { part: "id", fields: "items/id", ...byName(name) });
   return hit?.id ?? null;
 }
+
+/** "PT1H2M3S" in seconds. */
+export const seconds = (iso = ""): number => {
+  const [, d, h, m, s] = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso) ?? [];
+  return Number(d ?? 0) * 86400 + Number(h ?? 0) * 3600 + Number(m ?? 0) * 60 + Number(s ?? 0);
+};

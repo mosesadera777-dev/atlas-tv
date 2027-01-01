@@ -138,7 +138,7 @@ if (tokenUrl && tokenKey) {
   const plays = (id: string) => chosen.has(id) && !chosen.get(id)!.home && !homeOnly.has(id) && !silent.has(id);
   const perCountry: Record<string, number> = {};
   for (const c of chosen.values()) perCountry[c.country] = (perCountry[c.country] ?? 0) + 1;
-  const tubeOf = new Map(before.filter((c) => c.tube).map((c) => [c.tube!, c]));
+  const tubeOf = new Map(before.filter((c) => c.tube && !c.programs).map((c) => [c.tube!, c]));
   const same = new Set(await json<string[]>("src/content/same-channel.json"));
   /** The channel of a parent company or a platform, which many websites link to, is never that of one of them. */
   const linked = new Map<string, number>();
@@ -167,6 +167,9 @@ if (tokenUrl && tokenKey) {
     if (official.asked[tube] === today) tubes.add(chosen.set(c.id, c).get(c.id)!.tube!);
     else byName.set(tube, [c]);
   }
+  // Stations with their newest programs may have begun to broadcast. Some of them each time, since nothing is lost meanwhile.
+  const programs = before.filter((c) => c.programs && listable(c.id) && !plays(c.id) && !byName.has(c.tube!) && official.asked[c.tube!] !== today);
+  for (const c of programs.sort((a, b) => (official.asked[a.tube!] ?? "").localeCompare(official.asked[b.tube!] ?? "")).slice(0, 200)) byName.set(c.tube!, [c]);
   const names = [...byName.keys()].reverse();
   const pass = async () => {
     const res = await fetch(`${tokenUrl}&audience=${encodeURIComponent(SITE_URL)}`, { headers: { Authorization: `Bearer ${tokenKey}` } });

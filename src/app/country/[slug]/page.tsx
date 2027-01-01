@@ -1,30 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Radio } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ChannelGrid from "@/components/ChannelGrid";
 import CountryChannels from "@/components/CountryChannels";
 import CountryPlate from "@/components/CountryPlate";
 import JsonLd from "@/components/JsonLd";
 import LocalTime from "@/components/LocalTime";
+import { RADIO_URL } from "@/config/site";
 import { LEAGUES } from "@/content/leagues";
-import { getCountryBySlug, inSentence, nearbyCountries } from "@/lib/countries";
-import { count } from "@/lib/format";
+import { COUNTRIES, getCountryBySlug, inSentence, nearbyCountries } from "@/lib/countries";
 import { breadcrumbList } from "@/lib/jsonld";
 import { clip, pageMetadata } from "@/lib/metadata";
-import { TV_COUNTRIES, channelsOf } from "@/lib/tv";
+import { channelsOf, howMany } from "@/lib/tv";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => TV_COUNTRIES.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => COUNTRIES.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = getCountryBySlug((await params).slug);
   if (!country) return {};
   const channels = channelsOf(country.code);
+  const place = inSentence(country);
+  const live = channels.some((c) => c.url || c.video || c.twitch);
   return pageMetadata({
-    title: `Live TV from ${inSentence(country)}`,
-    description: clip(`Watch ${count(channels.length, "free channel")} from ${inSentence(country)} live: ${channels.slice(0, 5).map((c) => c.name).join(", ")}.`),
+    title: `${live ? "Live TV" : "TV"} from ${place}`,
+    description: channels.length > 0 ? clip(`Free television from ${place}: ${howMany(channels)}. ${channels.slice(0, 5).map((c) => c.name).join(", ")}.`) : `Where to find television and radio from ${place}, and what its neighbors broadcast.`,
     path: `/country/${country.slug}`,
+    hidden: channels.length === 0,
   });
 }
 
@@ -32,9 +37,9 @@ export default async function CountryPage({ params }: Props) {
   const country = getCountryBySlug((await params).slug);
   if (!country) notFound();
   const channels = channelsOf(country.code);
-  if (channels.length === 0) notFound();
   const leagues = LEAGUES.filter((l) => l.country === country.code);
   const near = nearbyCountries(country).filter((c) => channelsOf(c.code).length > 0);
+  const place = inSentence(country);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "TV by country", path: "/countries" },
@@ -47,15 +52,28 @@ export default async function CountryPage({ params }: Props) {
       <header className="mt-6 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1 className="display text-4xl sm:text-5xl lg:text-6xl">{country.name}</h1>
-          <p className="mt-4 text-lg text-muted">
-            {count(channels.length, "live channel")}. In {country.capital.replace("'", "’")} it is <LocalTime timeZone={country.timeZone} detail />
+          <p className="mt-4 max-w-[62ch] text-lg text-muted">
+            {channels.length > 0 ? howMany(channels) : `We know of no broadcaster from ${place} that shows its television to everybody on the internet`}. In {country.capital.replace("'", "’")} it is{" "}
+            <LocalTime timeZone={country.timeZone} detail />
           </p>
         </div>
         <CountryPlate code={country.code} large />
       </header>
-      <h2 className="sr-only">Channels</h2>
       <div className="mt-10">
-        <CountryChannels code={country.code} channels={channels} />
+        {channels.length > 0 ? (
+          <CountryChannels name={place} channels={channels} />
+        ) : (
+          near.length > 0 && (
+            <section aria-labelledby="neighbors">
+              <h2 id="neighbors" className="display text-2xl">
+                On the air next door
+              </h2>
+              <div className="mt-5">
+                <ChannelGrid channels={near.flatMap((c) => channelsOf(c.code).slice(0, near.length > 3 ? 1 : 2))} withCountry />
+              </div>
+            </section>
+          )
+        )}
       </div>
       {leagues.length > 0 && (
         <section className="mt-14">
@@ -71,6 +89,15 @@ export default async function CountryPage({ params }: Props) {
           </ul>
         </section>
       )}
+      <section className="mt-14">
+        <h2 className="display text-2xl">Radio from here</h2>
+        <p className="mt-4">
+          <a href={`${RADIO_URL}/country/${country.slug}`} className="key">
+            <Radio className="size-4" aria-hidden="true" />
+            {country.name} at Atlas Radio
+          </a>
+        </p>
+      </section>
       {near.length > 0 && (
         <section className="mt-14">
           <h2 className="display text-2xl">Nearby</h2>

@@ -26,9 +26,18 @@ export interface Channel {
   /** On YouTube: the broadcast, and the channel it belongs to. `url` is empty then. */
   video?: string;
   tube?: string;
+  /**
+   * Its own YouTube channel (`tube`) has no live broadcast, but its programs. The newest play one after the other. With
+   * a `url`, that comes first, and the programs are for everybody to whom it is closed, and for when it fails.
+   */
+  programs?: true;
   /** On Twitch, under this name, because its own website shows it there. `url` is empty then. */
   twitch?: string;
 }
+/** What somebody in the country `own` gets to see: 0 the broadcast itself, 1 that for some hours, or the newest programs, 2 often nothing, 3 nothing. */
+export const reachOf = (c: Channel, own = ""): 0 | 1 | 2 | 3 =>
+  c.home && c.country !== own ? (c.programs ? 1 : 3) : c.doubt ? (c.programs ? 1 : 2) : c.part || (c.programs && !c.url) ? 1 : 0;
+
 export interface Row {
   id: string;
   name: string;

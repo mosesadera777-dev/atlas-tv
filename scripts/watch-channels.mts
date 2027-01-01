@@ -1,8 +1,9 @@
 /**
  * Watches every TV channel in a real Chrome, with the same player as the site, until the picture moves. A list of
  * pictures that can be read is no proof: their pieces can be closed to other sites, or in a format no browser knows.
- * Runs on GitHub (workflow "Watch channels"), in parts: node scripts/watch-channels.mts PART OF OUTPUT [NEW]
+ * Runs on GitHub every day (workflow "Watch channels"), in parts: node scripts/watch-channels.mts PART OF OUTPUT [NEW]
  * NEW is the list that the workflow "Channels" made, so that new channels are watched before they go on the site.
+ * ONLY narrows it down: "new" for those that are not on the site yet, or countries and channels, such as "TG MV ABSTV.ag".
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium, type Page } from "playwright-core";
@@ -20,9 +21,10 @@ const { channels } = JSON.parse(await readFile(new URL("../src/data/channels.jso
 const coming = process.argv[5] ? (JSON.parse(await readFile(process.argv[5], "utf8")) as { channels: Channel[] }).channels : [];
 /** By address too: a channel can have another stream on the new list. The new one counts. */
 const both = new Map([...channels, ...coming].map((c) => [c.id, c]));
-/** With ONLY=new just those that are not on the site yet, which takes two minutes. */
 const onSite = new Set(channels.map((c) => c.id));
-const mine = [...both.values()].filter((c) => (c.url || c.twitch) && (process.env.ONLY !== "new" || !onSite.has(c.id))).filter((_, i) => i % of === part);
+const only = (process.env.ONLY ?? "").split(/[ ,]+/).filter(Boolean);
+const wanted = (c: Channel) => only.length === 0 || (only[0] === "new" ? !onSite.has(c.id) : only.includes(c.country) || only.includes(c.id));
+const mine = [...both.values()].filter((c) => (c.url || c.twitch) && wanted(c)).filter((_, i) => i % of === part);
 const hls = await readFile(new URL("../node_modules/hls.js/dist/hls.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });

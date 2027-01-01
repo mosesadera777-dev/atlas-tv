@@ -1,16 +1,20 @@
-# Watches every TV channel in a real browser and notes which ones show a moving picture. Changes nothing on the site:
-# the result goes to the branch "watched".
+# Watches every TV channel in a real browser, every day, and notes which ones show a moving picture. The result goes to
+# the branch "watched". The list of channels stays as it is, but the site passes over those without a picture for two
+# days (dark.json) until they are back. Started on another branch than main, the result goes to "watched-try".
 name: Watch channels
 on:
   workflow_dispatch:
     inputs:
       only:
-        description: '"new" for the channels that are not on the site yet'
+        description: '"new" for the channels that are not on the site yet, or countries and channels, such as "TG MV ABSTV.ag"'
         default: ""
   schedule:
-    - cron: "52 8 * * 4" # after "Channels", which starts at 8:12
+    - cron: "52 8 * * *" # on Thursdays after "Channels", which starts at 8:12
 permissions:
   contents: write
+env:
+  ONLY: ${{ inputs.only }}
+  RESULT: ${{ github.ref_name == 'main' && 'watched' || 'watched-try' }}
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -27,8 +31,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: git fetch -q origin checked && git show FETCH_HEAD:channels.json > /tmp/new.json
       - run: node scripts/watch-channels.mts ${{ matrix.part }} 12 part-${{ matrix.part }}.json /tmp/new.json
-        env:
-          ONLY: ${{ inputs.only }}
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}
@@ -39,6 +41,10 @@ jobs:
     needs: watch
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v4
         with:
           path: parts
@@ -46,10 +52,11 @@ jobs:
       - env:
           TOKEN: ${{ github.token }}
         run: |
-          mkdir result && jq -s '{syncedAt: (now | todate), channels: add}' parts/part-*.json > result/watched.json
-          jq -s add parts/frames-*.json > result/frames.json
-          cd result && git init -q -b watched
+          git fetch -q origin "$RESULT" || git fetch -q origin watched
+          git show FETCH_HEAD:watched.json > before.json
+          mkdir result && node scripts/join-watched.mts parts before.json result
+          cd result && git init -q -b "$RESULT"
           git config user.name mosesadera777-dev
           git config user.email 360282601+mosesadera777-dev@users.noreply.github.com
           git add . && git commit -qm "Channels that show a picture [skip ci]"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" watched
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "$RESULT"

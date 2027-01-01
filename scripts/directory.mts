@@ -39,6 +39,9 @@ export async function readDirectory(films = false) {
   };
   const [channels, blocklist, feeds] = await Promise.all([table("channels"), table("blocklist"), table("feeds")]);
   const rows = new Map(channels.map((r) => [r.id, r as unknown as Row]));
+  /** Stations that the directory does not know, mostly of small islands. */
+  const more = JSON.parse(await readFile(new URL("../src/content/more-stations.json", import.meta.url), "utf8")) as Omit<Row, "is_nsfw" | "closed">[];
+  for (const r of more) if (!rows.has(r.id)) rows.set(r.id, { ...r, is_nsfw: "FALSE", closed: "" });
   /** With our own exceptions: channels whose owners asked, or that turned out wrong. */
   const blocked = new Set<string>([...blocklist.map((r) => r.channel), ...(JSON.parse(await readFile(new URL("../src/content/left-out.json", import.meta.url), "utf8")) as string[])]);
   const languages = new Map<string, string[]>();

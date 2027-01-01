@@ -1,7 +1,7 @@
 "use client";
 
 import { Play, Tv } from "lucide-react";
-import type { Channel } from "@/lib/channel-rules";
+import { reachOf, type Channel } from "@/lib/channel-rules";
 import { getCountry } from "@/lib/countries";
 import { kindsOf } from "@/lib/kinds";
 import { playChannel, setSize, usePlayer } from "@/store/player";
@@ -13,7 +13,8 @@ export default function ChannelCard({ channel, list, withCountry }: { channel: C
   const status = usePlayer((s) => (s.current?.id === channel.id ? s.status : null));
   const on = status && status !== "error";
   const kind = kindsOf(channel)[0]?.name;
-  const about = [withCountry && getCountry(channel.country)?.name, kind, channel.home ? "home country only" : channel.doubt ? "often off the air" : channel.part && "some hours", channel.video && "YouTube", channel.twitch && "Twitch"].filter(Boolean).join(", ");
+  const shows = ["", channel.part ? "some hours" : "newest programs", "often off the air", "home country only"][reachOf(channel)];
+  const about = [withCountry && getCountry(channel.country)?.name, kind, shows, (!channel.url || shows === "newest programs") && (channel.twitch ? "Twitch" : "YouTube")].filter(Boolean).join(", ");
   return (
     <article className={`panel flex min-w-0 items-center gap-3 p-3 ${status ? "border-needle" : "hover:border-line-strong"}`}>
       <button

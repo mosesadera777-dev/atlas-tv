@@ -44,8 +44,8 @@ export default {
     }
     if (name === "football") return football(env, ctx, country);
     if (name === "videos") return videos(slug, env, ctx, country);
-    if (name === "stations") return stations(country);
-    if (name === "live-now") return liveNow(slug, env, ctx);
+    if (name === "stations") return stations(country, ctx);
+    if (name === "live-now") return liveNow(slug, env, ctx, country);
     if (name === "season") return season(slug, env, ctx);
     if (name === "box-office") return boxOffice(ctx);
     if (name === "demand") return demand(ctx);

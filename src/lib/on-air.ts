@@ -17,10 +17,14 @@ export interface OnAir {
   blocked?: string[];
 }
 
-/** What a station that broadcasts for some hours a day shows, as worker/live-now.ts answers: the programme on now, or its newest recording. */
+/** What a station shows at YouTube, as worker/live-now.ts answers: the broadcast on now, else its newest recordings, else its newest programs. */
 export interface LiveNow {
   video: string | null;
   live: boolean;
   /** When the recording was on. */
   ended?: string;
+  /** No broadcast of the last weeks, but programs: when it put the first one there. */
+  posted?: string;
+  /** What comes after the first one. */
+  more?: string[];
 }

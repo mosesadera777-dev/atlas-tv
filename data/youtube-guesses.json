@@ -1,4 +1,7 @@
 {
+ "1FLTV.li": [
+  "@1fltvbroadcasting712"
+ ],
  "3StonesTV.ke": [
   "@3StonesTV",
   "@3StonesTVKenya"
@@ -11,6 +14,9 @@
  ],
  "ANTV.cv": [
   "@ANTVCaboVerde"
+ ],
+ "API.vc": [
+  "UCqeo_ZmJFv5G7NT2v8UIEZA"
  ],
  "AbleeJayTV.lr": [
   "@AbleeJayTV"
@@ -40,9 +46,19 @@
  "AlNassrTV24.td": [
   "@AlNassrTV24"
  ],
+ "AlandsNyheter.ax": [
+  "UCGARg8bDV2INHCgP0YXxuqw"
+ ],
+ "Alandskanalen.ax": [
+  "UCxkxET_tI9GZSooK04SJIYg",
+  "@Alandsradio"
+ ],
  "AlltimeTV.ke": [
   "@AlltimeTV",
   "@AlltimeTVKenya"
+ ],
+ "AndorraTV.ad": [
+  "UChdtVbbjXgQC6rlIwghtyCQ"
  ],
  "AnfaniTV.ne": [
   "@AnfaniTV"
@@ -72,6 +88,12 @@
  "AzamOne.tz": [
   "@AzamTVMax",
   "@azamtvtz"
+ ],
+ "BBSProgramme.bt": [
+  "UCWPola-KayVUJZstymaP4KQ"
+ ],
+ "BBSTV.bt": [
+  "UCzZIEQX2fWAmsvztJjIb7eA"
  ],
  "BF1.bf": [
   "@BF1TVOfficiel",
@@ -105,7 +127,23 @@
   "@BTV2Botswana"
  ],
  "BTVNews.bw": [
+  "video/Adps4ycCMd4",
+  "video/ZivOXxBnkEg",
+  "video/6cHzQlCZZvI",
   "@BTVNews"
+ ],
+ "BahrainNewsCenter.bh": [
+  "UCmcNIsbGWepCfuAhk_T0xfA"
+ ],
+ "BahrainSports1.bh": [
+  "UCAkWrwpk0ADhABuFp2Wegqw"
+ ],
+ "BahrainTV.bh": [
+  "UCzaQqsTWICqdvnstCoirQYw",
+  "@Btvbh"
+ ],
+ "BailiwickExpress.je": [
+  "UCwKfNBewFKw1TL69WTmMm0Q"
  ],
  "BaiteTV.ke": [
   "@BaiteTV",
@@ -113,6 +151,12 @@
  ],
  "BeatsTV.zm": [
   "@BeatsTV"
+ ],
+ "Bernews.bm": [
+  "@bernewsdotcom",
+  "@Bernews",
+  "user/bernewsdotcom",
+  "video/zgraP9XZ0Vw"
  ],
  "BlockTV.gm": [
   "@BlockTV"
@@ -136,6 +180,16 @@
  ],
  "CBCTV.zm": [
   "@CBCTVZambia"
+ ],
+ "CBCTV8.bb": [
+  "UCkXtBMk1R5zazFlA52LcGQg",
+  "@cbcbarbados246"
+ ],
+ "CIGTV.ky": [
+  "UCGVlgTtKrEQHpXgoGNH_e7w"
+ ],
+ "CITV.bm": [
+  "user/citvbermuda"
  ],
  "CLARTV.lr": [
   "@CLARTVLiberia"
@@ -167,12 +221,21 @@
  "CanalK.cv": [
   "@CanalKCaboVerde"
  ],
+ "CanalMacau.mo": [
+  "user/CanalMacau"
+ ],
  "CanalSol.gq": [
   "@CanalSol"
  ],
  "CapuchinTV.ke": [
   "@CapuchinTV",
   "@CapuchinTVKenya"
+ ],
+ "Channel82.bm": [
+  "@Channel82Bermuda"
+ ],
+ "ChannelYemaswati.sz": [
+  "UCqrHl75s7fcw6lcDFZigQVg"
  ],
  "ChifTV.td": [
   "@ChifTVTchad"
@@ -194,9 +257,18 @@
   "@CloudsMedia",
   "@cloudstvtz"
  ],
+ "CompassMedia.ky": [
+  "UCM9imi-CHvGtneL1wO8YnWg"
+ ],
  "ConquerorTV.ke": [
   "@ConquerorTV",
   "@ConquerorTVKenya"
+ ],
+ "CubavisionInternacional.cu": [
+  "UCjYAyKy8xfcXMA3_Gg3tOnw"
+ ],
+ "DBSTelevision.dm": [
+  "@dbstv1480"
  ],
  "DCTV.lr": [
   "@DCTVLiberia"
@@ -224,11 +296,21 @@
   "@DestinyVoicesTV",
   "@DestinyVoicesTVKenya"
  ],
+ "Direct7TV.tg": [
+  "UCsqwQ05F3HwIsZdpNFtVOUw"
+ ],
  "DynamicGraceTV.ke": [
   "@DynamicGraceTV",
   "@DynamicGraceTVKenya"
  ],
+ "EFKSTV.ws": [
+  "UCUIqDvNPxq-WD28Fz8UUPNw"
+ ],
+ "EMTV.pg": [
+  "UCuY44m-cD124oITaNkBtsLA"
+ ],
  "ERiTV1.er": [
+  "UCpPhzhCfud9ctQSJJv4Kqlw",
   "@EriTVEritreaOfficial",
   "@EriTVofficial1",
   "@dandenmedia",
@@ -241,6 +323,9 @@
  "ETVNews.et": [
   "@EBCNews",
   "@etvethiopia"
+ ],
+ "EcoConscienceTV.tg": [
+  "UC9loUiNK_i6P6tp2iwp0-mw"
  ],
  "EdgeTV.zm": [
   "@EdgeTVZambia"
@@ -287,6 +372,18 @@
  "EsperanceTV.ne": [
   "@EsperanceTV"
  ],
+ "EswatiniTV.sz": [
+  "UClDOmbCeOYJ10g-D0K-aADA"
+ ],
+ "FBCSports.fj": [
+  "UCqn3GQf65AObi8nxgp65ybQ"
+ ],
+ "FBCTV.fj": [
+  "UCeqMyMYK7P-nURWHPjlkjxw"
+ ],
+ "FSMTV.fm": [
+  "@FSMTVOFFICIAL"
+ ],
  "FamilyLiberationTV.ke": [
   "@FamilyLiberationTV",
   "@FamilyLiberationTVKenya"
@@ -306,6 +403,10 @@
  "FideliteTV.ne": [
   "@FideliteTV"
  ],
+ "FijiOne.fj": [
+  "UCFbv9EGl-DFNXjvPRFR665w",
+  "UCVTeoj32Acm0PdM5k69P6YQ"
+ ],
  "FireTV.ke": [
   "@FireTV",
   "@FireTVKenya"
@@ -323,6 +424,14 @@
  "FreshTV.zm": [
   "@FreshTV"
  ],
+ "GBCTV.gi": [
+  "UCWpGuz_0JziHFgYbhgGgz4g",
+  "UCZmAMaPOlLTPGZJWO5ph0mg"
+ ],
+ "GBNTV.gd": [
+  "UC_xvFuli4SHj4Ja9HhDp-kA",
+  "video/kKTwjW1fDVI"
+ ],
  "GBNTV.ke": [
   "@GBNTV",
   "@GBNTVKenya"
@@ -330,12 +439,25 @@
  "GBSTV.mw": [
   "@GBSTVMalawi"
  ],
+ "GISDominica.dm": [
+  "UC8jefAmSQs7LI61cRK1VflA"
+ ],
+ "GMATWebTV.tg": [
+  "UCimaYZiX2DK54rTx2Ol7zrw"
+ ],
+ "GMNTV.tl": [
+  "@GMNTV",
+  "@GMNTVStreaming"
+ ],
  "GPGTV.ke": [
   "@GPGTV",
   "@GPGTVKenya"
  ],
  "GhimemTV.mr": [
   "@GhimemTV"
+ ],
+ "GibraltarFATV.gi": [
+  "UC-WcLKibqKABNMgvkbSMEkg"
  ],
  "GichichioTV.ke": [
   "@GichichioTV",
@@ -358,12 +480,18 @@
   "@GoshenWondersTV",
   "@GoshenWondersTVKenya"
  ],
+ "GovernmentofTCI.tc": [
+  "UC2B6lc73EVdGfLTGjGULORA"
+ ],
  "GreatCommissionTV.ke": [
   "@GreatCommissionTV",
   "@GreatCommissionTVKenya"
  ],
  "GreatDominionTV.mw": [
   "@GreatDominionTV"
+ ],
+ "GuernseyPress.gg": [
+  "@Guernsey_Press"
  ],
  "HLCTV.ke": [
   "@HLCTV",
@@ -400,6 +528,9 @@
  "HopeChannelMalawi.mw": [
   "@HopeChannelMalawi"
  ],
+ "HopeChannelTonga.to": [
+  "@hopechanneltonga2888"
+ ],
  "HopeChannelZambia.zm": [
   "@HopeChannelZambia"
  ],
@@ -422,6 +553,12 @@
   "@ICTV",
   "@ICTVKenya"
  ],
+ "IKTV.vc": [
+  "@iktvboomsvg"
+ ],
+ "ITVChannelTelevision.je": [
+  "@itvchanneltv"
+ ],
  "ImaniTV.ke": [
   "@ImaniTV",
   "@ImaniTVKenya"
@@ -435,6 +572,12 @@
  ],
  "IntelSportsTV.lr": [
   "@IntelSportsTV"
+ ],
+ "IslandEyeTV.tc": [
+  "user/Islandeyetv"
+ ],
+ "IsleofManTV.im": [
+  "UCCIWwfPM2JDFBa_dj3OykOg"
  ],
  "IthagaTV.ke": [
   "@IthagaTV",
@@ -476,12 +619,18 @@
  "KNCTV.zm": [
   "@KNCTVZambia"
  ],
+ "KNR1.gl": [
+  "UCIjOAtv53RHerlfl98fZmcQ"
+ ],
  "KTNFarmersTV.ke": [
   "@KTNFarmersTV",
   "@KTNFarmersTVKenya"
  ],
  "KTVSierraLeone.sl": [
   "@KTVSierraLeone"
+ ],
+ "KVF.fo": [
+  "video/Ut3Z-4-UJ64"
  ],
  "KambaTV.ke": [
   "@KambaTVKenya"
@@ -500,6 +649,15 @@
   "@KingdomTelevision",
   "@KingdomTelevisionKenya"
  ],
+ "KiribatiKuugukea.ki": [
+  "video/jm39NsnuDm4"
+ ],
+ "KiribatiOfficeofTeBeretitenti.ki": [
+  "@obkiribati"
+ ],
+ "KiribatiVideo.ki": [
+  "UCSrgxg7A5cJWIIQZ7pbARng"
+ ],
  "KirkTV.ke": [
   "@KirkTV",
   "@KirkTVKenya"
@@ -512,10 +670,23 @@
   "@KyeniTV",
   "@KyeniTVKenya"
  ],
+ "LNTV.lr": [
+  "UCCVyoyzy838jSSDzTW4XTeA"
+ ],
+ "LNTV1.la": [
+  "UCh8r4Noa2sL6QjOiuAOzUvg"
+ ],
+ "LNTV3.la": [
+  "@laonationaltelevision1405"
+ ],
  "LTV.ls": [
+  "UCRLrhvcUPzvB4V-6QIpT9qA",
   "@LTVLesotho",
   "@LesothoTV",
   "@LNBSLesothoTelevision"
+ ],
+ "Landeskanal.li": [
+  "@TV1li"
  ],
  "LiptakoTV.ne": [
   "@LiptakoTV"
@@ -529,6 +700,9 @@
  "LookMedia.bi": [
   "@LookMedia"
  ],
+ "LoriaTV.ad": [
+  "UC0eN9IlX_7sMk2M2DpnZKrg"
+ ],
  "Loyola.zm": [
   "@LoyolaZambia"
  ],
@@ -541,7 +715,11 @@
  "MARUTelevision.bw": [
   "@MARUTelevision"
  ],
+ "MBC.mw": [
+  "@mbc_digital247"
+ ],
  "MBC1.mu": [
+  "UCahkGh2kwtpnZQTtcJECxOQ",
   "@MBCOnlineMauritius"
  ],
  "MBCITV.ke": [
@@ -569,8 +747,20 @@
  "MagicTV.sl": [
   "@MagicTV"
  ],
+ "MaiTV.fj": [
+  "@MaiTVFiji"
+ ],
+ "MaldivesTV.mv": [
+  "UCyUESQ7Kjn3Qz2peDFfFfmA"
+ ],
  "MalubaTV.zm": [
   "@MalubaTV"
+ ],
+ "ManxRadio.im": [
+  "UCG4nB2TvNY2At0WYeF0jDzg"
+ ],
+ "MarpinTV.dm": [
+  "@marpinnews6499"
  ],
  "MasharikiTV.ke": [
   "@MasharikiTVKenya"
@@ -585,6 +775,9 @@
  "MizpahTV.ke": [
   "@MizpahTV",
   "@MizpahTVKenya"
+ ],
+ "MonacoInfo.mc": [
+  "user/MonacoInfo"
  ],
  "MorningCloudTV.ke": [
   "@MorningCloudTV",
@@ -643,13 +836,25 @@
  "NBC1.na": [
   "@NBCNamibiaOfficial"
  ],
+ "NBCTV.pg": [
+  "UCoC0GZcWiYwYSucbnE_0eaw"
+ ],
  "NBSTV.ug": [
   "@nbsupdates",
   "@NBSTVUganda"
  ],
+ "NET.mt": [
+  "@NETNewsMalta",
+  "@netnewsmalta",
+  "@NETTelevisionMalta"
+ ],
  "NTVKenya.ke": [
   "@NTVKenyaOfficial",
   "@ntvkenyalive"
+ ],
+ "NauruTelevision.nr": [
+  "UCxT8uxz2YWVimHeEMQgm5cw",
+  "@NauruTelevision"
  ],
  "NdurumeniTV.ke": [
   "@NdurumeniTV",
@@ -658,6 +863,9 @@
  "NenyonTV.ke": [
   "@NenyonTV",
   "@NenyonTVKenya"
+ ],
+ "NewWorldTV.tg": [
+  "UCQqwwww6kzwr1vcBn1Q5UEA"
  ],
  "NewzroomAfrika.za": [
   "@NewzroomAfrika405",
@@ -674,27 +882,70 @@
   "@NissiTelevision",
   "@NissiTelevisionKenya"
  ],
+ "Nitijela.mh": [
+  "UCaC1H0k4_JELFWyRmbhsD4g"
+ ],
  "NorthWestTV.zm": [
   "@NorthWestTV"
  ],
  "NorthernEagleTelevision.zm": [
   "@NorthernEagleTelevision"
  ],
+ "NouvelleCaledonie1ere.nc": [
+  "UCu1v8ajo9Z-ZLBlR-QPmyCQ"
+ ],
  "NuruTV.ke": [
   "@NuruTV",
   "@NuruTVKenya"
  ],
+ "NyaAland.ax": [
+  "UCUnLKBZzNH6zxBjdFNRvnVA"
+ ],
  "NyumbaiituTV.ke": [
   "@NyumbaiituTVKenya"
+ ],
+ "ONENews.mt": [
+  "UCb_pqqIa6zZigtiCdxEh2AA",
+  "@ONENewsMalta"
+ ],
+ "ORTCTV.km": [
+  "UCa0WKNQRKPz-kuP2Dc3VPzQ",
+  "UCLZXcfGXbYcv1Nyi-0Zpfgg",
+  "@ortcofficiel"
  ],
  "ORTM1.ml": [
   "@ORTMMali",
   "@ORTM1Mali",
   "@ORTM"
  ],
+ "OTV.pw": [
+  "user/OceaniaTVnet"
+ ],
+ "One.mt": [
+  "@ONEMalta"
+ ],
  "OneAccordTV.ke": [
   "@OneAccordTV",
   "@OneAccordTVKenya"
+ ],
+ "Ozbekiston.uz": [
+  "@Uzbekistan_tvrasmiy"
+ ],
+ "Ozbekiston24.uz": [
+  "@uzbekistan24tv"
+ ],
+ "OzbekistonTarixi.uz": [
+  "UCUoxFKRAPQVhwtdyp6NUPBA"
+ ],
+ "PSMNews.mv": [
+  "UCPbslqG3viZRaA8ARsk6yBg",
+  "UCbWfrfQHUQGfKZwE42P22mQ"
+ ],
+ "PTV.tc": [
+  "@PTVPeoplesTelevision"
+ ],
+ "PalauWaveTV.pw": [
+  "UCf_cyPcHN2IP6Hz5GbYCpVQ"
  ],
  "ParadiseTV.gm": [
   "@ParadiseTV"
@@ -707,6 +958,9 @@
   "@BungeTV",
   "@ParliamentKE"
  ],
+ "PerfectTV.tg": [
+  "UCvlUG5ZPU26xVji_6QJ1ZWg"
+ ],
  "PillarTV.ke": [
   "@PillarTV",
   "@PillarTVKenya"
@@ -714,6 +968,12 @@
  "PneumaTV.ke": [
   "@PneumaTV",
   "@PneumaTVKenya"
+ ],
+ "PohnpeiPublicInformation.fm": [
+  "UCtEgW4xe4ADFe4ofOVTDk2w"
+ ],
+ "Polynesie1ere.pf": [
+  "UCxl36j3GZ56iHw47Nrctt2w"
  ],
  "PowerTV.lr": [
   "@PowerTV"
@@ -752,8 +1012,14 @@
   "@RTBOfficielle",
   "@rtbburkinafaso"
  ],
+ "RTBAneka.bn": [
+  "@RTBBN"
+ ],
  "RTBB.bi": [
   "@RTBBBurundi"
+ ],
+ "RTBPerdana.bn": [
+  "UCxLGkXE1W1GKTZNh6QJL1QA"
  ],
  "RTG1.gn": [
   "@RTGGuinee",
@@ -768,6 +1034,7 @@
   "@RTNBDivertissement"
  ],
  "RTNBTV.bi": [
+  "UCIezoDoTPTETVTc9HRC05xg",
   "@RTNBTVBurundi",
   "@RTNBTelevision",
   "@RTNBTV"
@@ -776,8 +1043,21 @@
   "@RTSSenegalOfficiel",
   "@rtsofficiel"
  ],
+ "RaajjeTV.mv": [
+  "@RaajjeTV"
+ ],
+ "RadioNdekeLuka.cf": [
+  "UCLurXoVzND8Fdv97z7f7INA",
+  "@radiondekeluka9232"
+ ],
+ "RadioTVBantaba.gw": [
+  "UC-KIen2_pBvkO3GzEJG3qMg"
+ ],
  "RadioTVSalOne.cv": [
   "@RadioTVSalOne"
+ ],
+ "RadioTurksandCaicos.tc": [
+  "UCN26OulIQ2uKuNhoSYg1Kfw"
  ],
  "RaiaTV.ke": [
   "@RaiaTV",
@@ -811,8 +1091,13 @@
   "@SAMTVLiberia"
  ],
  "SBC1.sc": [
+  "UCLvNYrmd889CSKCRTJ6upmw",
   "@SBCSeychelles",
   "@SeychellesBroadcasting"
+ ],
+ "SIBCTV.sb": [
+  "UCiBEZScm0wWSUD-CQCYohTQ",
+  "@SIBC_News"
  ],
  "SLBCTV.sl": [
   "@SLBCTVSierraLeone"
@@ -825,10 +1110,15 @@
   "@SOATVKenya"
  ],
  "SSBCTV.ss": [
+  "UCXG4tODjjS58Rd-zkdRUGzg",
+  "UCLsRks7Tt4dYHT4Fq1P-M8g",
   "@SSBCNews"
  ],
  "STARTV.sl": [
   "@STARTVSierraLeone"
+ ],
+ "STLTV.tl": [
+  "@STLTimorLeste"
  ],
  "STNSomaliTV.ke": [
   "@STNSomaliTV",
@@ -841,8 +1131,14 @@
   "@STVSoico",
   "@GrupoSoico"
  ],
+ "SVGTV.vc": [
+  "UCDESq5-bsyAKrmmZ6B-vPlQ"
+ ],
  "SaharaTV.td": [
   "@SaharaTV"
+ ],
+ "SanMarinoRTV.sm": [
+  "UCUpQzPghB8Rjk5D82UXqq-g"
  ],
  "SaraouniaTV.ne": [
   "@SaraouniaTV"
@@ -853,6 +1149,9 @@
  "SecretOfFutureTV.ke": [
   "@SecretOfFutureTV",
   "@SecretOfFutureTVKenya"
+ ],
+ "SeeTV.gg": [
+  "UCtqcj5tyeGIhgzftbeCKEoA"
  ],
  "ShahidiTV.ke": [
   "@ShahidiTV",
@@ -893,6 +1192,9 @@
  ],
  "SonyMaxSeychelles.sc": [
   "@SonyMaxSeychelles"
+ ],
+ "SouthSudanGovernmentTV.ss": [
+  "UCk3NKLJ0OADjvZ9FY2oIyHg"
  ],
  "SpiceFMTV.ke": [
   "@SpiceFMTV",
@@ -937,16 +1239,46 @@
   "@RTCCaboVerde",
   "@TCVCaboVerde"
  ],
+ "TDMEntertainment.mo": [
+  "@TDM_MACAU"
+ ],
+ "TDMInformation.mo": [
+  "UCQziyZiBcB6mw-RhyWfiFag"
+ ],
  "TFM.sn": [
   "@TFMTeleFuturMedias",
   "@telefuturmedias"
  ],
  "TGB.gw": [
+  "UCDINJhUuEy8B14pcMhlKdQg",
+  "@tgbtelevisaodaguine-bissau5146",
   "@TGBGuineBissau"
+ ],
+ "TNTV.pf": [
+  "@TahitiNuiTelevision"
  ],
  "TPA1.ao": [
   "@TPAAngola",
   "@TelevisaoPublicadeAngola"
+ ],
+ "TTV1.sb": [
+  "@TTVSolomonIslands",
+  "@TelekomTelevision"
+ ],
+ "TV1.dz": [
+  "@ChaineEPTV",
+  "@Entv.Eptv.Officiel"
+ ],
+ "TV1Samoa.ws": [
+  "UCQbudpJ3sZ2YQ8sbUHX25FA",
+  "@TV1Samoa",
+  "UCTExujZGQzOCtd_RdYmjPsg"
+ ],
+ "TV2.tg": [
+  "UC-9BEqkw5Hlju0OV7eRkFkQ"
+ ],
+ "TV3.ws": [
+  "@tv3samoa3"
  ],
  "TVA.cv": [
   "@TVACaboVerde"
@@ -961,12 +1293,40 @@
   "@TVMalagasy",
   "@ORTM_Madagascar"
  ],
+ "TVM.mt": [
+  "UChlf9r1rzhJ_SVM_WCKFL1g"
+ ],
  "TVM.mz": [
   "@TVMOficial",
   "@TelevisaodeMocambique"
  ],
+ "TVMaldives.mv": [
+  "@televisionmaldives",
+  "UCv82XzD280OuxzbrTt4s09A"
+ ],
+ "TVMnewsPlus.mt": [
+  "UCQqDItOUGaNkjMz7Qx-uiSg",
+  "@tvmnewsmt"
+ ],
+ "TVMonaco.mc": [
+  "@tv.monaco"
+ ],
+ "TVMsportPlus.mt": [
+  "@tvmsportmt"
+ ],
  "TVS.st": [
+  "UC1BL0NBJgR5Ud-smXo3gfyQ",
+  "UCwLH_V1ZN7g6N1cfZ5SKj3Q",
   "@TVSSaoTome"
+ ],
+ "TVTimorLeste.tl": [
+  "UCtwMP_IzEm3r9PDuaYRUKLA"
+ ],
+ "TVWAN.pg": [
+  "UCPLECk9Uw7HATirXNnPr6lw"
+ ],
+ "TalTV.ne": [
+  "UCgWzoWsF7GFUIE7tiBK9xug"
  ],
  "TammaTV.lr": [
   "@TammaTV"
@@ -981,13 +1341,25 @@
  "TchadInfosTV.td": [
   "@TchadInfosTV"
  ],
+ "TeleCuracao.cw": [
+  "UCB753JrkogfGXuaw7PIruQA"
+ ],
  "TeleSahel.ne": [
+  "UCR8wP5ShfInHNfj_cLUqlnw",
   "@ORTNNiger",
   "@ORTNTeleSahel",
   "@RTNTeleSahel"
  ],
  "TeleSesel.sc": [
+  "UCzZjmR87arRF5vzIzI-z1xQ",
   "@TeleSesel"
+ ],
+ "TeleTchad.td": [
+  "@onamatchad",
+  "video/wQc4yYjQwDA"
+ ],
+ "TelevisionTonga.to": [
+  "UCJsR-wS1oz5i-0hNUsWU_9w"
  ],
  "TestimonyTV.ke": [
   "@TestimonyTV",
@@ -996,6 +1368,9 @@
  "ThstoneTV.ke": [
   "@ThstoneTV",
   "@ThstoneTVKenya"
+ ],
+ "TimesTV.mw": [
+  "UCaGzZVnp299iLv127j0pSeQ"
  ],
  "TinkerTV.ke": [
   "@TinkerTV",
@@ -1010,6 +1385,12 @@
  ],
  "TruthTelevision.sl": [
   "@TruthTelevision"
+ ],
+ "Turkmenistan.tm": [
+  "@WatanHabarlaryTM"
+ ],
+ "TuvaluTV.tv": [
+  "video/jny7HDX7foI"
  ],
  "UTV.ke": [
   "@UTV",
@@ -1030,6 +1411,24 @@
  "UvoroTV.ke": [
   "@UvoroTVKenya"
  ],
+ "VBTC.vu": [
+  "UC_vbZMXxht-JlfypSW6vBsQ"
+ ],
+ "VTV.mv": [
+  "@VTVMaldives"
+ ],
+ "VaticanMedia.va": [
+  "@VaticanNews"
+ ],
+ "VaticanNewsDeutsch.va": [
+  "UC4ndSG692MXx_zZlIKMYsdg"
+ ],
+ "VaticanNewsEnglish.va": [
+  "UCxIsefyl9g9A5SGWA4FvGIA"
+ ],
+ "VaticanNewsEspanol.va": [
+  "UCnB5vfb9FMMNTnC6-kAT3fQ"
+ ],
  "VenusTV.ke": [
   "@VenusTV",
   "@VenusTVKenya"
@@ -1048,6 +1447,9 @@
  "VybezRadioTV.ke": [
   "@VybezRadioTV",
   "@VybezRadioTVKenya"
+ ],
+ "WTJX.vi": [
+  "user/WTJX"
  ],
  "WangariTV.ne": [
   "@WangariTV"
@@ -1077,13 +1479,21 @@
   "@ZBCTVZimbabwe",
   "@ZBCNews"
  ],
+ "ZBMTV.bm": [
+  "video/OYQMVymqLBc"
+ ],
+ "ZIZTV.kn": [
+  "UCMM3pFsfN2CYHpUa-xMbKQg"
+ ],
  "ZNBCTV1.zm": [
+  "@ZNBC",
   "@ZNBCTV1",
   "@ZNBCOfficial",
   "@znbctv1",
   "@ZNBCZambia"
  ],
  "ZNBCTV2.zm": [
+  "UCedU3xizcSfv3F_nAysLXTQ",
   "@ZNBCTV2"
  ],
  "ZNBCTV3.zm": [
@@ -1097,6 +1507,9 @@
  ],
  "ZedTV.zm": [
   "@ZedTVZambia"
+ ],
+ "ZodiakTV.mw": [
+  "UCxvDNLWvMKUwYc8q8sl3DAA"
  ],
  "ZoeTV.ke": [
   "@ZoeTV",

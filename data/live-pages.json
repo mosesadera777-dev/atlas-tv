@@ -1,4 +1,8 @@
 {
+ "1FLTV.li": [
+  "https://www.1fl.li/livestream",
+  "https://1fl.li/live"
+ ],
  "218TV.ly": [
   "https://www.218tv.net"
  ],
@@ -31,6 +35,10 @@
  ],
  "AmharaTV.et": [
   "https://www.ameco.et"
+ ],
+ "AndorraTV.ad": [
+  "https://www.andorradifusio.ad/endirecte/atv",
+  "https://m.andorradifusio.ad/endirecte/atv"
  ],
  "Arewa24.ng": [
   "https://arewa24.com"
@@ -66,6 +74,9 @@
  ],
  "Canal3Benin.bj": [
   "https://www.canal3-benin.com"
+ ],
+ "CanalMacau.mo": [
+  "https://www.tdm.com.mo/en/live?Channel=2&type=tv"
  ],
  "CapeTownTV.za": [
   "https://www.capetowntv.org"
@@ -135,9 +146,18 @@
  "EvasionTV.gn": [
   "https://www.evasionguinee.com"
  ],
+ "FBCTV.fj": [
+  "https://www.fbcnews.com.fj/live/"
+ ],
  "FanaTV.et": [
   "https://www.fanabc.com/live",
   "https://www.fanamc.com"
+ ],
+ "GBCTV.gi": [
+  "https://www.gbc.gi/tv/watch-live"
+ ],
+ "GMNTV.tl": [
+  "https://gmntv.tl/live"
  ],
  "GRTSTV.gm": [
   "https://grts.gm",
@@ -173,6 +193,9 @@
  "IntelSportsTV.lr": [
   "https://intelsports.tv/ott/"
  ],
+ "IslandEyeTV.tc": [
+  "https://islandeyetv.com/live"
+ ],
  "JoyNews.gh": [
   "https://www.myjoyonline.com/live",
   "https://www.myjoyonline.com/joynews-live"
@@ -196,6 +219,10 @@
  ],
  "KMTVNews.lr": [
   "https://mykmtvnews.com"
+ ],
+ "KNR1.gl": [
+  "https://knr.gl/en/tv-kkut-aallakaatitaq/knr",
+  "https://knr.gl/da/tv"
  ],
  "KTNFarmersTV.ke": [
   "https://www.standardmedia.co.ke/farmers-tv/live"
@@ -233,8 +260,8 @@
   "https://www.mbc.mw/live"
  ],
  "MBC1.mu": [
-  "https://mbc.mu",
   "https://mbcradio.tv/live",
+  "https://mbc.mu",
   "https://mbcradio.tv"
  ],
  "MERUTV.ke": [
@@ -246,6 +273,9 @@
  ],
  "MetropolTV.ke": [
   "https://metropoltv.co.ke"
+ ],
+ "Munnaaru.mv": [
+  "https://psmnews.mv/stream/munnaaru"
  ],
  "MutongoiTV.ke": [
   "https://mutongoitv.co.ke"
@@ -280,11 +310,15 @@
  "NjataTV.ke": [
   "https://njatatv.co.ke"
  ],
+ "NouvelleCaledonie1ere.nc": [
+  "https://la1ere.franceinfo.fr/nouvellecaledonie/direct-tv.html"
+ ],
  "ORTBTV.bj": [
   "https://www.ortb.bj",
   "https://www.srtb.bj"
  ],
  "ORTCTV.km": [
+  "https://ortc.km/direct",
   "https://ortc.km",
   "https://www.ortc.fr"
  ],
@@ -292,17 +326,26 @@
   "https://www.ortm.ml",
   "https://ortm.ml/direct"
  ],
+ "One.mt": [
+  "https://play.one.com.mt/tv"
+ ],
  "OneAfricaTV.na": [
   "https://www.oneafrica.tv"
  ],
  "OxygenHD.ss": [
   "https://oxygentvss.com"
  ],
+ "PSMNews.mv": [
+  "https://psmnews.mv/stream/psmnews"
+ ],
  "ParliamentTV.mu": [
   "https://mauritiusassembly.govmu.org/mauritiusassembly/"
  ],
  "ParliamentofKenya.ke": [
   "https://www.parliament.go.ke/live-stream"
+ ],
+ "Polynesie1ere.pf": [
+  "https://la1ere.franceinfo.fr/polynesie/direct-tv.html"
  ],
  "PrimeTV.zm": [
   "https://primetvzambia.com"
@@ -316,6 +359,15 @@
  "RTB.bf": [
   "https://www.rtb.bf",
   "https://www.rtb.bf/direct-tv"
+ ],
+ "RTBAneka.bn": [
+  "https://www.rtb.gov.bn/rtb-aneka/"
+ ],
+ "RTBPerdana.bn": [
+  "https://www.rtb.gov.bn/rtb-perdana/"
+ ],
+ "RTBSukmaindera.bn": [
+  "https://www.rtb.gov.bn/rtb-sukmaindera/"
  ],
  "RTG1.gn": [
   "https://www.rtg.gov.gn"
@@ -336,6 +388,9 @@
  "RTS1.sn": [
   "https://www.rts.sn",
   "https://www.rts.sn/direct"
+ ],
+ "RaajjeTV.mv": [
+  "https://raajje.mv/live"
  ],
  "RadioTVBantaba.gw": [
   "https://www.radiobantaba.com"
@@ -358,14 +413,24 @@
   "https://www.sbc.sc/live",
   "https://www.sbc.sc"
  ],
+ "SIBCTV.sb": [
+  "https://www.sibconline.com.sb/live-tv/"
+ ],
  "SLBCTV.sl": [
   "https://slbc.sl"
  ],
  "SSBCTV.ss": [
+  "https://ssbc.gov.ss/",
   "https://www.ssbc.gov.ss"
  ],
  "STV.mz": [
   "https://stv.co.mz"
+ ],
+ "SVGTV.vc": [
+  "https://watchsvgtv.com/"
+ ],
+ "SanMarinoRTV.sm": [
+  "https://www.sanmarinortv.sm/programmi/web-tv"
  ],
  "SanyukaTV.ug": [
   "https://sanyukatv.ug"
@@ -401,21 +466,47 @@
   "https://www.rtc.cv/tcv",
   "https://www.rtc.cv"
  ],
+ "TDMEntertainment.mo": [
+  "https://www.tdm.com.mo/en/live?Channel=7&type=tv"
+ ],
+ "TDMInformation.mo": [
+  "https://www.tdm.com.mo/en/live?Channel=6&type=tv"
+ ],
+ "TDMMacauSatellite.mo": [
+  "https://www.tdm.com.mo/en/live?Channel=8&type=tv"
+ ],
+ "TDMOuMun.mo": [
+  "https://www.tdm.com.mo/en/live?Channel=1&type=tv"
+ ],
+ "TDMSports.mo": [
+  "https://www.tdm.com.mo/en/live?Channel=5&type=tv"
+ ],
  "TFM.sn": [
   "https://www.tfm.sn"
  ],
  "TGB.gw": [
   "http://www.tgb.gw"
  ],
+ "TNTV.pf": [
+  "https://www.tntv.pf/direct/",
+  "https://my.tntv.pf/direct/"
+ ],
  "TPA1.ao": [
   "https://tpaonline.ao",
   "https://www.tpa.ao"
+ ],
+ "TV1Samoa.ws": [
+  "https://tv1samoa.com/tv1-live/"
  ],
  "TV3.dz": [
   "https://www.entv.dz"
  ],
  "TV3.gh": [
   "https://3news.com/live"
+ ],
+ "TV3.ws": [
+  "https://www.tv3samoa.net/live",
+  "https://www.tv3samoa.net/watch-live"
  ],
  "TV47Kenya.ke": [
   "https://www.tv47.digital/live",
@@ -433,17 +524,33 @@
  "TVM.mg": [
   "https://www.tvm.mg"
  ],
+ "TVM.mt": [
+  "https://tvmi.mt/live/2"
+ ],
  "TVM.mz": [
   "https://www.tvm.co.mz"
+ ],
+ "TVMaldives.mv": [
+  "https://psmnews.mv/stream/tvm"
  ],
  "TVMiramar.mz": [
   "https://miramar.co.mz"
  ],
+ "TVMnewsPlus.mt": [
+  "https://tvmi.mt/live/3"
+ ],
+ "TVMsportPlus.mt": [
+  "https://tvmi.mt/live/4"
+ ],
  "TVS.st": [
+  "https://www.tvs.st/direto",
   "https://www.tvs.st"
  ],
  "TVT.tg": [
   "https://www.tvt.tg"
+ ],
+ "TVTimorLeste.tl": [
+  "https://live.rttlep.tl/"
  ],
  "TVWest.ug": [
   "https://tvwest.co.ug"
@@ -470,9 +577,19 @@
  "TeleTchad.td": [
   "https://www.onama.td"
  ],
+ "TelevisionTonga.to": [
+  "https://www.tonga-broadcasting.net/live"
+ ],
  "UBCTV.ug": [
   "https://ubc.go.ug/live",
   "https://ubc.go.ug"
+ ],
+ "VTV.mv": [
+  "https://vnews.mv/live"
+ ],
+ "VaticanMedia.va": [
+  "https://www.vaticannews.va/en.html",
+  "https://www.vaticannews.va/it.html"
  ],
  "VivaMadagascar.mg": [
   "https://www.viva.mg"
@@ -503,6 +620,9 @@
  "Y254.ke": [
   "https://www.kbc.co.ke/y254",
   "https://y254.co.ke"
+ ],
+ "YES.mv": [
+  "https://psmnews.mv/stream/yes"
  ],
  "YTV.bw": [
   "https://ytvbotswana.com"

@@ -6,7 +6,7 @@ import { getLeague } from "@/content/leagues";
 import { archiveUrl, onArchive } from "@/lib/archive";
 import { onDailymotion, playerUrl } from "@/lib/dailymotion";
 import { getCountry } from "@/lib/countries";
-import { cannotPlay, doubt, ended, placeOf, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
+import { cannotPlay, doubt, ended, failed, neighbor, placeOf, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
 import CinemaRoom, { OnScreen } from "./CinemaRoom";
 import FavoriteButton from "./FavoriteButton";
 import ShareButton from "./ShareButton";
@@ -14,7 +14,7 @@ import { showTwitch } from "@/lib/twitch";
 import { STATIONS } from "@/content/stations";
 import { withBase } from "@/config/site";
 import type { LiveNow } from "@/lib/on-air";
-import { embedUrl, isGone, isRefused, liveUrl, watchForErrors } from "@/lib/youtube";
+import { embedUrl, isGone, isRefused, liveUrl, programsUrl, watchForErrors } from "@/lib/youtube";
 
 /** Seconds until the next channel comes by itself, and how often in a row, so that nobody is sent around for ever. */
 const WAIT = 8;
@@ -30,7 +30,7 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
     if (!el) return;
     let gone = false;
     let undo = () => {};
-    const fail = () => !gone && usePlayer.setState({ status: "error" });
+    const fail = () => !gone && failed();
     const status = (next: "playing" | "paused" | "loading") => () => !gone && usePlayer.getState().status !== "error" && usePlayer.setState({ status: next });
     const on: [string, () => void][] = [
       [
@@ -105,7 +105,17 @@ function Stream({ item }: { item: Extract<Item, { kind: "channel" }> }) {
 }
 
 function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
-  const [left, setLeft] = useState(() => (skipped < IN_A_ROW && (usePlayer.getState().list?.length ?? 0) > 1 ? WAIT : null));
+  const [left, setLeft] = useState<number | null>(null);
+  const isRadio = item.radio === true;
+  // Without a list, as from the dial, only on to another channel of the same country.
+  useEffect(() => {
+    if (isRadio || skipped >= IN_A_ROW) return;
+    let gone = false;
+    void neighbor(1).then((next) => !gone && next && (next.country === item.country || usePlayer.getState().list?.includes(next)) && setLeft(WAIT));
+    return () => {
+      gone = true;
+    };
+  }, [isRadio, item.country]);
   useEffect(() => {
     if (left === null) return;
     const timer = setTimeout(() => {
@@ -152,48 +162,60 @@ function Trouble({ item }: { item: Extract<Item, { kind: "channel" }> }) {
   );
 }
 
-/** A station that is on YouTube for some hours a day: what it has on now, or its newest broadcast. */
-function PartTime({ item }: { item: Extract<Item, { kind: "channel" }> }) {
-  const [video, setVideo] = useState<string | null>(null);
+/** A station at YouTube: what it has on now, else its newest broadcasts, else its newest programs, one after the other. */
+function AtYouTube({ item }: { item: Extract<Item, { kind: "channel" }> }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const [inList, setInList] = useState(false);
   useEffect(() => {
     let gone = false;
+    const { origin } = window.location;
     fetch(withBase(`/api/live-now/${item.tube}`), { signal: AbortSignal.timeout(10_000) })
       .then((res) => (res.ok ? (res.json() as Promise<LiveNow>) : Promise.reject(new Error(String(res.status)))))
       .then(
         (now) => {
           if (gone) return;
           if (!now.video) return usePlayer.setState({ status: "error" });
-          setVideo(now.video);
-          usePlayer.setState({ status: "playing", recorded: now.live ? null : (now.ended ?? "") });
+          setInList(!!now.more);
+          setSrc(embedUrl(now.video, origin, 0, now.more));
+          usePlayer.setState({ status: "playing", recorded: now.live ? null : now.posted ? { what: "programs", at: now.posted } : { what: "broadcasts", at: now.ended ?? "" } });
         },
-        // Without an answer, YouTube's player looks for itself what is on.
-        () => !gone && setVideo("")
+        // Without an answer, YouTube's player looks for itself what there is.
+        () => {
+          if (gone) return;
+          setInList(!item.video);
+          setSrc(item.video ? embedUrl(item.video, origin) : programsUrl(item.tube!, origin));
+          usePlayer.setState({ status: "playing", recorded: item.video ? null : { what: "programs", at: "" } });
+        }
       );
     return () => {
       gone = true;
     };
-  }, [item.tube]);
-  if (video === null) return <Loader2 className="absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />;
-  return <YouTubeVideo item={{ ...item, video }} />;
+  }, [item.tube, item.video]);
+  if (src === null) return <Loader2 className="absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />;
+  // A broadcaster that starts its live stream anew gives it a new address. Then its channel is asked for what is on now.
+  const again = liveUrl(item.tube!, window.location.origin);
+  return <YouTubeVideo item={item} src={src} inList={inList} onGone={() => (src === again ? usePlayer.setState({ status: "error" }) : setSrc(again))} />;
 }
 
 /** YouTube's own player, inside our page. Only opened after a click, so the page's address is known. */
-function YouTubeVideo({ item }: { item: Exclude<Item, { kind: "room" }> }) {
+function YouTubeVideo({ item, src = embedUrl(item.id, window.location.origin), inList = false, onGone }: { item: Exclude<Item, { kind: "room" }>; src?: string; inList?: boolean; onGone?: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  // A broadcaster that starts its live stream anew gives it a new address. Then its channel is asked for what is on now.
-  const [now, setNow] = useState(item.kind === "channel" && !item.video);
-  const channel = item.kind === "channel";
-  const src = channel ? (now ? liveUrl(item.tube!, window.location.origin) : embedUrl(item.video!, window.location.origin)) : embedUrl(item.id, window.location.origin);
+  const gone = useRef(onGone);
+  useEffect(() => {
+    gone.current = onGone;
+  });
   useEffect(() => {
     if (!frame.current) return;
-    return watchForErrors(frame.current, (code) => {
-      if (channel && isGone(code)) {
-        if (now) usePlayer.setState({ status: "error" });
-        else setNow(true);
-      } else if (isGone(code)) cannotPlay(item.id);
-      else if (isRefused(code)) doubt(item.id);
-    }, () => ended(item.id));
-  }, [item.id, channel, now]);
+    return watchForErrors(
+      frame.current,
+      (code) => {
+        if (isGone(code)) (gone.current ?? (() => cannotPlay(item.id)))();
+        else if (isRefused(code)) doubt(item.id);
+      },
+      () => ended(item.id),
+      inList
+    );
+  }, [item.id, src, inList]);
   return (
     <iframe
       key={src}
@@ -247,7 +269,7 @@ function NotHere() {
 
 /** Lives in the layout, so the picture keeps going while people browse. */
 export default function TvSet() {
-  const { current, status, size, turn, doubt: refused, queue, recorded } = usePlayer();
+  const { current, status, size, turn, doubt: refused, queue, spare, recorded } = usePlayer();
   const place = placeOf({ current, queue });
   const box = useRef<HTMLElement>(null);
   const stage = size === "stage";
@@ -329,10 +351,12 @@ export default function TvSet() {
           <CinemaRoom key={`${current.id} ${turn}`} room={current.id} />
         ) : current.kind === "video" ? (
           status === "error" ? <NotHere /> : onArchive(current.id) || onDailymotion(current.id) ? <OtherVideo key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
+        ) : status === "error" && (spare || !current.url) ? (
+          <Trouble key={turn} item={current} />
         ) : current.twitch ? (
-          status === "error" ? <Trouble key={turn} item={current} /> : <TwitchVideo key={turn} name={current.name} channel={current.twitch} />
-        ) : current.video ? (
-          status === "error" ? <Trouble key={turn} item={current} /> : current.part ? <PartTime key={turn} item={current} /> : <YouTubeVideo key={turn} item={current} />
+          <TwitchVideo key={turn} name={current.name} channel={current.twitch} />
+        ) : spare || !current.url ? (
+          <AtYouTube key={turn} item={current} />
         ) : (
           <>
             <Stream key={turn} item={current} />
@@ -349,14 +373,23 @@ export default function TvSet() {
       </div>
       {recorded !== null && (
         <p role="status" className="px-3.5 py-2.5 text-sm leading-snug">
-          {current.name} is not on the air at the moment. This is a recording of its newest broadcast{recorded && `, from ${new Date(recorded).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`}.
+          {current.name} is not live here. You see its newest {recorded.what}
+          {recorded.at && `, starting with the one from ${new Date(recorded.at).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`}.
         </p>
       )}
       {refused && (
-        <p role="status" className="px-3.5 py-2.5 text-sm leading-snug">
-          Does YouTube ask you to sign in? Turn off your VPN and reload the page, or sign in once. Otherwise this video is closed to your
-          country, so choose another.
-        </p>
+        <div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3.5 py-2.5 text-sm leading-snug">
+          <p className="min-w-0 flex-[1_1_16rem]">
+            Does YouTube ask you to sign in? Turn off your VPN and reload the page, or sign in once. Otherwise this video is closed to your
+            country, so choose another.
+          </p>
+          {current.kind === "channel" && (
+            <button type="button" className="key" onClick={() => void step(1)}>
+              <ChevronDown className="size-4" aria-hidden="true" />
+              Next channel
+            </button>
+          )}
+        </div>
       )}
     </section>
   );

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountryJump from "@/components/CountryJump";
 import JsonLd from "@/components/JsonLd";
-import { CONTINENTS, regionsOf } from "@/lib/countries";
+import { CONTINENTS, COUNTRIES, regionsOf } from "@/lib/countries";
 import { formatDate, formatNumber } from "@/lib/format";
 import { breadcrumbList } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
@@ -30,10 +30,10 @@ export default function CountriesPage() {
           <h1 className="display text-4xl sm:text-5xl lg:text-6xl">Live TV by country</h1>
           <p className="mt-5 text-lg leading-relaxed">
             {formatNumber(CHANNELS.length)} channels from {TV_COUNTRIES.length} countries, listed on {formatDate(CHANNELS_AT)}. The number
-            beside each name is how many it has.
+            beside each name is how many it has. Where there is none, the page leads on to the radio and the neighbors.
           </p>
         </div>
-        <CountryJump codes={TV_COUNTRIES.map((c) => c.code)} />
+        <CountryJump codes={COUNTRIES.map((c) => c.code)} />
       </header>
       {CONTINENTS.map((continent) => (
         <section key={continent} aria-labelledby={continent.toLowerCase()} className="mt-14 border-t border-line-strong pt-7">
@@ -43,7 +43,6 @@ export default function CountriesPage() {
           <ul className="mt-5 columns-1 gap-10 sm:columns-2 lg:columns-3">
             {regionsOf(continent)
               .flatMap((r) => r.countries)
-              .filter((c) => channelsOf(c.code).length > 0)
               .sort((a, b) => a.name.localeCompare(b.name))
               .map((c) => (
                 <li key={c.code} className="break-inside-avoid border-b border-line">

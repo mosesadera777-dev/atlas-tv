@@ -12,6 +12,7 @@
     "test": "vitest run",
     "data:videos": "node scripts/sync-videos.mts",
     "data:channels": "node scripts/take-channels.mts",
+    "data:programs": "node scripts/take-programs.mts",
     "data:predictor": "node scripts/sync-predictor.mts",
     "move:radio": "node scripts/move.mjs radio",
     "move:own": "node scripts/move.mjs own",

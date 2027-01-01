@@ -9,6 +9,8 @@ import { leanFor } from "@/lib/globe";
 import { homeCity } from "@/lib/home-city";
 import { gsap, motionAllowed, MOTION_OK, useGSAP } from "@/lib/motion";
 import type { Channel } from "@/lib/channel-rules";
+import { firstOf } from "@/lib/main-stations";
+import { askReception, reception } from "@/lib/use-stations";
 import { playChannel, setSize, usePlayer, type Item } from "@/store/player";
 import Dial from "./Dial";
 import GlobeDrawing from "./GlobeDrawing";
@@ -20,12 +22,13 @@ import { createTuner, type Tuner, type View } from "./tuner";
 const START = "GB";
 const START_VIEW: View = { lon: getCountry(START)!.lon, lat: getCountry(START)!.lat };
 
-/** What the dial plays: one channel per country, the first of its list. See src/app/dial.json. */
-type DialChannels = Record<string, Channel>;
+/** What the dial plays: the first channels of every country. See src/app/dial.json. */
+type DialChannels = Record<string, Channel[]>;
 let loaded: DialChannels | null = null;
 let loading: Promise<DialChannels> | null = null;
-const loadChannels = () =>
-  (loading ??= fetch(withBase("/dial.json"))
+const loadChannels = () => {
+  askReception();
+  return (loading ??= fetch(withBase("/dial.json"))
     .then(async (res) => {
       if (!res.ok) throw new Error(String(res.status));
       return (loaded = (await res.json()) as DialChannels);
@@ -34,6 +37,7 @@ const loadChannels = () =>
       loading = null; // ask again next time
       throw error;
     }));
+};
 
 const countryOf = (item: Item | null) => (item?.kind === "channel" ? item.country : undefined);
 const isOn = () => usePlayer.getState().current?.kind === "channel";
@@ -82,7 +86,8 @@ export default function Receiver({
       }
       if (tuner.current?.code !== target) return; // the dial has moved on
     }
-    const channel = loaded?.[target];
+    const { own, dark } = reception();
+    const channel = firstOf(loaded?.[target] ?? [], own, dark);
     if (channel) playChannel(channel, isOn() ? usePlayer.getState().size : "stage");
     else setProblem("No channel from here is on the air right now.");
   }

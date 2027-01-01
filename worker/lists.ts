@@ -61,3 +61,11 @@ export async function boxOffice(ctx: ExecutionContext): Promise<Response> {
   if (!list) return Response.json({ error: "no_answer" }, { status: 503 });
   return Response.json(list, { headers: { "Cache-Control": "public, max-age=1800" } });
 }
+
+/** Channels without a picture in the last daily tests, noted by the workflow "Watch channels". Without that list, all count as fine. */
+export const darkChannels = async (ctx: ExecutionContext): Promise<string[]> =>
+  (await cached<string[]>("dark", 1800, ctx, async () => {
+    const res = await fetch(`${BRANCHES}/watched/dark.json`, { signal: AbortSignal.timeout(5_000) }).catch(() => null);
+    const list = res?.ok ? await res.json<unknown>().catch(() => null) : null;
+    return Array.isArray(list) ? list.filter((id) => typeof id === "string").slice(0, 2_000) : [];
+  }))!;

@@ -2,15 +2,10 @@ import { SITE_URL } from "../src/config/site.ts";
 import type { About, Listed } from "../src/lib/library-types.ts";
 import { fromOurWorkflow } from "./github.ts";
 import type { Env } from "./videos.ts";
-import { NAME, byName, youtube } from "./youtube-api.ts";
-
-const seconds = (iso = "") => {
-  const [, d, h, m, s] = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso) ?? [];
-  return Number(d ?? 0) * 86400 + Number(h ?? 0) * 3600 + Number(m ?? 0) * 60 + Number(s ?? 0);
-};
+import { NAME, byName, seconds, youtube } from "./youtube-api.ts";
 
 /**
- * What YouTube knows about channels and their videos, for our own workflow "Films" only.
+ * What YouTube knows about channels and their videos, for our own workflows only.
  * /api/library/channels: 1 of 10,000 free units a day for each name. /api/library/uploads: 1 unit for each 50 videos.
  */
 export async function library(what: string, request: Request, env: Env): Promise<Response> {
@@ -53,10 +48,10 @@ export async function library(what: string, request: Request, env: Env): Promise
           .map((v): Listed => ({ id: v.id, title: v.snippet.title, at: v.snippet.publishedAt, channel: v.snippet.channelId, seconds: seconds(v.contentDetails.duration), views: Number(v.statistics?.viewCount ?? 0), language: v.snippet.defaultAudioLanguage, ...v.contentDetails.regionRestriction }))
       );
     }
-    // Pages of a channel's videos: ["UC…", "page token" or ""]
+    // Pages of a channel's videos, or of its live broadcasts: ["UC…", "page token" or "", "live" or nothing]
     if (what === "uploads" && Array.isArray(list) && /^UC[\w-]{22}$/.test(String(list[0])) && /^[\w-]{0,200}$/.test(String(list[1] ?? ""))) {
       const url = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
-      url.search = new URLSearchParams({ part: "contentDetails", fields: "nextPageToken,items/contentDetails/videoId", maxResults: "50", playlistId: `UULF${String(list[0]).slice(2)}`, key: env.YOUTUBE_API_KEY, ...(list[1] ? { pageToken: String(list[1]) } : {}) }).toString();
+      url.search = new URLSearchParams({ part: "contentDetails", fields: "nextPageToken,items/contentDetails/videoId", maxResults: "50", playlistId: `${list[2] === "live" ? "UULV" : "UULF"}${String(list[0]).slice(2)}`, key: env.YOUTUBE_API_KEY, ...(list[1] ? { pageToken: String(list[1]) } : {}) }).toString();
       const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
       if (res.status === 404) return Response.json({ ids: [] });
       if (!res.ok) throw new Error(`YouTube's API answers ${res.status}`);
