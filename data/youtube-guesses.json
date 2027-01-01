@@ -146,9 +146,6 @@
   "@BaiteTV",
   "@BaiteTVKenya"
  ],
- "BanguiWood.cf": [
-  "@BanguiWoodTV"
- ],
  "BeatsTV.zm": [
   "@BeatsTV"
  ],
@@ -164,6 +161,9 @@
  "BorderTV.ke": [
   "@BorderTV",
   "@BorderTVKenya"
+ ],
+ "BroadcomBroadcasting.to": [
+  "UCDXbo0YXs0dQmvVTlV39hUA"
  ],
  "BujaTV.bi": [
   "@BujaTVBurundi"
@@ -380,10 +380,6 @@
  ],
  "FSMCongress.fm": [
   "video/bVpBUdulXf8"
- ],
- "FaleAlea.to": [
-  "video/CTmQzRo2dRA",
-  "video/nyqbCn5Wz1A"
  ],
  "FamilyLiberationTV.ke": [
   "@FamilyLiberationTV",
@@ -682,9 +678,7 @@
   "@laonationaltelevision1405"
  ],
  "LTV.ls": [
-  "@LNBSLesothoTelevision",
-  "UCRLrhvcUPzvB4V-6QIpT9qA",
-  "@LesothoTV"
+  "UCRLrhvcUPzvB4V-6QIpT9qA"
  ],
  "Landeskanal.li": [
   "@TV1li"
@@ -966,7 +960,7 @@
   "@ParliamentKE"
  ],
  "ParliamentofSolomonIslands.sb": [
-  "video/OV1Nm5X1JNE"
+  "UCqGCc68Oy5I19akSiXsm5Ow"
  ],
  "PerfectTV.tg": [
   "UCvlUG5ZPU26xVji_6QJ1ZWg"
@@ -1236,6 +1230,11 @@
  "TBNZambia.zm": [
   "@TBNZambia"
  ],
+ "TCAP.tv": [
+  "video/c6QnZ1pvu9k",
+  "video/_NUq1ZXT69c",
+  "video/kqSthxkG2OQ"
+ ],
  "TCSMTV.cv": [
   "@TCSMTVCaboVerde"
  ],
@@ -1254,7 +1253,6 @@
   "@telefuturmedias"
  ],
  "TGB.gw": [
-  "video/5cUMQpG7yW4",
   "UCDINJhUuEy8B14pcMhlKdQg"
  ],
  "TNTV.pf": [
@@ -1369,8 +1367,7 @@
   "video/wQc4yYjQwDA"
  ],
  "TelevisionTonga.to": [
-  "UCanaUoPnbgGMNc_bMmGF2Rg",
-  "UCJsR-wS1oz5i-0hNUsWU_9w"
+  "UCanaUoPnbgGMNc_bMmGF2Rg"
  ],
  "TestimonyTV.ke": [
   "@TestimonyTV",
@@ -1390,10 +1387,6 @@
  "ToumaiTV.td": [
   "@ToumaiTV"
  ],
- "TourismSolomons.sb": [
-  "video/Gu_0tGZuFP8",
-  "@visitsolomonislands8394"
- ],
  "TruthTV.ke": [
   "@TruthTV",
   "@TruthTVKenya"
@@ -1403,11 +1396,6 @@
  ],
  "Turkmenistan.tm": [
   "@WatanHabarlaryTM"
- ],
- "TuvaluTV.tv": [
-  "video/zEoIIeFTzjY",
-  "video/jny7HDX7foI",
-  "video/NZemzm_3lh8"
  ],
  "TuvaluTrade.tv": [
   "UCPlzEFSd-WR3dFCO3uPbaPg"
@@ -1507,9 +1495,6 @@
  ],
  "ZIZTV.kn": [
   "UCMM3pFsfN2CYHpUa-xMbKQg"
- ],
- "ZNBCTV1.zm": [
-  "UC00MH3uIHGrHaLUY0BUU5Bg"
  ],
  "ZNBCTV2.zm": [
   "UCedU3xizcSfv3F_nAysLXTQ",
