@@ -24,11 +24,14 @@ export { FootballMemory, StreamingMemory, TelegramMemory, TraktMemory };
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
-    const inside = url.pathname.startsWith(`${BASE_PATH}/`);
+    const inside = url.pathname === BASE_PATH || url.pathname.startsWith(`${BASE_PATH}/`);
     // After a move to atlas-radio.com/tv, links to the old address still arrive. Its /api/ keeps answering.
-    if (!inside && !url.pathname.startsWith("/api/") && url.hostname.endsWith(".workers.dev")) return Response.redirect(SITE_URL + url.pathname + url.search, 301);
+    // The move is for good, but browsers look again after an hour, so that it could be undone.
+    if (!inside && !url.pathname.startsWith("/api/") && url.hostname.endsWith(".workers.dev"))
+      return new Response(null, { status: 301, headers: { Location: SITE_URL + url.pathname + url.search, "Cache-Control": "public, max-age=3600" } });
     const pathname = inside ? url.pathname.slice(BASE_PATH.length) : url.pathname;
-    if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    // The route also brings mistyped addresses such as /tvx. They get the "not found" page of this site.
+    if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(inside ? request : new Request(new URL(BASE_PATH + url.pathname, url), request));
     const [, , name, slug = ""] = pathname.split("/");
     if (name === "telegram") return telegram(slug, request, env);
     if (name === "on-air") return onAir(request, env);

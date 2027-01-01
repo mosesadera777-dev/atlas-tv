@@ -14,7 +14,11 @@ const THEMES: { value: Theme; label: string; Icon: typeof Sun }[] = [
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
-  return () => void listeners.delete(listener);
+  addEventListener("pageshow", listener); // back from the radio, see lib/display-script.ts
+  return () => {
+    listeners.delete(listener);
+    removeEventListener("pageshow", listener);
+  };
 };
 const read = (): Theme => {
   try {

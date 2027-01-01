@@ -1,6 +1,6 @@
 "use client";
 
-import { withBase } from "@/config/site";
+import { BASE_PATH, withBase } from "@/config/site";
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { getCountry } from "@/lib/countries";
@@ -281,7 +281,8 @@ export default function Receiver({
     const target = link.dataset.city!;
     // The first click turns the dial. On the tuned city, or from the keyboard or a screen
     // reader, it is a link like any other. The router keeps the picture going.
-    if (e.detail === 0 || target === tuner.current?.code) router.push(link.getAttribute("href")!);
+    // The address in the page has the folder of the site in front already, and the router adds it once more.
+    if (e.detail === 0 || target === tuner.current?.code) router.push(link.getAttribute("href")!.slice(BASE_PATH.length));
     else tuner.current?.turnTo(target, { byHand: true });
   }
 

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { withBase } from "@/config/site";
 import { pictureUrl, titleHref, type Episode, type Found, type Genres, type Rows, type TitleDetail } from "@/lib/titles";
 import worker, { TraktMemory } from "../worker/index";
 
@@ -229,7 +230,7 @@ describe("films and series from Trakt", () => {
     calls = [];
     expect(await get("movie/1")).toMatchObject({ title: "A Film", cast: [{ name: "Somebody" }], similar: [{ id: 7 }] });
     expect(await get("tv/2")).toMatchObject({ title: "A Series", on: "HBO" });
-    expect((await ask("picture/of/movie/1")).headers.get("Location")).toBe("/api/titles/picture/walter-r2/images/movies/000/012/601/posters/thumb/e0d9.jpg.webp");
+    expect((await ask("picture/of/movie/1")).headers.get("Location")).toBe(withBase("/api/titles/picture/walter-r2/images/movies/000/012/601/posters/thumb/e0d9.jpg.webp"));
     expect(calls.filter((c) => c.hostname === "api.trakt.tv")).toEqual([]);
     // Nobody has opened this one yet, so there is only an honest answer.
     const other = await ask("movie/7");
@@ -260,6 +261,6 @@ describe("films and series from Trakt", () => {
     expect((await ask(path)).headers.get("Cache-Control")).toContain("max-age=2592000");
     for (const bad of ["picture/evil/movies/1/a.jpg", "picture/walter-r2/images/users/1/a.jpg", "picture/walter-r2/images/movies/..%2Fx/a.jpg", "picture/evil.test%2F/movies/1/a.jpg", "picture"]) expect((await ask(bad)).status).toBe(404);
     expect(calls).toHaveLength(1);
-    expect(pictureUrl(`/api/titles/${path}`, "poster")).toBe(`/api/titles/${path}`);
+    expect(pictureUrl(`/api/titles/${path}`, "poster")).toBe(withBase(`/api/titles/${path}`));
   });
 });

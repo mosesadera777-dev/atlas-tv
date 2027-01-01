@@ -12,7 +12,7 @@ export const SITE_URL = SITE_ORIGIN + BASE_PATH;
 export const withBase = (path: string) => BASE_PATH + path;
 export const SITE_NAME = "Atlas TV";
 export const CONTACT_EMAIL = "hello@atlas-radio.com";
-/** The sister site. The two are built separately, so links to it are normal links, under /tv as well. */
+/** The sister site. The two are built separately, so links to it are normal links, although they share one address. */
 export const RADIO_URL = "https://atlas-radio.com";
 
 export const SITE_DESCRIPTION =
@@ -22,4 +22,4 @@ export const SITE_DESCRIPTION =
 export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL + (BASE_PATH && "/") : `${SITE_URL}${path}`);
 
 /** The day the text of the policy pages was last revised. */
-export const PAGES_UPDATED = "2026-12-26";
+export const PAGES_UPDATED = "2027-01-01";

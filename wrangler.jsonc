@@ -19,6 +19,7 @@
     "not_found_handling": "404-page",
     // Pages and files are served straight from the edge. Only the
     // video and results service runs code.
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/tv/api/*", "/api/*"],
+    "base_path": "/tv"
   }
 }

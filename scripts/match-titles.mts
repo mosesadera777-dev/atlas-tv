@@ -8,6 +8,7 @@
  * the length. What is still wrong goes into src/content/title-matches.json: a number, or null for "none of them".
  */
 import { readFile, writeFile } from "node:fs/promises";
+import { SITE_URL } from "../src/config/site.ts";
 import { fits, namesOf, seriesName, type Candidate } from "../src/lib/match-title.ts";
 import { getMaker } from "../src/content/film-makers.ts";
 import { getSeriesMaker } from "../src/content/series-makers.ts";
@@ -17,7 +18,7 @@ import type { Found, TitleDetail } from "../src/lib/titles.ts";
 import type { WatchList } from "../src/lib/watch.ts";
 import { yearInTitle } from "../src/lib/year-in-title.ts";
 
-const SITE = process.env.SITE ?? "https://atlas-tv.mosesadera777.workers.dev";
+const SITE = process.env.SITE ?? SITE_URL;
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 async function ask<T>(path: string): Promise<T | null> {
   for (let i = 0; i < 4; i++) {

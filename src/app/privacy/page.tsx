@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DAILYMOTION_PLAYER } from "@/lib/dailymotion";
 import TextPage from "@/components/site/TextPage";
-import { CONTACT_EMAIL, PAGES_UPDATED } from "@/config/site";
+import { CONTACT_EMAIL, PAGES_UPDATED, RADIO_URL } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,9 +12,13 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <TextPage title="Privacy" path="/privacy" updated={PAGES_UPDATED} lead="There are no accounts here, no ads and no visitor statistics of our own.">
+    <TextPage title="Privacy" path="/privacy" updated={PAGES_UPDATED} lead="There are no accounts here and no ads. Atlas TV is the television part of atlas-radio.com.">
       <h2>What stays in your browser</h2>
-      <p>Your favorite channels, the last 24 you watched and your choice of light or dark. We cannot see them. Clearing the site’s data in your browser erases them.</p>
+      <p>
+        Your favorite channels, the last 24 you watched and your choice of light or dark, which counts for Atlas Radio too. We cannot see them. Clearing the data
+        of atlas-radio.com in your browser erases them, together with what the radio remembers for you. That is listed in the{" "}
+        <a href={`${RADIO_URL}/privacy`}>privacy policy of Atlas Radio</a>.
+      </p>
       <h2>YouTube</h2>
       <p>
         The small pictures on football videos, films, series and trailers are loaded from YouTube, which therefore sees your IP address when you open a page that
@@ -34,6 +38,10 @@ export default function PrivacyPage() {
         The site runs on Cloudflare, which handles technical details of every request, such as your IP address, to deliver the pages and
         to prevent abuse. We use the country that Cloudflare derives from it to leave out videos that are blocked there, and do not store
         it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.
+      </p>
+      <p>
+        Cloudflare may also add a small script to a page that counts the visit and measures how fast the page loads. According to Cloudflare, it does{" "}
+        <a href="https://developers.cloudflare.com/web-analytics/about/">not collect or use personal data</a>.
       </p>
       <h2>Telegram</h2>
       <p>

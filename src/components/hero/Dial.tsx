@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { withBase } from "@/config/site";
 import { getCountry } from "@/lib/countries";
 import { ROWS, type DialFace } from "@/lib/dial";
 
@@ -49,7 +50,7 @@ function Dial({ face, start, busy }: { face: DialFace; start: number; busy: stri
             return country ? (
               <a
                 key={code}
-                href={`/country/${country.slug}`}
+                href={withBase(`/country/${country.slug}`)}
                 data-city={code}
                 data-busy={popular.has(code) || undefined}
                 draggable={false}

@@ -1,3 +1,4 @@
+import { withBase } from "../src/config/site.ts";
 import type { Guide } from "../src/lib/new-episodes.ts";
 import { pictureUrl, SORTS, type Episode, type Found, type Genres, type PersonCard, type Row, type Rows, type Season, type Sort, type Source, type TitleCard, type TitleDetail, type Where } from "../src/lib/titles.ts";
 import { cached } from "./cache.ts";
@@ -366,12 +367,16 @@ export async function pictureOf(tmdbId: string, which: "poster" | "backdrop", en
     return undefined;
   }
 }
+/** Sends the browser to a picture that was found: to its source, or to the copy that our own Worker keeps. */
+export const toPicture = (found: string, seconds: number) =>
+  new Response(null, { status: 302, headers: { Location: found.startsWith("/api/") ? withBase(found) : found, "Cache-Control": `public, max-age=${seconds}` } });
+
 export async function titles(parts: string[], query: URLSearchParams, env: Env, ctx: ExecutionContext, country: string, tried: Source[] = []): Promise<Response> {
   const [what, number, sub, last] = parts;
   const [, tmdbId] = /^picture\/of\/((?:movie|tv)\/\d{1,10})$/.exec(parts.join("/")) ?? [];
   if (tmdbId) {
     const to = await cached(`titles-6/poster/${tmdbId}`, 7 * 24 * HOUR, ctx, async () => (await pictureOf(tmdbId, "poster", env, ctx)) ?? null);
-    return to ? new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "public, max-age=604800" } }) : Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
+    return to ? toPicture(to, 604_800) : Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
   }
   if (what === "picture") return traktPicture(parts.slice(1).join("/"), ctx);
   const { key: client, now } = await traktKey(env, ctx);

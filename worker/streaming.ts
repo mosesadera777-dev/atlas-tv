@@ -6,7 +6,7 @@ import { SERVICES, type Arrival, type Edition, type FreeList, type Offer, type S
 import type { TitleCard, TitleDetail } from "../src/lib/titles.ts";
 import { guide, trailerList } from "./lists.ts";
 import { cached } from "./cache.ts";
-import { freeAtTmdb, mazeEpisodeCard, pictureOf } from "./titles.ts";
+import { freeAtTmdb, mazeEpisodeCard, pictureOf, toPicture } from "./titles.ts";
 import type { Env } from "./videos.ts";
 
 /*
@@ -367,7 +367,7 @@ export async function streaming(path: string, env: Env, ctx: ExecutionContext, c
           })
         : null;
     if (!to) return Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
-    return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "public, max-age=86400" } });
+    return toPicture(to, 86_400);
   }
   if (store) {
     const res = await store.fetch(`https://memory/edition?country=${country.toLowerCase()}`);

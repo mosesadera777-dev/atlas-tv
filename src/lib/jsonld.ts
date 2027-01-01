@@ -18,7 +18,7 @@ export const website = (): JsonLdNode => ({
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: SITE_NAME,
-  url: SITE_URL,
+  url: absoluteUrl(),
   description: SITE_DESCRIPTION,
   inLanguage: "en",
 });
