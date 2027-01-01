@@ -1317,7 +1317,7 @@
  "TVS.st": [
   "UC1BL0NBJgR5Ud-smXo3gfyQ",
   "UCwLH_V1ZN7g6N1cfZ5SKj3Q",
-  "@TVSSaoTome"
+  "@jornaltvs"
  ],
  "TVTimorLeste.tl": [
   "UCtwMP_IzEm3r9PDuaYRUKLA"
@@ -1518,5 +1518,8 @@
  "eNewsChannelAfrica.za": [
   "@eNCAnews",
   "@encanewsSA"
+ ],
+ "OmanTV.om": [
+  "UC2BdhpyHKRs9vLeuogWQ6mw"
  ]
 }
