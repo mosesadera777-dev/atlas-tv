@@ -1,0 +1,107 @@
+{
+ "syncedAt": "2027-01-01",
+ "asked": [
+  "RTS1.sn",
+  "CRTV.cm",
+  "BeninTV.bj",
+  "NBC1.na",
+  "AITInternational.ng"
+ ],
+ "found": {
+  "RTS1.sn": {
+   "tube": "UC3Pwur55-OPFYDN_xg6JR_w",
+   "by": "search",
+   "links": false,
+   "name": "RTS - RADIO TÉLÉVISION SÉNÉGALAISE",
+   "country": "SN",
+   "about": "Radiodiffusion Télévision Sénégalaise Le public, notre raison d'être",
+   "followers": 1580000,
+   "videos": 27805,
+   "usable": 40,
+   "newest": "2027-01-01",
+   "minutes": 28,
+   "titles": [
+    "LE JT 13H DES REGIONS - VENDREDI 01 JANVIER 2027",
+    "AL BAYAAN - VENDREDI 01 JANVIER 2027",
+    "AL MINBAR -  VENDREDI 01 JANVIER 2027",
+    "AL MIZAAN - VENDREDI 01 JANVIER 2027"
+   ]
+  },
+  "CRTV.cm": {
+   "tube": "UC-uBXyy_hbSMvF38s7Tebrw",
+   "by": "search",
+   "links": false,
+   "name": "INFOS 237 NEWS",
+   "country": "FR",
+   "about": "Salut à toutes et à tous. Bienvenue dans la chaine ''INFOS 237 NEWS''. Ici, vous retrouverez des informations générales, Reportages, Documentaires, Magazines, É",
+   "followers": 210000,
+   "videos": 15357,
+   "usable": 26,
+   "newest": "2026-12-31",
+   "minutes": 19,
+   "titles": [
+    "DISCOURS DE FIN D’ANNÉE DU CHEF DE L’ÉTAT À  LA NATION - 31 DÉCEMBRE 2026 (VERSION ANGLAISE)",
+    "DISCOURS DE FIN D’ANNÉE DU CHEF DE L’ÉTAT À  LA NATION - 31 DÉCEMBRE 2026 (VERSION FRANÇAISE)",
+    "BOUSCULADE AU STADE MILITAIRE DE YAOUNDÉ : LES GESTES SIMPLES QUI SAUVENT",
+    "YAOUNDÉ IV : LE BUDGET 2027 ADOPTÉ"
+   ]
+  },
+  "BeninTV.bj": {
+   "tube": "UCmPXzeJaO7nrA87GIz3N6wQ",
+   "by": "search",
+   "links": true,
+   "name": "BENIN TV",
+   "country": "BJ",
+   "about": "Chaine officielle de Benin TV, la télévision nationale du Bénin.\n\nSur cette chaîne :\nLe journal télévisé du soir et du midi\nLes replays de vos émissions favorit",
+   "followers": 459000,
+   "videos": 42410,
+   "usable": 36,
+   "newest": "2027-01-01",
+   "minutes": 24,
+   "titles": [
+    "Nouvel An : le maire Gnacadja présente ses vœux aux Cotonois | Bénin TV | 01 janvier 2027",
+    "Réveillon 2027 : la célébration dans les églises de Cotonou | Bénin TV | 01 janvier 2027",
+    "Réveillon de l’an : les fidèles chrétiens de Parakou dans la prière | Bénin TV | 01 janvier 2027",
+    "Sport béninois : le bilan d'une année 2026 encourageante | Bénin TV | 31 décembre 2026"
+   ]
+  },
+  "NBC1.na": {
+   "tube": "UCvQbrQHNdcofvya0aG7jEjA",
+   "by": "search",
+   "links": false,
+   "name": "NBC Digital News",
+   "country": "ZA",
+   "about": "The NBC was established in line with the Namibian Broadcasting Act, Act 9 of 1991. In terms of this act the NBC is a juristic person. Its main vision is to be t",
+   "followers": 233000,
+   "videos": 55625,
+   "usable": 30,
+   "newest": "2027-01-01",
+   "minutes": 53,
+   "titles": [
+    "NEIGHBOURHOOD WATCH TEAMS BOOST HOLIDAY SAFETY - nbc",
+    "OKONDAURIE WOMEN KEEP GENERATIONAL FARMING TRADITIONS ALIVE - nbc",
+    "FUEL PRICE UPDATE - 31 December 2026",
+    "City of Windhoek New Year’s Bash 2026 – Welcoming 2027!"
+   ]
+  },
+  "AITInternational.ng": {
+   "tube": "UCBJvTeuSKEpZZV3E5EKEd4g",
+   "by": "search",
+   "links": false,
+   "name": "Africa Independent Television",
+   "country": "NG",
+   "about": "30 Years of Greatness",
+   "followers": 14600,
+   "videos": 7754,
+   "usable": 35,
+   "newest": "2027-01-01",
+   "minutes": 24,
+   "titles": [
+    "ADC, APC Trade Words Over Deadly Koton Karfe Attack In Kogi State",
+    "Education Gets Highest Allocation As Kaduna Gov. Sani Signs 2027 Budget",
+    "NDC Confirms Names Of Its Over 100 Candidates Not On INEC Portal",
+    "Cross River State Targets 10,000 Jobs With Int'l Agric Investment Initiative"
+   ]
+  }
+ }
+}
