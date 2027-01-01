@@ -1,0 +1,1299 @@
+
+### GBCTV.gi https://www.gbc.gi/watch-live/player
+  200  "Watch Live Player"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.gbc.gi/watch-live/player
+    204 https://analytics.google.com/g/collect?v=2&tid=G-V9R706YX7P&gtm=45je6cg1v899726509za208zd899726509xf1&_p=1798806625597&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGA&cid=1820254445.1798806626&frm=0&pscdl=noapi&rcb=16&sr=1280x900&uaa=x86&uab=64&uafvl=Google%25
+    200 https://c0.adalyser.com/tracking/track/v3/p?stm=1798806626272&e=lce1&url=https%3A%2F%2Fwww.gbc.gi%2Fwatch-live%2Fplayer&cid=gibraltar&p=%7B%22et%22%3A1798806626267%2C%22nr%22%3A%22New%22%2C%22cg%22%3A%22Direct%22%2C%22dt%22%3A%22desktop%22%2C%22so%22%3A%22dire
+    204 https://analytics.google.com/g/collect?v=2&tid=G-V9R706YX7P&gtm=45je6cg1v899726509za200zd899726509xf1&_p=1798806625597&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAGQ&ae=a&cid=1820254445.1798806626&frm=0&pscdl=noapi&rcb=16&sr=1280x900&uaa=x86&uab=64&uafvl=Google%2520
+  LINKS
+     -> https://www.gbc.gi/watch-live/player
+     -> https://www.gbc.gi/watch-live/player
+
+### NBCTV.pg https://www.nbc.com.pg/watch
+  200  "Watch Live - NBC PNG"
+  VIDEO none
+  FRAMES https://player.castr.com/d_1b58545072fd11eea33143407801abb7
+  ASKED
+    200 https://player.castr.com/d_1b58545072fd11eea33143407801abb7
+    200 https://player.castr.com/9v6h/
+    200 https://player.castr.com/9v6h/PVcQpvU6ui-c2ifOafWMk6_ot_-tiP7XiGGLNveU-bOat0f9z9A
+    200 https://player.castr.com/9v6h/PVcQpvU6vFX52yy_D_L15q7pt_-tiP7XiGGLNveU-bOat0f9z9A
+    200 https://player.castr.com/9v6h/PVcQpvU6vFX52yyyC_n2463tt_-tiP7XiGGLNveU-bOat0f9z9A
+    204 https://player.castr.com/cdn-cgi/rum?
+  LINKS
+    Skip to content -> https://www.nbc.com.pg/watch#main-content
+    Watch Live -> https://www.nbc.com.pg/watch
+    Listen Live -> https://www.nbc.com.pg/listen
+    TV -> https://www.nbc.com.pg/tv
+    Watch -> https://www.nbc.com.pg/watch
+    TV -> https://www.nbc.com.pg/tv
+    Watch -> https://www.nbc.com.pg/watch
+    TV Updates -> https://www.nbc.com.pg/tv
+    More TV -> https://www.nbc.com.pg/tv
+    Go to TV -> https://www.nbc.com.pg/tv
+    TV updates -> https://www.nbc.com.pg/tv
+    Watch NBC TV -> https://www.nbc.com.pg/watch
+    Back to content ↑ -> https://www.nbc.com.pg/watch#main-content
+
+### TTV1.sb https://www.ttv.sb/live-stream/
+  200  "Live Stream"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.ttv.sb/live-stream/
+  LINKS
+     -> https://www.ttv.sb/
+    TV Guide -> https://www.ttv.sb/tv-guide/
+    Programmes -> https://www.ttv.sb/programmes/
+    TTV Plus -> https://www.ttv.sb/ttv-plus/
+    Stream -> https://www.ttv.sb/live-stream/
+    FAQs -> https://www.ttv.sb/faqs/
+    Advertise -> https://www.ttv.sb/advertise/
+    About -> https://www.ttv.sb/about-us/
+    Contact -> https://www.ttv.sb/contact/
+    Facebook -> https://www.facebook.com/TTV-Solomon-Islands-237137933571476/
+     -> https://www.ttv.sb/
+     -> https://www.facebook.com/TTV-Solomon-Islands-237137933571476/
+    TV Guide -> https://www.ttv.sb/tv-guide/
+    Programmes -> https://www.ttv.sb/programmes/
+    TTV Plus -> https://www.ttv.sb/ttv-plus/
+    Stream -> https://www.ttv.sb/live-stream/
+    FAQs -> https://www.ttv.sb/faqs/
+    Advertise -> https://www.ttv.sb/advertise/
+    About -> https://www.ttv.sb/about-us/
+    Contact -> https://www.ttv.sb/contact/
+    www.ttv.sb/ttv-now -> https://www.ttv.sb/
+    info@ttv.sb -> mailto:info@ttv.sb
+    Report a fault -> https://www.ttv.sb/contact/
+    Coverage details -> https://www.ttv.sb/about-us/
+    FAQ's -> https://www.ttv.sb/faqs/
+
+### Landeskanal.li https://www.landeskanal.li/stream-live.aspx
+  200  "Liechtensteiner Landeskanal"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.landeskanal.li/stream-live.aspx
+    204 https://matomo.gmg.biz/matomo.php?action_name=Liechtensteiner%20Landeskanal&idsite=5&rec=1&r=908678&h=12&m=30&s=27&url=https%3A%2F%2Fwww.landeskanal.li%2Fstream-live.aspx&_id=fc89e0db9be355f4&_idn=1&send_image=0&_refts=0&pv_id=3LZAlO&pf_net=369&pf_srv=240&pf_t
+  LINKS
+    Hintergrundinfos -> https://www.landeskanal.li/stream-live.aspx#info-dialog
+    Hilfe -> https://www.landeskanal.li/stream-live.aspx#hilfe-dialog
+    Kontakt -> https://www.landeskanal.li/stream-live.aspx#kontakt-dialog
+    Live -> https://www.landeskanal.li/stream-live.aspx
+    TV -> https://www.landeskanal.li/tv.aspx
+     -> https://www.landeskanal.li/stream-live.aspx#live-dialog
+
+### RTBAneka.bn https://www.rtbgo.bn/live
+  200  "RTBGo"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.rtbgo.bn/live
+    200 https://rtb-prod-player.glueapi.io/latest/js/gluePlyrAPI_rtbgo.js
+  LINKS
+    Live TV -> https://www.rtbgo.bn/live
+    TV -> https://www.rtbgo.bn/live
+
+### RTBSukmaindera.bn https://www.rtbgo.bn/live/SUKMAINDERA
+  200  "RTBGo"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.rtbgo.bn/live/SUKMAINDERA
+    200 https://rtb-prod-player.glueapi.io/latest/js/gluePlyrAPI_rtbgo.js
+  LINKS
+    Live TV -> https://www.rtbgo.bn/live
+    TV -> https://www.rtbgo.bn/live
+
+### Landeskanal.li https://www.landeskanal.li/tv.aspx
+  200  "Liechtensteiner Landeskanal"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+    Hintergrundinfos -> https://www.landeskanal.li/tv.aspx#info-dialog
+    Hilfe -> https://www.landeskanal.li/tv.aspx#hilfe-dialog
+    Kontakt -> https://www.landeskanal.li/tv.aspx#kontakt-dialog
+    Live -> https://www.landeskanal.li/stream-live.aspx
+    TV -> https://www.landeskanal.li/tv.aspx
+    Hintergrundinfos -> https://www.landeskanal.li/tv.aspx#divInfo
+    Hilfe -> https://www.landeskanal.li/tv.aspx#divHilfe
+    Rechtshinweis -> https://www.landeskanal.li/tv.aspx#divRecht
+    Kontakt -> https://www.landeskanal.li/tv.aspx#divKontakt
+     -> https://www.landeskanal.li/tv.aspx#live-dialog
+
+### RTB.bn https://www.rtb.gov.bn/tv
+  200 -> https://www.rtb.gov.bn/tv/ "Television | RTB"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+    Melayu -> https://www.rtb.gov.bn/tv/?lang=ms
+    English -> https://www.rtb.gov.bn/tv/?lang=en
+    Television -> https://www.rtb.gov.bn/tv
+    Government Directory -> https://www.rtb.gov.bn/
+    Gov.bn Directory -> https://www.gov.bn/SitePages/Directory.aspx
+    Television -> https://www.rtb.gov.bn/tv
+    Government Directory -> https://www.rtb.gov.bn/
+    Gov.bn Directory -> https://www.gov.bn/SitePages/Directory.aspx
+    RTBGo -> https://www.rtbgo.bn/live
+    Biz Brunei -> https://www.rtb.gov.bn/tv/Biz%20Brunei
+
+### EMTV.pg https://emtv.com.pg/live/
+  200 -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/ "Live Christmas Inflight Entertainment for PNG Air Flights — EMTV ONLINE"
+  VIDEO none
+  FRAMES none
+  ASKED
+    301 https://emtv.com.pg/live/
+    200 https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/
+  LINKS
+    GOLIN KOBLAKU TRIBE RECONCILED AFTER DEC -> https://emtv.com.pg/golin-koblaku-tribe-reconciled-after-decades-of-division/
+    Log In -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+    Random Article -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/?random-post=1
+    Sidebar -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+    Menu -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+     -> https://emtv.com.pg/
+    Search for -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+    Home -> https://emtv.com.pg/
+    News -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+    International News -> https://emtv.com.pg/category/international-news/
+    National News -> https://emtv.com.pg/category/national-news/
+    Regional News -> https://emtv.com.pg/category/regional-news/
+    Sports -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+    Football -> https://emtv.com.pg/category/sports-recreation/football/
+    Rugby League -> https://emtv.com.pg/category/sports-recreation/rugby-league/
+    Rugby Union -> https://emtv.com.pg/category/sports-recreation/rugby-union/
+    Volleyball -> https://emtv.com.pg/category/sports-recreation/volleyball/
+    Cricket -> https://emtv.com.pg/category/sports-recreation/cricket/
+    Videos -> https://emtv.com.pg/category/national-emtv-news/
+    TV GUIDE -> https://emtv.com.pg/tv-schedule/
+    TV Schedule -> https://emtv.com.pg/category/entertainment-media/tv-schedule/
+    Programs -> https://emtv.com.pg/live-christmas-inflight-entertainment-for-png-air-flights/#
+    Infocus -> https://emtv.com.pg/category/programs-shows/infocus/
+    Haus & Home -> https://emtv.com.pg/category/programs-shows/haus-home/
+    Kids Kona -> https://emtv.com.pg/category/programs-shows/kids-kona/
+
+### AndorraTV.ad https://www.rtva.ad/en-directe
+  404  ""
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.rtva.ad/_next/static/78195b6032faea6eb283fff1291844b9906226c7/_buildManifest.js
+    200 https://www.rtva.ad/_next/static/78195b6032faea6eb283fff1291844b9906226c7/_ssgManifest.js
+  LINKS
+
+
+### AndorraTV.ad https://www.rtva.ad/televisio/en-directe
+  404  ""
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.rtva.ad/_next/static/78195b6032faea6eb283fff1291844b9906226c7/_buildManifest.js
+    200 https://www.rtva.ad/_next/static/78195b6032faea6eb283fff1291844b9906226c7/_ssgManifest.js
+  LINKS
+
+
+### AndorraTV.ad https://www.rtva.ad/en-directe/infoneu-l-estat-de-les-pistes-en-directe-02-01-2027
+  200  "INFONEU - L'estat de les pistes en directe - 02/01/2027"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.rtva.ad/_next/static/78195b6032faea6eb283fff1291844b9906226c7/_buildManifest.js
+    200 https://www.rtva.ad/_next/static/78195b6032faea6eb283fff1291844b9906226c7/_ssgManifest.js
+  LINKS
+
+
+### ERiTV1.er https://www.dendenmedia.com/eritv/
+  200  "ERi-TV LIVE – Denden Media"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.dendenmedia.com/wp-content/plugins/presto-player/src/player/player-static.js?ver=1759189004
+    200 https://www.dendenmedia.com/wp-content/plugins/presto-player/dist/components/web-components/web-components.esm.js?ver=1759189004
+    200 https://www.dendenmedia.com/wp-content/plugins/presto-player/dist/components/web-components/p-BxRAfMA5.js
+  LINKS
+    ERi-TV LIVE -> https://www.dendenmedia.com/eritv/
+    ERi-TV LIVE -> https://www.dendenmedia.com/eritv/
+    ERi-TV LIVE -> https://www.dendenmedia.com/eritv/
+    Log in here -> https://www.dendenmedia.com/login/?redirect_to=https%3A%2F%2Fwww.dendenmedia.com%2Feritv%2F
+    ERi-TV LIVE -> https://www.dendenmedia.com/eritv/
+
+### TVMonaco.mc https://videos.tvmonaco.com/live
+  200 -> https://videos.tvmonaco.com/ "TVMonaco"
+  VIDEO none
+  FRAMES https://gum.criteo.com/syncframe?topUrl=videos.tvmonaco.com&origin=onetag&ceid=3c8e14b4-f148-45e0-a1e7-db6543a5d4e9&page_view_id=b07403b6-0bb9-46dd-9388-4e8cabeb18b5#{%22
+  ASKED
+    200 https://videos.tvmonaco.com/live
+     https://stream.aidemsrv.com/lib/stream.js
+  LINKS
+     -> https://www.youtube.com/@tv.monaco
+     -> https://twitter.com/tvmonaco_tv
+
+### BBSTV.bt https://www.bbs.bt/tv-channel-2/
+  200  "TV Channel 2 - Your Trusted Source for Real-Time News"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+    ENG -> https://www.bbs.bt/tv-channel-2/#
+    DZO -> https://www.bbs.bt/tv-channel-2/#
+    More -> https://www.bbs.bt/tv-channel-2/#
+    Programme -> https://www.bbs.bt/tv-channel-2/
+    Radio Live -> https://www.bbs.bt/radio-streaming/
+     -> https://www.bbs.bt/tv-channel-2/#
+    More -> https://www.bbs.bt/tv-channel-2/#
+    Programme -> https://www.bbs.bt/tv-channel-2/
+     -> https://www.bbs.bt/tv-channel-2/#
+     -> https://www.bbs.bt/tv-channel-2/#
+    LATEST STREAM 𝐍𝐚𝐭𝐢𝐨𝐧𝐚𝐥 𝐑𝐞𝐜𝐨� -> https://www.youtube.com/watch?v=4AX7SjlqkIc
+    1:20:16 𝗧𝗵𝗲 𝗖𝗹𝗼𝘀𝗶𝗻𝗴 𝗖𝗲𝗿𝗲𝗺 -> https://www.youtube.com/watch?v=NyESbm-VwBM
+    5:58:26 𝗦𝗜𝗫𝗧𝗛 𝗦𝗘𝗦𝗦𝗜𝗢𝗡 𝗢𝗙 � -> https://www.youtube.com/watch?v=dNoLrem2-vA
+    3:42:59 𝗦𝗜𝗫𝗧𝗛 𝗦𝗘𝗦𝗦𝗜𝗢𝗡 𝗢𝗙 � -> https://www.youtube.com/watch?v=EvIqe1OYOGc
+    Playlist Tech Talk Watch -> https://www.youtube.com/playlist?list=PLJhg0gtrrDFY
+    Playlist National day 2026 Quiz Watch -> https://www.youtube.com/playlist?list=PLArUcMOIG9Dk
+    Playlist Rangi Bhuzhi, Rangi Norbu Watch -> https://www.youtube.com/playlist?list=PLBDhe1_mGm78
+    Playlist U-Turn: The Change Watch -> https://www.youtube.com/playlist?list=PLZkuZeY2Vwk0
+    Playlist 108 Live streaming 1/11/26 Watc -> https://www.youtube.com/playlist?list=PLN5ZYifQvrMY
+    2:39:51 𝐍𝐚𝐭𝐢𝐨𝐧𝐚𝐥 𝐑𝐞𝐜𝐨𝐯𝐞𝐫� -> https://www.youtube.com/watch?v=4AX7SjlqkIc
+    1:20:16 𝗧𝗵𝗲 𝗖𝗹𝗼𝘀𝗶𝗻𝗴 𝗖𝗲𝗿𝗲𝗺 -> https://www.youtube.com/watch?v=NyESbm-VwBM
+    5:58:26 𝗦𝗜𝗫𝗧𝗛 𝗦𝗘𝗦𝗦𝗜𝗢𝗡 𝗢𝗙 � -> https://www.youtube.com/watch?v=dNoLrem2-vA
+    3:42:59 𝗦𝗜𝗫𝗧𝗛 𝗦𝗘𝗦𝗦𝗜𝗢𝗡 𝗢𝗙 � -> https://www.youtube.com/watch?v=EvIqe1OYOGc
+    2:03:50 𝗦𝗜𝗫𝗧𝗛 𝗦𝗘𝗦𝗦𝗜𝗢𝗡 𝗢𝗙 � -> https://www.youtube.com/watch?v=2EWjUl1e5Y8
+    1:00:05 TROWA REVIEW | NAMLING BRAK 9d a -> https://www.youtube.com/watch?v=WSryGZvbD94
+
+### TVMaldives.mv https://maldivestv.mv/live
+  522  "maldivestv.mv | 522: Connection timed out"
+  VIDEO none
+  FRAMES none
+  ASKED
+    522 https://maldivestv.mv/live
+  LINKS
+    cloudflare.com -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+     -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+    Cloudflare -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+    Cloudflare -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+
+### TVMaldives.mv https://maldivestv.mv/
+  522  "maldivestv.mv | 522: Connection timed out"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+    cloudflare.com -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+     -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+    Cloudflare -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+    Cloudflare -> https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=maldivestv.mv
+
+### KTV1.kw https://www.kuwaittv.gov.kw/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.kuwaittv.gov.kw/ -> chrome-error://chromewebdata/ "www.kuwaittv.gov.kw"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### KTV1.kw https://www.media.gov.kw/LiveTV.aspx
+  200 -> https://www.media.gov.kw/Error.html?aspxerrorpath=/LiveTV.aspx "وزارة الاعلام"
+  VIDEO none
+  FRAMES none
+  ASKED
+    302 https://www.media.gov.kw/LiveTV.aspx
+    200 https://www.media.gov.kw/Error.html?aspxerrorpath=/LiveTV.aspx
+  LINKS
+
+
+### LNTV1.la https://lntv.gov.la/live
+  404  "404 Not Found"
+  VIDEO none
+  FRAMES none
+  ASKED
+    404 https://lntv.gov.la/live
+  LINKS
+
+
+### RTHKTV32.hk https://www.rthk.hk/tv/dtt32
+  200  "香港電台網站 : 電視"
+  VIDEO blob:https://www.rthk.hk/de532945-130f-41dd-8923-431e1d1647ce t=0.0 0x0
+  FRAMES none
+  ASKED
+    200 https://www.rthk.hk/js/jwplayer/v8246/jwplayer.js
+  LINKS
+    取得 -> https://www.rthk.hk/tv/dtt32#
+     -> https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt32
+     -> https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt32
+     -> https://api.whatsapp.com/send?text=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt32
+     -> https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt32
+     -> https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt32
+    ENG -> https://www.rthk.hk/tv/dtt32?lang=en
+    繁 -> https://www.rthk.hk/tv/dtt32?lang=zh-hant
+    簡 -> https://gbcode.rthk.hk/TuniS/www.rthk.hk/tv/dtt32
+    電視在新分頁開啟 -> https://www.rthk.hk/tv
+    無障礙播放器在新分頁開啟 -> https://programme.rthk.hk/channel/radio/player_live_txt.php
+    2027維也納愛樂新年音樂會 -> https://www.rthk.hk/tv/dtt31/programme/2027viennapnyc
+    時事脈動 -> https://www.rthk.hk/tv/dtt32/programme/thecurrent
+     -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1134001
+    周末大電影：絕世好B -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1134001
+    星期六晚上 9:30 -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1134001
+     -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1138846
+    周末大電影：飛馳人生 -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1138846
+    星期日晚 9:30 -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1138846
+     -> https://www.rthk.hk/tv/dtt32/programme/onbroadcastdrive
+    廣播道會客室 -> https://www.rthk.hk/tv/dtt32/programme/onbroadcastdrive
+    星期五晚7:30 -> https://www.rthk.hk/tv/dtt32/programme/onbroadcastdrive
+     -> https://www.rthk.hk/tv/dtt31/programme/artsonair_openstage/episode/1140929
+    演藝盛薈．開放舞台：美麗香港2.0 跨界中西音樂匯演 -> https://www.rthk.hk/tv/dtt31/programme/artsonair_openstage/episode/1140929
+    星期日下午3:30 -> https://www.rthk.hk/tv/dtt31/programme/artsonair_openstage/episode/1140929
+
+### RTHKTV31.hk https://www.rthk.hk/tv/dtt31
+  200  "香港電台網站 : 電視"
+  VIDEO blob:https://www.rthk.hk/239f5286-9abf-4d6e-9395-6cbebb556f43 t=0.0 0x0
+  FRAMES none
+  ASKED
+    200 https://www.rthk.hk/js/jwplayer/v8246/jwplayer.js
+  LINKS
+    取得 -> https://www.rthk.hk/tv/dtt31#
+     -> https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt31
+     -> https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt31
+     -> https://api.whatsapp.com/send?text=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt31
+     -> https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt31
+     -> https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.rthk.hk%2Ftv%2Fdtt31
+    ENG -> https://www.rthk.hk/tv/dtt31?lang=en
+    繁 -> https://www.rthk.hk/tv/dtt31?lang=zh-hant
+    簡 -> https://gbcode.rthk.hk/TuniS/www.rthk.hk/tv/dtt31
+    電視在新分頁開啟 -> https://www.rthk.hk/tv
+    無障礙播放器在新分頁開啟 -> https://programme.rthk.hk/channel/radio/player_live_txt.php
+    2027維也納愛樂新年音樂會 -> https://www.rthk.hk/tv/dtt31/programme/2027viennapnyc
+    時事脈動 -> https://www.rthk.hk/tv/dtt32/programme/thecurrent
+     -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1134001
+    周末大電影：絕世好B -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1134001
+    星期六晚上 9:30 -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1134001
+     -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1138846
+    周末大電影：飛馳人生 -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1138846
+    星期日晚 9:30 -> https://www.rthk.hk/tv/dtt31/programme/weekendmovies/episode/1138846
+     -> https://www.rthk.hk/tv/dtt32/programme/onbroadcastdrive
+    廣播道會客室 -> https://www.rthk.hk/tv/dtt32/programme/onbroadcastdrive
+    星期五晚7:30 -> https://www.rthk.hk/tv/dtt32/programme/onbroadcastdrive
+     -> https://www.rthk.hk/tv/dtt31/programme/artsonair_openstage/episode/1140929
+    演藝盛薈．開放舞台：美麗香港2.0 跨界中西音樂匯演 -> https://www.rthk.hk/tv/dtt31/programme/artsonair_openstage/episode/1140929
+    星期日下午3:30 -> https://www.rthk.hk/tv/dtt31/programme/artsonair_openstage/episode/1140929
+
+### HOYTV.hk https://hoy.tv/live
+  200 -> https://hoy.tv/live?channel_no=77 "77 - HOY 77 | HOY 直播節目"
+  VIDEO blob:https://hoy.tv/fc74392f-ec32-4aba-892c-8c2089d44ff3 t=0.0 0x0
+  FRAMES none
+  ASKED
+    200 https://hoy.tv/live
+    200 https://hoy.tv/_next/static/chunks/pages/live-59cabb6799f30eec.js
+    200 https://hoy.tv/_next/static/Qs5lsEoQ7Ehij5vwk8g3t/_buildManifest.js
+    200 https://hoy.tv/_next/static/Qs5lsEoQ7Ehij5vwk8g3t/_ssgManifest.js
+    200 https://api2.hoy.tv/api/v3/a/liveCheckout/2
+    200 https://hoy.tv/_next/data/Qs5lsEoQ7Ehij5vwk8g3t/live.json?channel_no=77
+    200 https://s0.2mdn.net/instream/video/client.js
+    403 [cors https://hoy.tv] https://ch77-live-stream.hoy.tv/ch77/index-fhd.m3u8?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9jaDc3LWxpdmUtc3RyZWFtLmhveS50di9jaDc3LyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE4MDA1NTkyMTh9fX1dfQ__&Key-Pair-Id=KUR5713E47IH7&Si
+    204 https://analytics.google.com/g/collect?v=2&tid=G-D183H4M0GN&gtm=45je6cg1h1v9164449867za200zd9164449867xf1&_p=1798806666138&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGQ&_fid=dJQKf0Jj1oiOFfDrbIuNd7&cid=1960160035.1798806666&frm=0&pscdl=noapi&rcb=1&sr=1280x900&uaa=x8
+  LINKS
+     -> https://hoy.tv/
+    推薦 -> https://hoy.tv/
+    節目 -> https://hoy.tv/program
+    推薦節目表 -> https://hoy.tv/event_calendar
+    HOY 節目表 -> https://hoy.tv/program_guide
+    傳媒通訊 -> https://hoy.tv/press_release
+    傳送模式 -> https://hoy.tv/spectrum
+    登入/ 註冊 -> https://hoy.tv/login?redirect=/live?channel_no=77
+
+### LaoStarTV.la https://laostartv.com/
+  200  ""
+  VIDEO none
+  FRAMES https://api.youcangetwomen.com/
+  ASKED
+
+  LINKS
+    米兰体育·网站登录入口-米兰online(中国) -> https://laostartv.com/
+     -> https://laostartv.com/
+    网站首页 -> https://laostartv.com/
+    关于我们 -> https://laostartv.com/content-gywm.html
+    产品展示 -> https://laostartv.com/chanpin-cpzs.html
+    齿轮 -> https://laostartv.com/chanpin-cl.html
+    锥齿 -> https://laostartv.com/chanpin-zc.html
+    中央大齿轮 -> https://laostartv.com/chanpin-zydcl.html
+    直齿 -> https://laostartv.com/chanpin-zc.html
+    斜齿 -> https://laostartv.com/chanpin-xc.html
+    减速齿 -> https://laostartv.com/chanpin-jsc.html
+    花键轴 -> https://laostartv.com/chanpin-hjz.html
+    花键齿 -> https://laostartv.com/chanpin-hjc.html
+    动态资讯 -> https://laostartv.com/news-dtzx.html
+    生产工艺 -> https://laostartv.com/picture-scgy.html
+    企业文化 -> https://laostartv.com/content-qywh.html
+    联系我们 -> https://laostartv.com/content-lxwm.html
+     -> https://laostartv.com/
+     -> https://laostartv.com/
+    Previous -> https://laostartv.com/#carousel-top
+    Next -> https://laostartv.com/#carousel-top
+    关于我们 -> https://laostartv.com/content-gywm.html
+    产品展示 -> https://laostartv.com/content-gywm.html
+    动态资讯 -> https://laostartv.com/content-gywm.html
+    联系我们 -> https://laostartv.com/content-gywm.html
+
+### TVZimbo.ao https://tvzimbo.co.ao/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvzimbo.co.ao/ -> chrome-error://chromewebdata/ "tvzimbo.co.ao"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### TPA1.ao https://www.tpa.ao/ao/
+  page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://www.tpa.ao/ao/ -> chrome-error://chromewebdata/ "Privacy error"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### ParliamentofFiji.fj https://www.parliament.gov.fj/livestream/
+  page.goto: Timeout 35000ms exceeded. -> https://fijiparliamentlive.com/ "Laravel"
+  VIDEO none
+  FRAMES none
+  ASKED
+    301 https://www.parliament.gov.fj/livestream/
+  LINKS
+
+
+### ENTV.dz https://www.entv.dz/live/
+  403  "This site can't be reached"
+  VIDEO none
+  FRAMES none
+  ASKED
+    403 https://www.entv.dz/live/
+  LINKS
+    Reload -> https://www.entv.dz/live/
+
+### ENTV.dz https://www.entv.dz/
+  403  "This site can't be reached"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+    Reload -> https://www.entv.dz/
+
+### CubavisionInternacional.cu https://www.cubavisioninternacional.icrt.cu/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.cubavisioninternacional.icrt.cu/ -> chrome-error://chromewebdata/ "www.cubavisioninternacional.icrt.cu"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### GRTSTelevision.gm https://grts.gm/live
+  404  "Not Found"
+  VIDEO none
+  FRAMES none
+  ASKED
+    404 https://grts.gm/live
+  LINKS
+
+
+### GRTSTelevision.gm https://www.grts.gm/
+  200  "GRTS - Gambia Radio and Television Services - Home"
+  VIDEO none
+  FRAMES https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100066580428893%2Fvideos%2F1412213680389896%2F&width=1280
+  ASKED
+    200 https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100066580428893%2Fvideos%2F1412213680389896%2F&width=1280
+  LINKS
+    TV Catch up on GRTS TV bulletins -> https://www.facebook.com/grts.gm/videos/931640168260701
+    Radio National Radio. Listen Live -> https://www.facebook.com/100063656929366/videos/930414381589321
+    GRTS TV -> https://www.grts.gm/news-article-list/grts-tv
+    TV Catch up on GRTS TV bulletins -> https://www.grts.gm/#
+    Radio National Radio. Listen Live -> https://www.grts.gm/#
+     -> https://www.grts.gm/news-article-details/grts-tv/grts-moves-to-new-satellite-frequency
+     -> https://www.grts.gm/news-article-details/grts-tv/grts-moves-to-new-satellite-frequency
+    GRTS MOVES TO NEW SATELLITE FREQUENCY -> https://www.grts.gm/news-article-details/grts-tv/grts-moves-to-new-satellite-frequency
+    Continue Reading >> -> https://www.grts.gm/news-article-details/grts-tv/grts-moves-to-new-satellite-frequency
+    GRTS -> https://www.grts.gm/news-article-details/grts-tv/grts-moves-to-new-satellite-frequency
+    See More >> -> https://www.grts.gm/news-article-list/grts-tv
+    GRTS LIVE -> https://www.grts.gm/news-article-details/grts-tv/grts-live
+    Continue Reading >> -> https://www.grts.gm/news-article-details/grts-tv/grts-live
+    GRTS -> https://www.grts.gm/news-article-details/grts-tv/grts-live
+     -> https://www.grts.gm/news-article-details/sports/nyimansata-jawneh-keeps-gambias-athletics-hopes-alive-in-glasgow
+     -> https://www.grts.gm/news-article-details/sports/nyimansata-jawneh-keeps-gambias-athletics-hopes-alive-in-glasgow
+    NYIMANSATA JAWNEH KEEPS GAMBIA'S ATHLETI -> https://www.grts.gm/news-article-details/sports/nyimansata-jawneh-keeps-gambias-athletics-hopes-alive-in-glasgow
+    Continue Reading >> -> https://www.grts.gm/news-article-details/sports/nyimansata-jawneh-keeps-gambias-athletics-hopes-alive-in-glasgow
+    Essa Jallow -> https://www.grts.gm/news-article-details/sports/nyimansata-jawneh-keeps-gambias-athletics-hopes-alive-in-glasgow
+
+### TVCubana.cu https://www.tvcubana.icrt.cu/
+  200  "Inicio | Televisión Cubana"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.tvcubana.icrt.cu/assets/player-DKMnkwtf.js
+  LINKS
+    Tv-Historias -> https://www.tvcubana.icrt.cu/secciones/seccion-historia
+    Cubavisión -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision
+    Telerebelde -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/telerebelde
+    Canal Educativo -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/educativo
+    Canal Educativo 2 -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/educativo2
+    Multivisión -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/multivision
+    Cubavisión Internacional -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cvi
+    Canal Caribe -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/caribe
+    Canal Habana -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/habana
+    Clave -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/clave
+    Tv-Historias -> https://www.tvcubana.icrt.cu/secciones/seccion-historia
+    Cubavisión -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision
+    Telerebelde -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/telerebelde
+    Canal Educativo -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/educativo
+    Canal Educativo 2 -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/educativo2
+    Multivisión -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/multivision
+    Cubavisión Internacional -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cvi
+    Canal Caribe -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/caribe
+    Canal Habana -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/habana
+    Clave -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/clave
+     -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision
+     -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/telerebelde
+     -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/caribe
+     -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cvi
+     -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/educativo
+
+### ORTM1.ml https://ortm.ml/
+  403  "Just a moment..."
+  VIDEO none
+  FRAMES https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/qp859/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto&cpfb=ChB91eJTqVjCaPDSNK
+  ASKED
+
+  LINKS
+
+
+### CanalCaribe.cu https://www.canalcaribe.icrt.cu/
+  200  "Canal Caribe"
+  VIDEO  t=0.0 0x0 |  t=0.0 0x0 |  t=0.0 0x0
+  FRAMES https://www.youtube.com/embed/O9xafOO9mSM | https://www.youtube.com/embed/rXF5yCF4H2A | https://www.youtube.com/embed/6nEXc7jSfQA
+  ASKED
+    200 https://www.canalcaribe.icrt.cu/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.17
+    200 https://www.youtube.com/embed/O9xafOO9mSM
+    200 https://www.youtube.com/embed/rXF5yCF4H2A
+    200 https://www.youtube.com/embed/6nEXc7jSfQA
+    200 https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_US/base.js
+    204 https://www.youtube.com/embed/establish_zw
+  LINKS
+    En Vivo -> https://teveo.cu/live/video/d8wmFxA7rPfyctms/embed?playlist=&mute=0&autoplay=1&loop=no&controls=0&start=0&end=
+    <img loading="lazy" decoding="async" alt -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision-internacional
+    <img loading="lazy" decoding="async" alt -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision
+    <img loading="lazy" decoding="async" alt -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/telerebelde
+    <img loading="lazy" decoding="async" alt -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision-internacional
+    <img loading="lazy" decoding="async" alt -> https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision
+
+### ORTM1.ml https://www.ortm.ml/direct
+  403  "Just a moment..."
+  VIDEO none
+  FRAMES https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/lel26/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto&cpfb=CgHaFK14p1XxxXEOW9
+  ASKED
+
+  LINKS
+
+
+### OmanTV.om https://omantv.om/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://omantv.om/ -> chrome-error://chromewebdata/ "omantv.om"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### TeleSahel.ne https://rtn.ne/direct.php?chaine=telesahel
+  200  "Télé Sahel en direct | RTN"
+  VIDEO blob:https://rtn.ne/ccc539ef-8473-4b82-8514-4fdec7c90e0c t=43.6 853x480
+  FRAMES none
+  ASKED
+    200 [cors https://rtn.ne] https://rtn-ott-api.72-60-95-161.sslip.io/web-live/c9de7d623a5ce69ec90f771630be11d7d9feb9e1e0623b4ee7694a51ce72f4b2/telesahel.m3u8
+  LINKS
+    Aller au contenu principal -> https://rtn.ne/direct.php?chaine=telesahel#rtn-main09
+    Tal TV -> https://taltv.rtn.ne/
+    Direct -> https://rtn.ne/direct.php?chaine=telesahel
+    Télé Sahel -> https://rtn.ne/direct.php?chaine=telesahel
+    TAL TV -> https://rtn.ne/direct.php?chaine=taltv
+    Lire la vidéo LE CONSEIL DES MINISTRES T -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-B0VyZFDXqDM
+    Lire la vidéo COOPÉRATION NIGÉRO-RUSSE : -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-8zegt-p57BU
+    Lire la vidéo MARADI : LE MINISTRE DE L’ -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-LPpgdIGC_2A
+    Lire la vidéo CENTENAIRE DE NIAMEY : LE  -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-jh-fj2jaDQo
+    Lire la vidéo JT TAL DU 31 12 2026 -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-ynUXpiqiRNM
+    Lire la vidéo RTN-JT HAOUSSA DU 31 12 20 -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video--1QYzKVOpWI
+    Lire la vidéo RTN-JT TUBU DU 31 12 2026 -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-wruF5Ow7qq4
+    Lire la vidéo RTN-JT TAGDAL DU 31 12 202 -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video--gzVeLA-czc
+    Lire la vidéo RTN-JT ZARMA DU 31 12 2026 -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-qm5iNl-Wjow
+    Lire la vidéo #RTN-#INFO : NIGER-ALGÉRIE -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-UcRmQ2QWE-g
+    Lire la vidéo RTN-TALTV - EMIISSION "L'I -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-l_OREscm0bk
+    Lire la vidéo RTN - JT ZARMA DU 30 12 20 -> https://rtn.ne/direct.php?chaine=telesahel#rtn-video-ezdNRULbEiA
+    Directeurs Généraux -> https://institutionnel.rtn.ne/directeurs-generaux/
+    Tal TV -> https://taltv.rtn.ne/
+     -> https://rtn.ne/direct.php?chaine=telesahel#
+
+### OmanTV.om https://www.part.gov.om/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.part.gov.om/ -> chrome-error://chromewebdata/ "www.part.gov.om"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### TMBTRKWatan.tm https://www.turkmentv.gov.tm/
+  200  "Turkmen TV"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://www.turkmentv.gov.tm/live?_rsc=5CB68i4pnAekjehf
+    200 https://www.turkmentv.gov.tm/live?_rsc=bJegWSChtqzV8arS
+  LINKS
+    Mahabat -> https://www.turkmentv.gov.tm/advert
+    Göni Ýaýlym -> https://www.turkmentv.gov.tm/live
+
+### TMBTRKWatan.tm https://turkmentv.gov.tm/tv
+  200  "Turkmen TV"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://turkmentv.gov.tm/live?_rsc=iTHopKv0dh2cdFSk
+    200 https://turkmentv.gov.tm/live?_rsc=jFK6ZG0YnRjrT_hH
+  LINKS
+     -> https://turkmentv.gov.tm/
+    Hazyna -> https://turkmentv.gov.tm/treasury
+    Göni Ýaýlym -> https://turkmentv.gov.tm/live
+    Mahabat -> https://turkmentv.gov.tm/advert
+    Bäsleşik -> https://turkmentv.gov.tm/quiz/active
+    Ses bermek -> https://turkmentv.gov.tm/vote/active
+    TV market -> https://shop.turkmentv.gov.tm/
+    SMS ulgamy -> https://turkmentv.gov.tm/sms/sign_up
+    Sowgatlar -> https://turkmentv.gov.tm/prizes/auth
+    Bije -> https://turkmentv.gov.tm/b
+    Ýaýlym tertibi -> https://turkmentv.gov.tm/mahabat/admin/user/login
+    Habarlaşmak üçin -> https://turkmentv.gov.tm/contact_us
+    Mahabat -> https://turkmentv.gov.tm/advert
+    Hazyna -> https://turkmentv.gov.tm/treasury
+    Biz barada -> https://turkmentv.gov.tm/about_us
+    Göni Ýaýlym -> https://turkmentv.gov.tm/live
+    Habarlaşmak üçin -> https://turkmentv.gov.tm/contact_us
+     -> https://apps.apple.com/ru/app/t%C3%BCrkmen-tv/id915833573
+     -> https://play.google.com/store/apps/details?id=tm.ykjam.turkmentv
+    mahabat@turkmentv.gov.tm -> mailto:mahabat@turkmentv.gov.tm
+
+### Ozbekiston.uz https://mtrk.uz/uz/live
+  200 -> https://mtrk.uz/uz/live/ozbekiston-24 "O‘zbekiston 24 | MTRK.UZ"
+  VIDEO blob:https://mtrk.uz/bc6e3f91-4673-4a83-a436-02a4c6b960c9 t=0.0 0x0
+  FRAMES none
+  ASKED
+    200 https://mtrk.uz/uz/live
+    200 https://mtrk.uz/assets/LivePage-D8zA_JSR.js
+    200 https://mtrk.uz/assets/live-ZAh46nx6.js
+    200 https://mtrk.uz/assets/HLSPlayer-Dh8gNnG7.js
+    200 [cors *] https://tv.mtrk.my/api/stream/12/master.m3u8
+  LINKS
+    Asosiy kontentga o'tish -> https://mtrk.uz/uz/live/ozbekiston-24#main-content
+     -> https://www.youtube.com/@uzbekistan24tv
+     -> https://www.facebook.com/uzbekistan24tv/
+    Live -> https://mtrk.uz/telekanallar
+     -> https://www.youtube.com/@uzbekistan24tv
+     -> https://www.facebook.com/uzbekistan24tv/
+    Kanal haqida -> https://mtrk.uz/organization/tv/ozbekiston-24
+     -> https://www.youtube.com/@uzbekistan24tv
+     -> https://www.facebook.com/uzbekistan24tv/
+
+### ZBCTV.zw https://www.zbcnews.co.zw/live/
+  403  "Just a moment..."
+  VIDEO none
+  FRAMES https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/cqmq7/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto&cpfb=CqjwmIF1FyGXovvjwQ
+  ASKED
+    403 https://www.zbcnews.co.zw/live/
+  LINKS
+
+
+### ZNBCTV1.zm https://www.znbc.co.zm/
+  page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://www.znbc.co.zm/ -> chrome-error://chromewebdata/ "Privacy error"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### ZNBCTV1.zm https://znbc.co.zm/live-tv/
+  503  "Server Unavailable"
+  VIDEO none
+  FRAMES none
+  ASKED
+    503 https://znbc.co.zm/live-tv/
+  LINKS
+
+
+### ZBCTV.zw https://www.zbc.co.zw/
+  403  "Just a moment..."
+  VIDEO none
+  FRAMES https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/6qar3/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto&cpfb=Cq1Mg00FmPozIcD_XV
+  ASKED
+
+  LINKS
+
+
+### Yoshlar.uz https://yoshlartv.uz/
+  200  "Yoshlar Telekanali"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+     -> https://yoshlartv.uz/
+    Bosh sahifa -> https://yoshlartv.uz/
+    Yangiliklar -> https://yoshlartv.uz/news
+    Teleloyihalar -> https://yoshlartv.uz/tvprojects
+    Teleshou -> https://yoshlartv.uz/tvshows
+    Teledasturlar -> https://yoshlartv.uz/tvprogrammes
+    Ijodkorlar -> https://yoshlartv.uz/persons
+    Kuzatuv kengashi -> https://yoshlartv.uz/pages/kuzatuv_kengashi
+    Taftish komissiyasi tarkibi -> https://yoshlartv.uz/pages/taftish_komissiyasi_tarkibi
+    Ichki audit xizmati -> https://yoshlartv.uz/pages/ichki_audit_xizmati
+    AUY o'tkazilishi to'g'risida xabarnoma -> https://yoshlartv.uz/pages/auy_otkazilishi_togrisida_xabarnoma
+    Ovoz berish yakunlari -> https://yoshlartv.uz/pages/ovoz_berish_yakunlari
+    Muhim faktlar -> https://yoshlartv.uz/pages/muhim_faktlar
+    Aksiyalar chiqariluvi -> https://yoshlartv.uz/pages/aksiyalar_chiqariluvi
+    Affillangan shaxslar -> https://yoshlartv.uz/pages/affillangan_shaxslar
+    Dividentlar bo'yicha ma'lumot -> https://yoshlartv.uz/pages/dividentlar_boyicha_malumot
+    Choraklik va yillik hisobotlar -> https://yoshlartv.uz/pages/choraklik_va_yillik_hisobotlar
+    Audit xulosasi -> https://yoshlartv.uz/pages/audit_xulosasi
+    Korporativ boshqaruv tizimining baholash -> https://yoshlartv.uz/pages/korporativ_boshqaruv_tizimining_baholash_natijalari
+    Faoliyatga oid hisobot -> https://yoshlartv.uz/pages/faoliyatga_oid_hisobot
+    Jamiyat ichki hujjatlari -> https://yoshlartv.uz/pages/jamiyat_ichki_hujjatlari
+    Jamiyat biznes-rejasi -> https://yoshlartv.uz/pages/jamiyat_biznes_rejasi
+     -> https://yoshlartv.uz/
+     -> https://yoshlartv.uz/
+     -> https://yoshlartv.uz/casting/request
+
+### TVCA.cf https://www.tvcentrafrique.cf/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.tvcentrafrique.cf/ -> chrome-error://chromewebdata/ "www.tvcentrafrique.cf"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### ORTCTV.km https://ortc.km/direct/
+  403  "Page non trouvée – ortc.km"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://ortc.km/wp-content/plugins/jw-player-7-for-wp/js/jwppp.js?ver=7.2
+    200 https://ortc.km/wp-content/plugins/jw-player-7-for-wp/js/jwppp-licence.js?ver=7.2
+    200 https://ortc.km/wp-content/themes/astra/assets/js/minified/live-search.min.js?ver=4.14.7
+    200 https://ortc.km/wp-content/plugins/audioigniter/player/build/app.js?ver=2.1.1
+  LINKS
+    Aller au contenu -> https://ortc.km/direct/#content
+     -> https://x.com/i/flow/login?redirect_after_login=%2Fortc_officiel
+    Rechercher -> https://ortc.km/direct/#
+    Emissions -> https://ortc.km/direct/#
+    Emissions Radio -> https://ortc.km/direct/#
+    Emissions TV -> https://ortc.km/direct/#
+    La matinale -> https://ortc.km/emissions/emissions-tv/la-matinales/
+    Naswaha na mastehi -> https://ortc.km/emissions/emissions-tv/naswaha-na-mastehi/
+    Cultures du monde -> https://ortc.km/emissions/emissions-tv/cultures-du-monde/
+    Msafara -> https://ortc.km/emissions/emissions-tv/msafara/
+    Dakika 26 -> https://ortc.km/emissions/emissions-tv/dakika-26/
+    Palashiyo -> https://ortc.km/emissions/emissions-tv/palashiyo/
+    Economie -> https://ortc.km/emissions/emissions-tv/economie/
+    Upisi -> https://ortc.km/emissions/emissions-tv/upisi/
+    Unono -> https://ortc.km/emissions/emissions-tv/unono/
+    Nari hadisi no wana -> https://ortc.km/emissions/emissions-tv/wupvandzi/
+    Département -> https://ortc.km/direct/#
+    Emissions tv -> https://ortc.km/emissions/emissions-tv/
+    Cultures du monde -> https://ortc.km/emissions/emissions-tv/cultures-du-monde/
+    Dakika 26 -> https://ortc.km/emissions/emissions-tv/dakika-26/
+    Economie -> https://ortc.km/emissions/emissions-tv/economie/
+    La matinale -> https://ortc.km/emissions/emissions-tv/la-matinales/
+    Msafara -> https://ortc.km/emissions/emissions-tv/msafara/
+    Nari hadisi no wana -> https://ortc.km/emissions/emissions-tv/wupvandzi/
+    Naswaha na mastehi -> https://ortc.km/emissions/emissions-tv/naswaha-na-mastehi/
+
+### LTV.ls https://www.lnbs.org.ls/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.lnbs.org.ls/ -> chrome-error://chromewebdata/ "www.lnbs.org.ls"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### Ozbekiston.uz https://mtrk.uz/
+  200 -> https://mtrk.uz/uz/ "MTRK.UZ | O'zbekiston Milliy teleradiokompaniyasi"
+  VIDEO https://mtrk.uz/video/mtrk_rolik_new.mp4 t=2.8 1920x1080
+  FRAMES none
+  ASKED
+
+  LINKS
+     -> https://www.youtube.com/@uzbekistan24tv
+     -> https://www.facebook.com/uzbekistan24tv/
+    Live -> https://mtrk.uz/telekanallar
+     -> https://www.youtube.com/@uzbekistan24tv
+     -> https://www.facebook.com/uzbekistan24tv/
+    O‘zbekiston 24 -> https://mtrk.uz/organization/tv/ozbekiston-24
+    Nurafshon TV -> https://mtrk.uz/organization/tv/nurafshon-tv
+    O‘zbekiston -> https://mtrk.uz/organization/tv/ozbekiston
+    Samarqand -> https://mtrk.uz/organization/tv/samarqand
+    Dunyo bo‘ylab -> https://mtrk.uz/organization/tv/dunyo-boylab
+    Andijon -> https://mtrk.uz/organization/tv/andijon
+    Yoshlar -> https://mtrk.uz/organization/tv/yoshlar
+    Buxoro -> https://mtrk.uz/organization/tv/buxoro
+    Navo -> https://mtrk.uz/organization/tv/navo
+    Jizzax -> https://mtrk.uz/organization/tv/jizzax
+    Mahalla -> https://mtrk.uz/organization/tv/mahalla
+    Navoiy -> https://mtrk.uz/organization/tv/navoiy
+    Sport -> https://mtrk.uz/organization/tv/sport
+    Surxondaryo -> https://mtrk.uz/organization/tv/surxondaryo
+    Futbol TV -> https://mtrk.uz/organization/tv/futbol-tv
+    Qashqadaryo -> https://mtrk.uz/organization/tv/qashqadaryo
+    Madaniyat va ma'rifat -> https://mtrk.uz/organization/tv/madaniyat-va-marifat
+    Namangan -> https://mtrk.uz/organization/tv/namangan
+    Kinoteatr -> https://mtrk.uz/organization/tv/kinoteatr
+    Xorazm -> https://mtrk.uz/organization/tv/xorazm
+
+### TVM.mg https://www.tvmalagasy.mg/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.tvmalagasy.mg/ -> chrome-error://chromewebdata/ "www.tvmalagasy.mg"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### WTJX.vi https://www.wtjx.org/live-tv/
+  200  "Live TV"
+  VIDEO none
+  FRAMES https://player.pbs.org/ga-livestream-partnerplayer/?station_id=1df55a66-92a1-400f-9854-937a1fd7a5d9
+  ASKED
+    200 https://www.wtjx.org/live-tv/
+    200 https://player.pbs.org/ga-livestream-partnerplayer/?station_id=1df55a66-92a1-400f-9854-937a1fd7a5d9
+    200 https://player.pbs.org/static-files/build/main_videojs.da99cb57cf36d26b1a25.js
+    200 https://player.pbs.org/check-ip-service-area/1df55a66-92a1-400f-9854-937a1fd7a5d9
+  LINKS
+    Skip to main content -> https://www.wtjx.org/live-tv/#main-content
+    Schedule -> https://www.wtjx.org/tv-schedule/
+    TV Schedule -> https://www.wtjx.org/tv-schedule/
+    Watch -> http://video.wtjx.org/
+    WTJX Vimeo (streaming) -> https://www.wtjx.org/vimeo/
+    PBS Kids 24/7 Channel -> https://pbskids.org/video/livetv
+    LIVE TV -> https://www.wtjx.org/live-tv/
+    Board of Directors -> https://www.wtjx.org/board-of-directors/
+    FCC Public Files-TV -> https://publicfiles.fcc.gov/tv-profile/wtjx-tv
+    64D03090-1948-4B4D-A1E2-33CCBBE4FE41Crea -> https://www.instagram.com/wtjxtv/
+    public inspection file -> https://publicfiles.fcc.gov/tv-profile/wtjx-tv
+
+### KoloTV.mg https://kolotv.mg/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://kolotv.mg/ -> chrome-error://chromewebdata/ "kolotv.mg"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### WTJX.vi https://www.wtjx.org/
+  200  "Home"
+  VIDEO blob:https://player.pbs.org/98f884e7-3ded-442d-869e-22a9606feffc t=0.0 640x360 |  t=0.0 0x0 |  t=0.0 0x0
+  FRAMES https://composer.nprstations.org/widgets/iframe/now.html?v=5.13.8&station=5bfd8a2c6d1b934737d6c260&style=v2 | https://player.pbs.org/partnerplayer/7bwWAn8p0fPuuP5E8ucPGQ==/?autoplay=false&callsign=WTJX&end=0&endscreen=true&start=0&topbar=false
+  ASKED
+    200 https://quarrel.streamguys1.com:7405/wtjxfm
+    200 https://quarrel.streamguys1.com:7405/wtjxhd2
+    200 https://player.pbs.org/partnerplayer/7bwWAn8p0fPuuP5E8ucPGQ==/?autoplay=false&callsign=WTJX&end=0&endscreen=true&start=0&topbar=false
+    200 https://player.pbs.org/static-files/build/main_videojs.da99cb57cf36d26b1a25.js
+    200 blob:https://player.pbs.org/579c9427-41ae-4e23-81fd-8e70aded6e1a
+    200 blob:https://player.pbs.org/0670e7dc-a846-4901-aebd-7fb7febfc62d
+    200 blob:https://player.pbs.org/892edf85-0373-4c59-bbfc-c0610679b453
+    200 blob:https://player.pbs.org/aa789818-fb7b-4158-85e8-33c1b93f147b
+    200 [cors *] https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow_2.m3u8
+    200 https://s0.2mdn.net/instream/video/client.js
+    200 [cors *] https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-360p_2.m3u8
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-360p_00019.ts
+    200 [cors *] https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_2.m3u8
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-360p_00020.ts
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_00019.vtt
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_00020.vtt
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_00021.vtt
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_00022.vtt
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_00023.vtt
+    200 https://ga.pbs-video.pbs.org/p/pbs-cs/sid/91c333ab692745119f524bc155b360b7/live2vod/videos/newshour/2026-12-31/fullshow-captions_00024.vtt
+  LINKS
+    Schedule -> https://www.wtjx.org/tv-schedule/
+    TV Schedule -> https://www.wtjx.org/tv-schedule/
+    Watch -> http://video.wtjx.org/
+    WTJX Vimeo (streaming) -> https://www.wtjx.org/vimeo/
+    PBS Kids 24/7 Channel -> https://pbskids.org/video/livetv
+    LIVE TV -> https://www.wtjx.org/live-tv/
+    Board of Directors -> https://www.wtjx.org/board-of-directors/
+    FCC Public Files-TV -> https://publicfiles.fcc.gov/tv-profile/wtjx-tv
+    64D03090-1948-4B4D-A1E2-33CCBBE4FE41Crea -> https://www.instagram.com/wtjxtv/
+    public inspection file -> https://publicfiles.fcc.gov/tv-profile/wtjx-tv
+
+### ZBMTV.bm https://bermudabroadcasting.com/
+  200 -> https://bbc.bm/ "Bermuda News, TV & Radio | Bermuda Broadcasting Company"
+  VIDEO  t=0.0 0x0 |  t=0.0 0x0 |  t=0.0 0x0 |  t=0.0 0x0 |  t=0.0 0x0 | blob:https://player.vimeo.com/9ff518db-c90a-490c-a0db-9b63c7e60017 t=8.5 960x540
+  FRAMES https://player.vimeo.com/video/1258863383?api=1&player_id=player_vimeo_0&title=0&byline=0&portrait=0&badge=0&vimeo_logo=0
+  ASKED
+    200 https://i.vimeocdn.com/video/2243227421-2794d15d185a6d87aafa19330db4d8d38c4ec36994d0709e5d68dedb76c7f9fd-d_100x75?region=us
+    200 https://bbc.bm/wp-content/plugins/ttfn-soundcloud-player/assets/player.js?ver=1.0.5
+    200 https://bbc.bm/wp-content/plugins/radio-player-premium/assets/vendor/hls.min.js?ver=7.2
+    200 https://bbc.bm/wp-content/plugins/radio-player-premium/assets/js/frontend.js?ver=2.0.94
+    200 https://bbc.bm/wp-content/plugins/ttfn-radio-player-guard/assets/guard.js?ver=1.0.1
+    200 https://bbc.bm/wp-content/plugins/td-composer/legacy/Newspaper/js/vimeo_froogaloop.js?ver=12.7.2
+    200 https://bbc.bm/wp-content/plugins/td-composer/legacy/Newspaper/js/tdVideoPlaylistVimeo.js?ver=12.7.2
+    200 https://delivery.bbcnews.app/v1/video/vast?place=bt.preroll&video=vimeo-1254588981&site=bbc.bm&cb=13892685
+    200 https://bbc.bm/wp-json/soundcloud-player/v1/playlist/2251989365?count=5
+     https://player.vimeo.com/video/1258863383?api=1&player_id=player_vimeo_0
+    200 https://player.vimeo.com/video/1258863383?api=1&player_id=player_vimeo_0&title=0&byline=0&portrait=0&badge=0&vimeo_logo=0
+    200 https://player.vimeo.com/api/player.js
+    200 https://f.vimeocdn.com/p/4.47.0/js/player.module.js
+    200 https://f.vimeocdn.com/p/4.47.0/js/vendor.module.js
+    200 https://i.vimeocdn.com/video/2243227421-2794d15d185a6d87aafa19330db4d8d38c4ec36994d0709e5d68dedb76c7f9fd-d?mw=80&q=85
+    302 https://player.vimeo.com/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a7318bb9b9cea1ef
+    200 https://player.vimeo.com/cdn-cgi/challenge-platform/h/g/scripts/precursor/17ee31ac63b7/main.js?ray=a7318bb9b9cea1ef
+    200 https://player.vimeo.com/cdn-cgi/challenge-platform/h/g/precursor/17ee31ac63b7/0.8642037502757481:1798805420:3cOvO0zBMbkZWna9sFTg1npr39sU5I3jcjX1EiH6GFM/a7318bb9b9cea1ef
+    200 https://f.vimeocdn.com/js_opt/modules/utils/vuid.min.js
+    200 https://i.vimeocdn.com/video/2243227421-2794d15d185a6d87aafa19330db4d8d38c4ec36994d0709e5d68dedb76c7f9fd-d?mw=600&mh=338
+    200 https://arclight.vimeo.com/add/player-stats?beacon=1&session-id=2eea4856c2a0ec714d935a202690ee482db59f861798806737
+    204 https://vimeo.com/ablincoln/vuid?pid=2eea4856c2a0ec714d935a202690ee482db59f861798806737
+    200 https://vimeo.com/flarepoint/orion/v3/identity/settings
+    200 https://vod-adaptive-ak.vimeocdn.com/exp=1798814153~acl=%2F62c0861d-2cfc-4734-8938-69d6a2920391%2Fpsid%3D2eea4856c2a0ec714d935a202690ee482db59f861798806737%2F%2A~hmac=d84fc59b0de9bb3004407dabe6d79d7cfe334f69597f2d0a11c0a210d7695249/62c0861d-2cfc-4734-8938-69d6
+    200 https://i.vimeocdn.com/video/2243227421-2794d15d185a6d87aafa19330db4d8d38c4ec36994d0709e5d68dedb76c7f9fd-d?w=640
+    200 https://vimeo.com/flarepoint/4XT8A0Qd
+  LINKS
+    TV -> https://bbc.bm/category/nightly-news
+    Live -> https://bbc.bm/live
+    Watch Live: Rockin’ Around the City Tree -> https://bbc.bm/watch-live-rockin-around-the-city-tree
+    TV -> https://bbc.bm/category/nightly-news
+    Live -> https://bbc.bm/live
+    Watch Live: Rockin’ Around the City Tree -> https://bbc.bm/watch-live-rockin-around-the-city-tree
+    TV -> https://bbc.bm/category/nightly-news
+    Live -> https://bbc.bm/live
+    Watch Live: Rockin’ Around the City Tree -> https://bbc.bm/watch-live-rockin-around-the-city-tree
+    Bermuda TodayBermuda News, TV & Radio |  -> https://bbc.bm/
+
+### Bernews.bm https://bernewstv.com/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://bernewstv.com/ -> chrome-error://chromewebdata/ "bernewstv.com"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### NOWTV.bw https://nowtv.gov.bw/
+  200 -> https://nowtv.gov.bw/watch/8fde72b8-c429-43a6-a823-2729d371fda9 "Now playing — NOW! TV"
+  VIDEO blob:https://nowtv.gov.bw/c961d4f8-8b57-4b0f-8ee3-cdceee5f80e9 t=5.9 1920x1080 | https://cstr-vod.castr.com/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5.mp4/index.m3u8?bs_token=eyJhIjoiOGZkZTcyYjgtYzQyOS00M2E2LWE4MjMtMjcyOWQzNzFmZGE5IiwidS t=0.0 640x360 |  t=0.0 0x0
+  FRAMES none
+  ASKED
+    200 https://c--2f88bf3e-294b-4054-b2d1-4e0cacdec9d0-prod.lovable.cloud/rest/v1/hero_slots?select=*%2Ccontent%3Acontent_id%28id%2Ctenant_id%2Ccontent_type%2Cparent_id%2Ctitle%2Csort_title%2Cslug%2Csynopsis_short%2Csynopsis_long%2Cgenre%2Crating%2Cduration_seconds%2
+    200 https://c--2f88bf3e-294b-4054-b2d1-4e0cacdec9d0-prod.lovable.cloud/rest/v1/channels?select=id%2Ctenant_id%2Cchannel_number%2Cslug%2Cname%2Cdescription%2Clogo_url%2Clogo_dark_url%2Cstation_art_url%2Cbackdrop_url%2Cpromo_video_url%2Cbrand_color%2Ctype%2Cingest_p
+    200 [cors *] https://cstr-vod.castr.com/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5.mp4/index.m3u8?bs_token=eyJhIjoiOGZkZTcyYjgtYzQyOS00M2E2LWE4MjMtMjcyOWQzNzFmZGE5IiwidSI6bnVsbCwiZSI6MTc5ODgwNzA2MH0.3PGixN2blaqKDtUZh8yy-EouJFq1E2wXAk9MI3cnU9w&bs_exp=1798807060
+    200 [cors *] https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-360p.m3u8
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-360p-1.ts
+    200 [cors *] https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p.m3u8
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-2.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-1.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-3.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-4.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-5.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-6.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-7.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-8.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-9.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-10.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-11.ts
+    200 https://castr-vod.global.ssl.fastly.net/videos/vd6b1b8990fa3a11f197d3/0f2vubyDaPnneAa5-1080p-12.ts
+  LINKS
+     -> https://nowtv.gov.bw/
+    Home -> https://nowtv.gov.bw/
+    Live -> https://nowtv.gov.bw/live
+    TV Guide -> https://nowtv.gov.bw/guide
+    Series -> https://nowtv.gov.bw/on-demand
+    Now playingEpisode 1 · 24 minEpisode 01 -> https://nowtv.gov.bw/watch/8fde72b8-c429-43a6-a823-2729d371fda9
+    Episode 2 · 24 minEpisode 02 -> https://nowtv.gov.bw/watch/798bd35e-12b3-46bd-8275-2760d0cbb30d
+    Episode 3 · 24 minEpisode 03 -> https://nowtv.gov.bw/watch/55efdeb7-2577-4b36-b819-82ad8aefcf48
+    Episode 4 · 24 minEpisode 04 -> https://nowtv.gov.bw/watch/a1364372-4bed-4269-8924-fb59c7d1e35b
+    Episode 5 · 24 minEpisode 05 -> https://nowtv.gov.bw/watch/90bd5acf-16dd-4a9d-9c91-101ea59045df
+    Episode 6 · 23 minEpisode 06 -> https://nowtv.gov.bw/watch/03284469-5f01-4790-bf2f-1032945e439c
+    Episode 7 · 24 minEpisode 07 -> https://nowtv.gov.bw/watch/a967e111-ee30-471a-8e49-ddbb55a3f96a
+    Episode 8 · 24 minEpisode 08 -> https://nowtv.gov.bw/watch/47e56382-f713-47a2-aece-85265748c928
+    Episode 9 · 24 minEpisode 09 -> https://nowtv.gov.bw/watch/dc0499cb-2905-4052-bf6a-1df2c275b064
+    Episode 10 · 24 minEpisode 10 -> https://nowtv.gov.bw/watch/3a5966c1-0f41-47ab-b2ed-4070da45ebc7
+    Episode 11 · 24 minEpisode 11 -> https://nowtv.gov.bw/watch/8894b455-c911-4631-9b7b-2d7e67353625
+    Episode 12 · 25 minEpisode 12 -> https://nowtv.gov.bw/watch/2129833e-8478-443a-aa9d-2b6e90ed8d76
+    Episode 13 · 24 minEpisode 13 -> https://nowtv.gov.bw/watch/429c3ffe-7d0b-4902-8528-4aa79b84edb1
+    Saved By Grace2026 · Family · PG -> https://nowtv.gov.bw/watch/06790565-93a0-4f10-80b3-e412980363d4
+    AwakenedAwakened2025 · Drama · 14 -> https://nowtv.gov.bw/watch/794cc277-7b94-43cf-a727-88ca05555432
+    Not Living The Dream2026 · Family · PG -> https://nowtv.gov.bw/watch/9364bc45-21ad-432f-ac20-4222f36207f6
+    Makepe Tales2026 · Family · PG -> https://nowtv.gov.bw/watch/e118948b-84cd-4066-9e4a-c21f44df73c2
+    GreenPreneurs2026 · Documentary · PG -> https://nowtv.gov.bw/watch/d2997118-6f79-4dea-9e33-e0e0deb7f1b2
+    Bame Le Bokamoso2026 · Family · PG -> https://nowtv.gov.bw/watch/9c80f8dd-a8ca-4cb6-b1dc-438e2c35b5c6
+    The Exes2025 · Drama · 13 -> https://nowtv.gov.bw/watch/a7a8a1a5-73b0-4396-90ec-69d872331681
+
+### DBSTelevision.dm https://dbcradio.net/
+  200  "Welcome - DBS Radio"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://dbcradio.net/wp-content/plugins/lu-radioplayer/js/lunaradio.min.js
+    403 https://dbcradio.net/wp-content/plugins/lu-radioplayer/js/fallback.php
+  LINKS
+    Watch Pay Per View -> https://dbcradio.net/ppv
+    Watch Pay Per View -> https://dbcradio.net/ppv
+     -> https://veestreamz.com/ppv/dbs
+     -> https://veestreamz.com/ppv/dbs
+     -> https://veestreamz.com/ppv/dbs
+     -> https://veestreamz.com/ppv/dbs
+
+### TBC.to https://www.tonga-broadcasting.net/?page_id=45
+  page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://www.tonga-broadcasting.net/?page_id=45 -> chrome-error://chromewebdata/ "Privacy error"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### SBC1.sc https://www.sbc.sc/
+  200  "Seychelles News - Seychelles Broadcasting Corporation"
+  VIDEO  t=0.0 0x0
+  FRAMES https://www.youtube.com/embed/avT80EBIcNQ?v=avT80EBIcNQ
+  ASKED
+    200 https://www.youtube.com/embed/avT80EBIcNQ?v=avT80EBIcNQ
+    200 https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_US/base.js
+    204 https://www.youtube.com/embed/establish_zw
+  LINKS
+    ParadiseFM Live -> https://www.sbc.sc/paradisefm.html
+    Radyo Sesel Live -> https://www.sbc.sc/radyosesel.html
+    SBC+ -> https://sbcselfcarelive-bcrm.magnaquest.com/
+    ParadiseFM Live -> https://www.sbc.sc/paradisefm.html
+    Radyo Sesel Live -> https://www.sbc.sc/radyosesel.html
+    SBC+ -> https://sbcselfcarelive-bcrm.magnaquest.com/
+     -> https://www.sbc.sc/news/kanpanny-arrive-alive/
+    Kanpanny ‘Arrive Alive’. -> https://www.sbc.sc/news/kanpanny-arrive-alive/
+
+### SBC1.sc https://www.sbc.sc/live/
+  404  "Page not found - Seychelles Broadcasting Corporation"
+  VIDEO none
+  FRAMES none
+  ASKED
+    404 https://www.sbc.sc/live/
+  LINKS
+    ParadiseFM Live -> https://www.sbc.sc/paradisefm.html
+    Radyo Sesel Live -> https://www.sbc.sc/radyosesel.html
+    SBC+ -> https://sbcselfcarelive-bcrm.magnaquest.com/
+    ParadiseFM Live -> https://www.sbc.sc/paradisefm.html
+    Radyo Sesel Live -> https://www.sbc.sc/radyosesel.html
+    SBC+ -> https://sbcselfcarelive-bcrm.magnaquest.com/
+     -> https://www.sbc.sc/live/#
+
+### VBTC.vu https://vbtc.vu/live/
+  200 -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/ "Livestock Department to Support Only Serious Farmers, Says Director - VBTC"
+  VIDEO none
+  FRAMES none
+  ASKED
+    301 https://vbtc.vu/live/
+    200 https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/
+    200 https://vbtc.vu/wp-content/plugins/compact-wp-audio-player/js/soundmanager2-nodebug-jsmin.js?ver=6.9.12
+    200 https://vbtc.vu/wp-content/plugins/lbg-audio8-html5-radio_ads/audio8_html5/now_playing.php?the_stream=https%3A%2F%2Fradio.vbtc.vu%2Fradiovanuatu&_=1798806767540
+  LINKS
+     -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/#
+    Forgot your password? Get help -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/#
+    Sign in / Join -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/#login-form
+     -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/#
+    Facebook -> https://www.facebook.com/sharer.php?u=https%3A%2F%2Fvbtc.vu%2Flivestock-department-to-support-only-serious-farmers-says-director%2F
+    Twitter -> https://twitter.com/intent/tweet?text=Livestock+Department+to+Support+Only+Serious+Farmers%2C+Says+Director&url=https%3A%2F%2Fvbtc.vu%2Flivestock-department-to-support-only-serious-farmers-says-director%2F&via=VBTC
+    Pinterest -> https://pinterest.com/pin/create/button/?url=https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/&media=https://vbtc.vu/wp-content/uploads/2025/10/@VBTC-NEWS-@VBTC-NEWS-@VBTC-NEWS-@VBTC-NEWS-@VBTC-NEWS-2-6.jpg&description=Livestock+Department+to+Support+Only+Serious+Farmers%2C+Says+Director
+    WhatsApp -> https://api.whatsapp.com/send?text=Livestock+Department+to+Support+Only+Serious+Farmers%2C+Says+Director%20%0A%0A%20https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/
+     -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/#
+    <img src="https://vbtc.vu/wp-content/upl -> https://vbtc.vu/livestock-department-to-support-only-serious-farmers-says-director/
+
+### SVGTV.vc http://www.svgbc.com/
+  200 -> https://www.svgbc.com/ "SVGBC: SVGTV & Magic 103.7 Broadcasting SVG"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### TVSaoTome.st https://www.rtpafrica.pt/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.rtpafrica.pt/ -> chrome-error://chromewebdata/ "www.rtpafrica.pt"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### VC3.vc https://www.vc3.tv/
+  200  "VC3 TV | SVG Sports and Culture"
+  VIDEO https://www.vc3.tv/vincymas-2026-promo.mp4 t=8.6 1890x1080
+  FRAMES none
+  ASKED
+
+  LINKS
+     -> https://www.vc3.tv/
+    Home -> https://www.vc3.tv/
+    Login -> https://www.vc3.tv/sign-in
+    Purchase Stream -> https://www.vc3.tv/purchase
+    View Stream -> https://www.vc3.tv/live
+    Terms -> https://www.vc3.tv/terms-and-conditions
+    Shows -> https://www.vc3.tv/shows
+    Contact -> https://www.vc3.tv/contacts
+    Login -> https://www.vc3.tv/login
+    Purchase Stream -> https://www.vc3.tv/purchase
+    View Stream -> https://www.vc3.tv/live
+    Help -> https://www.vc3.tv/help-faqs
+     -> https://www.vc3.tv/purchase
+    Dimanche Gras: US$20Sun Jul 5th -> https://www.vc3.tv/purchase/svg-carnival/dimanche-gras-2026/sign-up
+    Purchase Event Access Secure premium tic -> https://www.vc3.tv/purchase-stream
+    View Live Streams Launch the active medi -> https://www.vc3.tv/view-stream
+    View Details → -> https://www.vc3.tv/#
+    Read Bulletin → -> https://www.vc3.tv/#
+
+### PeacefulMV.mv https://www.channel13.mv/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.channel13.mv/ -> chrome-error://chromewebdata/ "www.channel13.mv"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### Channel13.mv https://channel13.mv/live
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://channel13.mv/live -> chrome-error://chromewebdata/ "channel13.mv"
+  VIDEO none
+  FRAMES none
+  ASKED
+     https://channel13.mv/live
+  LINKS
+
+
+### RTPAfrica.pt https://www.rtp.pt/play/direto/rtpafrica
+  200  "Direto RTP África - RTP Play"
+  VIDEO blob:https://www.rtp.pt/f393e4af-41e3-4f47-a39d-be00122c0d72 t=74.7 896x504 |  t=0.0 0x0 |  t=0.0 0x0
+  FRAMES https://ls.hit.gemius.pl/lsget.html#dbg=1
+  ASKED
+    200 https://www.rtp.pt/common/player/build/rtp-player-9.16.7.min.js?v=20261006-1046
+    200 https://www.rtp.pt/play/livechannelmetadata.php?channel=27&howmanynext=1&howmanybefore=0&grid=270101&prog=1232&channeltype=tv&typeView=play
+    200 https://www.rtp.pt/common/player/lib/rmp-9.16.7/hls/hls.min.js
+    200 [cors https://www.rtp.pt] https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/playlist.m3u8
+    200 https://s0.2mdn.net/instream/video/client.js
+    200 [cors https://www.rtp.pt] https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/chunklist_b640000_slpt.m3u8
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481664.ts
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481665.ts
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481666.ts
+    200 https://www.rtp.pt/play/livechannelonair.php?channel=27&howmanynext=0&howmanybefore=0
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481667.ts
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481668.ts
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481669.ts
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481670.ts
+    200 https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/media_b640000_slpt_481671.ts
+  LINKS
+    Televisão -> https://www.rtp.pt/tv/
+    Ver programação de todos os canais -> http://www.rtp.pt/tv/
+    RTP Mundo -> https://mundo.rtp.pt/programacao-tv
+    RTP Fado -> https://www.rtp.pt/play/direto/antena1fado
+    RTP Lusitânia -> https://www.rtp.pt/play/direto/radiolusitania
+    RTP Jazz In -> https://www.rtp.pt/play/direto/antena2jazzin
+    RTP Ópera -> https://www.rtp.pt/play/direto/antena2opera
+    RTP Zig Zag -> https://www.rtp.pt/play/zigzag/direto/radio
+    Saltar para o conteúdo -> https://www.rtp.pt/play/direto/rtpafrica#main
+    Direto -> https://www.rtp.pt/play/direto
+    Direto -> https://www.rtp.pt/play/direto
+     -> https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.rtp.pt%2Fplay%2Fdireto%2Frtpafrica
+     -> https://twitter.com/share?url=https%3A%2F%2Fwww.rtp.pt%2Fplay%2Fdireto%2Frtpafrica
+    opções -> https://www.rtp.pt/play/direto/rtpafrica#
+    EXPANDIR VÍDEO -> https://www.rtp.pt/play/direto/rtpafrica#
+    ACESSIBILIDADES -> https://www.rtp.pt/play/direto/rtpafrica#invisual-only
+    PROGRAMAÇÃO -> https://africa.rtp.pt/programacao-tv/
+    Orquestra Filarmónica de Viena:... -> https://www.rtp.pt/play/direto/rtp1
+    As Aventuras de Ladybug em Xangai:... -> https://www.rtp.pt/play/direto/rtp2
+    Notícias 12 -> https://www.rtp.pt/play/direto/rtpnoticias
+    Os Melhores Anos -> https://www.rtp.pt/play/direto/rtpmemoria
+    Missão: 100% Português -> https://www.rtp.pt/play/direto/rtpmundo
+    RTP Notícias (RTP Madeira) -> https://www.rtp.pt/play/direto/rtpmadeira
+    XXIV Festival da Canção Infantil... -> https://www.rtp.pt/play/direto/rtpacores
+    Em Busca do Museu Desconhecido -> https://www.rtp.pt/play/direto/rtpafrica
+
+### MVPlus.mv https://mvplusmedia.com/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://mvplusmedia.com/ -> chrome-error://chromewebdata/ "mvplusmedia.com"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### SunTV.mv https://sun.mv/live
+  403  "Just a moment..."
+  VIDEO none
+  FRAMES https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/goay0/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto&cpfb=CrCNGw86QmculnvmKL
+  ASKED
+    403 https://sun.mv/live
+  LINKS
+
+
+### SBS.ck https://www.cookislandstelevision.co.ck/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.cookislandstelevision.co.ck/ -> chrome-error://chromewebdata/ "www.cookislandstelevision.co.ck"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### CITV.ck https://citelevision.com/
+  page.goto: net::ERR_NAME_NOT_RESOLVED at https://citelevision.com/ -> chrome-error://chromewebdata/ "citelevision.com"
+  VIDEO none
+  FRAMES none
+  ASKED
+
+  LINKS
+
+
+### NiueTV.nu https://tvniue.com/
+  200  "Broadcasting Corporation Niue – Broadcasting Corporation Niue"
+  VIDEO none
+  FRAMES none
+  ASKED
+    200 https://tvniue.com/wp-content/themes/bcn-pacific/assets/live.js?ver=1.2.0
+    200 https://radio.tvniue.com/live.mp3
+  LINKS
+    Watch on Tala Niue -> https://watch.tvniue.com/
+    Subscribe -> https://watch.tvniue.com/subscribe
+    Watch replay -> https://watch.tvniue.com/watch/nationalshowday2026
+    Watch live TV -> https://watch.tvniue.com/tv
+     -> https://watch.tvniue.com/
+    Watch replay -> https://watch.tvniue.com/watch/pulefakamotu2026
+    Subscribe → -> https://watch.tvniue.com/subscribe
+    Visit channel → -> https://www.youtube.com/@NiueTV
+    ENGLISHBCN News · 24 Dec 2026 -> https://www.youtube.com/watch?v=OzOu8Da2mAs
+    VAGAHAU NIUEBCN News · 22 Dec 2026 -> https://www.youtube.com/watch?v=d7PglZ_gybU
+    VAGAHAU NIUEBCN News · 15 Dec 2026 -> https://www.youtube.com/watch?v=_hnmS0MVYW0
+    ENGLISHBCN News · 17 Dec 2026 -> https://www.youtube.com/watch?v=V8eW90hjlqY
+
+### NorfolkTV.nf https://www.norfolkonlinenews.com/
+  200  "Norfolk Online News"
+  VIDEO none
+  FRAMES https://weatherwidget.io/w/
+  ASKED
+
+  LINKS
+     -> https://yellowpages.nf/directory-listing/nibs-norfolk-island-building-supplies/
+     -> https://yellowpages.nf/directory-listing/nibs-norfolk-island-building-supplies/
