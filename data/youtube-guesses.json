@@ -757,6 +757,9 @@
  "MagicTV.sl": [
   "@MagicTV"
  ],
+ "Mahalla.uz": [
+  "@MahallaTelekanali_uz"
+ ],
  "MaiTV.fj": [
   "@MaiTVFiji"
  ],
@@ -1492,6 +1495,9 @@
  "YOUNIBMediaTV.ke": [
   "@YOUNIBMediaTV",
   "@YOUNIBMediaTVKenya"
+ ],
+ "Yoshlar.uz": [
+  "UC2sSVSrXRxfj2SZRpQv52sA"
  ],
  "ZANISTV.zm": [
   "@ZANISTV"
