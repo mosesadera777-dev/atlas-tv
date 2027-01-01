@@ -46,17 +46,26 @@ const official = new URL("../data/official.json", import.meta.url);
 const known = JSON.parse(await readFile(official, "utf8")) as { asked?: Record<string, string>; missed?: Record<string, string>; silent?: Record<string, string> };
 const wrong = (await read("content/wrong-streams.json")) as string[];
 const before = new Map(old.map((c) => [c.id, c]));
+const isWrong = (c: Channel) => wrong.some((w) => c.url.includes(w));
+/** Showed a picture in a real browser in the last two days. That says more than a computer that only asks for the playlist. */
+const shown = (c: Channel) => {
+  const w = test.channels[c.id];
+  return !!w?.ok && !!w.lines && Date.parse(syncedAt) - Date.parse(w.at ?? test.syncedAt) < 2 * 86_400_000;
+};
 /** Another address can be a sister station's, so a channel only gets it when its own does not play on two days in a row. */
 const moved = all.flatMap((c) => {
   const was = before.get(c.id);
-  const stays = was?.url && !was.home && !was.doubt && tidy(was.url) !== tidy(c.url) && !isForOneVisit(was.url) && !wrong.some((w) => was.url.includes(w)) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt);
+  const stays = was?.url && !was.home && !was.doubt && tidy(was.url) !== tidy(c.url) && !isForOneVisit(was.url) && !isWrong(was) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt);
   return stays ? [was] : [];
 });
 const stay = new Map(moved.map((c) => [c.id, c]));
-const checked: (Channel & { says?: string })[] = all.map((c) => stay.get(c.id) ?? c).filter((c) => !isForOneVisit(c.url)).map((c) => ({ ...c, url: tidy(c.url) }));
+const checked: (Channel & { says?: string })[] = all.map((c) => stay.get(c.id) ?? c).filter((c) => !isForOneVisit(c.url) && !isWrong(c)).map((c) => ({ ...c, url: tidy(c.url) }));
 /** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play on two days in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
-const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|is a recording|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
+const again = old.filter((c) => {
+  if (answered.has(c.id) || !(c.id in failed) || isForOneVisit(c.url) || isWrong(c)) return false;
+  return shown(c) || (!((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|is a recording|403|404|429|5\d\d)$/.test(failed[c.id]));
+});
 const onSite = new Set(old.map((c) => c.id));
 /** What earlier tests in a browser found out about the same stream still holds. Its newest programs stay too, until it is live at YouTube. */
 const marked = <C extends Channel>(c: C): C => {
