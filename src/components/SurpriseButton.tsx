@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Shuffle } from "lucide-react";
 import type { Channel } from "@/lib/channel-rules";
 import { firstOf } from "@/lib/main-stations";
-import { reception } from "@/lib/use-stations";
+import { askReception, reception } from "@/lib/use-stations";
 import { playChannel, usePlayer } from "@/store/player";
 
 /** Tunes in to a channel somewhere else in the world. */
@@ -14,7 +14,8 @@ export default function SurpriseButton() {
   async function go() {
     setBusy(true);
     try {
-      const all = Object.values((await (await fetch(withBase("/dial.json"))).json()) as Record<string, Channel[]>);
+      const [res] = await Promise.all([fetch(withBase("/dial.json")), askReception()]);
+      const all = Object.values((await res.json()) as Record<string, Channel[]>);
       const here = usePlayer.getState().current?.id;
       const { own, dark } = reception();
       const others = all.flatMap((list) => firstOf(list, own, dark) ?? []).filter((c) => c.id !== here);

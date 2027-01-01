@@ -21,8 +21,8 @@ const ask = async (): Promise<Reception | null> => {
   return null;
 };
 
-/** For whoever wants to know soon, such as the player. Asked once, however many parts of the page want to know. */
-export const askReception = () => void (asked ??= ask());
+/** For parts that choose a channel: done when the answer is there, or when it has taken too long to wait for. */
+export const askReception = (patience = 1_500): Promise<unknown> => Promise.race([(asked ??= ask()), new Promise((done) => setTimeout(done, patience))]);
 /** What is known so far, for parts that cannot wait. */
 export const reception = () => ({ own: known?.country ?? "", dark: new Set(known?.dark) });
 

@@ -26,10 +26,9 @@ const START_VIEW: View = { lon: getCountry(START)!.lon, lat: getCountry(START)!.
 type DialChannels = Record<string, Channel[]>;
 let loaded: DialChannels | null = null;
 let loading: Promise<DialChannels> | null = null;
-const loadChannels = () => {
-  askReception();
-  return (loading ??= fetch(withBase("/dial.json"))
-    .then(async (res) => {
+const loadChannels = () =>
+  (loading ??= Promise.all([fetch(withBase("/dial.json")), askReception()])
+    .then(async ([res]) => {
       if (!res.ok) throw new Error(String(res.status));
       return (loaded = (await res.json()) as DialChannels);
     })
@@ -37,7 +36,6 @@ const loadChannels = () => {
       loading = null; // ask again next time
       throw error;
     }));
-};
 
 const countryOf = (item: Item | null) => (item?.kind === "channel" ? item.country : undefined);
 const isOn = () => usePlayer.getState().current?.kind === "channel";

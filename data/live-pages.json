@@ -36,6 +36,9 @@
  "AmharaTV.et": [
   "https://www.ameco.et"
  ],
+ "AndijonMTRK.uz": [
+  "https://mtrk.uz/uz/live/andijon"
+ ],
  "AndorraTV.ad": [
   "https://www.andorradifusio.ad/endirecte/atv",
   "https://m.andorradifusio.ad/endirecte/atv"
@@ -59,11 +62,17 @@
  "BTV1.bw": [
   "https://www.btv.gov.bw"
  ],
+ "Bolajon.uz": [
+  "https://mtrk.uz/uz/live/bolajon"
+ ],
  "Bonferey.ne": [
   "https://www.bonferey.com"
  ],
  "BukeddeTV1.ug": [
   "https://www.bukedde.co.ug/live"
+ ],
+ "BuxoroMTRK.uz": [
+  "https://mtrk.uz/uz/live/buxoro"
  ],
  "CBCTV8.bb": [
   "https://www.cbc.bb/live/"
@@ -101,6 +110,9 @@
  ],
  "CrownTV.tz": [
   "https://crownmedia.co.tz"
+ ],
+ "Dunyoboylab.uz": [
+  "https://mtrk.uz/uz/live/dunyo-boylab"
  ],
  "EATV5.tz": [
   "https://www.eatv.tv/live"
@@ -156,6 +168,12 @@
   "https://www.fanabc.com/live",
   "https://www.fanamc.com"
  ],
+ "FargonaMTRK.uz": [
+  "https://mtrk.uz/uz/live/fargona"
+ ],
+ "FutbolTV.uz": [
+  "https://mtrk.uz/uz/live/futbol-tv"
+ ],
  "GBCTV.gi": [
   "https://www.gbc.gi/tv/watch-live"
  ],
@@ -201,6 +219,9 @@
  ],
  "IslandEyeTV.tc": [
   "https://islandeyetv.com/live"
+ ],
+ "JizzaxMTRK.uz": [
+  "https://mtrk.uz/uz/live/jizzax"
  ],
  "JoyNews.gh": [
   "https://www.myjoyonline.com/live",
@@ -274,6 +295,12 @@
   "https://merutv.co.ke",
   "http://merudigital.co.ke"
  ],
+ "Madaniyatvamarifat.uz": [
+  "https://mtrk.uz/uz/live/madaniyat-va-marifat"
+ ],
+ "Mahalla.uz": [
+  "https://mtrk.uz/uz/live/mahalla"
+ ],
  "Medi1TVMaghreb.ma": [
   "https://www.medi1tv.com/ar/live"
  ],
@@ -293,6 +320,9 @@
   "https://nbc.na/live",
   "https://nbc.na"
  ],
+ "NBCTV.pg": [
+  "https://www.nbc.com.pg/watch"
+ ],
  "NBSTV.ug": [
   "https://nbs.ug/live",
   "https://nbs.ug"
@@ -307,6 +337,15 @@
  "NTVUganda.ug": [
   "https://www.ntv.co.ug/ug/live"
  ],
+ "NamanganMTRK.uz": [
+  "https://mtrk.uz/uz/live/namangan"
+ ],
+ "Navo.uz": [
+  "https://mtrk.uz/uz/live/navo"
+ ],
+ "NavoiyMTRK.uz": [
+  "https://mtrk.uz/uz/live/navoiy"
+ ],
  "NessmaElJadida.tn": [
   "https://www.nessma.tv/ar/live"
  ],
@@ -318,6 +357,9 @@
  ],
  "NouvelleCaledonie1ere.nc": [
   "https://la1ere.franceinfo.fr/nouvellecaledonie/direct-tv.html"
+ ],
+ "NurafshonTV.uz": [
+  "https://mtrk.uz/uz/live/nurafshon-tv"
  ],
  "ORTBTV.bj": [
   "https://www.ortb.bj",
@@ -341,6 +383,15 @@
  "OxygenHD.ss": [
   "https://oxygentvss.com"
  ],
+ "Ozbekiston.uz": [
+  "https://mtrk.uz/uz/live/ozbekiston"
+ ],
+ "Ozbekiston24.uz": [
+  "https://mtrk.uz/uz/live/ozbekiston-24"
+ ],
+ "OzbekistonTarixi.uz": [
+  "https://mtrk.uz/uz/live/ozbekiston-tarixi"
+ ],
  "PSMNews.mv": [
   "https://psmnews.mv/stream/psmnews"
  ],
@@ -355,6 +406,12 @@
  ],
  "PrimeTV.zm": [
   "https://primetvzambia.com"
+ ],
+ "Qaraqalpaqstan.uz": [
+  "https://mtrk.uz/uz/live/qoraqalpogiston"
+ ],
+ "QashqadaryoMTRK.uz": [
+  "https://mtrk.uz/uz/live/qashqadaryo"
  ],
  "RCRTV.lr": [
   "https://ramahchristianradiotv.org"
@@ -435,6 +492,9 @@
  "SVGTV.vc": [
   "https://watchsvgtv.com/"
  ],
+ "SamarqandMTRK.uz": [
+  "https://mtrk.uz/uz/live/samarqand"
+ ],
  "SanMarinoRTV.sm": [
   "https://www.sanmarinortv.sm/programmi/web-tv"
  ],
@@ -443,6 +503,9 @@
  ],
  "SenTV.sn": [
   "https://sentv.info"
+ ],
+ "SirdaryoMTRK.uz": [
+  "https://mtrk.uz/uz/live/sirdaryo"
  ],
  "SomaliNationalTV.so": [
   "https://sntv.so"
@@ -456,11 +519,17 @@
  "SpoonTV.lr": [
   "https://www.spoonfmradio.com"
  ],
+ "Sport.uz": [
+  "https://mtrk.uz/uz/live/sport"
+ ],
  "SudanTV.sd": [
   "https://sudantv.tv"
  ],
  "Sudania24TV.sd": [
   "https://www.sudania24.tv"
+ ],
+ "SurxondaryoMTRK.uz": [
+  "https://mtrk.uz/uz/live/surxondaryo"
  ],
  "SwitchTV.ke": [
   "https://switchtv.ke"
@@ -586,6 +655,9 @@
  "TelevisionTonga.to": [
   "https://www.tonga-broadcasting.net/live"
  ],
+ "Toshkent.uz": [
+  "https://mtrk.uz/uz/live/toshkent"
+ ],
  "UBCTV.ug": [
   "https://ubc.go.ug/live",
   "https://ubc.go.ug"
@@ -623,6 +695,9 @@
   "https://westtv.co.ke",
   "https://westfm.co.ke"
  ],
+ "XorazmMTRK.uz": [
+  "https://mtrk.uz/uz/live/xorazm"
+ ],
  "Y254.ke": [
   "https://www.kbc.co.ke/y254",
   "https://y254.co.ke"
@@ -632,6 +707,9 @@
  ],
  "YTV.bw": [
   "https://ytvbotswana.com"
+ ],
+ "Yoshlar.uz": [
+  "https://mtrk.uz/uz/live/yoshlar"
  ],
  "ZBCTV.tz": [
   "https://zbc.co.tz"

@@ -194,7 +194,13 @@ function AtYouTube({ item }: { item: Extract<Item, { kind: "channel" }> }) {
   if (src === null) return <Loader2 className="absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 animate-spin text-white" aria-hidden="true" />;
   // A broadcaster that starts its live stream anew gives it a new address. Then its channel is asked for what is on now.
   const again = liveUrl(item.tube!, window.location.origin);
-  return <YouTubeVideo item={item} src={src} inList={inList} onGone={() => (src === again ? usePlayer.setState({ status: "error" }) : setSrc(again))} />;
+  const gone = () => {
+    if (src === again) return usePlayer.setState({ status: "error" });
+    setInList(false);
+    setSrc(again);
+    usePlayer.setState({ recorded: null });
+  };
+  return <YouTubeVideo item={item} src={src} inList={inList} onGone={gone} />;
 }
 
 /** YouTube's own player, inside our page. Only opened after a click, so the page's address is known. */
