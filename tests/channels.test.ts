@@ -193,15 +193,30 @@ describe("the newest programs of stations without a stream", () => {
     expect(added).toEqual(["script"]);
     expect(passed).toEqual({ sister: "it has another name", trailers: "clips" });
   });
-  it("may be older where a country has nothing else", () => {
-    expect(add([], { old: found("2", { newest: "2026-03-01" }) }, [station("old")]).added).toEqual(["old"]);
-    expect(add([], { old: found("2", { newest: "2025-03-01" }) }, [station("old")]).added).toEqual([]);
+  it("may be older where a country has little else", () => {
+    expect(add([live("a")], { old: found("2", { newest: "2026-03-01" }) }, [station("old")]).added).toEqual(["old"]);
+    expect(add([live("a")], { old: found("2", { newest: "2025-03-01" }) }, [station("old")]).added).toEqual([]);
+  });
+  it("may be of any age where a country has nothing at all, and then it is the newest of them", () => {
+    const rows = ["older", "newer", "few"].map((id) => station(id));
+    const list = { older: found("1", { newest: "2020-06-18" }), newer: found("2", { newest: "2023-06-07" }), few: found("3", { usable: 4 }) };
+    const first = add([], list, rows);
+    expect(first.added).toEqual(["newer"]);
+    expect(first.passed).toEqual({ older: "nothing new since 2020-06-18", few: "4 programs that play everywhere" });
+    expect(add(first.channels, list, rows).channels).toEqual(first.channels);
+    expect(add([...first.channels, live("a")], list, rows).added).toEqual([]);
+    expect(add([], { ...list, now: found("4") }, [...rows, station("now")]).added).toEqual(["now"]);
   });
   it("are left out where enough plays, and for the same channel under two names", () => {
     const many = Array.from({ length: ENOUGH }, (_, i) => live(`c${i}`));
     expect(add(many, { x: found("1") }, [station("x")]).added).toEqual([]);
     expect(add([], { x: found("1"), y: found("1") }, [station("x"), station("y")]).added).toEqual(["x"]);
     expect(add([live("a")], { church: found("1") }, [station("church", "TG", "religious")]).added).toEqual([]);
+  });
+  it("come in even where enough plays if the station is one of the best known", () => {
+    const many = Array.from({ length: ENOUGH }, (_, i) => live(`c${i}`));
+    const list = { x: found("1", { name: "x" }), old: found("2", { name: "old", newest: "2026-09-01" }) };
+    expect(addPrograms(many, list, new Map([station("x"), station("old")]), new Set(), "2027-01-01", new Set(["x", "old"])).added).toEqual(["x"]);
   });
   it("count together with those of an earlier time", () => {
     const earlier = add([], Object.fromEntries(Array.from({ length: ENOUGH }, (_, i) => [`e${i}`, found(`T${i}`)])), Array.from({ length: ENOUGH }, (_, i) => station(`e${i}`))).channels;

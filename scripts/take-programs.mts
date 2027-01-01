@@ -23,7 +23,7 @@ const known = new Set([...ok, ...(await list("same-channel")), ...now.channels.f
 /** Now another channel was found for it. What is on the site stays until somebody has looked at the new one. */
 const changed = (id: string) => !!before.get(id)?.programs && before.get(id)!.tube !== found[id].tube && !ok.includes(id);
 const fit = Object.fromEntries(Object.entries(found).filter(([id, f]) => rows.has(id) && isListable(rows.get(id)!, blocked) && !notTheirs.includes(f.tube) && !changed(id)));
-const { channels, added, passed } = addPrograms(now.channels, fit, rows, known, syncedAt);
+const { channels, added, passed } = addPrograms(now.channels, fit, rows, known, syncedAt, new Set(await list("main-stations")));
 const line = (id: string) => {
   const f = found[id];
   return `${id} | ${rows.get(id)?.name} | ${f.name}, ${f.country ?? "?"}, ${f.followers} followers${f.links ? ", names its website" : ""} | ${f.by} | ${f.usable} usable, ${f.minutes} min, ${f.newest} | ${f.titles.slice(0, 2).join(" / ")}`;

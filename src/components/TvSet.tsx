@@ -6,6 +6,7 @@ import { getLeague } from "@/content/leagues";
 import { archiveUrl, onArchive } from "@/lib/archive";
 import { onDailymotion, playerUrl } from "@/lib/dailymotion";
 import { getCountry } from "@/lib/countries";
+import { formatDate } from "@/lib/format";
 import { cannotPlay, doubt, ended, failed, neighbor, placeOf, play, setSize, step, stop, usePlayer, type Item } from "@/store/player";
 import CinemaRoom, { OnScreen } from "./CinemaRoom";
 import FavoriteButton from "./FavoriteButton";
@@ -380,7 +381,7 @@ export default function TvSet() {
       {recorded !== null && (
         <p role="status" className="px-3.5 py-2.5 text-sm leading-snug">
           {current.name} is not live here. You see its newest {recorded.what}
-          {recorded.at && `, starting with the one from ${new Date(recorded.at).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`}.
+          {recorded.at && `, starting with the one from ${formatDate(recorded.at)}`}.
         </p>
       )}
       {refused && (

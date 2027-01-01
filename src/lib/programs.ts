@@ -25,9 +25,10 @@ export interface Found {
 /** A country with so many channels that play for everybody needs no programs. */
 export const ENOUGH = 8;
 const DAY = 86_400_000;
-/** Days since the newest program. Where a country has nothing else, an older one is better than none. */
+/** Days since the newest program, and where a country has little else. */
 const FRESH = 45;
 const LAST_RESORT = 360;
+const TOO_OLD = "nothing new since";
 /** With fewer, the same ones would come round again and again. */
 const FEWEST = 5;
 /** A channel whose middle video is shorter, in minutes, has trailers and clips. */
@@ -37,9 +38,10 @@ const isReligious = (c: { categories: string[] }) => c.categories.includes("reli
 
 /**
  * Adds the newest programs of stations that cannot be watched live, or not by everybody, until their country has enough.
- * `found` is in the order of importance. `known` are stations whose channel somebody has looked at.
+ * `found` is in the order of importance. `known` are stations whose channel somebody has looked at. `best` are the best-known
+ * ones, which people look for: they come in even where enough plays.
  */
-export function addPrograms(channels: Channel[], found: Record<string, Found>, rows: Map<string, Row>, known: ReadonlySet<string>, today: string): { channels: Channel[]; added: string[]; passed: Record<string, string> } {
+export function addPrograms(channels: Channel[], found: Record<string, Found>, rows: Map<string, Row>, known: ReadonlySet<string>, today: string, best: ReadonlySet<string> = new Set()): { channels: Channel[]; added: string[]; passed: Record<string, string> } {
   const list = new Map(channels.map((c) => [c.id, c]));
   /** Programs that are looked at again count when their turn comes. */
   const again = (c: Channel) => !!c.programs && c.id in found;
@@ -48,6 +50,13 @@ export function addPrograms(channels: Channel[], found: Record<string, Found>, r
   const passed: Record<string, string> = {};
   const open = new Map<string, number>();
   for (const c of channels) if (!again(c) && reachOf(c) < 2 && !isReligious(c)) open.set(c.country, (open.get(c.country) ?? 0) + 1);
+
+  const take = (c: ReturnType<typeof fromRow>, tube: string) => {
+    taken.add(tube);
+    list.set(c.id, { ...(list.get(c.id) ?? { ...c, url: "" }), tube, programs: true });
+    open.set(c.country, (open.get(c.country) ?? 0) + 1);
+    added.push(c.id);
+  };
 
   for (const [id, f] of Object.entries(found)) {
     const row = rows.get(id);
@@ -61,7 +70,7 @@ export function addPrograms(channels: Channel[], found: Record<string, Found>, r
       : f.by === "search" && !f.links && !known.has(id) ? "is it theirs?"
       : !known.has(id) && !sameChannel([row.name, ...(row.alt_names ?? "").split(";")], f.name) ? "it has another name"
       : f.minutes < SHORTEST ? "clips"
-      : age > (have < 2 ? LAST_RESORT : FRESH) ? `nothing new since ${f.newest}`
+      : age > (have < 2 ? LAST_RESORT : FRESH) ? `${TOO_OLD} ${f.newest}`
       : taken.has(f.tube) ? "its channel is on the site under another name"
       : "";
     if (unfit && on?.programs) {
@@ -69,14 +78,19 @@ export function addPrograms(channels: Channel[], found: Record<string, Found>, r
       if (on.url) list.set(id, { ...on, tube: undefined, programs: undefined });
       else list.delete(id);
     }
-    if (unfit || (!on && (have >= ENOUGH || (isReligious(c) && have > 0)))) {
+    if (unfit || (!on && !best.has(id) && (have >= ENOUGH || (isReligious(c) && have > 0)))) {
       passed[id] = unfit || "its country has enough";
       continue;
     }
-    taken.add(f.tube);
-    list.set(id, { ...(on ?? { ...c, url: "" }), tube: f.tube, programs: true });
-    open.set(c.country, have + 1);
-    added.push(id);
+    take(c, f.tube);
+  }
+  // Where a country still has nothing, the newest of the old ones is better than none. The player names their date.
+  const old = Object.keys(passed).filter((id) => passed[id].startsWith(TOO_OLD)).sort((a, b) => found[b].newest.localeCompare(found[a].newest));
+  for (const id of old) {
+    const c = fromRow(rows.get(id)!);
+    if (open.get(c.country) || taken.has(found[id].tube)) continue;
+    take(c, found[id].tube);
+    delete passed[id];
   }
   return { channels: [...list.values()], added, passed };
 }

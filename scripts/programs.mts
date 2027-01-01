@@ -74,11 +74,12 @@ const wanted = [...names.keys()].flatMap((id) => {
 });
 const each = Map.groupBy(wanted, (c) => c.country);
 const order = COUNTRIES.map(({ code }) => code)
-  .filter((code) => (only.length > 0 ? only.some((o) => o === code || rows.get(o)?.country === code) : (open.get(code) ?? 0) < ENOUGH))
+  .filter((code) => only.length === 0 || only.some((o) => o === code || rows.get(o)?.country === code))
   .sort((a, b) => (open.get(a) ?? 0) - (open.get(b) ?? 0))
   .flatMap((code) =>
     (each.get(code) ?? [])
-      .filter((c) => only.length === 0 || only.includes(code) || only.includes(c.id))
+      // Where enough plays, only the best-known stations are of interest.
+      .filter((c) => (only.length === 0 ? (open.get(code) ?? 0) < ENOUGH || main.includes(c.id) : only.includes(code) || only.includes(c.id)))
       .sort((a, b) => Number(!site.get(a.id)?.programs) - Number(!site.get(b.id)?.programs) || rank(a) - rank(b) || weight(a) - weight(b))
       .slice(0, EACH)
   );
