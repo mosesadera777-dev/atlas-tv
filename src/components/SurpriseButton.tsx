@@ -4,7 +4,7 @@ import { withBase } from "@/config/site";
 import { useState } from "react";
 import { Shuffle } from "lucide-react";
 import type { Channel } from "@/lib/channel-rules";
-import { firstOf } from "@/lib/main-stations";
+import { plays } from "@/lib/main-stations";
 import { askReception, reception } from "@/lib/use-stations";
 import { playChannel, usePlayer } from "@/store/player";
 
@@ -18,8 +18,8 @@ export default function SurpriseButton() {
       const all = Object.values((await res.json()) as Record<string, Channel[]>);
       const here = usePlayer.getState().current?.id;
       const { own, dark } = reception();
-      const others = all.flatMap((list) => firstOf(list, own, dark) ?? []).filter((c) => c.id !== here);
-      playChannel(others[Math.floor(Math.random() * others.length)]);
+      const others = all.flatMap((list) => list.find((c) => c.id !== here && plays(c, own, dark)) ?? []);
+      if (others.length > 0) playChannel(others[Math.floor(Math.random() * others.length)]);
     } catch {
       /* offline: nothing to tune in to */
     } finally {
