@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: mkdir -p result && COUNTRIES="$(cat try/countries.txt)" node try/visit.mts 2>&1 | tee result/log.txt
+      - run: mkdir -p result && node try/pages.mts 2>&1 | tee result/log.txt
       - if: always()
         env:
           TOKEN: ${{ github.token }}
