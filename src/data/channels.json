@@ -3197,6 +3197,19 @@
    ]
   },
   {
+   "id": "BeninTV.bj",
+   "name": "Bénin TV",
+   "country": "BJ",
+   "categories": [
+    "general"
+   ],
+   "site": "https://srtb.bj/",
+   "url": "",
+   "tube": "UCmPXzeJaO7nrA87GIz3N6wQ",
+   "programs": true,
+   "languages": []
+  },
+  {
    "id": "DaabaaruTV.bj",
    "name": "Daabaaru TV",
    "country": "BJ",
@@ -30184,6 +30197,23 @@
    ]
   },
   {
+   "id": "NBC1.na",
+   "name": "NBC 1",
+   "country": "NA",
+   "categories": [
+    "general"
+   ],
+   "site": "https://www.nbc.na/",
+   "url": "",
+   "tube": "UCvQbrQHNdcofvya0aG7jEjA",
+   "programs": true,
+   "languages": [
+    "eng",
+    "afr",
+    "deu"
+   ]
+  },
+  {
    "id": "OneAfricaTV.na",
    "name": "One Africa TV",
    "country": "NA",
@@ -30436,6 +30466,21 @@
    "url": "",
    "video": "uNUPuUTvyH8",
    "tube": "UCPLKy4Ypb4mfblbjJI8Aljw",
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "AITInternational.ng",
+   "name": "AIT International",
+   "country": "NG",
+   "categories": [
+    "news"
+   ],
+   "site": "https://ait.live/",
+   "url": "",
+   "tube": "UCBJvTeuSKEpZZV3E5EKEd4g",
+   "programs": true,
    "languages": [
     "eng"
    ]
@@ -38986,6 +39031,22 @@
    "part": true,
    "languages": [
     "fra"
+   ]
+  },
+  {
+   "id": "RTS1.sn",
+   "name": "RTS 1",
+   "country": "SN",
+   "categories": [
+    "general"
+   ],
+   "site": "https://www.rts.sn/tv/rts-1",
+   "url": "",
+   "tube": "UC3Pwur55-OPFYDN_xg6JR_w",
+   "programs": true,
+   "languages": [
+    "fra",
+    "wol"
    ]
   },
   {

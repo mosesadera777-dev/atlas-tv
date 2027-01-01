@@ -1,6 +1,7 @@
 /**
- * For countries where little plays: looks at the YouTube channels of stations that are not on the site, or not open to
- * everybody, and notes which ones bring new programs. The site can show those one after the other.
+ * For countries where little plays, and for the best-known stations of all: looks at the YouTube channels of stations that
+ * are not on the site, or not open to everybody, and notes which ones bring new programs. The site can show those one after
+ * the other.
  * Runs on GitHub (workflow "Newest programs"): node scripts/programs.mts OUTPUT. Nothing is added here: see take-programs.mts.
  * About 4 of YouTube's 10,000 free units a day for each name. ONLY narrows it down: "TG MT" or "TVM.mt TVT.tg".
  */
