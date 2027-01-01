@@ -151,7 +151,8 @@ describe("the order within a country", () => {
   it("passes over what showed no picture in the last days, until it is back", () => {
     expect(ids([live, hours], "", ["live"])).toBe("hours live");
     expect(ids([live, spare], "", ["live", "spare"])).toBe("spare live"); // it has its programs
-    expect(ids([live, hours], "TG", ["live"])).toBe("live hours"); // the test was not in Togo
+    expect(ids([live, hours], "TG", ["live"])).toBe("hours live"); // it used to play abroad, so it is off the air at home too
+    expect(ids([closed, hours], "TG", ["closed"])).toBe("closed hours"); // the test was not in Togo
   });
   it("knows that at home more plays", () => {
     expect(ids([hours, closed])).toBe("hours closed");

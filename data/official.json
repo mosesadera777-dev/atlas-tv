@@ -5581,6 +5581,9 @@
    "https://live.busuioctv.md/hls/busuioctv/4_6/index.m3u8?tkn=3869091037",
    "https://live.busuioctv.md/hls/busuioctv/5_6/index.m3u8?tkn=3869091037"
   ],
+  "BuxoroMTRK.uz": [
+   "https://tv.mtrk.my/api/stream/255/master.m3u8"
+  ],
   "Buzzr.us": [
    "https://buzzrota-ono.amagi.tv/playlist720p.m3u8"
   ],
@@ -7330,6 +7333,9 @@
   ],
   "DunyaTV.az": [
    "https://stream.dunyatv.az/live/dunyatv.m3u8"
+  ],
+  "Dunyoboylab.uz": [
+   "https://tv.mtrk.my/api/stream/17/master.m3u8"
   ],
   "DurangaldekoTelebista.es": [
    "https://nlb2-live.emitstream.com/hls/5f9asjsehd7gmyxsdpzu/master.m3u8"
@@ -10679,6 +10685,9 @@
    "https://magicatv.4pu.com/web/stream.m3u8",
    "https://magicatv.4pu.com/audio/stream.m3u8"
   ],
+  "Mahalla.uz": [
+   "https://tv.mtrk.my/api/stream/7/master.m3u8"
+  ],
   "MahdawiounTV.iq": [
    "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8"
   ],
@@ -11410,6 +11419,9 @@
   "NaftemporikiTV.gr": [
    "https://telmaco.ascdn.broadpeak.io/nafteboriki/default/index.m3u8"
   ],
+  "NamanganMTRK.uz": [
+   "https://tv.mtrk.my/api/stream/252/master.m3u8"
+  ],
   "NambikkaiTV.in": [
    "https://mk9qa7n8qwyb-hls-live.wmncdn.net/nambikkaitv/live.stream/playlist.m3u8"
   ],
@@ -11455,6 +11467,12 @@
   ],
   "NavarreteTelevision.do": [
    "https://cnn.hostlagarto.com/ntvnavarrete/index.m3u8"
+  ],
+  "Navo.uz": [
+   "https://tv.mtrk.my/api/stream/9/master.m3u8"
+  ],
+  "NavoiyMTRK.uz": [
+   "https://tv.mtrk.my/api/stream/246/master.m3u8"
   ],
   "NegahTV.ir": [
    "https://iptv.negahtv.com/negahtv/playlist.m3u8"
@@ -12003,6 +12021,12 @@
   "OyerepaTV.gh": [
    "https://oyerepa-atunwadigital.streamguys1.com/oyerepa/playlist.m3u8",
    "https://promisefm-atunwadigital.streamguys1.com/promisefm/playlist.m3u8"
+  ],
+  "Ozbekiston24.uz": [
+   "https://tv.mtrk.my/api/stream/12/master.m3u8"
+  ],
+  "OzbekistonTarixi.uz": [
+   "https://tv.mtrk.my/api/stream/81/master.m3u8"
   ],
   "OzdiVarosiTV.hu": [
    "https://stream.nmih.hu:7982/live.m3u8"
@@ -13805,6 +13829,9 @@
   "SamaraGIS.ru": [
    "https://tv.samaragis.ru/new/new/tracks-v1a1/mono.m3u8"
   ],
+  "SamarqandMTRK.uz": [
+   "https://tv.mtrk.my/api/stream/254/master.m3u8"
+  ],
   "SamiakiTV.gr": [
    "https://live.cast-control.eu/samiaki/samiaki/playlist.m3u8",
    "https://live.cast-control.eu:443/samiaki/samiaki/playlist.m3u8"
@@ -14215,6 +14242,9 @@
    "https://n13.stv.livebox.sk/stv-tv/70f26381b9fa7c668945e98fd53bd258/stv4.smil/chunklist_b5251072.m3u8",
    "https://n13.stv.livebox.sk/stv-tv/70f26381b9fa7c668945e98fd53bd258/stv4.smil/chunklist_b2691072.m3u8"
   ],
+  "Sport.uz": [
+   "https://tv.mtrk.my/api/stream/5/master.m3u8"
+  ],
   "Sport1.de": [
    "https://streaming-s1free.sport1.de/-0QaMM4IbV1t1y7APdWphg==,2102056507/ls-45420-1/index.m3u8"
   ],
@@ -14417,6 +14447,9 @@
   ],
   "Surgut24.ru": [
    "https://video1.in-news.ru/hls/omedia24surgut/index.m3u8"
+  ],
+  "SurxondaryoMTRK.uz": [
+   "https://tv.mtrk.my/api/stream/249/master.m3u8"
   ],
   "SuryoyoSat.se": [
    "https://stream-hls.castr.net/66c326077b2f5e54001a1b38/live_e7ebb6206aa411efb410076c4d9f632e/index.m3u8"
@@ -17425,6 +17458,9 @@
   "XinhuaNewsTV.cn": [
    "https://source18.v.news.cn/livein/2dftzm.m3u8"
   ],
+  "XorazmMTRK.uz": [
+   "https://tv.mtrk.my/api/stream/250/master.m3u8"
+  ],
   "Xsports.br": [
    "https://skyfire.vimeocdn.com/1798333341-0xae1bd4201262024aa509755f21c2df6b37249f6f/89399e1b-6fa9-49e4-84fa-e2a0e7596b9b/psid=1bd09c4983394c1a3e3d313fc04d8f11317efee11798327337/v2/playlist/av/primary/sub/248145180-pt-x-autogen/prot/cXNyPTE/playlist.m3u8?ext-subs=1&locale=pt&omit=av1-hevc-opus&pathsig=8c953e4f~EztKDLD7t_HsXPj98W2X9XIOzcUB5sdTZaAi0rhPJm0&qsr=1&r=dXM=&rh=3EwQuJ&sf=fmp4",
    "https://skyfire.vimeocdn.com/1798333341-0xae1bd4201262024aa509755f21c2df6b37249f6f/89399e1b-6fa9-49e4-84fa-e2a0e7596b9b/psid=1bd09c4983394c1a3e3d313fc04d8f11317efee11798327337/v2/playlist/av/primary/sub/248145180-pt-x-autogen/prot/cXNyPTE/playlist.m3u8?ext-subs=1&locale=pt&omit=opus&pathsig=8c953e4f~EztKDLD7t_HsXPj98W2X9XIOzcUB5sdTZaAi0rhPJm0&qsr=1&r=dXM=&rh=3EwQuJ&sf=fmp4"
@@ -17468,6 +17504,9 @@
   ],
   "YobeTV.ng": [
    "https://oqgdro3xd4rm-hls-live.5centscdn.com/tfmediacastlivestream24/60414fd886a863e5851f4559fb86e7f6.sdp/playlist.m3u8"
+  ],
+  "Yoshlar.uz": [
+   "https://tv.mtrk.my/api/stream/3/master.m3u8"
   ],
   "YuPlanetTV.at": [
    "https://vz-cce01da2-d77.b-cdn.net/e97e2924-3337-41f9-9831-a5fdaef3a385/playlist.m3u8"
@@ -20627,9 +20666,6 @@
   "BoishakhiTV.bd": [
    "@BoishakhiTvNews"
   ],
-  "Bolajon.uz": [
-   "@uzbekistan24tv"
-  ],
   "Boligjakten.se": [
    "@PlutoTV"
   ],
@@ -23660,9 +23696,6 @@
   ],
   "DunyaTV.az": [
    "@dunyatvxbr5303"
-  ],
-  "Dunyoboylab.uz": [
-   "@uzbekistan24tv"
   ],
   "DurangaldekoTelebista.es": [
    "UCNIO0ae8QhDAiBaNEMxj_Pg"
@@ -28951,9 +28984,6 @@
    "UC0AMtPKwU61uDs--L04_kfQ",
    "c/MadaniChannelBangla"
   ],
-  "Madaniyatvamarifat.uz": [
-   "@uzbekistan24tv"
-  ],
   "MadeTV.us": [
    "@PlutoTV"
   ],
@@ -29010,9 +29040,6 @@
   "MahaasinTV.tz": [
    "@mahaasintvofficialchannel8681",
    "@mahaasintvshortclips"
-  ],
-  "Mahalla.uz": [
-   "@uzbekistan24tv"
   ],
   "MahdawiounTV.iq": [
    "@Mahdawioun313"
@@ -30283,9 +30310,6 @@
   "NavahangTV.fi": [
    "UC81vAItTYZStA1KvHB-jKhA"
   ],
-  "Navo.uz": [
-   "@uzbekistan24tv"
-  ],
   "NaxatraNews.in": [
    "@naxatranews.official"
   ],
@@ -31254,7 +31278,7 @@
   "OyeTV.pa": [
    "UCZivnkUQz_UabCmDoH8KkQQ"
   ],
-  "Ozbekiston.uz": [
+  "Ozbekiston24.uz": [
    "@uzbekistan24tv"
   ],
   "OzoneTV.hu": [
@@ -35199,9 +35223,6 @@
   "Sport.sk": [
    "@SlovenskaTeleviziaARozhlas"
   ],
-  "Sport.uz": [
-   "@uzbekistan24tv"
-  ],
   "Sport1.cz Sport2.cz Sport3.cz": [
    "UCfk-dBaeee1P4aLFnfBmBtw"
   ],
@@ -38609,9 +38630,6 @@
   "TortuesNinjaTV.us": [
    "@PlutoTV"
   ],
-  "Toshkent.uz": [
-   "@uzbekistan24tv"
-  ],
   "TotalTVHaryana.in": [
    "UCgP3Ja1qELVqiF-7iaPQo6A"
   ],
@@ -40197,9 +40215,6 @@
    "@moneymove_TV",
    "user/samsungc",
    "@%EA%B2%BD%EA%B8%B0%EB%8F%84%EA%B5%90%EC%9C%A1%EC%B2%ADTV"
-  ],
-  "Yoshlar.uz": [
-   "@uzbekistan24tv"
   ],
   "YouTV.vn": [
    "c/KenhYouTV"

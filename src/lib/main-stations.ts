@@ -15,8 +15,11 @@ export function byStanding(own = ""): (a: Channel, b: Channel) => number {
 }
 
 const NONE: ReadonlySet<string> = new Set();
-/** Whether somebody in the country `own` can count on a picture. `dark` are the channels that showed none in the last daily tests. */
-export const plays = (c: Channel, own = "", dark = NONE): boolean => reachOf(c, own) < 2 && (c.programs === true || c.country === own || !dark.has(c.id));
+/**
+ * Whether somebody in the country `own` can count on a picture. `dark` are the channels that showed none in the last daily
+ * tests. Those are made abroad, so they say nothing about one that plays at home only.
+ */
+export const plays = (c: Channel, own = "", dark = NONE): boolean => reachOf(c, own) < 2 && (c.programs === true || c.home === true || !dark.has(c.id));
 
 /** The one to start with, out of a list in order. */
 export const firstOf = (list: Channel[], own = "", dark = NONE): Channel | undefined => list.find((c) => plays(c, own, dark)) ?? list[0];
