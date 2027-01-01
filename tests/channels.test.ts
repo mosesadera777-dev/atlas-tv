@@ -173,8 +173,10 @@ describe("the order within a country", () => {
 
 describe("the newest programs of stations without a stream", () => {
   const station = (id: string, country = "TG", categories = "general") => row(id, { country, categories, website: `https://${id}.tg/` });
-  const found = (tube: string, more: Partial<Found> = {}): Found => ({ tube, by: "website", links: false, name: tube, about: "", followers: 9, videos: 99, usable: 30, newest: "2026-12-30", minutes: 20, titles: [], ...more });
-  const add = (channels: Channel[], list: Record<string, Found>, rows: [string, Row][], known: string[] = []) => addPrograms(channels, list, new Map(rows), new Set(known), "2027-01-01");
+  /** Without a name here, the channel has that of the station. */
+  const found = (tube: string, more: Partial<Found> = {}): Found => ({ tube, by: "website", links: false, name: "", about: "", followers: 9, videos: 99, usable: 30, newest: "2026-12-30", minutes: 20, titles: [], ...more });
+  const add = (channels: Channel[], list: Record<string, Found>, rows: [string, Row][], known: string[] = []) =>
+    addPrograms(channels, Object.fromEntries(Object.entries(list).map(([id, f]) => [id, { ...f, name: f.name || id }])), new Map(rows), new Set(known), "2027-01-01");
   const live = (id: string, country = "TG"): Channel => ({ id, name: id, country, categories: [], site: "", url: `https://${id}.example/a.m3u8` });
 
   it("come from the station's own channel, and only while that is alive", () => {
@@ -185,6 +187,12 @@ describe("the newest programs of stations without a stream", () => {
     expect(Object.keys(passed)).toEqual(["old", "few", "guess"]);
     expect(channels.find((c) => c.id === "good")).toMatchObject({ url: "", tube: "1", programs: true, country: "TG" });
   });
+  it("do not come from a channel with another name, unless somebody has looked at it, nor from one with clips only", () => {
+    const list = { sister: found("1", { name: "Head Office" }), script: found("2", { name: "Беларусь 2" }), trailers: found("3", { minutes: 2 }) };
+    const { added, passed } = add([], list, ["sister", "script", "trailers"].map((id) => station(id)), ["script"]);
+    expect(added).toEqual(["script"]);
+    expect(passed).toEqual({ sister: "it has another name", trailers: "clips" });
+  });
   it("may be older where a country has nothing else", () => {
     expect(add([], { old: found("2", { newest: "2026-03-01" }) }, [station("old")]).added).toEqual(["old"]);
     expect(add([], { old: found("2", { newest: "2025-03-01" }) }, [station("old")]).added).toEqual([]);
@@ -194,6 +202,14 @@ describe("the newest programs of stations without a stream", () => {
     expect(add(many, { x: found("1") }, [station("x")]).added).toEqual([]);
     expect(add([], { x: found("1"), y: found("1") }, [station("x"), station("y")]).added).toEqual(["x"]);
     expect(add([live("a")], { church: found("1") }, [station("church", "TG", "religious")]).added).toEqual([]);
+  });
+  it("count together with those of an earlier time", () => {
+    const earlier = add([], Object.fromEntries(Array.from({ length: ENOUGH }, (_, i) => [`e${i}`, found(`T${i}`)])), Array.from({ length: ENOUGH }, (_, i) => station(`e${i}`))).channels;
+    expect(earlier).toHaveLength(ENOUGH);
+    expect(add(earlier, { x: found("X") }, [station("x")]).added).toEqual([]);
+    expect(add(earlier.slice(1), { x: found("X") }, [station("x")]).added).toEqual(["x"]);
+    expect(add(earlier.slice(1), { x: found("T3") }, [station("x")]).added).toEqual([]); // e3 has that channel
+    expect(add(earlier, { e0: found("T0") }, [station("e0")])).toMatchObject({ added: ["e0"], channels: earlier });
   });
   it("stand in for a stream that is closed to others, and go when they stop", () => {
     const closed = { ...live("x"), home: true as const };

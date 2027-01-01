@@ -62,7 +62,9 @@ for (const [ids, list] of Object.entries(official.youtube)) {
   }
 }
 
-const weight = (c: ReturnType<typeof fromRow>) => (main.includes(c.id) ? 0 : isReligious(c) ? 5 : c.categories.some((x) => x === "general" || x === "public") ? 1 : c.categories.includes("news") ? 2 : 3);
+/** The best-known stations first, then those whose own website names the channel, and last what was only guessed. */
+const rank = (c: ReturnType<typeof fromRow>) => (main.includes(c.id) ? 0 : names.get(c.id)!.some((n) => n.by === "website") ? 1 : 2);
+const weight = (c: ReturnType<typeof fromRow>) => (isReligious(c) ? 5 : c.categories.some((x) => x === "general" || x === "public") ? 1 : c.categories.includes("news") ? 2 : 3);
 const wanted = [...names.keys()].flatMap((id) => {
   const row = rows.get(id);
   if (!row || !isListable(row, blocked) || isOthers(row.website)) return [];
@@ -77,7 +79,7 @@ const order = COUNTRIES.map(({ code }) => code)
   .flatMap((code) =>
     (each.get(code) ?? [])
       .filter((c) => only.length === 0 || only.includes(code) || only.includes(c.id))
-      .sort((a, b) => Number(!site.get(a.id)?.programs) - Number(!site.get(b.id)?.programs) || weight(a) - weight(b))
+      .sort((a, b) => Number(!site.get(a.id)?.programs) - Number(!site.get(b.id)?.programs) || rank(a) - rank(b) || weight(a) - weight(b))
       .slice(0, EACH)
   );
 let spent = 0;

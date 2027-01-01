@@ -1,4 +1,5 @@
 import { fromRow, reachOf, type Channel, type Row } from "./channel-rules.ts";
+import { sameChannel } from "./same-channel.ts";
 
 /** What scripts/programs.mts notes about the YouTube channel of a station. */
 export interface Found {
@@ -29,6 +30,8 @@ const FRESH = 45;
 const LAST_RESORT = 360;
 /** With fewer, the same ones would come round again and again. */
 const FEWEST = 5;
+/** A channel whose middle video is shorter, in minutes, has trailers and clips. */
+const SHORTEST = 3;
 
 const isReligious = (c: { categories: string[] }) => c.categories.includes("religious");
 
@@ -38,11 +41,13 @@ const isReligious = (c: { categories: string[] }) => c.categories.includes("reli
  */
 export function addPrograms(channels: Channel[], found: Record<string, Found>, rows: Map<string, Row>, known: ReadonlySet<string>, today: string): { channels: Channel[]; added: string[]; passed: Record<string, string> } {
   const list = new Map(channels.map((c) => [c.id, c]));
-  const taken = new Set(channels.filter((c) => c.tube && !c.programs).map((c) => c.tube!));
+  /** Programs that are looked at again count when their turn comes. */
+  const again = (c: Channel) => !!c.programs && c.id in found;
+  const taken = new Set(channels.filter((c) => c.tube && !again(c)).map((c) => c.tube!));
   const added: string[] = [];
   const passed: Record<string, string> = {};
   const open = new Map<string, number>();
-  for (const c of channels) if (!c.programs && reachOf(c) < 2 && !isReligious(c)) open.set(c.country, (open.get(c.country) ?? 0) + 1);
+  for (const c of channels) if (!again(c) && reachOf(c) < 2 && !isReligious(c)) open.set(c.country, (open.get(c.country) ?? 0) + 1);
 
   for (const [id, f] of Object.entries(found)) {
     const row = rows.get(id);
@@ -54,6 +59,8 @@ export function addPrograms(channels: Channel[], found: Record<string, Found>, r
     const unfit =
       f.usable < FEWEST ? `${f.usable} programs that play everywhere`
       : f.by === "search" && !f.links && !known.has(id) ? "is it theirs?"
+      : !known.has(id) && !sameChannel([row.name, ...(row.alt_names ?? "").split(";")], f.name) ? "it has another name"
+      : f.minutes < SHORTEST ? "clips"
       : age > (have < 2 ? LAST_RESORT : FRESH) ? `nothing new since ${f.newest}`
       : taken.has(f.tube) ? "its channel is on the site under another name"
       : "";

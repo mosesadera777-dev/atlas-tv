@@ -51,7 +51,7 @@ That prints every new channel. Look through them by eye before they go on: an ad
 git fetch origin programs && git show FETCH_HEAD:programs.json | npm run -s data:programs
 ```
 
-It prints what it adds, until each country has 8 channels that play. Look at each name, its followers and its titles: a channel that belongs to somebody else goes on `src/content/not-theirs.json`, then run it again. “is it theirs?” marks names that only a search found. If they are right, name the stations with `-- --ok=ID,ID`. On the site these channels say “newest programs”.
+It prints what it adds, until each country has 8 channels that play. Look at each name, its followers and its titles: a channel that belongs to somebody else goes on `src/content/not-theirs.json`, then run it again. “is it theirs?” marks names that only a search found, and “it has another name” those where the channel is called differently, often in another script, but sometimes because the website links to somebody else. If they are right, name the stations with `-- --ok=ID,ID`. “clips” have videos of less than three minutes. On the site these channels say “newest programs”.
 
 `/api/live-now` finds out what a station has on at YouTube when somebody opens it: what is live, else its newest broadcasts of the last two weeks, else its newest programs, one after the other. It answers only for the channels in `src/data/tubes.json`, which the two commands above write.
 
