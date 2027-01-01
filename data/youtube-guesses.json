@@ -15,6 +15,11 @@
  "ABSTV.ag": [
   "@ABSTVANTIGUA"
  ],
+ "AITInternational.ng": [
+  "UCKu6gqmaSudQI0YEfGvho2Q",
+  "@AfricaIndependentTv",
+  "video/uqM1KMrhjSY"
+ ],
  "ANTV.cv": [
   "@ANTVCaboVerde"
  ],
@@ -149,6 +154,10 @@
  "BeatsTV.zm": [
   "@BeatsTV"
  ],
+ "BeninTV.bj": [
+  "@benintvsrtb",
+  "video/lL50FwtezKs"
+ ],
  "Bernews.bm": [
   "@bernewsdotcom",
   "@Bernews",
@@ -199,8 +208,9 @@
   "@CMTv"
  ],
  "CRTV.cm": [
-  "@CRTVofficiel",
-  "@CRTVwebofficial"
+  "video/QvSrPb_TkOM",
+  "video/jyIubIO6TVE",
+  "@Crtvweb"
  ],
  "CTNTV.ke": [
   "@CTNTV",
@@ -838,7 +848,7 @@
   "@NAC28TV"
  ],
  "NBC1.na": [
-  "@NBCNamibiaOfficial"
+  "UCvQbrQHNdcofvya0aG7jEjA"
  ],
  "NBCTV.pg": [
   "UCoC0GZcWiYwYSucbnE_0eaw"
@@ -1047,8 +1057,8 @@
   "@RTNBTV"
  ],
  "RTS1.sn": [
-  "@RTSSenegalOfficiel",
-  "@rtsofficiel"
+  "UC3Pwur55-OPFYDN_xg6JR_w",
+  "UCeuxaJ7_Nwurp_QzRtb0Z7w"
  ],
  "RaajjeTV.mv": [
   "@RaajjeTV"
@@ -1229,11 +1239,6 @@
  ],
  "TBNZambia.zm": [
   "@TBNZambia"
- ],
- "TCAP.tv": [
-  "video/c6QnZ1pvu9k",
-  "video/_NUq1ZXT69c",
-  "video/kqSthxkG2OQ"
  ],
  "TCSMTV.cv": [
   "@TCSMTVCaboVerde"

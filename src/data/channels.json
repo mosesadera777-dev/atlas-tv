@@ -25910,6 +25910,35 @@
    ]
   },
   {
+   "id": "TV47Kenya.ke",
+   "name": "TV47 Kenya",
+   "country": "KE",
+   "categories": [
+    "general"
+   ],
+   "site": "https://tv47.co.ke/",
+   "url": "",
+   "tube": "UC_zA9UIWE1fB-jfFk_DBSYw",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "KTNHome.ke",
+   "name": "KTN Home",
+   "country": "KE",
+   "categories": [],
+   "site": "https://www.standardmedia.co.ke/ktnhome/",
+   "url": "",
+   "tube": "UCkWr5PLM8hp8M4WNIkjpKsQ",
+   "programs": true,
+   "languages": [
+    "eng",
+    "swa"
+   ]
+  },
+  {
    "id": "KamemeTV.ke",
    "name": "Kameme TV",
    "country": "KE",
@@ -25937,6 +25966,34 @@
    ]
   },
   {
+   "id": "Y254.ke",
+   "name": "Y254",
+   "country": "KE",
+   "categories": [],
+   "site": "https://www.kbc.co.ke/y254/",
+   "url": "",
+   "tube": "UCyN7zreAYtk9mRmuCw4ZzHA",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "SwitchTV.ke",
+   "name": "Switch TV",
+   "country": "KE",
+   "categories": [
+    "general"
+   ],
+   "site": "https://www.switchtv.ke/",
+   "url": "",
+   "tube": "UCUhrpGr_luwUzVaxiW5Jkhw",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
    "id": "KassTV.ke",
    "name": "Kass TV",
    "country": "KE",
@@ -25946,6 +26003,36 @@
    "site": "http://www.kasstv.co.ke/",
    "url": "",
    "twitch": "kassmedia",
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "EbruTV.ke",
+   "name": "Ebru TV",
+   "country": "KE",
+   "categories": [
+    "general"
+   ],
+   "site": "http://www.ebru.co.ke/",
+   "url": "",
+   "tube": "UCdYjYt4YGhEbCGMv1fbv0pg",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "LolweTV.ke",
+   "name": "Lolwe TV",
+   "country": "KE",
+   "categories": [
+    "news"
+   ],
+   "site": "https://www.lolwe.tv/",
+   "url": "",
+   "tube": "UCv59gwDoN_VKXJcH4rxYkOA",
+   "programs": true,
    "languages": [
     "eng"
    ]
@@ -30097,6 +30184,21 @@
    ]
   },
   {
+   "id": "OneAfricaTV.na",
+   "name": "One Africa TV",
+   "country": "NA",
+   "categories": [
+    "general"
+   ],
+   "site": "https://www.oneafrica.tv/",
+   "url": "",
+   "tube": "UCpEz1isDX2co1Tmw0jTC6mA",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
    "id": "NTV.na",
    "name": "NTV",
    "country": "NA",
@@ -30346,6 +30448,22 @@
    "site": "https://silverbirdtv.com/",
    "url": "https://tc1-atunwadigital.streamguys1.com/silverbird/silverbirdtv/playlist.m3u8",
    "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "Arewa24.ng",
+   "name": "Arewa 24",
+   "country": "NG",
+   "categories": [
+    "lifestyle"
+   ],
+   "site": "https://arewa24.com/",
+   "url": "",
+   "tube": "UCJyFkDxxIgPVz-x_0UZPqfg",
+   "programs": true,
+   "languages": [
+    "hau",
     "eng"
    ]
   },
@@ -37910,6 +38028,22 @@
    "site": "https://btnrwanda.com/",
    "url": "https://tv.btnrwanda.com:3973/live/btnv2live.m3u8",
    "languages": [
+    "kin"
+   ]
+  },
+  {
+   "id": "FlashTV.rw",
+   "name": "Flash TV",
+   "country": "RW",
+   "categories": [
+    "general"
+   ],
+   "site": "https://flash.rw/",
+   "url": "",
+   "tube": "UCmSoIKucpc_LxwgulqROZXg",
+   "programs": true,
+   "languages": [
+    "eng",
     "kin"
    ]
   },
@@ -49165,6 +49299,51 @@
    "programs": true,
    "languages": [
     "ara"
+   ]
+  },
+  {
+   "id": "eNewsChannelAfrica.za",
+   "name": "eNews Channel Africa",
+   "country": "ZA",
+   "categories": [
+    "news"
+   ],
+   "site": "https://www.enca.com/",
+   "url": "",
+   "tube": "UCI3RT5PGmdi1KVp9FG_CneA",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "SABCNews.za",
+   "name": "SABC News",
+   "country": "ZA",
+   "categories": [
+    "news"
+   ],
+   "site": "http://www.sabc.co.za/",
+   "url": "",
+   "tube": "UC8yH-uI81UUtEMDsowQyx1g",
+   "programs": true,
+   "languages": [
+    "eng"
+   ]
+  },
+  {
+   "id": "NewzroomAfrika.za",
+   "name": "Newzroom Afrika",
+   "country": "ZA",
+   "categories": [
+    "news"
+   ],
+   "site": "https://www.newzroomafrika.tv/",
+   "url": "",
+   "tube": "UCQMML3hAsx-Mz9j9ZN0tThQ",
+   "programs": true,
+   "languages": [
+    "eng"
    ]
   },
   {

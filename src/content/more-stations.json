@@ -1,5 +1,6 @@
 [
  {"id": "BahrainNewsCenter.bh", "name": "Bahrain News Center", "country": "BH", "categories": "news", "website": ""},
+ {"id": "BeninTV.bj", "name": "Bénin TV", "country": "BJ", "categories": "general", "website": "https://srtb.bj/"},
  {"id": "Bernews.bm", "name": "Bernews", "country": "BM", "categories": "news", "website": "https://bernews.com/"},
  {"id": "BBSProgramme.bt", "name": "BBS Programme", "country": "BT", "categories": "entertainment", "website": "https://www.bbs.bt/"},
  {"id": "RadioNdekeLuka.cf", "name": "Radio Ndeke Luka", "country": "CF", "categories": "news", "website": "https://www.radiondekeluka.org/"},
@@ -24,7 +25,6 @@
  {"id": "GovernmentofTCI.tc", "name": "Government of the Turks and Caicos Islands", "country": "TC", "categories": "legislative", "website": "https://gov.tc/"},
  {"id": "NewWorldTV.tg", "name": "New World TV", "country": "TG", "categories": "general", "website": ""},
  {"id": "BroadcomBroadcasting.to", "name": "BroadCom 87.5 FM", "country": "TO", "categories": "general", "website": ""},
- {"id": "TCAP.tv", "name": "Tuvalu Coastal Adaptation Project", "country": "TV", "categories": "documentary", "website": ""},
  {"id": "TuvaluTrade.tv", "name": "Tuvalu Trade", "country": "TV", "categories": "business", "website": ""},
  {"id": "WTJX.vi", "name": "WTJX", "country": "VI", "categories": "general", "website": "https://wtjx.org/"},
  {"id": "ZambiaTodayTelevision.zm", "name": "Zambia Today Television", "country": "ZM", "categories": "news", "website": ""}
