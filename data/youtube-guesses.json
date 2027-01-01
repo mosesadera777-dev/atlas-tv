@@ -69,6 +69,10 @@
  "AnnourTV.ne": [
   "@AnnourTV"
  ],
+ "AntenneReunion.re": [
+  "UCigVLIrywY0vwQS7ExksUrQ",
+  "@antennereunion1394"
+ ],
  "ArgosTV.bi": [
   "@ArgosTV"
  ],
@@ -208,6 +212,9 @@
  ],
  "CableTunesTV.sc": [
   "@CableTunesTV"
+ ],
+ "Caledonia.nc": [
+  "@CALEDONIA"
  ],
  "CalvaryFamilyTelevision.mw": [
   "@CalvaryFamilyTelevision"
@@ -921,6 +928,9 @@
  "OTV.pw": [
   "user/OceaniaTVnet"
  ],
+ "OmanTV.om": [
+  "UC2BdhpyHKRs9vLeuogWQ6mw"
+ ],
  "One.mt": [
   "@ONEMalta"
  ],
@@ -1068,6 +1078,9 @@
  ],
  "RemaTV.bi": [
   "@RemaTVBurundi"
+ ],
+ "Reunion1ere.re": [
+  "UC0dOtR5j9wbIQbaSwJNYf9g"
  ],
  "RevelationTV.zm": [
   "@RevelationTV"
@@ -1518,8 +1531,5 @@
  "eNewsChannelAfrica.za": [
   "@eNCAnews",
   "@encanewsSA"
- ],
- "OmanTV.om": [
-  "UC2BdhpyHKRs9vLeuogWQ6mw"
  ]
 }

@@ -56,7 +56,7 @@ const stay = new Map(moved.map((c) => [c.id, c]));
 const checked: (Channel & { says?: string })[] = all.map((c) => stay.get(c.id) ?? c).filter((c) => !isForOneVisit(c.url)).map((c) => ({ ...c, url: tidy(c.url) }));
 /** One bad day at a server, or one that is asked too often, is no reason to go. A channel that does not play on two days in a row leaves. */
 const answered = new Set(checked.map((c) => c.id));
-const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
+const again = old.filter((c) => !answered.has(c.id) && !isForOneVisit(c.url) && !((known.missed?.[c.id] ?? syncedAt) < syncedAt) && /^(does not answer|is not a playlist|is a recording|403|404|429|5\d\d)$/.test(failed[c.id] ?? ""));
 const onSite = new Set(old.map((c) => c.id));
 /** What earlier tests in a browser found out about the same stream still holds. Its newest programs stay too, until it is live at YouTube. */
 const marked = <C extends Channel>(c: C): C => {

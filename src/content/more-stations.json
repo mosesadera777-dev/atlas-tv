@@ -22,6 +22,7 @@
  {"id": "CompassMedia.ky", "name": "Compass Media", "country": "KY", "categories": "news", "website": "https://www.caymancompass.com/"},
  {"id": "Nitijela.mh", "name": "Nitijela", "country": "MH", "categories": "legislative", "website": "https://rmiparliament.org/"},
  {"id": "ONENews.mt", "name": "ONE News", "country": "MT", "categories": "news", "website": "https://one.com.mt/"},
+ {"id": "AntenneReunion.re", "name": "Antenne Réunion", "country": "RE", "categories": "general", "website": "https://www.antennereunion.fr/"},
  {"id": "SouthSudanGovernmentTV.ss", "name": "SSG TV", "country": "SS", "categories": "news", "website": ""},
  {"id": "GovernmentofTCI.tc", "name": "Government of the Turks and Caicos Islands", "country": "TC", "categories": "legislative", "website": "https://gov.tc/"},
  {"id": "PTV.tc", "name": "PTV People’s Television", "country": "TC", "categories": "general", "website": ""},
